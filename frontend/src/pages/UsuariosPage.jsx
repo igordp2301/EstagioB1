@@ -1,0 +1,218 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { apiRequest } from "../api/client";
+
+export function UsuariosPage() {
+  const [usuarios, setUsuarios] = useState([]);
+  const [perfis, setPerfis] = useState([]);
+  const [error, setError] = useState("");
+  const [feedback, setFeedback] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [filters, setFilters] = useState({
+    ativo: "true",
+    nome: "",
+    email: "",
+    perfil: ""
+  });
+
+  async function loadData(nextFilters = filters) {
+    setLoading(true);
+    setError("");
+    try {
+      const query = buildQuery(nextFilters);
+      const [usuariosResponse, perfisResponse] = await Promise.all([
+        apiRequest(`/users${query}`),
+        apiRequest("/perfis")
+      ]);
+      setUsuarios(usuariosResponse);
+      setPerfis(perfisResponse);
+    } catch (requestError) {
+      setError(resolveMessage(requestError));
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    loadData();
+  }, []);
+
+  function updateFilter(field, value) {
+    setFilters((current) => ({ ...current, [field]: value }));
+  }
+
+  function submitFilters(event) {
+    event.preventDefault();
+    loadData();
+  }
+
+  function clearFilters() {
+    const nextFilters = { ativo: "true", nome: "", email: "", perfil: "" };
+    setFilters(nextFilters);
+    loadData(nextFilters);
+  }
+
+  async function inativarUsuario(id) {
+    if (!window.confirm("Deseja inativar este usuario?")) {
+      return;
+    }
+    await runAction(() => apiRequest(`/users/${id}/inativar`, { method: "PATCH" }), "Usuario inativado.");
+  }
+
+  async function ativarUsuario(id) {
+    await runAction(() => apiRequest(`/users/${id}/ativar`, { method: "PATCH" }), "Usuario ativado.");
+  }
+
+  async function atribuirPerfil(id, perfilId) {
+    await runAction(
+      () => apiRequest(`/users/${id}/atribuir-perfil`, { method: "PATCH", body: JSON.stringify({ perfilId }) }),
+      "Perfil atribuido."
+    );
+  }
+
+  async function removerPerfil(id) {
+    await runAction(() => apiRequest(`/users/${id}/remover-perfil`, { method: "PATCH" }), "Perfil removido.");
+  }
+
+  async function runAction(action, message) {
+    setError("");
+    setFeedback("");
+    try {
+      await action();
+      setFeedback(message);
+      await loadData();
+    } catch (requestError) {
+      setError(resolveMessage(requestError));
+    }
+  }
+
+  return (
+    <section className="panel">
+      <div className="page-header">
+        <div>
+          <h1>Usuarios</h1>
+          <p>Suc_Gerenciar_Usuarios: listar, cadastrar, editar, inativar e controlar perfis.</p>
+        </div>
+        <Link className="primary-button link-button" to="/usuarios/novo">Novo usuario</Link>
+      </div>
+
+      <form className="filters-bar" onSubmit={submitFilters}>
+        <label>Nome
+          <input value={filters.nome} onChange={(event) => updateFilter("nome", event.target.value)} placeholder="Buscar por nome" />
+        </label>
+        <label>Email
+          <input value={filters.email} onChange={(event) => updateFilter("email", event.target.value)} placeholder="Buscar por email" />
+        </label>
+        <label>Perfil
+          <select value={filters.perfil} onChange={(event) => updateFilter("perfil", event.target.value)}>
+            <option value="">Todos</option>
+            {perfis.map((perfil) => (
+              <option key={perfil.id} value={perfil.nome}>{perfil.nome}</option>
+            ))}
+          </select>
+        </label>
+        <label>Status
+          <select value={filters.ativo} onChange={(event) => updateFilter("ativo", event.target.value)}>
+            <option value="true">Ativos</option>
+            <option value="false">Inativos</option>
+            <option value="all">Todos</option>
+          </select>
+        </label>
+        <div className="filters-actions">
+          <button className="primary-button compact" type="submit">Filtrar</button>
+          <button className="secondary-button compact" onClick={clearFilters} type="button">Limpar</button>
+        </div>
+      </form>
+
+      {feedback ? <div className="success-banner">{feedback}</div> : null}
+      {error ? <div className="error-banner">{error}</div> : null}
+
+      <div className="table-card">
+        <table className="data-table">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Email</th>
+              <th>Perfil</th>
+              <th>Estado</th>
+              <th>Status</th>
+              <th>Acoes</th>
+            </tr>
+          </thead>
+          <tbody>
+            {loading ? (
+              <tr><td colSpan="6" className="empty-state">Carregando usuarios...</td></tr>
+            ) : usuarios.length ? (
+              usuarios.map((usuario) => (
+                <tr key={usuario.id}>
+                  <td>{usuario.nome}</td>
+                  <td>{usuario.email}</td>
+                  <td>{usuario.perfil?.nome || "Sem perfil"}</td>
+                  <td>{formatEstado(usuario.estado)}</td>
+                  <td>{usuario.ativo ? "Ativo" : "Inativo"}</td>
+                  <td>
+                    <div className="table-actions">
+                      <Link className="secondary-button compact" to={`/usuarios/${usuario.id}/editar`}>Editar</Link>
+                      {usuario.ativo ? (
+                        <button className="secondary-button compact" onClick={() => inativarUsuario(usuario.id)} type="button">Inativar</button>
+                      ) : (
+                        <button className="primary-button compact" onClick={() => ativarUsuario(usuario.id)} type="button">Ativar</button>
+                      )}
+                      <select
+                        className="inline-select"
+                        onChange={(event) => event.target.value && atribuirPerfil(usuario.id, event.target.value)}
+                        value=""
+                      >
+                        <option value="">Atribuir perfil</option>
+                        {perfis.map((perfil) => (
+                          <option key={perfil.id} value={perfil.id}>{perfil.nome}</option>
+                        ))}
+                      </select>
+                      <button className="secondary-button compact" onClick={() => removerPerfil(usuario.id)} type="button">Remover perfil</button>
+                    </div>
+                  </td>
+                </tr>
+              ))
+            ) : (
+              <tr><td colSpan="6" className="empty-state">Nenhum usuario cadastrado.</td></tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+export function resolveMessage(error) {
+  if (error?.payload?.errors?.length) {
+    return error.payload.errors.map((fieldError) => fieldError.message).join(" ");
+  }
+  return error?.message || "Erro na requisicao.";
+}
+
+function formatEstado(value) {
+  return value ? value.toLowerCase().replaceAll("_", " ") : "-";
+}
+
+function buildQuery(filters) {
+  const params = new URLSearchParams();
+
+  if (filters.ativo !== "all") {
+    params.set("ativo", filters.ativo);
+  }
+
+  if (filters.nome.trim()) {
+    params.set("nome", filters.nome.trim());
+  }
+
+  if (filters.email.trim()) {
+    params.set("email", filters.email.trim());
+  }
+
+  if (filters.perfil) {
+    params.set("perfil", filters.perfil);
+  }
+
+  const query = params.toString();
+  return query ? `?${query}` : "";
+}
