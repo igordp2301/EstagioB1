@@ -8,6 +8,7 @@ export function UsuariosPage() {
   const [error, setError] = useState("");
   const [feedback, setFeedback] = useState("");
   const [loading, setLoading] = useState(true);
+  const [openActionsId, setOpenActionsId] = useState(null);
   const [filters, setFilters] = useState({
     ativo: "true",
     nome: "",
@@ -91,9 +92,12 @@ export function UsuariosPage() {
       <div className="page-header">
         <div>
           <h1>Usuarios</h1>
-          <p>Suc_Gerenciar_Usuarios: listar, cadastrar, editar, inativar e controlar perfis.</p>
+          <p>Gerencie os usuarios e seus perfis de acesso</p>
         </div>
-        <Link className="primary-button link-button" to="/usuarios/novo">Novo usuario</Link>
+        <Link className="primary-button link-button" to="/usuarios/novo">
+          <span className="button-symbol">♙</span>
+          Convidar Usuario
+        </Link>
       </div>
 
       <form className="filters-bar" onSubmit={submitFilters}>
@@ -134,47 +138,63 @@ export function UsuariosPage() {
               <th>Nome</th>
               <th>Email</th>
               <th>Perfil</th>
-              <th>Estado</th>
               <th>Status</th>
               <th>Acoes</th>
             </tr>
           </thead>
           <tbody>
             {loading ? (
-              <tr><td colSpan="6" className="empty-state">Carregando usuarios...</td></tr>
+              <tr><td colSpan="5" className="empty-state">Carregando usuarios...</td></tr>
             ) : usuarios.length ? (
               usuarios.map((usuario) => (
                 <tr key={usuario.id}>
                   <td>{usuario.nome}</td>
                   <td>{usuario.email}</td>
-                  <td>{usuario.perfil?.nome || "Sem perfil"}</td>
-                  <td>{formatEstado(usuario.estado)}</td>
-                  <td>{usuario.ativo ? "Ativo" : "Inativo"}</td>
                   <td>
-                    <div className="table-actions">
-                      <Link className="secondary-button compact" to={`/usuarios/${usuario.id}/editar`}>Editar</Link>
-                      {usuario.ativo ? (
-                        <button className="secondary-button compact" onClick={() => inativarUsuario(usuario.id)} type="button">Inativar</button>
-                      ) : (
-                        <button className="primary-button compact" onClick={() => ativarUsuario(usuario.id)} type="button">Ativar</button>
-                      )}
-                      <select
-                        className="inline-select"
-                        onChange={(event) => event.target.value && atribuirPerfil(usuario.id, event.target.value)}
-                        value=""
-                      >
-                        <option value="">Atribuir perfil</option>
-                        {perfis.map((perfil) => (
-                          <option key={perfil.id} value={perfil.id}>{perfil.nome}</option>
-                        ))}
-                      </select>
-                      <button className="secondary-button compact" onClick={() => removerPerfil(usuario.id)} type="button">Remover perfil</button>
-                    </div>
+                    <span className={`profile-badge ${resolvePerfilClass(usuario.perfil?.nome)}`}>
+                      {usuario.perfil?.nome || "SEM PERFIL"}
+                    </span>
+                  </td>
+                  <td>
+                    <span className={`status-badge ${usuario.ativo ? "active" : "inactive"}`}>
+                      {usuario.ativo ? "Ativo" : "Inativo"}
+                    </span>
+                  </td>
+                  <td className="actions-cell">
+                    <button
+                      className="pencil-action"
+                      onClick={() => setOpenActionsId((current) => current === usuario.id ? null : usuario.id)}
+                      title="Acoes"
+                      type="button"
+                    >
+                      ✎
+                    </button>
+                    {openActionsId === usuario.id ? (
+                      <div className="actions-popover">
+                        <Link className="action-menu-item" to={`/usuarios/${usuario.id}/editar`}>Editar</Link>
+                        {usuario.ativo ? (
+                          <button className="action-menu-item" onClick={() => inativarUsuario(usuario.id)} type="button">Inativar</button>
+                        ) : (
+                          <button className="action-menu-item" onClick={() => ativarUsuario(usuario.id)} type="button">Ativar</button>
+                        )}
+                        <select
+                          className="action-menu-select"
+                          onChange={(event) => event.target.value && atribuirPerfil(usuario.id, event.target.value)}
+                          value=""
+                        >
+                          <option value="">Atribuir perfil</option>
+                          {perfis.map((perfil) => (
+                            <option key={perfil.id} value={perfil.id}>{perfil.nome}</option>
+                          ))}
+                        </select>
+                        <button className="action-menu-item danger" onClick={() => removerPerfil(usuario.id)} type="button">Remover perfil</button>
+                      </div>
+                    ) : null}
                   </td>
                 </tr>
               ))
             ) : (
-              <tr><td colSpan="6" className="empty-state">Nenhum usuario cadastrado.</td></tr>
+              <tr><td colSpan="5" className="empty-state">Nenhum usuario cadastrado.</td></tr>
             )}
           </tbody>
         </table>
@@ -188,10 +208,6 @@ export function resolveMessage(error) {
     return error.payload.errors.map((fieldError) => fieldError.message).join(" ");
   }
   return error?.message || "Erro na requisicao.";
-}
-
-function formatEstado(value) {
-  return value ? value.toLowerCase().replaceAll("_", " ") : "-";
 }
 
 function buildQuery(filters) {
@@ -215,4 +231,15 @@ function buildQuery(filters) {
 
   const query = params.toString();
   return query ? `?${query}` : "";
+}
+
+function resolvePerfilClass(perfil) {
+  const value = (perfil || "").toLowerCase();
+  if (value.includes("gestor") || value.includes("admin")) {
+    return "admin";
+  }
+  if (value.includes("professor")) {
+    return "professor";
+  }
+  return "neutral";
 }

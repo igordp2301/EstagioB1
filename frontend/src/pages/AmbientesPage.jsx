@@ -1,7 +1,22 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { apiRequest } from "../api/client";
 import { resolveMessage } from "./UsuariosPage";
+
+const emptyAmbienteForm = {
+  nome: "",
+  tipo: "",
+  capacidade: "",
+  territorioCampus: "",
+  recursoIds: [],
+  observacoes: ""
+};
+
+const emptyResourceForm = {
+  nome: "",
+  descricao: ""
+};
+
+const defaultTipos = ["SALA", "LAB", "AUDITORIO", "MULTIMIDIA"];
 
 export function AmbientesPage() {
   const [ambientes, setAmbientes] = useState([]);
@@ -16,6 +31,16 @@ export function AmbientesPage() {
     campus: "",
     recursoId: ""
   });
+  const [ambienteModal, setAmbienteModal] = useState({ open: false, mode: "create", id: null });
+  const [ambienteForm, setAmbienteForm] = useState(emptyAmbienteForm);
+  const [resourceModalOpen, setResourceModalOpen] = useState(false);
+  const [resourceForm, setResourceForm] = useState(emptyResourceForm);
+  const [tipoModalOpen, setTipoModalOpen] = useState(false);
+  const [novoTipo, setNovoTipo] = useState("");
+  const [customTipos, setCustomTipos] = useState([]);
+  const [busy, setBusy] = useState(false);
+
+  const tipoOptions = buildTipoOptions(ambientes, customTipos);
 
   async function loadAmbientes(nextFilters = filters) {
     setLoading(true);
@@ -53,6 +78,105 @@ export function AmbientesPage() {
     loadAmbientes(nextFilters);
   }
 
+  function openCreateModal() {
+    setAmbienteForm(emptyAmbienteForm);
+    setAmbienteModal({ open: true, mode: "create", id: null });
+    setError("");
+    setFeedback("");
+  }
+
+  function openEditModal(ambiente) {
+    setAmbienteForm({
+      nome: ambiente.nome,
+      tipo: ambiente.tipo,
+      capacidade: ambiente.capacidade,
+      territorioCampus: ambiente.territorioCampus || "",
+      recursoIds: ambiente.recursos?.map((recurso) => recurso.id) || [],
+      observacoes: ambiente.observacoes || ""
+    });
+    setAmbienteModal({ open: true, mode: "edit", id: ambiente.id });
+    setError("");
+    setFeedback("");
+  }
+
+  function updateAmbienteField(field, value) {
+    setAmbienteForm((current) => ({ ...current, [field]: value }));
+  }
+
+  function toggleRecurso(recursoId) {
+    setAmbienteForm((current) => {
+      const selected = current.recursoIds.includes(recursoId);
+      return {
+        ...current,
+        recursoIds: selected
+          ? current.recursoIds.filter((idSelecionado) => idSelecionado !== recursoId)
+          : [...current.recursoIds, recursoId]
+      };
+    });
+  }
+
+  async function submitAmbiente(event) {
+    event.preventDefault();
+    setBusy(true);
+    setError("");
+    try {
+      const payload = {
+        ...ambienteForm,
+        capacidade: Number(ambienteForm.capacidade)
+      };
+
+      if (ambienteModal.mode === "edit") {
+        await apiRequest(`/ambientes/${ambienteModal.id}`, { method: "PUT", body: JSON.stringify(payload) });
+        setFeedback("Ambiente atualizado.");
+      } else {
+        await apiRequest("/ambientes", { method: "POST", body: JSON.stringify(payload) });
+        setFeedback("Ambiente criado.");
+      }
+
+      setAmbienteModal({ open: false, mode: "create", id: null });
+      await loadAmbientes();
+    } catch (requestError) {
+      setError(resolveMessage(requestError));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function criarRecurso(event) {
+    event.preventDefault();
+    setBusy(true);
+    setError("");
+    try {
+      const created = await apiRequest("/recursos", {
+        method: "POST",
+        body: JSON.stringify(resourceForm)
+      });
+      setRecursos((current) => [...current, created].sort((a, b) => a.nome.localeCompare(b.nome)));
+      setAmbienteForm((current) => ({ ...current, recursoIds: [...current.recursoIds, created.id] }));
+      setResourceForm(emptyResourceForm);
+      setResourceModalOpen(false);
+      setFeedback("Recurso criado e selecionado.");
+    } catch (requestError) {
+      setError(resolveMessage(requestError));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function criarTipo(event) {
+    event.preventDefault();
+    const normalizedTipo = novoTipo.trim().toUpperCase();
+    if (!normalizedTipo) {
+      return;
+    }
+
+    setCustomTipos((current) => current.includes(normalizedTipo) ? current : [...current, normalizedTipo]);
+    setAmbienteForm((current) => ({ ...current, tipo: normalizedTipo }));
+    setNovoTipo("");
+    setTipoModalOpen(false);
+    setFeedback("Tipo criado e selecionado.");
+  }
+
   async function inativarAmbiente(id) {
     if (!window.confirm("Deseja inativar este ambiente?")) {
       return;
@@ -62,13 +186,6 @@ export function AmbientesPage() {
 
   async function ativarAmbiente(id) {
     await runAction(() => apiRequest(`/ambientes/${id}/ativar`, { method: "PATCH" }), "Ambiente ativado.");
-  }
-
-  async function verificarDisponibilidade(id) {
-    await runAction(async () => {
-      const response = await apiRequest(`/ambientes/${id}/disponibilidade`);
-      setFeedback(response.mensagem);
-    }, "");
   }
 
   async function runAction(action, message) {
@@ -90,9 +207,12 @@ export function AmbientesPage() {
       <div className="page-header">
         <div>
           <h1>Ambientes</h1>
-          <p>Suc_Gerenciar_Ambientes: listar, cadastrar, editar, inativar e verificar disponibilidade.</p>
+          <p>Cadastro e gestao dos ambientes reservaveis</p>
         </div>
-        <Link className="primary-button link-button" to="/ambientes/novo">Novo ambiente</Link>
+        <button className="primary-button link-button" onClick={openCreateModal} type="button">
+          <span className="button-symbol">+</span>
+          Novo Ambiente
+        </button>
       </div>
 
       <form className="filters-bar" onSubmit={submitFilters}>
@@ -129,58 +249,150 @@ export function AmbientesPage() {
       {feedback ? <div className="success-banner">{feedback}</div> : null}
       {error ? <div className="error-banner">{error}</div> : null}
 
-      <div className="table-card">
-        <table className="data-table">
-          <thead>
-            <tr>
-              <th>Nome</th>
-              <th>Tipo</th>
-              <th>Capacidade</th>
-              <th>Campus</th>
-              <th>Recursos</th>
-              <th>Estado</th>
-              <th>Status</th>
-              <th>Acoes</th>
-            </tr>
-          </thead>
-          <tbody>
-            {loading ? (
-              <tr><td colSpan="8" className="empty-state">Carregando ambientes...</td></tr>
-            ) : ambientes.length ? (
-              ambientes.map((ambiente) => (
-                <tr key={ambiente.id}>
-                  <td>{ambiente.nome}</td>
-                  <td>{ambiente.tipo}</td>
-                  <td>{ambiente.capacidade}</td>
-                  <td>{ambiente.territorioCampus || "-"}</td>
-                  <td>
-                    <div className="chip-list">
-                      {ambiente.recursos?.length ? ambiente.recursos.map((recurso) => (
-                        <span className="resource-chip" key={recurso.id}>{recurso.nome}</span>
-                      )) : <span>-</span>}
-                    </div>
-                  </td>
-                  <td>{ambiente.estado?.toLowerCase()}</td>
-                  <td>{ambiente.ativo ? "Ativo" : "Inativo"}</td>
-                  <td>
-                    <div className="table-actions">
-                      <Link className="secondary-button compact" to={`/ambientes/${ambiente.id}/editar`}>Editar</Link>
-                      {ambiente.ativo ? (
-                        <button className="secondary-button compact" onClick={() => inativarAmbiente(ambiente.id)} type="button">Inativar</button>
-                      ) : (
-                        <button className="primary-button compact" onClick={() => ativarAmbiente(ambiente.id)} type="button">Ativar</button>
-                      )}
-                      <button className="secondary-button compact" onClick={() => verificarDisponibilidade(ambiente.id)} type="button">Disponibilidade</button>
-                    </div>
-                  </td>
-                </tr>
-              ))
-            ) : (
-              <tr><td colSpan="8" className="empty-state">Nenhum ambiente cadastrado.</td></tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+      {loading ? (
+        <div className="empty-state spacious">Carregando ambientes...</div>
+      ) : ambientes.length ? (
+        <div className="ambiente-grid">
+          {ambientes.map((ambiente) => (
+            <article className={`ambiente-card ${ambiente.ativo ? "" : "inactive"}`} key={ambiente.id}>
+              <div className="ambiente-card-top">
+                <div>
+                  <h2>{ambiente.nome}</h2>
+                  <span className="type-pill">{ambiente.tipo}</span>
+                </div>
+                <div className="card-actions">
+                  <button className="ghost-icon" onClick={() => openEditModal(ambiente)} title="Editar" type="button">Editar</button>
+                  {ambiente.ativo ? (
+                    <button className="ghost-icon danger" onClick={() => inativarAmbiente(ambiente.id)} title="Inativar" type="button">Inativar</button>
+                  ) : (
+                    <button className="ghost-icon success" onClick={() => ativarAmbiente(ambiente.id)} title="Ativar" type="button">Ativar</button>
+                  )}
+                </div>
+              </div>
+
+              <div className="ambiente-meta">
+                <span>{ambiente.capacidade} pessoas</span>
+                <span>{ambiente.territorioCampus}</span>
+              </div>
+
+              <div className="chip-list">
+                {ambiente.recursos?.length ? ambiente.recursos.map((recurso) => (
+                  <span className="resource-chip outline" key={recurso.id}>{recurso.nome}</span>
+                )) : <span className="muted-text">Sem recursos</span>}
+              </div>
+
+              <div className="ambiente-card-footer">
+                <span className={`status-dot ${ambiente.ativo ? "active" : "inactive"}`}>{ambiente.ativo ? "Ativo" : "Inativo"}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div className="empty-state spacious">Nenhum ambiente cadastrado.</div>
+      )}
+
+      {ambienteModal.open ? (
+        <div className="modal-backdrop">
+          <section className="modal-card ambiente-modal-card">
+            <div className="modal-header">
+              <h2>{ambienteModal.mode === "edit" ? "Editar Ambiente" : "Novo Ambiente"}</h2>
+              <button className="close-button" onClick={() => setAmbienteModal({ open: false, mode: "create", id: null })} type="button">x</button>
+            </div>
+
+            <form className="modal-form" onSubmit={submitAmbiente}>
+              <div className="modal-grid">
+                <label>Nome <span className="required">*</span>
+                  <input required placeholder="Ex: B203" value={ambienteForm.nome} onChange={(event) => updateAmbienteField("nome", event.target.value)} />
+                </label>
+                <label>Tipo <span className="required">*</span>
+                  <span className="field-with-action">
+                    <select required value={ambienteForm.tipo} onChange={(event) => updateAmbienteField("tipo", event.target.value)}>
+                      <option value="">Selecione</option>
+                      {tipoOptions.map((tipo) => (
+                        <option key={tipo} value={tipo}>{formatTipo(tipo)}</option>
+                      ))}
+                    </select>
+                    <button className="add-resource-button" onClick={() => setTipoModalOpen(true)} title="Adicionar tipo" type="button">+</button>
+                  </span>
+                </label>
+                <label>Capacidade <span className="required">*</span>
+                  <input required min="1" type="number" value={ambienteForm.capacidade} onChange={(event) => updateAmbienteField("capacidade", event.target.value)} />
+                </label>
+                <label>Campus <span className="required">*</span>
+                  <input required placeholder="Ex: Campus Central" value={ambienteForm.territorioCampus} onChange={(event) => updateAmbienteField("territorioCampus", event.target.value)} />
+                </label>
+              </div>
+
+              <fieldset className="resource-fieldset flat">
+                <legend>
+                  Recursos
+                  <button className="add-resource-button" onClick={() => setResourceModalOpen(true)} title="Adicionar recurso" type="button">+</button>
+                </legend>
+                <div className="checkbox-grid resource-checkboxes">
+                  {recursos.length ? recursos.map((recurso) => (
+                    <label className="checkbox-option flat" key={recurso.id}>
+                      <input checked={ambienteForm.recursoIds.includes(recurso.id)} onChange={() => toggleRecurso(recurso.id)} type="checkbox" />
+                      <span>{recurso.nome}</span>
+                    </label>
+                  )) : <span className="empty-state">Nenhum recurso cadastrado.</span>}
+                </div>
+              </fieldset>
+
+              <label>Observacoes
+                <textarea placeholder="Informacoes adicionais..." value={ambienteForm.observacoes} onChange={(event) => updateAmbienteField("observacoes", event.target.value)} />
+              </label>
+
+              <div className="modal-actions">
+                <button className="secondary-button" onClick={() => setAmbienteModal({ open: false, mode: "create", id: null })} type="button">Cancelar</button>
+                <button className="primary-button" disabled={busy} type="submit">{busy ? "Salvando..." : ambienteModal.mode === "edit" ? "Salvar" : "Criar"}</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      ) : null}
+
+      {resourceModalOpen ? (
+        <div className="modal-backdrop nested">
+          <section className="modal-card resource-modal-card">
+            <div className="modal-header">
+              <h2>Novo Recurso</h2>
+              <button className="close-button" onClick={() => setResourceModalOpen(false)} type="button">x</button>
+            </div>
+            <form className="modal-form" onSubmit={criarRecurso}>
+              <label>Nome <span className="required">*</span>
+                <input required placeholder="Ex: TV" value={resourceForm.nome} onChange={(event) => setResourceForm((current) => ({ ...current, nome: event.target.value }))} />
+              </label>
+              <label>Descricao
+                <input placeholder="Opcional" value={resourceForm.descricao} onChange={(event) => setResourceForm((current) => ({ ...current, descricao: event.target.value }))} />
+              </label>
+              <div className="modal-actions">
+                <button className="secondary-button" onClick={() => setResourceModalOpen(false)} type="button">Cancelar</button>
+                <button className="primary-button" disabled={busy} type="submit">Criar</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      ) : null}
+
+      {tipoModalOpen ? (
+        <div className="modal-backdrop nested">
+          <section className="modal-card resource-modal-card">
+            <div className="modal-header">
+              <h2>Novo Tipo</h2>
+              <button className="close-button" onClick={() => setTipoModalOpen(false)} type="button">x</button>
+            </div>
+            <form className="modal-form" onSubmit={criarTipo}>
+              <label>Nome <span className="required">*</span>
+                <input required placeholder="Ex: Biblioteca" value={novoTipo} onChange={(event) => setNovoTipo(event.target.value)} />
+              </label>
+              <div className="modal-actions">
+                <button className="secondary-button" onClick={() => setTipoModalOpen(false)} type="button">Cancelar</button>
+                <button className="primary-button" type="submit">Criar</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      ) : null}
     </section>
   );
 }
@@ -206,4 +418,24 @@ function buildAmbienteQuery(filters) {
 
   const query = params.toString();
   return query ? `?${query}` : "";
+}
+
+function buildTipoOptions(ambientes, customTipos) {
+  const values = new Set(defaultTipos);
+  ambientes.forEach((ambiente) => {
+    if (ambiente.tipo) {
+      values.add(ambiente.tipo);
+    }
+  });
+  customTipos.forEach((tipo) => values.add(tipo));
+  return Array.from(values).sort((a, b) => a.localeCompare(b));
+}
+
+function formatTipo(tipo) {
+  return tipo
+    .toLowerCase()
+    .split(/[\s_-]+/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
 }
