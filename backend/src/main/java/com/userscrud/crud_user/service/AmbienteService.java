@@ -32,7 +32,7 @@ public class AmbienteService {
 
     @Transactional(readOnly = true)
     public List<Ambiente> visualizarAmbientes(Boolean ativo, String nome, String tipo, String campus, UUID recursoId) {
-        return findAmbientes(ativo == null ? true : ativo, nome, tipo, campus, recursoId);
+        return findAmbientes(ativo, nome, tipo, campus, recursoId);
     }
 
     @Transactional

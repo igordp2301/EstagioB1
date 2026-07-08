@@ -46,8 +46,9 @@ export function AmbientesPage() {
     setLoading(true);
     setError("");
     try {
+      const ambientesPromise = fetchAmbientes(nextFilters);
       const [ambientesResponse, recursosResponse] = await Promise.all([
-        apiRequest(`/ambientes${buildAmbienteQuery(nextFilters)}`),
+        ambientesPromise,
         apiRequest("/recursos")
       ]);
       setAmbientes(ambientesResponse);
@@ -207,7 +208,7 @@ export function AmbientesPage() {
       <div className="page-header">
         <div>
           <h1>Ambientes</h1>
-          <p>Cadastro e gestao dos ambientes reservaveis</p>
+          <p>Cadastro e gestão dos ambientes reserváveis</p>
         </div>
         <button className="primary-button link-button" onClick={openCreateModal} type="button">
           <span className="button-symbol">+</span>
@@ -301,10 +302,10 @@ export function AmbientesPage() {
 
             <form className="modal-form" onSubmit={submitAmbiente}>
               <div className="modal-grid">
-                <label>Nome <span className="required">*</span>
+                <label><span className="label-text">Nome <span className="required">*</span></span>
                   <input required placeholder="Ex: B203" value={ambienteForm.nome} onChange={(event) => updateAmbienteField("nome", event.target.value)} />
                 </label>
-                <label>Tipo <span className="required">*</span>
+                <label><span className="label-text">Tipo <span className="required">*</span></span>
                   <span className="field-with-action">
                     <select required value={ambienteForm.tipo} onChange={(event) => updateAmbienteField("tipo", event.target.value)}>
                       <option value="">Selecione</option>
@@ -315,10 +316,10 @@ export function AmbientesPage() {
                     <button className="add-resource-button" onClick={() => setTipoModalOpen(true)} title="Adicionar tipo" type="button">+</button>
                   </span>
                 </label>
-                <label>Capacidade <span className="required">*</span>
+                <label><span className="label-text">Capacidade <span className="required">*</span></span>
                   <input required min="1" type="number" value={ambienteForm.capacidade} onChange={(event) => updateAmbienteField("capacidade", event.target.value)} />
                 </label>
-                <label>Campus <span className="required">*</span>
+                <label><span className="label-text">Campus <span className="required">*</span></span>
                   <input required placeholder="Ex: Campus Central" value={ambienteForm.territorioCampus} onChange={(event) => updateAmbienteField("territorioCampus", event.target.value)} />
                 </label>
               </div>
@@ -359,7 +360,7 @@ export function AmbientesPage() {
               <button className="close-button" onClick={() => setResourceModalOpen(false)} type="button">x</button>
             </div>
             <form className="modal-form" onSubmit={criarRecurso}>
-              <label>Nome <span className="required">*</span>
+              <label><span className="label-text">Nome <span className="required">*</span></span>
                 <input required placeholder="Ex: TV" value={resourceForm.nome} onChange={(event) => setResourceForm((current) => ({ ...current, nome: event.target.value }))} />
               </label>
               <label>Descricao
@@ -382,7 +383,7 @@ export function AmbientesPage() {
               <button className="close-button" onClick={() => setTipoModalOpen(false)} type="button">x</button>
             </div>
             <form className="modal-form" onSubmit={criarTipo}>
-              <label>Nome <span className="required">*</span>
+              <label><span className="label-text">Nome <span className="required">*</span></span>
                 <input required placeholder="Ex: Biblioteca" value={novoTipo} onChange={(event) => setNovoTipo(event.target.value)} />
               </label>
               <div className="modal-actions">
@@ -418,6 +419,19 @@ function buildAmbienteQuery(filters) {
 
   const query = params.toString();
   return query ? `?${query}` : "";
+}
+
+async function fetchAmbientes(filters) {
+  if (filters.ativo !== "all") {
+    return apiRequest(`/ambientes${buildAmbienteQuery(filters)}`);
+  }
+
+  const [ativos, inativos] = await Promise.all([
+    apiRequest(`/ambientes${buildAmbienteQuery({ ...filters, ativo: "true" })}`),
+    apiRequest(`/ambientes${buildAmbienteQuery({ ...filters, ativo: "false" })}`)
+  ]);
+
+  return [...ativos, ...inativos].sort((a, b) => a.nome.localeCompare(b.nome));
 }
 
 function buildTipoOptions(ambientes, customTipos) {

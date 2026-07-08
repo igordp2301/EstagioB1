@@ -72,8 +72,8 @@ export function UsuarioFormPage() {
     <section className="panel form-panel">
       <div className="page-header">
         <div>
-          <h1>{isEdit ? "Editar usuario" : "Novo usuario"}</h1>
-          <p>{isEdit ? "Fluxo atualizarUsuarios e validarAlteracoes." : "Fluxo cadastrarUsuarios e enviarDadosUsuarios."}</p>
+          <h1>{isEdit ? "Editar usuário" : "Novo usuário"}</h1>
+          <p>{isEdit ? "Atualizar e validar alterações." : "Cadastrar novo usuário."}</p>
         </div>
         <Link className="secondary-button link-button" to="/usuarios">Voltar</Link>
       </div>

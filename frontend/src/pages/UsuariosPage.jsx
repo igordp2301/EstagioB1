@@ -20,9 +20,9 @@ export function UsuariosPage() {
     setLoading(true);
     setError("");
     try {
-      const query = buildQuery(nextFilters);
+      const usuariosPromise = fetchUsuarios(nextFilters);
       const [usuariosResponse, perfisResponse] = await Promise.all([
-        apiRequest(`/users${query}`),
+        usuariosPromise,
         apiRequest("/perfis")
       ]);
       setUsuarios(usuariosResponse);
@@ -91,12 +91,12 @@ export function UsuariosPage() {
     <section className="panel">
       <div className="page-header">
         <div>
-          <h1>Usuarios</h1>
-          <p>Gerencie os usuarios e seus perfis de acesso</p>
+          <h1>Usuários</h1>
+          <p>Gerencie os usuários e seus perfis de acesso</p>
         </div>
         <Link className="primary-button link-button" to="/usuarios/novo">
           <span className="button-symbol">♙</span>
-          Convidar Usuario
+          Cadastrar Usuário
         </Link>
       </div>
 
@@ -231,6 +231,19 @@ function buildQuery(filters) {
 
   const query = params.toString();
   return query ? `?${query}` : "";
+}
+
+async function fetchUsuarios(filters) {
+  if (filters.ativo !== "all") {
+    return apiRequest(`/users${buildQuery(filters)}`);
+  }
+
+  const [ativos, inativos] = await Promise.all([
+    apiRequest(`/users${buildQuery({ ...filters, ativo: "true" })}`),
+    apiRequest(`/users${buildQuery({ ...filters, ativo: "false" })}`)
+  ]);
+
+  return [...ativos, ...inativos].sort((a, b) => a.nome.localeCompare(b.nome));
 }
 
 function resolvePerfilClass(perfil) {

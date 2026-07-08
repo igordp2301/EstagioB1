@@ -31,7 +31,7 @@ public class UsuarioService {
 
     @Transactional(readOnly = true)
     public List<Usuario> visualizarUsuarios(Boolean ativo, String nome, String email, String perfil) {
-        return findUsuarios(ativo == null ? true : ativo, nome, email, perfil);
+        return findUsuarios(ativo, nome, email, perfil);
     }
 
     @Transactional
