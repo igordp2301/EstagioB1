@@ -1,4 +1,5 @@
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8080/api";
+let authToken = null;
 
 function buildHeaders(token, hasJsonBody = true) {
   const headers = {};
@@ -33,9 +34,7 @@ async function parseResponse(response) {
 }
 
 export async function apiRequest(path, options = {}) {
-  const storedSession = localStorage.getItem("crud-user-auth");
-  const sessionToken = storedSession ? JSON.parse(storedSession).token : null;
-  const token = options.token ?? sessionToken;
+  const token = options.token ?? authToken;
   const response = await fetch(`${API_URL}${path}`, {
     ...options,
     headers: {
@@ -45,6 +44,10 @@ export async function apiRequest(path, options = {}) {
   });
 
   return parseResponse(response);
+}
+
+export function setAuthToken(token) {
+  authToken = token ?? null;
 }
 
 export { API_URL };

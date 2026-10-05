@@ -1,14 +1,57 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { apiRequest } from "../../api/client";
 import { useAuth } from "../auth/AuthContext";
 
 const NAV_ITEMS = [
-  { to: "/dashboard", label: "Dashboard", icon: DashboardIcon },
-  { to: "/usuarios", label: "Usuarios", icon: UsersIcon },
-  { to: "/ambientes", label: "Ambientes", icon: BuildingIcon }
+  { to: "/dashboard", label: "Dashboard", icon: DashboardIcon, roles: ["GESTOR"] },
+  { to: "/usuarios", label: "Usuarios", icon: UsersIcon, roles: ["GESTOR"] },
+  { to: "/ambientes", label: "Ambientes", icon: BuildingIcon, roles: ["GESTOR"] },
+  { to: "/recursos", label: "Recursos", icon: ToolIcon, roles: ["GESTOR"] },
+  { to: "/reservas", label: "Reservas", icon: CalendarIcon, roles: ["GESTOR", "PROFESSOR"] }
 ];
 
 export function AppLayout() {
   const { user, logout } = useAuth();
+  const location = useLocation();
+  const [notifications, setNotifications] = useState([]);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const unreadNotifications = notifications.filter((notification) => notification.status === "NAO_LIDA");
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadNotifications() {
+      try {
+        const response = await apiRequest("/notificacoes", { cache: "no-store" });
+        if (!active) return;
+        setNotifications(response);
+      } catch {
+        if (active) setNotifications([]);
+      }
+    }
+
+    loadNotifications();
+    const refreshTimer = window.setInterval(() => loadNotifications(), 3000);
+    setNotificationsOpen(false);
+    return () => {
+      active = false;
+      window.clearInterval(refreshTimer);
+    };
+  }, [location.pathname]);
+
+  async function toggleNotifications() {
+    const willOpen = !notificationsOpen;
+    setNotificationsOpen(willOpen);
+    if (willOpen && user?.perfil === "PROFESSOR" && unreadNotifications.length) {
+      try {
+        await apiRequest("/notificacoes/marcar-como-lidas", { method: "PATCH" });
+        setNotifications((current) => current.map((notification) => ({ ...notification, status: "LIDA" })));
+      } catch {
+        // Keep the notifications visible if marking them as read fails.
+      }
+    }
+  }
 
   return (
     <div className="app-shell">
@@ -20,7 +63,7 @@ export function AppLayout() {
           </div>
 
           <nav className="nav-list">
-            {NAV_ITEMS.map((item) => (
+            {NAV_ITEMS.filter((item) => !item.roles || item.roles.includes(user?.perfil)).map((item) => (
               <NavLink
                 key={item.to}
                 className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
@@ -45,6 +88,32 @@ export function AppLayout() {
       </aside>
 
       <main className="content-area">
+        <div className="notification-area">
+          <button
+            className={`notification-button ${unreadNotifications.length ? "has-unread" : ""}`}
+            onClick={toggleNotifications}
+            type="button"
+            aria-label={unreadNotifications.length ? `${unreadNotifications.length} notificacoes nao lidas` : "Notificacoes"}
+            aria-expanded={notificationsOpen}
+          >
+            <BellIcon />
+            {unreadNotifications.length ? <span className="notification-count">{unreadNotifications.length > 99 ? "99+" : unreadNotifications.length}</span> : null}
+          </button>
+          {notificationsOpen ? (
+            <div className="notification-popover">
+              <div className="notification-popover-header">
+                <strong>Notificacoes</strong>
+                {unreadNotifications.length ? <span>{unreadNotifications.length} nao lida(s)</span> : null}
+              </div>
+              {notifications.length ? notifications.map((notification) => (
+                <article className="notification-item" key={notification.id}>
+                  <strong>{notification.titulo}</strong>
+                  <p>{notification.mensagem}</p>
+                </article>
+              )) : <p className="notification-empty">Nenhuma notificacao nova.</p>}
+            </div>
+          ) : null}
+        </div>
         <Outlet />
       </main>
     </div>
@@ -79,6 +148,35 @@ function BuildingIcon() {
       <path d="M5 20V7.5L12 4l7 3.5V20" />
       <path d="M8 20v-4h8v4" />
       <path d="M9 10h.1M12 10h.1M15 10h.1M9 13h.1M12 13h.1M15 13h.1" />
+    </svg>
+  );
+}
+
+function CalendarIcon() {
+  return (
+    <svg className="nav-icon" aria-hidden="true" viewBox="0 0 24 24">
+      <path d="M7 3v4M17 3v4M4 9h16" />
+      <rect x="4" y="5" width="16" height="15" rx="2" />
+      <path d="M8 13h.1M12 13h.1M16 13h.1M8 16h.1M12 16h.1" />
+    </svg>
+  );
+}
+
+function ToolIcon() {
+  return (
+    <svg className="nav-icon" aria-hidden="true" viewBox="0 0 24 24">
+      <path d="M14.5 5.5 18 2l4 4-3.5 3.5" />
+      <path d="M14 6 5 15l-1 5 5-1 9-9" />
+      <path d="m6.5 17.5 2 2" />
+    </svg>
+  );
+}
+
+function BellIcon() {
+  return (
+    <svg className="bell-icon" aria-hidden="true" viewBox="0 0 24 24">
+      <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+      <path d="M10 21h4" />
     </svg>
   );
 }

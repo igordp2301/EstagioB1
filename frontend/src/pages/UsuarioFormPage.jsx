@@ -7,7 +7,7 @@ const initialForm = {
   nome: "",
   email: "",
   senha: "",
-  perfilId: ""
+  perfil: ""
 };
 
 export function UsuarioFormPage() {
@@ -15,22 +15,19 @@ export function UsuarioFormPage() {
   const navigate = useNavigate();
   const isEdit = Boolean(id);
   const [form, setForm] = useState(initialForm);
-  const [perfis, setPerfis] = useState([]);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     async function load() {
       try {
-        const perfisResponse = await apiRequest("/perfis");
-        setPerfis(perfisResponse);
         if (isEdit) {
           const usuario = await apiRequest(`/users/${id}`);
           setForm({
             nome: usuario.nome,
             email: usuario.email,
             senha: "",
-            perfilId: usuario.perfil?.id || ""
+            perfil: usuario.perfil || ""
           });
         }
       } catch (requestError) {
@@ -53,7 +50,7 @@ export function UsuarioFormPage() {
         nome: form.nome,
         email: form.email,
         senha: form.senha || null,
-        perfilId: form.perfilId || null
+        perfil: form.perfil || null
       };
       if (isEdit) {
         await apiRequest(`/users/${id}`, { method: "PUT", body: JSON.stringify(payload) });
@@ -85,7 +82,7 @@ export function UsuarioFormPage() {
           <input required value={form.nome} onChange={(event) => updateField("nome", event.target.value)} />
         </label>
         <label>Email
-          <input required type="email" value={form.email} onChange={(event) => updateField("email", event.target.value)} />
+          <input required type="email" pattern="^[^@\s]+@unifil\.br$" title="Use um e-mail institucional @unifil.br" value={form.email} onChange={(event) => updateField("email", event.target.value)} />
         </label>
         <label>Senha
           <input
@@ -97,11 +94,10 @@ export function UsuarioFormPage() {
           />
         </label>
         <label>Perfil
-          <select value={form.perfilId} onChange={(event) => updateField("perfilId", event.target.value)}>
+          <select value={form.perfil} onChange={(event) => updateField("perfil", event.target.value)}>
             <option value="">Sem perfil</option>
-            {perfis.map((perfil) => (
-              <option key={perfil.id} value={perfil.id}>{perfil.nome}</option>
-            ))}
+            <option value="GESTOR">GESTOR</option>
+            <option value="PROFESSOR">PROFESSOR</option>
           </select>
         </label>
         <div className="form-actions">

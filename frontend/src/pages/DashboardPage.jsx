@@ -152,7 +152,7 @@ function buildUserSummary(usuarios) {
   const ativos = usuarios.filter((usuario) => usuario.ativo).length;
   const gestores = usuarios.filter((usuario) => hasPerfil(usuario, ["gestor", "admin"])).length;
   const professores = usuarios.filter((usuario) => hasPerfil(usuario, ["professor"])).length;
-  const semPerfil = usuarios.filter((usuario) => !usuario.perfil?.nome).length;
+  const semPerfil = usuarios.filter((usuario) => !usuario.perfil).length;
 
   return {
     total: usuarios.length,
@@ -184,7 +184,7 @@ function buildAmbienteSummary(ambientes) {
 }
 
 function hasPerfil(usuario, values) {
-  const perfil = (usuario.perfil?.nome || "").toLowerCase();
+  const perfil = (usuario.perfil || "").toLowerCase();
   return values.some((value) => perfil.includes(value));
 }
 

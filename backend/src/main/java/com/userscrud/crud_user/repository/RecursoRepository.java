@@ -9,5 +9,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface RecursoRepository extends JpaRepository<Recurso, UUID> {
     List<Recurso> findAllByOrderByNomeAsc();
     Optional<Recurso> findByNomeIgnoreCase(String nome);
+    boolean existsByNomeIgnoreCaseAndIdNot(String nome, UUID id);
 }
-

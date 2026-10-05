@@ -1,8 +1,7 @@
 package com.userscrud.crud_user.dto.request;
 
-import jakarta.validation.constraints.NotNull;
-import java.util.UUID;
+import jakarta.validation.constraints.NotBlank;
 
-public record AtribuirPerfilRequest(@NotNull UUID perfilId) {
+public record AtribuirPerfilRequest(@NotBlank String perfil) {
 }
 

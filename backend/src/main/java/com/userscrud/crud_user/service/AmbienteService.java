@@ -47,6 +47,7 @@ public class AmbienteService {
     @Transactional
     public Ambiente createAmbientes(AmbienteRequest request) {
         validarAlteracoes(request);
+        validarUnicidade(request, null);
         Ambiente ambiente = Ambiente.builder()
                 .nome(request.nome().trim())
                 .tipo(request.tipo().trim())
@@ -110,6 +111,7 @@ public class AmbienteService {
     @Transactional
     public Ambiente atualizarAmbientes(UUID id, AmbienteRequest request) {
         validarAlteracoes(request);
+        validarUnicidade(request, id);
         Ambiente ambiente = findById(id);
         ambiente.setNome(request.nome().trim());
         ambiente.setTipo(request.tipo().trim());
@@ -123,6 +125,13 @@ public class AmbienteService {
     public void validarAlteracoes(AmbienteRequest request) {
         if (request.capacidade() == null || request.capacidade() < 1) {
             exibirErros("Capacidade deve ser maior que zero.");
+        }
+    }
+
+    private void validarUnicidade(AmbienteRequest request, UUID id) {
+        String nome = request.nome().trim();
+        if (ambienteRepository.existsDuplicate(nome, id)) {
+            exibirErros("Já existe um ambiente cadastrado com este nome.");
         }
     }
 

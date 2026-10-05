@@ -24,7 +24,7 @@ public class CustomUserDetailsService implements UserDetailsService {
             throw new UsernameNotFoundException("Usuario inativo.");
         }
 
-        String perfil = usuario.getPerfil() == null ? "SEM_PERFIL" : usuario.getPerfil().getNome();
+        String perfil = usuario.getPerfil() == null ? "SEM_PERFIL" : usuario.getPerfil().name();
 
         return org.springframework.security.core.userdetails.User.builder()
                 .username(usuario.getEmail())

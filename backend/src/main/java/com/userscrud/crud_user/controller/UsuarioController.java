@@ -78,7 +78,7 @@ public class UsuarioController {
     @PatchMapping("/{id}/atribuir-perfil")
     @Operation(summary = "atribuirPerfil")
     public UsuarioResponse atribuirPerfil(@PathVariable UUID id, @Valid @RequestBody AtribuirPerfilRequest request) {
-        return UsuarioResponse.from(usuarioService.atribuirPerfil(id, request.perfilId()));
+        return UsuarioResponse.from(usuarioService.atribuirPerfil(id, request.perfil()));
     }
 
     @PatchMapping("/{id}/remover-perfil")

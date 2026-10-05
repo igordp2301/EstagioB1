@@ -12,7 +12,7 @@ public record UsuarioResponse(
         boolean ativo,
         OffsetDateTime criadoEm,
         OffsetDateTime atualizadoEm,
-        PerfilResponse perfil,
+        String perfil,
         UsuarioEstado estado
 ) {
     public static UsuarioResponse from(Usuario usuario) {
@@ -23,7 +23,7 @@ public record UsuarioResponse(
                 usuario.isAtivo(),
                 usuario.getCriadoEm(),
                 usuario.getAtualizadoEm(),
-                PerfilResponse.from(usuario.getPerfil()),
+                usuario.getPerfil() == null ? null : usuario.getPerfil().name(),
                 usuario.getEstado()
         );
     }

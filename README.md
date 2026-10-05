@@ -32,7 +32,7 @@ spring.datasource.password=${DB_PASSWORD:postgres}
 
 Se seu PostgreSQL estiver em outra porta ou com outra senha, ajuste `backend/src/main/resources/application.properties` ou defina variaveis de ambiente.
 
-O schema e os dados iniciais sao criados pelo Flyway em `backend/src/main/resources/db/migration/V1__schema_inicial.sql`.
+O schema e os dados iniciais sao criados pelo Flyway em `backend/src/main/resources/db/migration/`. As migrations `V5` e `V6` aplicam o perfil como atributo do usuario e as regras de unicidade.
 
 ## Rodar backend
 
@@ -87,7 +87,6 @@ http://localhost:5173
 - `PATCH /api/users/{id}/ativar`
 - `PATCH /api/users/{id}/atribuir-perfil`
 - `PATCH /api/users/{id}/remover-perfil`
-- `GET /api/perfis`
 - `GET /api/recursos`
 - `POST /api/recursos`
 - `GET /api/ambientes`
@@ -117,7 +116,7 @@ Criar usuario:
   "nome": "Professor Exemplo",
   "email": "professor@unifil.br",
   "senha": "Senha@123",
-  "perfilId": "22222222-2222-2222-2222-222222222222"
+  "perfil": "PROFESSOR"
 }
 ```
 
@@ -135,7 +134,7 @@ Atribuir perfil:
 
 ```json
 {
-  "perfilId": "11111111-1111-1111-1111-111111111111"
+  "perfil": "GESTOR"
 }
 ```
 

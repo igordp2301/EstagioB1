@@ -118,6 +118,15 @@ export function AmbientesPage() {
 
   async function submitAmbiente(event) {
     event.preventDefault();
+    const nome = ambienteForm.nome.trim().toLowerCase();
+    const duplicado = ambientes.some((ambiente) =>
+      ambiente.id !== ambienteModal.id
+      && ambiente.nome.trim().toLowerCase() === nome
+    );
+    if (duplicado) {
+      setError("Já existe um ambiente cadastrado com este nome.");
+      return;
+    }
     setBusy(true);
     setError("");
     try {
@@ -145,6 +154,11 @@ export function AmbientesPage() {
 
   async function criarRecurso(event) {
     event.preventDefault();
+    const nome = resourceForm.nome.trim().toLowerCase();
+    if (recursos.some((recurso) => recurso.nome.trim().toLowerCase() === nome)) {
+      setError("Já existe um recurso cadastrado com este nome.");
+      return;
+    }
     setBusy(true);
     setError("");
     try {

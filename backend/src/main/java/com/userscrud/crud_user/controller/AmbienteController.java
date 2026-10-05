@@ -29,7 +29,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/ambientes")
 @RequiredArgsConstructor
 @SecurityRequirement(name = "bearerAuth")
-@PreAuthorize("hasRole('GESTOR')")
+@PreAuthorize("hasAnyRole('GESTOR', 'PROFESSOR')")
 public class AmbienteController {
 
     private final AmbienteService ambienteService;
@@ -54,6 +54,7 @@ public class AmbienteController {
 
     @PostMapping
     @Operation(summary = "cadastrarAmbientes / createAmbientes")
+    @PreAuthorize("hasRole('GESTOR')")
     public ResponseEntity<AmbienteResponse> cadastrarAmbientes(@Valid @RequestBody AmbienteRequest request) {
         Ambiente created = ambienteService.cadastrarAmbientes(request);
         return ResponseEntity.created(URI.create("/api/ambientes/" + created.getId())).body(AmbienteResponse.from(created));
@@ -61,18 +62,21 @@ public class AmbienteController {
 
     @PutMapping("/{id}")
     @Operation(summary = "atualizarAmbientes / updateAmbientes")
+    @PreAuthorize("hasRole('GESTOR')")
     public AmbienteResponse atualizarAmbientes(@PathVariable UUID id, @Valid @RequestBody AmbienteRequest request) {
         return AmbienteResponse.from(ambienteService.updateAmbientes(id, request));
     }
 
     @PatchMapping("/{id}/inativar")
     @Operation(summary = "inativarAmbientes")
+    @PreAuthorize("hasRole('GESTOR')")
     public AmbienteResponse inativarAmbientes(@PathVariable UUID id) {
         return AmbienteResponse.from(ambienteService.inativarAmbientes(id));
     }
 
     @PatchMapping("/{id}/ativar")
     @Operation(summary = "ativarAmbientes")
+    @PreAuthorize("hasRole('GESTOR')")
     public AmbienteResponse ativarAmbientes(@PathVariable UUID id) {
         return AmbienteResponse.from(ambienteService.ativarAmbientes(id));
     }

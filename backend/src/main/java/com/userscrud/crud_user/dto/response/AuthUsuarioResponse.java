@@ -9,7 +9,7 @@ public record AuthUsuarioResponse(UUID id, String nome, String email, String per
                 usuario.getId(),
                 usuario.getNome(),
                 usuario.getEmail(),
-                usuario.getPerfil() == null ? null : usuario.getPerfil().getNome(),
+                usuario.getPerfil() == null ? null : usuario.getPerfil().name(),
                 usuario.isAtivo()
         );
     }

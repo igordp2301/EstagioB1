@@ -7,6 +7,7 @@ export function LoginPage() {
   const { login } = useAuth();
   const [email, setEmail] = useState("admin@unifil.br");
   const [password, setPassword] = useState("Admin@123");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -16,8 +17,8 @@ export function LoginPage() {
     setError("");
 
     try {
-      await login({ email, senha: password });
-      navigate("/dashboard", { replace: true });
+      const response = await login({ email, senha: password });
+      navigate(response.usuario?.perfil === "PROFESSOR" ? "/reservas" : "/dashboard", { replace: true });
     } catch (requestError) {
       setError(requestError.message);
     } finally {
@@ -44,7 +45,17 @@ export function LoginPage() {
 
           <label>
             Senha
-            <input onChange={(event) => setPassword(event.target.value)} type="password" value={password} />
+            <span className="password-field">
+              <input onChange={(event) => setPassword(event.target.value)} type={showPassword ? "text" : "password"} value={password} />
+              <button
+                aria-label={showPassword ? "Ocultar senha" : "Visualizar senha"}
+                className="password-toggle"
+                onClick={() => setShowPassword((current) => !current)}
+                type="button"
+              >
+                {showPassword ? "Ocultar" : "Visualizar"}
+              </button>
+            </span>
           </label>
 
           {error ? <div className="error-banner">{error}</div> : null}

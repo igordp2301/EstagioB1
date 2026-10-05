@@ -1,7 +1,7 @@
 package com.userscrud.crud_user.service;
 
 import com.userscrud.crud_user.dto.request.UsuarioRequest;
-import com.userscrud.crud_user.entity.Perfil;
+import com.userscrud.crud_user.entity.UsuarioPerfil;
 import com.userscrud.crud_user.entity.Usuario;
 import com.userscrud.crud_user.exception.BusinessException;
 import com.userscrud.crud_user.exception.ResourceNotFoundException;
@@ -21,7 +21,6 @@ import org.springframework.util.StringUtils;
 public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
-    private final PerfilService perfilService;
     private final PasswordEncoder passwordEncoder;
 
     @Transactional(readOnly = true)
@@ -55,7 +54,7 @@ public class UsuarioService {
     @Transactional
     public Usuario createUsuarios(UsuarioRequest request) {
         validarAlteracoes(request, null, true);
-        Perfil perfil = request.perfilId() == null ? null : perfilService.findById(request.perfilId());
+        UsuarioPerfil perfil = parsePerfil(request.perfil());
         Usuario usuario = Usuario.builder()
                 .nome(request.nome().trim())
                 .email(normalizeEmail(request.email()))
@@ -90,7 +89,7 @@ public class UsuarioService {
 
         if (StringUtils.hasText(perfil)) {
             String perfilNormalizado = perfil.trim().toUpperCase();
-            spec = spec.and((root, query, builder) -> builder.equal(builder.upper(root.join("perfil").get("nome")), perfilNormalizado));
+            spec = spec.and((root, query, builder) -> builder.equal(root.get("perfil"), UsuarioPerfil.valueOf(perfilNormalizado)));
         }
 
         return usuarioRepository.findAll(spec, Sort.by(Sort.Direction.ASC, "nome"));
@@ -119,7 +118,7 @@ public class UsuarioService {
         validarAlteracoes(request, id, false);
         usuario.setNome(request.nome().trim());
         usuario.setEmail(normalizeEmail(request.email()));
-        usuario.setPerfil(request.perfilId() == null ? null : perfilService.findById(request.perfilId()));
+        usuario.setPerfil(parsePerfil(request.perfil()));
         if (StringUtils.hasText(request.senha())) {
             usuario.setSenhaHash(passwordEncoder.encode(request.senha().trim()));
         }
@@ -132,7 +131,7 @@ public class UsuarioService {
         }
         usuarioRepository.findByEmailIgnoreCase(normalizeEmail(request.email()))
                 .filter(usuario -> !usuario.getId().equals(currentId))
-                .ifPresent(usuario -> exibirErros("Ja existe um usuario cadastrado com este e-mail."));
+                .ifPresent(usuario -> exibirErros("Já existe um usuario cadastrado com este e-mail."));
     }
 
     public void exibirErros(String message) {
@@ -159,9 +158,9 @@ public class UsuarioService {
     }
 
     @Transactional
-    public Usuario atribuirPerfil(UUID id, UUID perfilId) {
+    public Usuario atribuirPerfil(UUID id, String perfil) {
         Usuario usuario = findById(id);
-        usuario.setPerfil(perfilService.findById(perfilId));
+        usuario.setPerfil(parsePerfil(perfil));
         return usuarioRepository.save(usuario);
     }
 
@@ -174,5 +173,16 @@ public class UsuarioService {
 
     private String normalizeEmail(String email) {
         return email.trim().toLowerCase();
+    }
+
+    private UsuarioPerfil parsePerfil(String perfil) {
+        if (!StringUtils.hasText(perfil)) {
+            return null;
+        }
+        try {
+            return UsuarioPerfil.valueOf(perfil.trim().toUpperCase());
+        } catch (IllegalArgumentException exception) {
+            throw new BusinessException("Perfil deve ser GESTOR ou PROFESSOR.");
+        }
     }
 }

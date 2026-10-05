@@ -1,18 +1,9 @@
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { apiRequest } from "../../api/client";
+import { createContext, useContext, useMemo, useState } from "react";
+import { apiRequest, setAuthToken } from "../../api/client";
 
 const AuthContext = createContext(null);
-const STORAGE_KEY = "crud-user-auth";
-
 export function AuthProvider({ children }) {
-  const [session, setSession] = useState(() => {
-    const rawValue = localStorage.getItem(STORAGE_KEY);
-    return rawValue ? JSON.parse(rawValue) : { token: null, user: null };
-  });
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
-  }, [session]);
+  const [session, setSession] = useState({ token: null, user: null });
 
   const value = useMemo(
     () => ({
@@ -25,12 +16,16 @@ export function AuthProvider({ children }) {
           body: JSON.stringify(credentials)
         });
 
-        setSession({
+        const nextSession = {
           token: response.accessToken,
           user: response.usuario
-        });
+        };
+        setAuthToken(nextSession.token);
+        setSession(nextSession);
+        return response;
       },
       logout() {
+        setAuthToken(null);
         setSession({ token: null, user: null });
       }
     }),

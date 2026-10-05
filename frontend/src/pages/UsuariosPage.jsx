@@ -4,7 +4,7 @@ import { apiRequest } from "../api/client";
 
 export function UsuariosPage() {
   const [usuarios, setUsuarios] = useState([]);
-  const [perfis, setPerfis] = useState([]);
+  const perfis = ["GESTOR", "PROFESSOR"];
   const [error, setError] = useState("");
   const [feedback, setFeedback] = useState("");
   const [loading, setLoading] = useState(true);
@@ -21,12 +21,8 @@ export function UsuariosPage() {
     setError("");
     try {
       const usuariosPromise = fetchUsuarios(nextFilters);
-      const [usuariosResponse, perfisResponse] = await Promise.all([
-        usuariosPromise,
-        apiRequest("/perfis")
-      ]);
+      const usuariosResponse = await usuariosPromise;
       setUsuarios(usuariosResponse);
-      setPerfis(perfisResponse);
     } catch (requestError) {
       setError(resolveMessage(requestError));
     } finally {
@@ -64,9 +60,9 @@ export function UsuariosPage() {
     await runAction(() => apiRequest(`/users/${id}/ativar`, { method: "PATCH" }), "Usuario ativado.");
   }
 
-  async function atribuirPerfil(id, perfilId) {
+  async function atribuirPerfil(id, perfil) {
     await runAction(
-      () => apiRequest(`/users/${id}/atribuir-perfil`, { method: "PATCH", body: JSON.stringify({ perfilId }) }),
+      () => apiRequest(`/users/${id}/atribuir-perfil`, { method: "PATCH", body: JSON.stringify({ perfil }) }),
       "Perfil atribuido."
     );
   }
@@ -151,8 +147,8 @@ export function UsuariosPage() {
                   <td>{usuario.nome}</td>
                   <td>{usuario.email}</td>
                   <td>
-                    <span className={`profile-badge ${resolvePerfilClass(usuario.perfil?.nome)}`}>
-                      {usuario.perfil?.nome || "SEM PERFIL"}
+                    <span className={`profile-badge ${resolvePerfilClass(usuario.perfil)}`}>
+                      {usuario.perfil || "SEM PERFIL"}
                     </span>
                   </td>
                   <td>
@@ -184,7 +180,7 @@ export function UsuariosPage() {
                         >
                           <option value="">Atribuir perfil</option>
                           {perfis.map((perfil) => (
-                            <option key={perfil.id} value={perfil.id}>{perfil.nome}</option>
+                            <option key={perfil} value={perfil}>{perfil}</option>
                           ))}
                         </select>
                         <button className="action-menu-item danger" onClick={() => removerPerfil(usuario.id)} type="button">Remover perfil</button>
