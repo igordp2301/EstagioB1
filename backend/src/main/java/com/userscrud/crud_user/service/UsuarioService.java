@@ -60,6 +60,8 @@ public class UsuarioService {
                 .email(normalizeEmail(request.email()))
                 .senhaHash(passwordEncoder.encode(request.senha().trim()))
                 .perfil(perfil)
+                .territorioCampus(trimOrNull(request.territorioCampus()))
+                .curso(trimOrNull(request.curso()))
                 .build();
         return usuarioRepository.save(usuario);
     }
@@ -119,6 +121,8 @@ public class UsuarioService {
         usuario.setNome(request.nome().trim());
         usuario.setEmail(normalizeEmail(request.email()));
         usuario.setPerfil(parsePerfil(request.perfil()));
+        usuario.setTerritorioCampus(trimOrNull(request.territorioCampus()));
+        usuario.setCurso(trimOrNull(request.curso()));
         if (StringUtils.hasText(request.senha())) {
             usuario.setSenhaHash(passwordEncoder.encode(request.senha().trim()));
         }
@@ -128,6 +132,13 @@ public class UsuarioService {
     public void validarAlteracoes(UsuarioRequest request, UUID currentId, boolean passwordRequired) {
         if (passwordRequired && !StringUtils.hasText(request.senha())) {
             throw new BusinessException("Senha e obrigatoria para cadastrar usuario.");
+        }
+        UsuarioPerfil perfil = parsePerfil(request.perfil());
+        if (perfil == UsuarioPerfil.GESTOR && !StringUtils.hasText(request.territorioCampus())) {
+            throw new BusinessException("Territorio/campus e obrigatorio para gestores.");
+        }
+        if (perfil == UsuarioPerfil.PROFESSOR && !StringUtils.hasText(request.curso())) {
+            throw new BusinessException("Curso e obrigatorio para professores.");
         }
         usuarioRepository.findByEmailIgnoreCase(normalizeEmail(request.email()))
                 .filter(usuario -> !usuario.getId().equals(currentId))
@@ -182,7 +193,11 @@ public class UsuarioService {
         try {
             return UsuarioPerfil.valueOf(perfil.trim().toUpperCase());
         } catch (IllegalArgumentException exception) {
-            throw new BusinessException("Perfil deve ser GESTOR ou PROFESSOR.");
+            throw new BusinessException("Perfil deve ser ADMIN, GESTOR ou PROFESSOR.");
         }
+    }
+
+    private String trimOrNull(String value) {
+        return value == null || value.isBlank() ? null : value.trim();
     }
 }

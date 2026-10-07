@@ -13,6 +13,8 @@ public record UsuarioResponse(
         OffsetDateTime criadoEm,
         OffsetDateTime atualizadoEm,
         String perfil,
+        String territorioCampus,
+        String curso,
         UsuarioEstado estado
 ) {
     public static UsuarioResponse from(Usuario usuario) {
@@ -24,8 +26,9 @@ public record UsuarioResponse(
                 usuario.getCriadoEm(),
                 usuario.getAtualizadoEm(),
                 usuario.getPerfil() == null ? null : usuario.getPerfil().name(),
+                usuario.getTerritorioCampus(),
+                usuario.getCurso(),
                 usuario.getEstado()
         );
     }
 }
-

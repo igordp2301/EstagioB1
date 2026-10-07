@@ -31,7 +31,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/reservas")
 @RequiredArgsConstructor
 @SecurityRequirement(name = "bearerAuth")
-@PreAuthorize("hasAnyRole('GESTOR', 'PROFESSOR')")
+@PreAuthorize("hasAnyRole('ADMIN', 'GESTOR', 'PROFESSOR')")
 public class ReservaController {
 
     private final ReservaService reservaService;
@@ -76,14 +76,14 @@ public class ReservaController {
 
     @PatchMapping("/{id}/aprovar")
     @Operation(summary = "aprovarReserva")
-    @PreAuthorize("hasRole('GESTOR')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'GESTOR')")
     public ReservaResponse aprovarReserva(@PathVariable UUID id) {
         return ReservaResponse.from(reservaService.aprovarReserva(id));
     }
 
     @PatchMapping("/{id}/reprovar")
     @Operation(summary = "reprovarReserva")
-    @PreAuthorize("hasRole('GESTOR')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'GESTOR')")
     public ReservaResponse reprovarReserva(@PathVariable UUID id, @Valid @RequestBody ReprovarReservaRequest request) {
         return ReservaResponse.from(reservaService.reprovarReserva(id, request.justificativa()));
     }

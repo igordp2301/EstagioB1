@@ -4,7 +4,7 @@ import { apiRequest } from "../api/client";
 
 export function UsuariosPage() {
   const [usuarios, setUsuarios] = useState([]);
-  const perfis = ["GESTOR", "PROFESSOR"];
+  const perfis = ["ADMIN", "GESTOR", "PROFESSOR"];
   const [error, setError] = useState("");
   const [feedback, setFeedback] = useState("");
   const [loading, setLoading] = useState(true);
@@ -106,9 +106,7 @@ export function UsuariosPage() {
         <label>Perfil
           <select value={filters.perfil} onChange={(event) => updateFilter("perfil", event.target.value)}>
             <option value="">Todos</option>
-            {perfis.map((perfil) => (
-              <option key={perfil.id} value={perfil.nome}>{perfil.nome}</option>
-            ))}
+            {perfis.map((perfil) => <option key={perfil} value={perfil}>{perfil}</option>)}
           </select>
         </label>
         <label>Status
@@ -134,13 +132,14 @@ export function UsuariosPage() {
               <th>Nome</th>
               <th>Email</th>
               <th>Perfil</th>
+              <th>Territorio/Curso</th>
               <th>Status</th>
               <th>Acoes</th>
             </tr>
           </thead>
           <tbody>
             {loading ? (
-              <tr><td colSpan="5" className="empty-state">Carregando usuarios...</td></tr>
+              <tr><td colSpan="6" className="empty-state">Carregando usuarios...</td></tr>
             ) : usuarios.length ? (
               usuarios.map((usuario) => (
                 <tr key={usuario.id}>
@@ -151,6 +150,7 @@ export function UsuariosPage() {
                       {usuario.perfil || "SEM PERFIL"}
                     </span>
                   </td>
+                  <td>{usuario.perfil === "PROFESSOR" ? usuario.curso || "-" : usuario.territorioCampus || "-"}</td>
                   <td>
                     <span className={`status-badge ${usuario.ativo ? "active" : "inactive"}`}>
                       {usuario.ativo ? "Ativo" : "Inativo"}
@@ -190,7 +190,7 @@ export function UsuariosPage() {
                 </tr>
               ))
             ) : (
-              <tr><td colSpan="5" className="empty-state">Nenhum usuario cadastrado.</td></tr>
+              <tr><td colSpan="6" className="empty-state">Nenhum usuario cadastrado.</td></tr>
             )}
           </tbody>
         </table>

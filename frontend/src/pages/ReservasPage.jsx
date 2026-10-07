@@ -16,7 +16,7 @@ const statusOptions = ["PENDENTE", "APROVADA", "REPROVADA", "CANCELADA", "CONCLU
 
 export function ReservasPage() {
   const { user } = useAuth();
-  const isGestor = user?.perfil === "GESTOR";
+  const isGestor = ["ADMIN", "GESTOR"].includes(user?.perfil);
   const isProfessor = user?.perfil === "PROFESSOR";
   const [reservas, setReservas] = useState([]);
   const [ambientes, setAmbientes] = useState([]);

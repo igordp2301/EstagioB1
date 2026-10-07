@@ -28,7 +28,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/users")
 @RequiredArgsConstructor
 @SecurityRequirement(name = "bearerAuth")
-@PreAuthorize("hasRole('GESTOR')")
+@PreAuthorize("hasAnyRole('ADMIN', 'GESTOR')")
 public class UsuarioController {
 
     private final UsuarioService usuarioService;

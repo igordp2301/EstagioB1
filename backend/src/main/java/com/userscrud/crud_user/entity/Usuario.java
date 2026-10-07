@@ -50,6 +50,12 @@ public class Usuario {
     @Column(length = 20)
     private UsuarioPerfil perfil;
 
+    @Column(name = "territorio_campus", length = 120)
+    private String territorioCampus;
+
+    @Column(length = 120)
+    private String curso;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 40)
     private UsuarioEstado estado;
@@ -76,4 +82,3 @@ public class Usuario {
         }
     }
 }
-

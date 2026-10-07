@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/notificacoes")
 @RequiredArgsConstructor
 @SecurityRequirement(name = "bearerAuth")
-@PreAuthorize("hasAnyRole('GESTOR', 'PROFESSOR')")
+@PreAuthorize("hasAnyRole('ADMIN', 'GESTOR', 'PROFESSOR')")
 public class NotificacaoController {
 
     private final NotificacaoService notificacaoService;

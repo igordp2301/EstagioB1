@@ -4,11 +4,12 @@ import { apiRequest } from "../../api/client";
 import { useAuth } from "../auth/AuthContext";
 
 const NAV_ITEMS = [
-  { to: "/dashboard", label: "Dashboard", icon: DashboardIcon, roles: ["GESTOR"] },
-  { to: "/usuarios", label: "Usuarios", icon: UsersIcon, roles: ["GESTOR"] },
-  { to: "/ambientes", label: "Ambientes", icon: BuildingIcon, roles: ["GESTOR"] },
-  { to: "/recursos", label: "Recursos", icon: ToolIcon, roles: ["GESTOR"] },
-  { to: "/reservas", label: "Reservas", icon: CalendarIcon, roles: ["GESTOR", "PROFESSOR"] }
+  { to: "/dashboard", label: "Dashboard", icon: DashboardIcon, roles: ["ADMIN", "GESTOR"] },
+  { to: "/usuarios", label: "Usuarios", icon: UsersIcon, roles: ["ADMIN", "GESTOR"] },
+  { to: "/ambientes", label: "Ambientes", icon: BuildingIcon, roles: ["ADMIN", "GESTOR"] },
+  { to: "/recursos", label: "Recursos", icon: ToolIcon, roles: ["ADMIN", "GESTOR"] },
+  { to: "/regras", label: "Regras", icon: RuleIcon, roles: ["ADMIN", "GESTOR"] },
+  { to: "/reservas", label: "Reservas", icon: CalendarIcon, roles: ["ADMIN", "GESTOR", "PROFESSOR"] }
 ];
 
 export function AppLayout() {
@@ -177,6 +178,15 @@ function BellIcon() {
     <svg className="bell-icon" aria-hidden="true" viewBox="0 0 24 24">
       <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
       <path d="M10 21h4" />
+    </svg>
+  );
+}
+
+function RuleIcon() {
+  return (
+    <svg className="nav-icon" aria-hidden="true" viewBox="0 0 24 24">
+      <path d="M5 4h14v16H5z" />
+      <path d="M8 8h8M8 12h8M8 16h5" />
     </svg>
   );
 }

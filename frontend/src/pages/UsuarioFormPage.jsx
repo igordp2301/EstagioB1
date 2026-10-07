@@ -7,7 +7,9 @@ const initialForm = {
   nome: "",
   email: "",
   senha: "",
-  perfil: ""
+  perfil: "",
+  territorioCampus: "",
+  curso: ""
 };
 
 export function UsuarioFormPage() {
@@ -27,7 +29,9 @@ export function UsuarioFormPage() {
             nome: usuario.nome,
             email: usuario.email,
             senha: "",
-            perfil: usuario.perfil || ""
+            perfil: usuario.perfil || "",
+            territorioCampus: usuario.territorioCampus || "",
+            curso: usuario.curso || ""
           });
         }
       } catch (requestError) {
@@ -50,7 +54,9 @@ export function UsuarioFormPage() {
         nome: form.nome,
         email: form.email,
         senha: form.senha || null,
-        perfil: form.perfil || null
+        perfil: form.perfil || null,
+        territorioCampus: form.territorioCampus || null,
+        curso: form.curso || null
       };
       if (isEdit) {
         await apiRequest(`/users/${id}`, { method: "PUT", body: JSON.stringify(payload) });
@@ -96,10 +102,21 @@ export function UsuarioFormPage() {
         <label>Perfil
           <select value={form.perfil} onChange={(event) => updateField("perfil", event.target.value)}>
             <option value="">Sem perfil</option>
+            <option value="ADMIN">ADMIN</option>
             <option value="GESTOR">GESTOR</option>
             <option value="PROFESSOR">PROFESSOR</option>
           </select>
         </label>
+        {form.perfil === "GESTOR" ? (
+          <label>Territorio/Campus
+            <input required value={form.territorioCampus} onChange={(event) => updateField("territorioCampus", event.target.value)} />
+          </label>
+        ) : null}
+        {form.perfil === "PROFESSOR" ? (
+          <label>Curso
+            <input required value={form.curso} onChange={(event) => updateField("curso", event.target.value)} />
+          </label>
+        ) : null}
         <div className="form-actions">
           <button className="primary-button" disabled={busy} type="submit">{busy ? "Salvando..." : "Salvar"}</button>
         </div>
@@ -107,4 +124,3 @@ export function UsuarioFormPage() {
     </section>
   );
 }
-

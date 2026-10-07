@@ -40,6 +40,7 @@ public class ReservaService {
     private final NotificacaoRepository notificacaoRepository;
     private final UsuarioRepository usuarioRepository;
     private final AmbienteService ambienteService;
+    private final RegraService regraService;
 
     @Transactional(readOnly = true)
     public List<Reserva> listarReservas(ReservaStatus status, UUID ambienteId, LocalDate data) {
@@ -48,6 +49,11 @@ public class ReservaService {
 
         if (isProfessor(usuario)) {
             spec = spec.and((root, query, builder) -> builder.equal(root.get("solicitante").get("id"), usuario.getId()));
+        } else if (isGestor(usuario) && !regraService.isAdmin(usuario)) {
+            spec = spec.and((root, query, builder) -> builder.equal(
+                    builder.lower(root.get("ambiente").get("territorioCampus")),
+                    usuario.getTerritorioCampus().trim().toLowerCase()
+            ));
         }
 
         if (status != null) {
@@ -145,8 +151,10 @@ public class ReservaService {
         Usuario gestor = usuarioAutenticado();
         Reserva reserva = findById(id);
         validarGestor(gestor);
+        regraService.validarAcessoAoAmbiente(gestor, reserva.getAmbiente());
         validarPendente(reserva);
         verificarDisponibilidade(reserva.getAmbiente().getId(), reserva.getInicioEm(), reserva.getFimEm(), reserva.getId());
+        regraService.validarReservaPermitida(reserva.getAmbiente(), reserva.getSolicitante(), reserva.getInicioEm(), reserva.getFimEm());
 
         reserva.setAprovador(gestor);
         ReservaStatus statusAnterior = reserva.getStatus();
@@ -163,6 +171,7 @@ public class ReservaService {
         Usuario gestor = usuarioAutenticado();
         Reserva reserva = findById(id);
         validarGestor(gestor);
+        regraService.validarAcessoAoAmbiente(gestor, reserva.getAmbiente());
         validarPendente(reserva);
 
         ReservaStatus statusAnterior = reserva.getStatus();
@@ -195,6 +204,7 @@ public class ReservaService {
         }
 
         verificarDisponibilidade(ambiente.getId(), request.inicioEm(), request.fimEm(), ignoredReservaId);
+        regraService.validarReservaPermitida(ambiente, usuarioAutenticado(), request.inicioEm(), request.fimEm());
         return ambiente;
     }
 
@@ -227,7 +237,11 @@ public class ReservaService {
     }
 
     private void validarAcessoReserva(Reserva reserva, Usuario usuario) {
+        if (regraService.isAdmin(usuario)) {
+            return;
+        }
         if (isGestor(usuario)) {
+            regraService.validarAcessoAoAmbiente(usuario, reserva.getAmbiente());
             return;
         }
         if (reserva.getSolicitante() == null || !reserva.getSolicitante().getId().equals(usuario.getId())) {
@@ -260,7 +274,7 @@ public class ReservaService {
     }
 
     private void validarGestor(Usuario usuario) {
-        if (!isGestor(usuario)) {
+        if (!isGestor(usuario) && !regraService.isAdmin(usuario)) {
             throw new AccessDeniedException("Somente gestores podem analisar reservas.");
         }
     }
