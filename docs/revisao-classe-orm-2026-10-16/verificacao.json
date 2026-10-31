@@ -1,0 +1,17 @@
+{
+  "data": "2026-10-16",
+  "status": "aguardando_validacao_usuario",
+  "fonte": "backend/src/main/java/com/userscrud/crud_user/entity",
+  "entidades": ["Usuario", "Reserva", "Ambiente", "Recurso", "Regra", "ReservaHistorico", "Notificacao"],
+  "associacoes_orm": ["Reserva.solicitante", "Reserva.aprovador", "Reserva.ambiente", "Ambiente.recursos", "Regra.ambiente"],
+  "caixas": 7,
+  "sobreposicoes": 0,
+  "operacoes": 0,
+  "imagem": "Diagrama de Classe - Central de Reservas.png",
+  "dimensoes_png": [1634, 1124],
+  "arquivo_editavel": "Diagrama de Classe - Central de Reservas.asta",
+  "reabertura_astah_api": "verificada",
+  "verificacao_visual": "concluida",
+  "drive_alterado": false,
+  "proxima_etapa": "Apos aprovacao, localizar e atualizar imagens e descricoes correspondentes nos documentos do Drive."
+}

@@ -16,7 +16,7 @@ import com.userscrud.crud_user.repository.ReservaRepository;
 import com.userscrud.crud_user.repository.UsuarioRepository;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
-import java.time.ZoneOffset;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
@@ -34,6 +34,7 @@ import org.springframework.util.StringUtils;
 public class ReservaService {
 
     private static final List<ReservaStatus> STATUSES_QUE_OCUPAM_AMBIENTE = List.of(ReservaStatus.PENDENTE, ReservaStatus.APROVADA);
+    private static final ZoneId FUSO_AGENDAMENTO = ZoneId.of("America/Sao_Paulo");
 
     private final ReservaRepository reservaRepository;
     private final ReservaHistoricoRepository reservaHistoricoRepository;
@@ -65,8 +66,8 @@ public class ReservaService {
         }
 
         if (data != null) {
-            OffsetDateTime inicioDia = data.atStartOfDay().atOffset(ZoneOffset.UTC);
-            OffsetDateTime fimDia = data.plusDays(1).atStartOfDay().atOffset(ZoneOffset.UTC);
+            OffsetDateTime inicioDia = data.atStartOfDay(FUSO_AGENDAMENTO).toOffsetDateTime();
+            OffsetDateTime fimDia = data.plusDays(1).atStartOfDay(FUSO_AGENDAMENTO).toOffsetDateTime();
             spec = spec.and((root, query, builder) -> builder.and(
                     builder.lessThan(root.get("inicioEm"), fimDia),
                     builder.greaterThan(root.get("fimEm"), inicioDia)
@@ -102,8 +103,8 @@ public class ReservaService {
                 .build();
 
         Reserva saved = reservaRepository.save(reserva);
-        registrarHistorico(saved, null, ReservaStatus.PENDENTE, professor, "Solicitacao de reserva registrada.");
-        notificarGestores(saved, "Nova solicitacao de reserva", "Existe uma nova reserva aguardando analise.");
+        registrarHistorico(saved, null, ReservaStatus.PENDENTE, professor, "Solicitação de reserva registrada.");
+        notificarGestores(saved, "Nova solicitação de reserva", "Existe uma nova reserva aguardando análise.");
         return saved;
     }
 
@@ -126,8 +127,8 @@ public class ReservaService {
         reserva.setMotivoRejeicao(null);
 
         Reserva saved = reservaRepository.save(reserva);
-        registrarHistorico(saved, statusAnterior, ReservaStatus.PENDENTE, professor, "Reserva editada e enviada para nova analise.");
-        notificarGestores(saved, "Reserva editada", "Uma reserva foi alterada e aguarda analise.");
+        registrarHistorico(saved, statusAnterior, ReservaStatus.PENDENTE, professor, "Reserva editada e enviada para nova análise.");
+        notificarGestores(saved, "Reserva editada", "Uma reserva foi alterada e aguarda análise.");
         return saved;
     }
 
@@ -162,7 +163,7 @@ public class ReservaService {
         Reserva saved = reservaRepository.save(reserva);
         registrarHistorico(saved, statusAnterior, ReservaStatus.APROVADA, gestor, "Reserva aprovada pelo gestor.");
         notificacaoRepository.marcarAlertaPendenteComoLido(saved.getId());
-        notificarUsuario(saved.getSolicitante(), "Reserva aprovada", "Sua solicitacao de reserva foi aprovada.");
+        notificarUsuario(saved.getSolicitante(), "Reserva aprovada", "Sua solicitação de reserva foi aprovada.");
         return saved;
     }
 
@@ -181,26 +182,26 @@ public class ReservaService {
         Reserva saved = reservaRepository.save(reserva);
         registrarHistorico(saved, statusAnterior, ReservaStatus.REPROVADA, gestor, descricaoComJustificativa("Reserva reprovada.", justificativa));
         notificacaoRepository.marcarAlertaPendenteComoLido(saved.getId());
-        notificarUsuario(saved.getSolicitante(), "Reserva reprovada", "Sua solicitacao de reserva foi reprovada. Justificativa: " + justificativa.trim());
+        notificarUsuario(saved.getSolicitante(), "Reserva reprovada", "Sua solicitação de reserva foi reprovada. Justificativa: " + justificativa.trim());
         return saved;
     }
 
     private Ambiente validarDadosReserva(ReservaRequest request, UUID ignoredReservaId) {
         if (!request.fimEm().isAfter(request.inicioEm())) {
-            throw new BusinessException("Horario final deve ser posterior ao horario inicial.");
+            throw new BusinessException("Horário final deve ser posterior ao horário inicial.");
         }
 
         if (request.inicioEm().isBefore(OffsetDateTime.now())) {
-            throw new BusinessException("Data e horario da reserva nao podem estar no passado.");
+            throw new BusinessException("Data e horário da reserva não podem estar no passado.");
         }
 
         Ambiente ambiente = ambienteService.findById(request.ambienteId());
         if (!ambiente.isAtivo()) {
-            throw new BusinessException("Ambiente inativo nao esta disponivel para reserva.");
+            throw new BusinessException("Ambiente inativo não está disponível para reserva.");
         }
 
         if (request.publicoPrevisto() != null && request.publicoPrevisto() > ambiente.getCapacidade()) {
-            throw new BusinessException("Publico previsto excede a capacidade do ambiente selecionado.");
+            throw new BusinessException("Público previsto excede a capacidade do ambiente selecionado.");
         }
 
         verificarDisponibilidade(ambiente.getId(), request.inicioEm(), request.fimEm(), ignoredReservaId);
@@ -218,22 +219,22 @@ public class ReservaService {
         ).isEmpty();
 
         if (indisponivel) {
-            throw new BusinessException("Ambiente nao esta disponivel no periodo selecionado.");
+            throw new BusinessException("Ambiente não está disponível no período selecionado.");
         }
     }
 
     private Reserva findById(UUID id) {
         return reservaRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Reserva com id " + id + " nao encontrada."));
+                .orElseThrow(() -> new ResourceNotFoundException("Reserva com id " + id + " não encontrada."));
     }
 
     private Usuario usuarioAutenticado() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication == null || !StringUtils.hasText(authentication.getName())) {
-            throw new AccessDeniedException("Usuario autenticado nao identificado.");
+            throw new AccessDeniedException("Usuário autenticado não identificado.");
         }
         return usuarioRepository.findByEmailIgnoreCase(authentication.getName())
-                .orElseThrow(() -> new ResourceNotFoundException("Usuario autenticado nao encontrado."));
+                .orElseThrow(() -> new ResourceNotFoundException("Usuário autenticado não encontrado."));
     }
 
     private void validarAcessoReserva(Reserva reserva, Usuario usuario) {
@@ -245,25 +246,25 @@ public class ReservaService {
             return;
         }
         if (reserva.getSolicitante() == null || !reserva.getSolicitante().getId().equals(usuario.getId())) {
-            throw new ResourceNotFoundException("Reserva nao encontrada ou indisponivel para o usuario autenticado.");
+            throw new ResourceNotFoundException("Reserva não encontrada ou indisponível para o usuário autenticado.");
         }
     }
 
     private void validarReservaEditavel(Reserva reserva) {
         if (!List.of(ReservaStatus.PENDENTE, ReservaStatus.APROVADA).contains(reserva.getStatus())) {
-            throw new BusinessException("Reserva nao pode ser editada na situacao atual.");
+            throw new BusinessException("Reserva não pode ser editada na situação atual.");
         }
         if (!reserva.getInicioEm().isAfter(OffsetDateTime.now())) {
-            throw new BusinessException("Reserva em andamento ou passada nao pode ser editada.");
+            throw new BusinessException("Reserva em andamento ou passada não pode ser editada.");
         }
     }
 
     private void validarReservaCancelavel(Reserva reserva) {
         if (!List.of(ReservaStatus.PENDENTE, ReservaStatus.APROVADA).contains(reserva.getStatus())) {
-            throw new BusinessException("Reserva nao pode ser cancelada na situacao atual.");
+            throw new BusinessException("Reserva não pode ser cancelada na situação atual.");
         }
         if (!reserva.getInicioEm().isAfter(OffsetDateTime.now())) {
-            throw new BusinessException("Reserva passada nao pode ser cancelada.");
+            throw new BusinessException("Reserva passada não pode ser cancelada.");
         }
     }
 

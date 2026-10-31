@@ -19,25 +19,25 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ResourceNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public ApiErrorResponse handleNotFound(ResourceNotFoundException exception) {
-        return ApiErrorResponse.of(404, "Recurso nao encontrado", exception.getMessage());
+        return ApiErrorResponse.of(404, "Recurso não encontrado", exception.getMessage());
     }
 
     @ExceptionHandler({BusinessException.class, DataIntegrityViolationException.class})
     @ResponseStatus(HttpStatus.UNPROCESSABLE_ENTITY)
     public ApiErrorResponse handleBusiness(RuntimeException exception) {
-        return ApiErrorResponse.of(422, "Nao foi possivel concluir a operacao", exception.getMessage());
+        return ApiErrorResponse.of(422, "Não foi possível concluir a operação", exception.getMessage());
     }
 
     @ExceptionHandler(BadCredentialsException.class)
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
     public ApiErrorResponse handleBadCredentials() {
-        return ApiErrorResponse.of(401, "Falha de autenticacao", "E-mail ou senha invalidos.");
+        return ApiErrorResponse.of(401, "Falha de autenticação", "E-mail ou senha inválidos.");
     }
 
     @ExceptionHandler(AccessDeniedException.class)
     @ResponseStatus(HttpStatus.FORBIDDEN)
     public ApiErrorResponse handleAccessDenied() {
-        return ApiErrorResponse.of(403, "Acesso negado", "Voce nao possui permissao para executar esta acao.");
+        return ApiErrorResponse.of(403, "Acesso negado", "Você não possui permissão para executar esta ação.");
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
@@ -48,14 +48,14 @@ public class GlobalExceptionHandler {
                 .stream()
                 .map(this::toFieldError)
                 .toList();
-        return new ApiErrorResponse(OffsetDateTime.now(), 422, "Dados invalidos",
+        return new ApiErrorResponse(OffsetDateTime.now(), 422, "Dados inválidos",
                 "Revise os campos enviados e tente novamente.", fieldErrors);
     }
 
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public ApiErrorResponse handleTypeMismatch() {
-        return ApiErrorResponse.of(400, "Requisicao invalida", "Parametro informado em formato invalido.");
+        return ApiErrorResponse.of(400, "Requisição inválida", "Parâmetro informado em formato inválido.");
     }
 
     @ExceptionHandler(Exception.class)

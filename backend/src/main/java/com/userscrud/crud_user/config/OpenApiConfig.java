@@ -16,7 +16,7 @@ public class OpenApiConfig {
         return new OpenAPI()
                 .info(new Info()
                         .title("CRUD User API")
-                        .description("API REST para autenticacao e gerenciamento de usuarios.")
+                        .description("API REST para autenticação e gerenciamento de usuários.")
                         .version("v1"))
                 .addSecurityItem(new SecurityRequirement().addList("bearerAuth"))
                 .components(new Components().addSecuritySchemes(

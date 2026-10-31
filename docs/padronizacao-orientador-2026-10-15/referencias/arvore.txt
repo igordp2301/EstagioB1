@@ -1,0 +1,57 @@
+Outro aviso importantíssimo. 
+A pasta de vocês deve seguir o seguinte padrão.
+
+```
+SeuNomeCompleto - Estágio Supervisionado
+│   Relato de Estágio - NomeDoSeuSistema.docx.txt
+│   Relatório Final - NomeDoSeuSistema.docx.txt
+│
+├───1_Documentação
+│   │   1_Pedido do Investidor - NomeDoSeuSistema.docx.txt
+│   │   2_Visão Informal- NomeDoSeuSistema.docx.txt
+│   │   3_Especificação Complementar - NomeDoSeuSistema.docx.txt
+│   │   4_Glossário - NomeDoSeuSistema.docx.txt
+│   │
+│   └───Especificações de Caso de Uso
+│           Especificação de Caso de Uso - NomeDoCasoDeUso1.docx.txt
+│           Especificação de Caso de Uso - NomeDoCasoDeUso2.docx.txt
+│           Especificação de Caso de Uso - NomeDoCasoDeUso3.docx.txt
+│           Especificação de Caso de Uso - NomeDoCasoDeUso4.docx.txt
+│           Especificação de Caso de Uso - NomeDoCasoDeUso5.docx.txt
+│
+├───2_Diagramação
+│   │   1_Caso de Uso - NomeDoSeuSistema.png.txt
+│   │   2_Classe - NomeDoSeuSistema.png.txt
+│   │   3_Entidade Relacionamento - NomeDoSeuSistema.png.txt
+│   │   4_Implantação - NomeDoSeuSistema.png.txt
+│   │
+│   ├───Diagramas de Estado
+│   │       Estado - NomeDoCasoDeUso1.png.txt
+│   │       Estado - NomeDoCasoDeUso2.png.txt
+│   │       Estado - NomeDoCasoDeUso3.png.txt
+│   │       Estado - NomeDoCasoDeUso4.png.txt
+│   │       Estado - NomeDoCasoDeUso5.png.txt
+│   │
+│   ├───Diagramas de Sequência
+│   │       Sequência - NomeDoCasoDeUso1.png.txt
+│   │       Sequência - NomeDoCasoDeUso2.png.txt
+│   │       Sequência - NomeDoCasoDeUso3.png.txt
+│   │       Sequência - NomeDoCasoDeUso4.png.txt
+│   │       Sequência - NomeDoCasoDeUso5.png.txt
+│   │
+│   └───Diagramas WorkFlow
+│           As-Is - NomeDoSeuSistema.png.txt
+│           To-Be - NomeDoSeuSistema.png.txt
+│
+└───3_RPODs
+        RPOD_01 (MM-AAAA)- NomeDoSeuSistema.txt
+        RPOD_02 (MM-AAAA)- NomeDoSeuSistema.txt
+        RPOD_03 (MM-AAAA)- NomeDoSeuSistema.txt
+        RPOD_04 (MM-AAAA)- NomeDoSeuSistema.txt
+        RPOD_05 (MM-AAAA)- NomeDoSeuSistema.txt
+        RPOD_06 (MM-AAAA)- NomeDoSeuSistema.txt
+        RPOD_07 (MM-AAAA)- NomeDoSeuSistema.txt
+        RPOD_08 (MM-AAAA)- NomeDoSeuSistema.txt
+        RPOD_09 (MM-AAAA)- NomeDoSeuSistema.txt
+        RPOD_10 (MM-AAAA)- NomeDoSeuSistema.txt
+```

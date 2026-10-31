@@ -1,0 +1,1951 @@
+{
+  "req": [
+    {
+      "deleteParagraphBullets": {
+        "range": {
+          "startIndex": 2508,
+          "endIndex": 7598,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 13360,
+          "tabId": "t.0"
+        },
+        "text": "Invocação: FB6.7. Com os recursos válidos, retorna a FB6.8; identificador inválido ou recurso inexistente aciona o alternativo 3.9 ou 3.10.\n"
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 12998,
+          "tabId": "t.0"
+        },
+        "text": "Invocação: FB5.7 e FB5.8. Após validar existência e ausência de vínculos, retorna a FB5.9; caso contrário, aciona o alternativo 3.7, 3.8 ou 3.9.\n"
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 12092,
+          "endIndex": 12160,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 12092,
+          "tabId": "t.0"
+        },
+        "text": "Invocação: FB2.7 (cadastro) e FB4.9 (edição). Ao concluir as validações, retorna ao próximo passo do fluxo de origem; em caso de inconsistência, aciona o alternativo 3.3, 3.4, 3.5 ou 3.6."
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 11724,
+          "tabId": "t.0"
+        },
+        "text": "Origem: FB1.4, FB2.12, FB3.5, FB4.13, FB5.9, FB6.8, FB6.10 ou FB7.4, durante leitura ou gravação. Encerramento: o sistema informa a falha. Antes de repetir a operação, o usuário atualiza a consulta para conferir o estado atual dos dados.\n"
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 11392,
+          "tabId": "t.0"
+        },
+        "text": "Origem: FB1.8, na aplicação do filtro à listagem. Retomada: FB1.7; o Gestor altera ou remove o termo e o sistema reaplica o filtro em FB1.8.\n"
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 10928,
+          "tabId": "t.0"
+        },
+        "text": "Origem: FB6.7, na validação dos recursos do ambiente. Retomada: FB6.4; o Gestor corrige a seleção e confirma em FB6.5. A associação não é concluída enquanto houver recurso inexistente.\n"
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 10623,
+          "tabId": "t.0"
+        },
+        "text": "Origem: FB3.4, FB4.9, FB5.7, FB6.6 ou FB7.3, na identificação ou conversão do identificador. Encerramento: a requisição inválida é rejeitada. Para tentar novamente, o usuário seleciona um recurso válido no fluxo correspondente.\n"
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 10187,
+          "tabId": "t.0"
+        },
+        "text": "Origem: FB5.8, na verificação de vínculos com ambientes. Retomada: FB5.2, com o recurso preservado. Uma nova tentativa de exclusão repete a confirmação e todas as validações.\n"
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 9832,
+          "tabId": "t.0"
+        },
+        "text": "Origem: FB3.5, FB4.9 ou FB5.7, na localização do recurso. Retomada: FB3.2, FB4.2 ou FB5.2, respectivamente; a listagem é atualizada e o Gestor seleciona um recurso existente antes de repetir a ação.\n"
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 9344,
+          "tabId": "t.0"
+        },
+        "text": "Origem: FB2.10 ou FB4.12, na verificação de unicidade. Retomada: FB2.5 ou FB4.7; o Gestor informa outro nome e confirma novamente em FB2.6 ou FB4.8, repetindo as validações.\n"
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 9031,
+          "tabId": "t.0"
+        },
+        "text": "Origem: FB2.7 ou FB4.9, na validação do formulário. Retomada: FB2.5 ou FB4.7; o Gestor reduz a descrição para até 255 caracteres e confirma novamente em FB2.6 ou FB4.8.\n"
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 8733,
+          "tabId": "t.0"
+        },
+        "text": "Origem: FB2.7 ou FB4.9, na validação do formulário. Retomada: FB2.5 ou FB4.7; o Gestor reduz o nome para até 80 caracteres e confirma novamente em FB2.6 ou FB4.8.\n"
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 8275,
+          "tabId": "t.0"
+        },
+        "text": "Origem: FB2.7 ou FB4.9, na validação do formulário. Retomada: FB2.5 (cadastro) ou FB4.7 (edição); após preencher o nome, o Gestor confirma novamente em FB2.6 ou FB4.8.\n"
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 7947,
+          "tabId": "t.0"
+        },
+        "text": "Origem: FB1.3, aplicado às operações de gerenciamento dos fluxos 1 a 6. Encerramento: acesso negado; o usuário retorna à área permitida ao seu perfil, sem executar a operação. A consulta de ambientes do fluxo 7 segue as permissões da funcionalidade de ambientes.\n"
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 7913,
+          "endIndex": 7946,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 7913,
+          "tabId": "t.0"
+        },
+        "text": "3.2 Usuário sem Perfil Autorizado"
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 7650,
+          "tabId": "t.0"
+        },
+        "text": "Origem: FB1.3, em cada operação dos fluxos 1 a 6, e FB7.1. Retomada: após autenticação válida, o usuário reinicia o fluxo solicitado. Sem autenticação, a operação é encerrada sem acesso à funcionalidade.\n"
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 7530,
+          "endIndex": 7597,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 7530,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema apresenta os ambientes que possuem o recurso selecionado."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 7475,
+          "endIndex": 7529,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 7475,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema consulta os ambientes associados ao recurso. Em caso de falha, aplica-se o alternativo 3.12."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 7431,
+          "endIndex": 7474,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 7431,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema identifica o recurso selecionado. Se o formato for inválido, aplica-se o alternativo 3.9."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 7362,
+          "endIndex": 7430,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 7362,
+          "tabId": "t.0"
+        },
+        "text": "\tO usuário informa ou seleciona um recurso como critério de consulta."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 7300,
+          "endIndex": 7361,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 7300,
+          "tabId": "t.0"
+        },
+        "text": "\tO usuário acessa uma funcionalidade de consulta de ambientes. O sistema verifica a autenticação do usuário; sem autenticação válida, aplica-se o alternativo 3.1."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 7262,
+          "endIndex": 7299,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 7262,
+          "tabId": "t.0"
+        },
+        "text": "Consulta de Ambientes por Recurso"
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 7028,
+          "endIndex": 7084,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 7028,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema conclui o cadastro ou atualização do ambiente. Em caso de falha, aplica-se o alternativo 3.12."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 6944,
+          "endIndex": 7027,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 6944,
+          "tabId": "t.0"
+        },
+        "text": "\tCaso nenhum recurso seja selecionado, o ambiente é mantido sem recursos associados."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 6846,
+          "endIndex": 6943,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 6846,
+          "tabId": "t.0"
+        },
+        "text": "\tCaso os recursos sejam válidos, o sistema registra as associações entre o ambiente e os recursos. Em caso de falha, aplica-se o alternativo 3.12."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 6786,
+          "endIndex": 6845,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 6786,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema verifica se todos os recursos informados existem. Executa o subfluxo 4.3; recurso inexistente leva ao alternativo 3.10."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 6732,
+          "endIndex": 6785,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 6732,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema recebe a relação dos recursos selecionados. Identificadores com formato inválido levam ao alternativo 3.9."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 6677,
+          "endIndex": 6731,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 6677,
+          "tabId": "t.0"
+        },
+        "text": "\tO Gestor confirma o cadastro ou alteração do ambiente."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 6598,
+          "endIndex": 6676,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 6598,
+          "tabId": "t.0"
+        },
+        "text": "\tO Gestor seleciona os recursos que deverão estar disponíveis naquele ambiente."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 6533,
+          "endIndex": 6597,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 6533,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema disponibiliza os recursos cadastrados para associação."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 6491,
+          "endIndex": 6532,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 6491,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema apresenta os dados do ambiente."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 6423,
+          "endIndex": 6490,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 6423,
+          "tabId": "t.0"
+        },
+        "text": "\tO Gestor acessa a funcionalidade de cadastro ou edição de ambiente."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 6384,
+          "endIndex": 6422,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 6384,
+          "tabId": "t.0"
+        },
+        "text": "Associação de Recursos a Ambientes"
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 6341,
+          "endIndex": 6383,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 6341,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema atualiza a listagem de recursos."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 6258,
+          "endIndex": 6340,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 6258,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema exibe uma notificação informando que o recurso foi excluído com sucesso."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 6176,
+          "endIndex": 6257,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 6176,
+          "tabId": "t.0"
+        },
+        "text": "\tCaso o recurso não possua associação com ambientes, o sistema realiza a exclusão. Em caso de falha, aplica-se o alternativo 3.12."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 6111,
+          "endIndex": 6175,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 6111,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema verifica se o recurso está associado a algum ambiente. Havendo associação, aplica-se o alternativo 3.8."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 6059,
+          "endIndex": 6110,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 6059,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema verifica se o recurso selecionado existe. Executa o subfluxo 4.2; identificador inválido ou recurso inexistente levam aos alternativos 3.9 ou 3.7."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 6029,
+          "endIndex": 6058,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 6029,
+          "tabId": "t.0"
+        },
+        "text": "\tO Gestor confirma a exclusão."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 5983,
+          "endIndex": 6028,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 5983,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema solicita a confirmação da operação."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 5942,
+          "endIndex": 5982,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 5942,
+          "tabId": "t.0"
+        },
+        "text": "\tO Gestor solicita a exclusão do recurso."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 5893,
+          "endIndex": 5941,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 5893,
+          "tabId": "t.0"
+        },
+        "text": "\tO Gestor seleciona o recurso que deseja excluir."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 5841,
+          "endIndex": 5892,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 5841,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema exibe a listagem de recursos cadastrados."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 5778,
+          "endIndex": 5840,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 5778,
+          "tabId": "t.0"
+        },
+        "text": "\tO Gestor acessa a funcionalidade de gerenciamento de recursos."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 5753,
+          "endIndex": 5777,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 5753,
+          "tabId": "t.0"
+        },
+        "text": "Exclusão de Recursos"
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 5673,
+          "endIndex": 5752,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 5673,
+          "tabId": "t.0"
+        },
+        "text": "\tO recurso permanece apresentado de acordo com a ordenação alfabética pelo nome."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 5630,
+          "endIndex": 5672,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 5630,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema atualiza a listagem de recursos."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 5545,
+          "endIndex": 5629,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 5545,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema exibe uma notificação informando que o recurso foi atualizado com sucesso."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 5470,
+          "endIndex": 5544,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 5470,
+          "tabId": "t.0"
+        },
+        "text": "\tCaso os dados sejam válidos, o sistema atualiza as informações do recurso. Em caso de falha, aplica-se o alternativo 3.12."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 5388,
+          "endIndex": 5469,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 5388,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema verifica se o nome informado já está sendo utilizado por outro recurso. Em caso de duplicidade, aplica-se o alternativo 3.6."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 5278,
+          "endIndex": 5387,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 5278,
+          "tabId": "t.0"
+        },
+        "text": "\tCaso a descrição esteja vazia ou contenha apenas espaços, o sistema considera a descrição como não informada."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 5202,
+          "endIndex": 5277,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 5202,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema remove espaços existentes no início e no final do nome informado."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 5107,
+          "endIndex": 5201,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 5107,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema verifica a existência do recurso e valida os dados informados, conforme o subfluxo 4.1. Se o identificador for inválido ou o recurso não existir, aplicam-se os alternativos 3.9 e 3.7; para nome ausente ou limites excedidos, os 3.3, 3.4 e 3.5."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 5076,
+          "endIndex": 5106,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 5076,
+          "tabId": "t.0"
+        },
+        "text": "\tO Gestor confirma a alteração."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 5065,
+          "endIndex": 5075,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 5065,
+          "tabId": "t.0"
+        },
+        "text": "\t\tDescrição."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 5059,
+          "endIndex": 5064,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 5059,
+          "tabId": "t.0"
+        },
+        "text": "\t\tNome;"
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 5017,
+          "endIndex": 5058,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 5017,
+          "tabId": "t.0"
+        },
+        "text": "\tO Gestor altera as informações desejadas:"
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 4964,
+          "endIndex": 5016,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 4964,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema apresenta os dados atualmente cadastrados."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 4922,
+          "endIndex": 4963,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 4922,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema recupera os dados do recurso selecionado na listagem para preencher o formulário."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 4884,
+          "endIndex": 4921,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 4884,
+          "tabId": "t.0"
+        },
+        "text": "\tO Gestor seleciona a opção de edição."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 4835,
+          "endIndex": 4883,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 4835,
+          "tabId": "t.0"
+        },
+        "text": "\tO Gestor seleciona o recurso que deseja alterar."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 4782,
+          "endIndex": 4834,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 4782,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema exibe a listagem dos recursos cadastrados."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 4719,
+          "endIndex": 4781,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 4719,
+          "tabId": "t.0"
+        },
+        "text": "\tO Gestor acessa a funcionalidade de gerenciamento de recursos."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 4696,
+          "endIndex": 4718,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 4696,
+          "tabId": "t.0"
+        },
+        "text": "Edição de Recursos"
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 4623,
+          "endIndex": 4695,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 4623,
+          "tabId": "t.0"
+        },
+        "text": "\tO Gestor pode retornar à listagem ou utilizar outra operação disponível."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 4594,
+          "endIndex": 4622,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 4594,
+          "tabId": "t.0"
+        },
+        "text": "\t\tDescrição, quando existente."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 4588,
+          "endIndex": 4593,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 4588,
+          "tabId": "t.0"
+        },
+        "text": "\t\tNome;"
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 4547,
+          "endIndex": 4587,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 4547,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema apresenta os dados do recurso:"
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 4500,
+          "endIndex": 4546,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 4500,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema consulta as informações cadastradas. Se não existir, aplica-se o alternativo 3.7; em caso de falha interna, o 3.12."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 4420,
+          "endIndex": 4499,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 4420,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema identifica o recurso selecionado por meio de seu identificador único. Se o formato for inválido, aplica-se o alternativo 3.9."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 4389,
+          "endIndex": 4419,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 4389,
+          "tabId": "t.0"
+        },
+        "text": "\tO Gestor seleciona um recurso."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 4336,
+          "endIndex": 4388,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 4336,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema exibe a listagem dos recursos cadastrados."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 4273,
+          "endIndex": 4335,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 4273,
+          "tabId": "t.0"
+        },
+        "text": "\tO Gestor acessa a funcionalidade de gerenciamento de recursos."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 4248,
+          "endIndex": 4272,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 4248,
+          "tabId": "t.0"
+        },
+        "text": "Consulta de Recursos"
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 4171,
+          "endIndex": 4247,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 4171,
+          "tabId": "t.0"
+        },
+        "text": "\tO novo recurso é apresentado na listagem respeitando a ordenação alfabética."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 4128,
+          "endIndex": 4170,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 4128,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema atualiza a listagem de recursos."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 4043,
+          "endIndex": 4127,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 4043,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema exibe uma notificação informando que o recurso foi cadastrado com sucesso."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 3997,
+          "endIndex": 4042,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 3997,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema armazena as informações do recurso. Em caso de falha, aplica-se o alternativo 3.12."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 3881,
+          "endIndex": 3996,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 3881,
+          "tabId": "t.0"
+        },
+        "text": "\tNão existindo outro recurso com o mesmo nome, o sistema gera automaticamente um identificador único para o recurso."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 3752,
+          "endIndex": 3880,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 3752,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema verifica se já existe outro recurso cadastrado com o mesmo nome, independentemente de letras maiúsculas ou minúsculas. Em caso de duplicidade, aplica-se o alternativo 3.6."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 3642,
+          "endIndex": 3751,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 3642,
+          "tabId": "t.0"
+        },
+        "text": "\tCaso a descrição esteja vazia ou contenha apenas espaços, o sistema considera a descrição como não informada."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 3566,
+          "endIndex": 3641,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 3566,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema remove espaços existentes no início e no final do nome informado."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 3471,
+          "endIndex": 3565,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 3471,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema valida os dados informados conforme o subfluxo 4.1 – Validação dos Dados do Recurso. Se o nome estiver ausente ou os limites forem excedidos, aplicam-se os alternativos 3.3, 3.4 e 3.5."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 3434,
+          "endIndex": 3470,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 3434,
+          "tabId": "t.0"
+        },
+        "text": "\tO Gestor seleciona a opção “Salvar”."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 3404,
+          "endIndex": 3433,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 3404,
+          "tabId": "t.0"
+        },
+        "text": "\t\tDescrição, quando necessária."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 3398,
+          "endIndex": 3403,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 3398,
+          "tabId": "t.0"
+        },
+        "text": "\t\tNome;"
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 3360,
+          "endIndex": 3397,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 3360,
+          "tabId": "t.0"
+        },
+        "text": "\tO Gestor informa os dados do recurso:"
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 3318,
+          "endIndex": 3359,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 3318,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema exibe o formulário de cadastro."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 3270,
+          "endIndex": 3317,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 3270,
+          "tabId": "t.0"
+        },
+        "text": "\tO Gestor seleciona a opção “Cadastrar Recurso”."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 3218,
+          "endIndex": 3269,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 3218,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema exibe a listagem de recursos cadastrados."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 3155,
+          "endIndex": 3217,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 3155,
+          "tabId": "t.0"
+        },
+        "text": "\tO Gestor acessa a funcionalidade de gerenciamento de recursos."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 3130,
+          "endIndex": 3154,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 3130,
+          "tabId": "t.0"
+        },
+        "text": "Cadastro de Recursos"
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 3059,
+          "endIndex": 3129,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 3059,
+          "tabId": "t.0"
+        },
+        "text": "\tO Gestor pode selecionar uma das operações disponíveis para o recurso."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 2995,
+          "endIndex": 3058,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 2995,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema atualiza a listagem de acordo com o filtro informado. Se não houver correspondência, aplica-se o alternativo 3.11."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 2914,
+          "endIndex": 2994,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 2914,
+          "tabId": "t.0"
+        },
+        "text": "\tO Gestor pode informar um termo para filtrar os recursos pelo nome ou descrição."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 2844,
+          "endIndex": 2913,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 2844,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema apresenta, para cada recurso, suas informações disponíveis."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 2769,
+          "endIndex": 2843,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 2769,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema exibe a listagem de recursos ordenada alfabeticamente pelo nome."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 2725,
+          "endIndex": 2768,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 2725,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema consulta os recursos cadastrados. Em caso de falha, aplica-se o alternativo 3.12."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 2626,
+          "endIndex": 2724,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 2626,
+          "tabId": "t.0"
+        },
+        "text": "\tO sistema verifica se o usuário está autenticado e possui permissão para acessar a funcionalidade. Esta verificação é repetida em cada operação dos fluxos 1 a 6 (alternativos 3.1 e 3.2)."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 2563,
+          "endIndex": 2625,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 2563,
+          "tabId": "t.0"
+        },
+        "text": "\tO Gestor acessa a funcionalidade de gerenciamento de recursos."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 2533,
+          "endIndex": 2562,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 2533,
+          "tabId": "t.0"
+        },
+        "text": "\tO Gestor acessa a plataforma."
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 2508,
+          "endIndex": 2532,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 2508,
+          "tabId": "t.0"
+        },
+        "text": "Listagem de Recursos"
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 2508,
+          "tabId": "t.0"
+        },
+        "text": "Os itens 1 a 7 são os fluxos básicos, com passos hierárquicos (1.1, 1.2 etc.). Nas referências, FBx.y identifica o passo y do fluxo básico x; os fluxos alternativos mantêm os identificadores 3.1 a 3.12. A autenticação é verificada em todo acesso e a permissão de gerenciamento em cada operação dos fluxos 1 a 6.\n"
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 864,
+          "endIndex": 896,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 864,
+          "tabId": "t.0"
+        },
+        "text": "3.2 Usuário sem Perfil Autorizado"
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 767,
+          "endIndex": 771,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 767,
+          "tabId": "t.0"
+        },
+        "text": "7. "
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 726,
+          "endIndex": 730,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 726,
+          "tabId": "t.0"
+        },
+        "text": "6. "
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 699,
+          "endIndex": 703,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 699,
+          "tabId": "t.0"
+        },
+        "text": "5. "
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 674,
+          "endIndex": 678,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 674,
+          "tabId": "t.0"
+        },
+        "text": "4. "
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 647,
+          "endIndex": 651,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 647,
+          "tabId": "t.0"
+        },
+        "text": "3. "
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 620,
+          "endIndex": 624,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 620,
+          "tabId": "t.0"
+        },
+        "text": "2. "
+      }
+    },
+    {
+      "deleteContentRange": {
+        "range": {
+          "startIndex": 593,
+          "endIndex": 597,
+          "tabId": "t.0"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "location": {
+          "index": 593,
+          "tabId": "t.0"
+        },
+        "text": "1. "
+      }
+    }
+  ],
+  "refs": {
+    "3.1": "Origem: FB1.3, em cada operação dos fluxos 1 a 6, e FB7.1. Retomada: após autenticação válida, o usuário reinicia o fluxo solicitado. Sem autenticação, a operação é encerrada sem acesso à funcionalidade.",
+    "3.2": "Origem: FB1.3, aplicado às operações de gerenciamento dos fluxos 1 a 6. Encerramento: acesso negado; o usuário retorna à área permitida ao seu perfil, sem executar a operação. A consulta de ambientes do fluxo 7 segue as permissões da funcionalidade de ambientes.",
+    "3.3": "Origem: FB2.7 ou FB4.9, na validação do formulário. Retomada: FB2.5 (cadastro) ou FB4.7 (edição); após preencher o nome, o Gestor confirma novamente em FB2.6 ou FB4.8.",
+    "3.4": "Origem: FB2.7 ou FB4.9, na validação do formulário. Retomada: FB2.5 ou FB4.7; o Gestor reduz o nome para até 80 caracteres e confirma novamente em FB2.6 ou FB4.8.",
+    "3.5": "Origem: FB2.7 ou FB4.9, na validação do formulário. Retomada: FB2.5 ou FB4.7; o Gestor reduz a descrição para até 255 caracteres e confirma novamente em FB2.6 ou FB4.8.",
+    "3.6": "Origem: FB2.10 ou FB4.12, na verificação de unicidade. Retomada: FB2.5 ou FB4.7; o Gestor informa outro nome e confirma novamente em FB2.6 ou FB4.8, repetindo as validações.",
+    "3.7": "Origem: FB3.5, FB4.9 ou FB5.7, na localização do recurso. Retomada: FB3.2, FB4.2 ou FB5.2, respectivamente; a listagem é atualizada e o Gestor seleciona um recurso existente antes de repetir a ação.",
+    "3.8": "Origem: FB5.8, na verificação de vínculos com ambientes. Retomada: FB5.2, com o recurso preservado. Uma nova tentativa de exclusão repete a confirmação e todas as validações.",
+    "3.9": "Origem: FB3.4, FB4.9, FB5.7, FB6.6 ou FB7.3, na identificação ou conversão do identificador. Encerramento: a requisição inválida é rejeitada. Para tentar novamente, o usuário seleciona um recurso válido no fluxo correspondente.",
+    "3.10": "Origem: FB6.7, na validação dos recursos do ambiente. Retomada: FB6.4; o Gestor corrige a seleção e confirma em FB6.5. A associação não é concluída enquanto houver recurso inexistente.",
+    "3.11": "Origem: FB1.8, na aplicação do filtro à listagem. Retomada: FB1.7; o Gestor altera ou remove o termo e o sistema reaplica o filtro em FB1.8.",
+    "3.12": "Origem: FB1.4, FB2.12, FB3.5, FB4.13, FB5.9, FB6.8, FB6.10 ou FB7.4, durante leitura ou gravação. Encerramento: o sistema informa a falha. Antes de repetir a operação, o usuário atualiza a consulta para conferir o estado atual dos dados."
+  },
+  "intro": "Os itens 1 a 7 são os fluxos básicos, com passos hierárquicos (1.1, 1.2 etc.). Nas referências, FBx.y identifica o passo y do fluxo básico x; os fluxos alternativos mantêm os identificadores 3.1 a 3.12. A autenticação é verificada em todo acesso e a permissão de gerenciamento em cada operação dos fluxos 1 a 6.\n",
+  "notes": [
+    {
+      "flow": 1,
+      "title": "2.1 Listagem de Recursos"
+    },
+    {
+      "flow": 2,
+      "title": "2.2 Cadastro de Recursos"
+    },
+    {
+      "flow": 3,
+      "title": "2.3 Consulta de Recursos"
+    },
+    {
+      "flow": 4,
+      "title": "2.4 Edição de Recursos"
+    },
+    {
+      "flow": 5,
+      "title": "2.5 Exclusão de Recursos"
+    },
+    {
+      "flow": 6,
+      "title": "2.6 Associação de Recursos a Ambientes"
+    },
+    {
+      "flow": 7,
+      "title": "2.7 Consulta de Ambientes por Recurso"
+    }
+  ],
+  "counts": [
+    {
+      "flow": 1,
+      "steps": 9
+    },
+    {
+      "flow": 2,
+      "steps": 15
+    },
+    {
+      "flow": 3,
+      "steps": 7
+    },
+    {
+      "flow": 4,
+      "steps": 16
+    },
+    {
+      "flow": 5,
+      "steps": 11
+    },
+    {
+      "flow": 6,
+      "steps": 10
+    },
+    {
+      "flow": 7,
+      "steps": 5
+    }
+  ]
+}

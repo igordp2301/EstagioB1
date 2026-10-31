@@ -1,0 +1,255 @@
+{
+  "pages": 39,
+  "changedPages": [
+    4,
+    16,
+    17,
+    18,
+    19,
+    37,
+    39
+  ],
+  "unchangedPagesAlreadyInspected": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    38
+  ],
+  "figure4SourceOnSamePage": true,
+  "referencesPages": [
+    37
+  ],
+  "appendixPages": [
+    38
+  ],
+  "trailingPageHasContent": ". 6.2.3.2 Gerenciar Ambientes Diagrama de Sequência do Caso de Uso Suc_Gerenciar_Ambientes. 6.2.4 Diagrama de Implantação Diagrama de Implantação – UniFil Central de Reservas 6.3 DIAGRAMAS ENTIDADE-RELACIONAMENTO (DER) DER - Modelo Lógico. Confidencial ©Núcleo de Prática de Informática 39 NPI, 2026 ",
+  "manifest": [
+    {
+      "page": 1,
+      "images": 1,
+      "text": " CURSO DE BACHARELADO EM ENGENHARIA DE SOFTWARE IGOR DOMINGUES PEREIRA JOÃO MARCOS VENTURA BORTOLOTTI UNIFIL - CENTRAL DE RESERVAS Londrina 2026 "
+    },
+    {
+      "page": 2,
+      "images": 0,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc AVALIAÇÃO FINAL Nome do Aluno: Igor Domingues Pereira Professor Orientador: João Marcos Ventura Bortolotti Avaliador do Relatório Final: Professor Examinador: Data: Definir Descrição Nota Peso Nota Final Orientador Acadêmico Avaliador do Relatório Final Banca Média Final AGRADECIMENTOS Agradeço primeiramente a Deus pela sabedoria e saúde para continuar diariamente, sem ele nada disso seria possível. Agradeço aos meus avós, meus pais e meus amigos nesse momento tão importante em minha vida. Agradeço o professor João Bortolotti pela paciência e parceria, sem ele nada aconteceria. Agradeço também ao corpo docente, cada ensinamento foi essencial. Confidencial ©Núcleo de Prática de Informática 2 NPI, 2026 "
+    },
+    {
+      "page": 3,
+      "images": 0,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc LISTA DE FIGURAS Figura 1 – Diagrama de Implantação Figura 2 – Diagrama de Caso de Uso de Visão Global Figura 3 – Diagrama de Classes Figura 4 – Diagrama Entidade-Relacionamento – Nível Lógico Figura 5 – Interface do Caso de Uso Gerenciar Usuários – Listagem de Usuários Figura 6 – Interface do Caso de Uso Gerenciar Usuários – Cadastro/Edição de Usuário Figura 7 – Diagrama de Sequência do Caso de Uso Gerenciar Usuários Figura 8 – Interface do Caso de Uso Gerenciar Ambientes – Listagem de Ambientes Figura 9 – Interface do Caso de Uso Gerenciar Ambientes – Cadastro/Edição de Ambiente Figura 10 – Diagrama de Sequência do Caso de Uso Gerenciar Ambientes Figura 11 – Interface do Caso de Uso Gerenciar Recursos – Listagem de Recursos Figura 12 – Interface do Caso de Uso Gerenciar Recursos – Cadastro/Edição de Recurso Figura 13 – Diagrama de Sequência do Caso de Uso Gerenciar Recursos Figura 14 – Interface do Caso de Uso Gerenciar Reservas – Listagem de Reservas Figura 15 – Interface do Caso de Uso Gerenciar Reservas – Solicitação de Reserva Figura 16 – Interface do Caso de Uso Gerenciar Reservas – Análise de Solicitação pelo Gestor Figura 17 – Diagrama de Sequência do Caso de Uso Gerenciar Reservas Confidencial ©Núcleo de Prática de Informática 3 NPI, 2026 "
+    },
+    {
+      "page": 4,
+      "images": 0,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc Índice 1. INTRODUÇÃO .............................................................................................................................. 5 2. DESCRIÇÃO DO SISTEMA ......................................................................................................... 7 3 MODELAGEM DO SISTEMA ...................................................................................................... 12 3.1 Diagrama de Caso de Uso .................................................................................................. 12 3.2 Diagrama de Classes .......................................................................................................... 15 3.3 Diagrama Entidade-Relacionamento .................................................................................. 17 3.4 Arquitetura da Aplicação ..................................................................................................... 19 3.5 Documentação dos Casos de Uso ..................................................................................... 19 3.5.1 CASO DE USO GERENCIAR USUÁRIOS ................................................................ 19 3.5.2 CASO DE USO GERENCIAR AMBIENTES .............................................................. 22 3.5.3 CASO DE USO GERENCIAR RECURSOS .............................................................. 26 3.5.4 CASO DE USO GERENCIAR RESERVAS ................................................................ 30 4. CONCLUSÃO E TRABALHOS FUTUROS ............................................................................... 35 5. REFERÊNCIAS .......................................................................................................................... 37 6 APÊNDICE .................................................................................................................................. 38 6.1 Artefatos de Requisitos ....................................................................................................... 38 6.1.1 Documento de Visão .................................................................................................. 38 6.1.2 Especificação Complementar .................................................................................... 38 6.1.3 Glossário .................................................................................................................... 38 6.1.4 Especificações de Caso de Uso ................................................................................ 38 6.1.4.1 Gerenciar usuários ............................................................................................ 38 6.1.4.2 Gerenciar Ambientes ......................................................................................... 39 6.1.4.3 Gerenciar Recursos .......................................................................................... 39 6.1.4.4 Gerenciar Reservas .......................................................................................... 39 6.2 DIAGRAMAS UNIFIED MODELING LANGUAGE (UML) ................................................... 39 6.2.1 Diagrama de Caso de Uso de Visão Global .............................................................. 39 6.2.2 Diagrama de Classes ................................................................................................. 39 6.2.3 Diagramas de Sequência ........................................................................................... 39 6.2.3.1 Gerenciar Usuários ........................................................................................... 39 6.2.3.2 Gerenciar Ambientes ......................................................................................... 39 6.2.4 Diagrama de Implantação .......................................................................................... 39 6.3 DIAGRAMAS ENTIDADE-RELACIONAMENTO (DER) ..................................................... 39 Confidencial ©Núcleo de Prática de Informática 4 NPI, 2026 "
+    },
+    {
+      "page": 5,
+      "images": 0,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc Relatório de Estágio 1. INTRODUÇÃO A utilização de ambientes acadêmicos, como salas de aula, laboratórios, auditórios e demais espaços institucionais, exige organização e controle para garantir que diferentes atividades possam ser realizadas sem conflitos de horários ou indisponibilidade dos recursos necessários. Em instituições de ensino, a ausência de um processo centralizado para gerenciamento dessas reservas pode ocasionar problemas relacionados à duplicidade de agendamentos, falhas de comunicação e dificuldade de acompanhamento da utilização dos ambientes. O processo de reserva de ambientes da instituição apresentava características descentralizadas, podendo ocorrer por meio de planilhas, mensagens ou solicitações informais. Essa forma de gerenciamento dificulta a padronização do processo, reduz a rastreabilidade das solicitações e aumenta a possibilidade de conflitos entre reservas realizadas para o mesmo ambiente e período. Diante dessa necessidade, foi proposta, no contexto do Núcleo de Prática de Informática – NPI da UniFil, a criação do sistema UniFil – Central de Reservas, uma aplicação web destinada à centralização e ao gerenciamento das reservas de ambientes acadêmicos da instituição. O sistema tem como objetivo permitir que professores e coordenadores consultem a disponibilidade dos ambientes e realizem solicitações de reserva por meio de uma plataforma única. Os gestores, por sua vez, podem acompanhar as solicitações realizadas e, quando necessário, aprová-las ou rejeitá-las de acordo com as regras institucionais e com a disponibilidade dos ambientes. Confidencial ©Núcleo de Prática de Informática 5 NPI, 2026 "
+    },
+    {
+      "page": 6,
+      "images": 0,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc Além do gerenciamento das reservas, a aplicação possui funcionalidades responsáveis pelo controle dos usuários, ambientes e recursos disponíveis. Os recursos representam equipamentos ou estruturas existentes nos ambientes e podem ser utilizados como critérios durante a consulta e seleção do local adequado para determinada atividade. Um dos principais objetivos do sistema é impedir que um mesmo ambiente seja reservado simultaneamente por usuários diferentes em períodos conflitantes. Dessa forma, durante a criação ou alteração de uma reserva, a aplicação realiza a validação da disponibilidade do ambiente, considerando a data e os horários informados. Outro aspecto importante da solução é o controle de acesso por perfil. A aplicação diferencia as operações que podem ser realizadas por professores/coordenadores, gestores e administradores, permitindo que cada usuário tenha acesso apenas às funcionalidades correspondentes às suas responsabilidades. O desenvolvimento do sistema também busca preservar a rastreabilidade das operações realizadas. Reservas canceladas ou rejeitadas permanecem armazenadas para fins de histórico, evitando a exclusão definitiva de informações relevantes e permitindo o acompanhamento das alterações realizadas durante o processo. Para a organização e documentação do projeto foram utilizados artefatos baseados no Rational Unified Process (RUP) e modelagens utilizando a Unified Modeling Language (UML). Entre os documentos elaborados estão o Documento de Visão, a Especificação Complementar, o Glossário e as Especificações de Caso de Uso (Gornik, s.d.; Object Management Group, 2017). Dessa forma, o desenvolvimento da Central de Reservas busca substituir processos descentralizados por uma solução única e estruturada, aumentando a Confidencial ©Núcleo de Prática de Informática 6 NPI, 2026 "
+    },
+    {
+      "page": 7,
+      "images": 0,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc confiabilidade das informações, reduzindo conflitos de agenda e proporcionando maior controle sobre a utilização dos ambientes e recursos da instituição. 2. DESCRIÇÃO DO SISTEMA O UniFil – Central de Reservas é um sistema desenvolvido durante a disciplina de estágio supervisionado com o objetivo de centralizar e automatizar o gerenciamento das reservas de ambientes acadêmicos da instituição. A aplicação foi idealizada a partir da identificação de dificuldades existentes no processo de organização e utilização dos ambientes institucionais. Entre os principais problemas identificados encontram-se: ● realização de reservas por meios descentralizados; ● utilização de planilhas, mensagens e solicitações informais; ● possibilidade de reservas duplicadas para o mesmo ambiente; ● conflitos de horários; ● dificuldade para consultar a disponibilidade dos ambientes; ● ausência de um processo padronizado de solicitação e aprovação; ● dificuldade de rastreamento das alterações realizadas; ● falta de centralização das informações sobre ambientes e seus recursos. A partir desses problemas, foram definidas as seguintes soluções: ● centralizar as reservas em uma única aplicação; ● permitir a consulta de disponibilidade dos ambientes; Confidencial ©Núcleo de Prática de Informática 7 NPI, 2026 "
+    },
+    {
+      "page": 8,
+      "images": 0,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc ● impedir reservas conflitantes para um mesmo período; ● permitir que professores e coordenadores realizem solicitações de reserva; ● permitir que gestores aprovem ou rejeitem solicitações quando necessário; ● controlar o acesso às funcionalidades de acordo com o perfil do usuário; ● cadastrar e gerenciar os ambientes disponíveis; ● cadastrar e associar recursos aos ambientes; ● manter histórico das alterações realizadas nas reservas; ● disponibilizar informações claras sobre a situação de cada reserva; ● apresentar notificações dentro da própria aplicação quando ocorrerem alterações relevantes no processo. O sistema possui dois principais perfis de acesso. Os usuários com perfil PROFESSOR podem consultar ambientes e realizar e acompanhar suas solicitações de reserva. O perfil GESTOR possui responsabilidades administrativas relacionadas ao gerenciamento de usuários, ambientes e recursos, além da análise das solicitações, podendo aprovar ou reprovar reservas conforme as permissões definidas. O gerenciamento de regras encontra-se previsto para uma etapa futura do projeto. No gerenciamento de reservas, o sistema realiza a validação dos dados informados e verifica a disponibilidade do ambiente antes da criação ou alteração da reserva. Para essa verificação são considerados o ambiente selecionado, a data, o horário inicial e o horário final. Reservas canceladas ou rejeitadas não são consideradas como bloqueios de disponibilidade. As reservas podem apresentar diferentes situações durante seu ciclo de vida, como Pendente, Aprovada, Rejeitada, Cancelada e Concluída. Quando ocorre alteração Confidencial ©Núcleo de Prática de Informática 8 NPI, 2026 "
+    },
+    {
+      "page": 9,
+      "images": 0,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc da situação, as informações correspondentes podem ser registradas para manter a rastreabilidade da operação. O cancelamento de uma reserva não provoca sua exclusão definitiva do banco de dados. A situação da reserva é modificada para cancelada, permitindo que as informações permaneçam disponíveis para consultas, histórico, auditoria e futuras funcionalidades de relatório. O gerenciamento de recursos permite cadastrar itens que podem estar disponíveis nos ambientes institucionais. Cada recurso possui informações próprias e pode ser associado a um ou mais ambientes. Dessa forma, um usuário pode consultar ambientes considerando, além da disponibilidade e capacidade, os recursos necessários para a realização de determinada atividade. Para o desenvolvimento técnico da solução, foi adotada uma arquitetura web cliente-servidor. O frontend utiliza React 18.3.1, enquanto o backend utiliza Java 17 e Spring Boot 3.3.10, disponibilizando os serviços por meio de uma API REST. React oferece a estrutura de componentes da interface, e Spring Boot organiza a aplicação e seus serviços (React, s.d.; Spring, s.d.a). A comunicação entre frontend e backend utiliza requisições HTTP/HTTPS e dados estruturados em JSON. No backend é utilizada uma organização em camadas seguindo o padrão Controller, Service e Repository, além da utilização de DTOs e mapeadores para transferência e conversão dos dados da aplicação. A persistência das informações é realizada em banco de dados PostgreSQL 17.5, utilizando Spring Data JPA 3.3.10 e Hibernate ORM 6.5.3.Final para o mapeamento e acesso aos dados. As alterações estruturais do banco são controladas por migrations utilizando Flyway 10.10.0 (PostgreSQL Global Development Group, s.d.; Spring, s.d.a; Redgate, s.d.). Confidencial ©Núcleo de Prática de Informática 9 NPI, 2026 "
+    },
+    {
+      "page": 10,
+      "images": 0,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc A autenticação e o controle de acesso utilizam Spring Security 6.3.8 e tokens JWT, manipulados pela biblioteca JJWT 0.12.6. A aplicação mantém autenticação stateless e controla as funcionalidades disponibilizadas para cada perfil de usuário, conforme os mecanismos de autenticação e autorização do Spring Security (Spring, s.d.b). Para documentação e consulta dos endpoints, é utilizado Springdoc OpenAPI 2.6.0 com Swagger UI 5.17.14. A especificação OpenAPI descreve a interface da API, e Swagger UI permite sua consulta interativa (OpenAPI Initiative, 2020; SmartBear, s.d.). O código-fonte é versionado com Git 2.45.1 e mantido em repositório no GitHub; Git registra as alterações do projeto (Git, s.d.). A aplicação foi estruturada para ser utilizada por meio de navegador web, permitindo que os usuários acessem suas funcionalidades sem a necessidade de instalação específica nos computadores da instituição. A arquitetura adotada separa a interface apresentada ao usuário, as regras de negócio e a persistência das informações, contribuindo para a organização, manutenção e evolução futura do sistema. A Figura 1 apresenta o diagrama de implantação do UniFil – Central de Reservas. Nele são representados a estação do usuário, a aplicação frontend, o servidor de aplicação e o banco de dados, bem como a comunicação entre esses componentes. Confidencial ©Núcleo de Prática de Informática 10 NPI, 2026 "
+    },
+    {
+      "page": 11,
+      "images": 1,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc Figura 1 – Diagrama de Implantação Fonte : O Autor. Confidencial ©Núcleo de Prática de Informática 11 NPI, 2026 "
+    },
+    {
+      "page": 12,
+      "images": 0,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc 3 MODELAGEM DO SISTEMA Neste capítulo serão apresentadas as principais modelagens utilizadas no desenvolvimento do sistema UniFil – Central de Reservas, contemplando o diagrama de caso de uso de visão global, o diagrama de classes e o Diagrama Entidade-Relacionamento. Também serão apresentados os principais casos de uso do sistema, relacionando suas funcionalidades às interfaces desenvolvidas e aos respectivos diagramas de sequência (Object Management Group, 2017). As modelagens têm como objetivo representar tanto a estrutura do sistema quanto as interações realizadas entre os usuários e a aplicação, permitindo uma compreensão mais ampla das funcionalidades implementadas e dos relacionamentos existentes entre os componentes do software. 3.1 Diagrama de Caso de Uso A Figura 2 apresenta o diagrama de caso de uso de visão global do UniFil – Central de Reservas, com as principais funcionalidades e a interação dos atores Professor e Gestor com o sistema. A representação dos atores, casos de uso e relacionamentos segue a notação UML (Object Management Group, 2017). O sistema possui dois atores principais: Professor e Gestor, que possuem diferentes responsabilidades de acordo com suas permissões de acesso. O Professor interage principalmente com o gerenciamento das reservas, enquanto o Gestor é responsável pelas funcionalidades administrativas do sistema e também participa do processo de análise das reservas. O diagrama de visão global é composto pelos seguintes casos de uso: ● Gerenciar Usuários; ● Gerenciar Ambientes; Confidencial ©Núcleo de Prática de Informática 12 NPI, 2026 "
+    },
+    {
+      "page": 13,
+      "images": 0,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc ● Gerenciar Recursos; ● Gerenciar Regras; ● Gerenciar Reservas. O caso de uso Gerenciar Reservas contempla as operações relacionadas à solicitação, consulta, edição e cancelamento de reservas pelo Professor, além dos fluxos de aprovação e reprovação realizados pelo Gestor. O caso de uso Gerenciar Regras encontra-se previsto na modelagem do sistema, porém sua implementação permanece como trabalho futuro do projeto. Confidencial ©Núcleo de Prática de Informática 13 NPI, 2026 "
+    },
+    {
+      "page": 14,
+      "images": 1,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc Figura 2 – Diagrama de Caso de Uso de Visão Global Fonte : O Autor. Confidencial ©Núcleo de Prática de Informática 14 NPI, 2026 "
+    },
+    {
+      "page": 15,
+      "images": 0,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc 3.2 Diagrama de Classes O diagrama de classes apresentado na Figura 3 fornece uma visão lógica da estrutura utilizada na implementação do sistema. As principais classes de domínio representam usuários, ambientes, recursos e reservas, além das estruturas utilizadas para armazenamento do histórico das reservas e das notificações. A classe responsável pelos usuários concentra as informações utilizadas tanto para autenticação quanto para identificação dos perfis PROFESSOR e GESTOR. Os ambientes representam os espaços institucionais que podem ser reservados e possuem informações como nome, tipo, capacidade, campus, situação e observações. Os recursos representam equipamentos ou estruturas que podem estar disponíveis nos ambientes. A relação entre ambientes e recursos é do tipo muitos-para-muitos, permitindo que um ambiente possua diversos recursos e que um mesmo recurso esteja disponível em diferentes ambientes. As reservas possuem relacionamento com o usuário solicitante, o ambiente selecionado e, quando ocorre a análise da solicitação, com o gestor responsável pela aprovação ou reprovação. O histórico da reserva mantém o registro das ações realizadas durante o seu ciclo de vida, enquanto as notificações armazenam os avisos destinados aos usuários envolvidos no processo. Confidencial ©Núcleo de Prática de Informática 15 NPI, 2026 "
+    },
+    {
+      "page": 16,
+      "images": 1,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc Figura 3 – Diagrama de Classes Fonte : O Autor. Confidencial ©Núcleo de Prática de Informática 16 NPI, 2026 "
+    },
+    {
+      "page": 17,
+      "images": 0,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc 3.3 Diagrama Entidade-Relacionamento O Diagrama Entidade-Relacionamento apresentado na Figura 4 representa a estrutura utilizada para persistência das informações no banco de dados PostgreSQL. Entre as principais entidades encontram-se usuário, ambiente, recurso, ambiente_recurso, reserva, reserva_historico e notificacao. A tabela ambiente_recurso realiza o relacionamento muitos-para-muitos entre ambientes e recursos. A entidade reserva mantém relacionamentos com o usuário responsável pela solicitação, com o ambiente reservado e, quando aplicável, com o gestor responsável pela análise. A entidade reserva_historico registra operações como criação, edição, aprovação, reprovação e cancelamento, permitindo manter a rastreabilidade das alterações realizadas. A entidade notificacao, por sua vez, mantém relacionamento com o usuário destinatário e com a reserva responsável pela geração do aviso. Durante a evolução do projeto, estruturas legadas do banco de dados foram removidas. A antiga tabela users deixou de ser utilizada, permanecendo a tabela usuario como estrutura oficial para armazenamento dos usuários da aplicação. Da mesma forma, a antiga estrutura separada de perfil foi substituída pelo armazenamento do perfil diretamente na entidade de usuário. Existe ainda a estrutura regra no banco de dados para representar regras relacionadas aos ambientes. Entretanto, esta estrutura não é apresentada neste relatório como um módulo completo da aplicação enquanto não houver uma funcionalidade de interface correspondente completamente implementada. Confidencial ©Núcleo de Prática de Informática 17 NPI, 2026 "
+    },
+    {
+      "page": 18,
+      "images": 1,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc Figura 4 – Diagrama Entidade-Relacionamento – Nível Lógico Fonte : O Autor. Confidencial ©Núcleo de Prática de Informática 18 NPI, 2026 "
+    },
+    {
+      "page": 19,
+      "images": 0,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc 3.4 Arquitetura da Aplicação O sistema possui uma arquitetura web dividida entre frontend e backend. O frontend utiliza React 18.3.1 e Vite 5.4.21, sendo responsável pelas interfaces apresentadas ao usuário e pela comunicação com os serviços disponibilizados pelo backend (React, s.d.; Vite, s.d.). O backend utiliza Java 17 e Spring Boot 3.3.10 e disponibiliza uma API REST para as operações do sistema. Internamente, a aplicação utiliza controllers, services, repositories, entidades e DTOs, mantendo a separação de responsabilidades entre as camadas (Spring, s.d.a). A segurança da aplicação utiliza Spring Security e autenticação stateless baseada em JWT. Após a autenticação, o token é utilizado nas requisições realizadas pelo frontend para acesso às funcionalidades protegidas (Spring, s.d.b). A persistência das informações é realizada no banco de dados PostgreSQL através do Spring Data JPA e Hibernate. As alterações da estrutura do banco são controladas através de migrações utilizando Flyway. A API também possui documentação de seus endpoints utilizando Swagger/OpenAPI (PostgreSQL Global Development Group, s.d.; Redgate, s.d.; OpenAPI Initiative, 2020; SmartBear, s.d.). 3.5 Documentação dos Casos de Uso 3.5.1 CASO DE USO GERENCIAR USUÁRIOS O caso de uso Gerenciar Usuários tem como objetivo permitir ao Gestor realizar o gerenciamento dos usuários cadastrados no sistema UniFil – Central de Reservas. O gerenciamento contempla as operações de listagem, cadastro, visualização, edição e controle da situação dos usuários, permitindo manter atualizadas as informações necessárias para utilização da aplicação. Confidencial ©Núcleo de Prática de Informática 19 NPI, 2026 "
+    },
+    {
+      "page": 20,
+      "images": 1,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc Durante o cadastro e a edição, o sistema realiza as validações definidas para os dados informados, garantindo a consistência das informações armazenadas. Entre as informações mantidas encontram-se o nome, e-mail, perfil e situação do usuário. Os perfis cadastrados determinam as funcionalidades que podem ser acessadas no sistema. Dessa forma, o gerenciamento de usuários possui relação direta com o controle de acesso da aplicação, diferenciando as operações disponibilizadas aos professores e gestores. As Figuras 5 e 6 apresentam as interfaces relacionadas ao caso de uso Gerenciar Usuários, demonstrando a listagem dos usuários cadastrados e o formulário utilizado para cadastro e edição das informações. Figura 5 – Interface do Caso de Uso Gerenciar Usuários – Listagem de Usuários Fonte : O Autor. Confidencial ©Núcleo de Prática de Informática 20 NPI, 2026 "
+    },
+    {
+      "page": 21,
+      "images": 1,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc Figura 6 – Interface do Caso de Uso Gerenciar Usuários – Cadastro/Edição de Usuário Fonte : O Autor. Foi modelado o diagrama de sequência para este caso de uso, apresentado na Figura 7. O diagrama demonstra as principais interações realizadas pelo Gestor durante o gerenciamento dos usuários, envolvendo a interface da aplicação, as regras de negócio e a persistência das informações. Confidencial ©Núcleo de Prática de Informática 21 NPI, 2026 "
+    },
+    {
+      "page": 22,
+      "images": 1,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc Figura 7 – Diagrama de Sequência do Caso de Uso Gerenciar Usuários Fonte : O Autor. De acordo com os procedimentos do RUP e práticas UML, foram produzidas documentações referentes ao caso de uso Gerenciar Usuários. A documentação correspondente encontra-se disponível juntamente aos demais artefatos do projeto. ● Especificação de Caso de Uso – Gerenciar Usuários 3.5.2 CASO DE USO GERENCIAR AMBIENTES O caso de uso Gerenciar Ambientes tem como objetivo permitir ao Gestor controlar os espaços institucionais que podem ser utilizados para realização das reservas. As funcionalidades implementadas permitem listar, filtrar, cadastrar, consultar e atualizar ambientes, além de ativar ou inativar os registros existentes. Confidencial ©Núcleo de Prática de Informática 22 NPI, 2026 "
+    },
+    {
+      "page": 23,
+      "images": 0,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc Durante o cadastro ou edição são mantidas informações referentes ao nome do ambiente, campus, tipo, capacidade, observações e recursos associados. A capacidade informada para o ambiente deve ser superior a zero e o nome do ambiente deve respeitar a regra de unicidade definida para o campus correspondente. Os recursos cadastrados no sistema podem ser associados aos ambientes, permitindo identificar quais equipamentos ou estruturas encontram-se disponíveis em cada espaço. O gerenciamento de ambientes também possui relação direta com o processo de reservas. Apenas ambientes ativos podem receber novas reservas e o sistema verifica a existência de conflitos de data e horário antes da utilização do ambiente em uma solicitação. O Gestor também pode consultar as reservas vinculadas a determinado ambiente. A Figura 8 apresenta a interface utilizada para consulta e gerenciamento dos ambientes cadastrados. Confidencial ©Núcleo de Prática de Informática 23 NPI, 2026 "
+    },
+    {
+      "page": 24,
+      "images": 1,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc Figura 8 – Interface do Caso de Uso Gerenciar Ambientes – Listagem de Ambientes Fonte : O Autor. A Figura 9 apresenta o formulário utilizado para cadastro ou edição dos ambientes, incluindo as informações de capacidade, campus, tipo, observações e associação de recursos. Confidencial ©Núcleo de Prática de Informática 24 NPI, 2026 "
+    },
+    {
+      "page": 25,
+      "images": 1,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc Figura 9 – Interface do Caso de Uso Gerenciar Ambientes – Cadastro/Edição de Ambiente Fonte : O Autor. O diagrama de sequência apresentado na Figura 10 representa as interações realizadas durante as operações de gerenciamento de ambientes, incluindo a comunicação entre a interface, as regras de negócio e a camada de persistência. Confidencial ©Núcleo de Prática de Informática 25 NPI, 2026 "
+    },
+    {
+      "page": 26,
+      "images": 1,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc Figura 10 – Diagrama de Sequência do Caso de Uso Gerenciar Ambientes Fonte : O Autor. De acordo com os procedimentos do RUP e práticas UML foram produzidas documentações referentes ao gerenciamento de ambientes. ● Especificação de Caso de Uso – Gerenciar Ambientes 3.5.3 CASO DE USO GERENCIAR RECURSOS O caso de uso Gerenciar Recursos tem como objetivo controlar os recursos que podem estar disponíveis nos diferentes ambientes da instituição. Confidencial ©Núcleo de Prática de Informática 26 NPI, 2026 "
+    },
+    {
+      "page": 27,
+      "images": 0,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc O gerenciamento é realizado pelo usuário com perfil Gestor. Na implementação atual estão contempladas operações de listagem, cadastro, consulta e atualização dos recursos, utilizando informações de nome e descrição. Os recursos podem ser associados aos ambientes durante o gerenciamento destes. Essa associação é representada no banco de dados pela tabela ambiente_recurso, estabelecendo uma relação muitos-para-muitos. Dessa forma, um ambiente pode possuir diversos recursos e um mesmo recurso pode estar associado a vários ambientes. A especificação do caso de uso também estabelece regras de integridade relacionadas aos recursos, como impedir duplicidade de nomes e preservar os relacionamentos existentes com ambientes. A Figura 11 apresenta a interface utilizada para visualização dos recursos cadastrados. Confidencial ©Núcleo de Prática de Informática 27 NPI, 2026 "
+    },
+    {
+      "page": 28,
+      "images": 1,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc Figura 11 – Interface do Caso de Uso Gerenciar Recursos – Listagem de Recursos Fonte : O Autor. A Figura 12 apresenta a interface utilizada para cadastro ou edição das informações de um recurso. Confidencial ©Núcleo de Prática de Informática 28 NPI, 2026 "
+    },
+    {
+      "page": 29,
+      "images": 1,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc Figura 12 – Interface do Caso de Uso Gerenciar Recursos – Cadastro/Edição de Recurso Fonte : O Autor. O diagrama de sequência apresentado na Figura 13 demonstra as interações realizadas entre o Gestor e as diferentes camadas da aplicação durante o gerenciamento dos recursos. Figura 13 – Diagrama de Sequência do Caso de Uso Gerenciar Recursos [AINDA NÃO IMPLEMENTADO POR COMPLETO] Fonte : O Autor. De acordo com os procedimentos do RUP e práticas UML foram produzidas documentações referentes ao gerenciamento dos recursos. ● Especificação de Caso de Uso – Gerenciar Recursos Confidencial ©Núcleo de Prática de Informática 29 NPI, 2026 "
+    },
+    {
+      "page": 30,
+      "images": 0,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc 3.5.4 CASO DE USO GERENCIAR RESERVAS O caso de uso Gerenciar Reservas representa uma das funcionalidades centrais do sistema UniFil – Central de Reservas e tem como objetivo organizar a utilização dos ambientes institucionais. Diferentemente dos demais casos de gerenciamento, este caso de uso envolve os dois principais perfis da aplicação. O Professor pode consultar suas reservas, solicitar uma nova reserva, editar uma reserva quando permitido e realizar seu cancelamento. O Gestor, por sua vez, pode consultar as reservas existentes e realizar a análise das solicitações pendentes, aprovando-as ou reprovando-as. Para realizar uma solicitação, o Professor seleciona o campus e o ambiente desejado e informa a data, os horários inicial e final, o público previsto e a finalidade da utilização. Antes de registrar a solicitação, o sistema realiza as validações necessárias. O horário final deve ser posterior ao horário inicial, a solicitação não pode possuir data ou horário inválido no passado, o ambiente deve estar ativo e o público previsto não pode ultrapassar a capacidade cadastrada para o ambiente. O sistema também realiza a verificação de disponibilidade, impedindo que sejam cadastradas reservas conflitantes para o mesmo ambiente. Reservas pendentes ou aprovadas são consideradas durante a verificação de conflito. Quando todas as validações são atendidas, uma nova solicitação é registrada com situação PENDENTE. A criação é registrada no histórico da reserva e os gestores ativos recebem uma notificação informando a existência de uma nova solicitação para análise. Quando uma reserva é editada pelo Professor, os dados são novamente validados. Após uma alteração permitida, a reserva retorna à situação PENDENTE, Confidencial ©Núcleo de Prática de Informática 30 NPI, 2026 "
+    },
+    {
+      "page": 31,
+      "images": 0,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc permitindo que seja novamente analisada pelo Gestor. O histórico é atualizado e os gestores recebem uma nova notificação. O cancelamento não provoca a exclusão definitiva da reserva. O sistema altera sua situação para CANCELADA e registra a operação no histórico, preservando as informações para consulta e rastreabilidade. Após o cancelamento, o período deixa de ocupar o ambiente para futuras solicitações. Na análise realizada pelo Gestor, uma reserva pendente pode ser aprovada ou reprovada. Antes da aprovação, a disponibilidade do ambiente é verificada novamente para evitar conflitos decorrentes de alterações realizadas após a solicitação. Em caso de aprovação, o sistema registra o Gestor responsável pela análise, altera a situação da reserva para APROVADA e registra a operação no histórico. O Professor responsável pela solicitação recebe uma notificação informando a aprovação. Em caso de reprovação, o Gestor deve informar uma justificativa. O sistema registra o responsável pela análise e o motivo da reprovação, altera a situação para REPROVADA, atualiza o histórico e gera uma notificação para o Professor. As reservas podem apresentar as situações PENDENTE, APROVADA, REPROVADA, CANCELADA e CONCLUÍDA durante seu ciclo de vida. O mecanismo de notificações é utilizado como apoio a esse caso de uso. O sino de notificações encontra-se disponível no layout principal da aplicação. Quando uma nova reserva pendente é criada, os gestores são alertados. Após a aprovação ou reprovação, o Professor recebe o resultado da análise. As notificações permanecem armazenadas para consulta, mesmo após deixarem de ser consideradas não lidas. Dessa forma, as notificações não são tratadas como um caso de uso separado, pois fazem parte das ações realizadas durante o gerenciamento das reservas. Confidencial ©Núcleo de Prática de Informática 31 NPI, 2026 "
+    },
+    {
+      "page": 32,
+      "images": 1,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc A Figura 14 apresenta a interface de reservas utilizada para consulta das solicitações e acompanhamento de suas situações. Figura 14 – Interface do Caso de Uso Gerenciar Reservas – Listagem de Reservas Fonte : O Autor. A Figura 15 apresenta a interface utilizada pelo Professor para realizar uma nova solicitação de reserva. Confidencial ©Núcleo de Prática de Informática 32 NPI, 2026 "
+    },
+    {
+      "page": 33,
+      "images": 1,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc Figura 15 – Interface do Caso de Uso Gerenciar Reservas – Solicitação de Reserva Fonte : O Autor. A Figura 16 apresenta a interface utilizada pelo Gestor para visualizar as solicitações e realizar as ações de aprovação ou reprovação. Confidencial ©Núcleo de Prática de Informática 33 NPI, 2026 "
+    },
+    {
+      "page": 34,
+      "images": 1,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc Figura 16 – Interface do Caso de Uso Gerenciar Reservas – Análise de Solicitação pelo Gestor Fonte : O Autor. Foi modelado um diagrama de sequência para o caso de uso Gerenciar Reservas, apresentado na Figura 17. O diagrama representa as principais interações realizadas pelos atores durante o ciclo de vida de uma reserva, contemplando as operações de consulta, solicitação, edição e cancelamento realizadas pelo Professor, bem como os fluxos de aprovação e reprovação executados pelo Gestor. O diagrama também apresenta as principais interações do sistema relacionadas às validações da reserva, à verificação da disponibilidade do ambiente, ao registro das alterações no histórico e à geração das notificações correspondentes. Figura 17 – Diagrama de Sequência do Caso de Uso Gerenciar Reservas [AINDA NÃO IMPLEMENTADO POR COMPLETO] Fonte : O Autor. De acordo com os procedimentos do RUP e práticas UML, foram produzidas documentações referentes ao gerenciamento das reservas. ● Especificação de Caso de Uso – Gerenciar Reservas Confidencial ©Núcleo de Prática de Informática 34 NPI, 2026 "
+    },
+    {
+      "page": 35,
+      "images": 0,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc A aprovação e a reprovação das solicitações são tratadas como fluxos pertencentes ao gerenciamento das reservas e não como um caso de uso documental separado de solicitações. Essa organização permite representar em uma única especificação o ciclo de vida da reserva, desde sua criação pelo Professor até sua análise pelo Gestor, incluindo edição, cancelamento, aprovação, reprovação, histórico e notificações associadas. 4. CONCLUSÃO E TRABALHOS FUTUROS O projeto UniFil – Central de Reservas, desenvolvido ao longo da disciplina de estágio supervisionado, teve como objetivo centralizar e organizar o processo de reservas de ambientes acadêmicos da instituição. A solução permite reunir em uma única aplicação o gerenciamento de usuários, ambientes, recursos e reservas, além de aplicar regras de disponibilidade, controle de acesso por perfil e acompanhamento das solicitações realizadas. Entre as funcionalidades implementadas, destaca-se o gerenciamento de reservas, que permite a realização de solicitações, edição, cancelamento e análise pelo Gestor, incluindo aprovação ou reprovação. O sistema também realiza validações para evitar conflitos de horário e mantém o histórico das alterações realizadas, contribuindo para a rastreabilidade do processo. Como trabalhos futuros, está prevista a implementação do caso de uso Gerenciar Regras, que ainda não foi concluído e deverá permitir a configuração e manutenção das regras aplicadas aos ambientes e ao processo de reservas. Também poderão ser realizados ajustes e melhorias nos casos de uso já implementados, principalmente a partir dos testes realizados na aplicação, buscando corrigir possíveis inconsistências, aprimorar as regras de negócio e melhorar a experiência de utilização do sistema. Confidencial ©Núcleo de Prática de Informática 35 NPI, 2026 "
+    },
+    {
+      "page": 36,
+      "images": 0,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc Além disso, o projeto poderá evoluir com novas funcionalidades, como melhorias na visualização da agenda, geração de relatórios e indicadores de utilização dos ambientes, além de possíveis integrações com outros sistemas institucionais. Todos os documentos e modelagens produzidos durante o desenvolvimento do projeto e citados ao longo deste relatório encontram-se relacionados na seção de Apêndice. Confidencial ©Núcleo de Prática de Informática 36 NPI, 2026 "
+    },
+    {
+      "page": 37,
+      "images": 0,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc 5. REFERÊNCIAS GIT. Git Documentation . [S.l.], [s.d.]. Disponível em: https://git-scm.com/docs/git. Acesso em: 15 out. 2026. GORNIK, Davor. IBM Rational Unified Process: Best Practices for Software Development Teams . [S.l.]: IBM, [s.d.]. Disponível em: https://public.dhe.ibm.com/software/rational/web/whitepapers/2003/rup_bestpractices.pdf. Acesso em: 15 out. 2026. OBJECT MANAGEMENT GROUP. Unified Modeling Language (UML), version 2.5.1 . [S.l.], 2017. Disponível em: https://www.omg.org/spec/UML/2.5.1. Acesso em: 15 out. 2026. OPENAPI INITIATIVE. OpenAPI Specification, version 3.0.3 . [S.l.], 2020. Disponível em: https://spec.openapis.org/oas/v3.0.3. Acesso em: 15 out. 2026. POSTGRESQL GLOBAL DEVELOPMENT GROUP. PostgreSQL 17 Documentation . [S.l.], [s.d.]. Disponível em: https://www.postgresql.org/docs/17/. Acesso em: 15 out. 2026. REACT. Quick Start . [S.l.], [s.d.]. Disponível em: https://react.dev/learn. Acesso em: 15 out. 2026. REDGATE. Redgate Flyway Documentation . [S.l.], [s.d.]. Disponível em: https://documentation.red-gate.com/flyway. Acesso em: 15 out. 2026. SMARTBEAR. Swagger UI . [S.l.], [s.d.]. Disponível em: https://swagger.io/open-source/swagger-ui/. Acesso em: 15 out. 2026. SPRING. Spring Boot Reference Documentation: version 3.3 . [S.l.], [s.d.a]. Disponível em: https://docs.spring.io/spring-boot/3.3/index.html. Acesso em: 15 out. 2026. SPRING. Spring Security Reference . [S.l.], [s.d.b]. Disponível em: https://docs.spring.io/spring-security/reference/. Acesso em: 15 out. 2026. VITE. Getting Started . [S.l.], [s.d.]. Disponível em: https://vite.dev/guide/. Acesso em: 15 out. 2026. Confidencial ©Núcleo de Prática de Informática 37 NPI, 2026 "
+    },
+    {
+      "page": 38,
+      "images": 0,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc 6 APÊNDICE 6.1 Artefatos de Requisitos 6.1.1 Documento de Visão UniFil – Central de Reservas – Documento de Visão O Documento de Visão apresenta o problema, os envolvidos, o posicionamento do produto, as necessidades da instituição, as funcionalidades esperadas e as possibilidades de evolução do sistema. 6.1.2 Especificação Complementar UniFil – Central de Reservas – Especificação Suplementar Apresenta os requisitos que não são completamente representados pelos casos de uso, contemplando aspectos como usabilidade, confiabilidade, desempenho, suportabilidade, segurança, interfaces e restrições de design. 6.1.3 Glossário UniFil – Central de Reservas – Glossário Documento que reúne os principais termos, definições, siglas e conceitos utilizados no projeto. A própria Especificação Suplementar já referencia seu Glossário para conceitos como ambiente, intervalo, conflito e território. 6.1.4 Especificações de Caso de Uso 6.1.4.1 Gerenciar usuários Especificação de Caso de Uso – Suc_Gerenciar_Usuários Confidencial ©Núcleo de Prática de Informática 38 NPI, 2026 "
+    },
+    {
+      "page": 39,
+      "images": 0,
+      "text": " UniFil - Central de Reservas Versão: 1.0 Relatório de Estágio Data: 04/09/2026 Relatório de estágio - Igor Domingues Pereira.doc 6.1.4.2 Gerenciar Ambientes Especificação de Caso de Uso – Suc_Gerenciar_Ambientes 6.1.4.3 Gerenciar Recursos Especificação de Caso de Uso – Suc_Gerenciar_Recursos 6.1.4.4 Gerenciar Reservas Especificação de Caso de Uso – Suc_Gerenciar_Reservas 6.2 DIAGRAMAS UNIFIED MODELING LANGUAGE (UML) 6.2.1 Diagrama de Caso de Uso de Visão Global Diagrama de visão global apresentado na Figura 2 do Capítulo 3. 6.2.2 Diagrama de Classes Diagrama de Classes – UniFil Central de Reservas 6.2.3 Diagramas de Sequência 6.2.3.1 Gerenciar Usuários Diagrama de Sequência do Caso de Uso Suc_Gerenciar_Usuários. 6.2.3.2 Gerenciar Ambientes Diagrama de Sequência do Caso de Uso Suc_Gerenciar_Ambientes. 6.2.4 Diagrama de Implantação Diagrama de Implantação – UniFil Central de Reservas 6.3 DIAGRAMAS ENTIDADE-RELACIONAMENTO (DER) DER - Modelo Lógico. Confidencial ©Núcleo de Prática de Informática 39 NPI, 2026 "
+    }
+  ],
+  "figure4Page": 18,
+  "visualReviewComplete": true,
+  "pagesReviewed": 39,
+  "referencesStyleLastCheck": "qa-final/referencias-finais.png"
+}

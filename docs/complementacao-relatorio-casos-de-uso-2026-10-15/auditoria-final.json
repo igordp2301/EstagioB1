@@ -1,0 +1,176 @@
+{
+  "document": "https://docs.google.com/document/d/1iffXgeHyagV_oUCnrB7uj6RGYhIulGl2pCLIEg8RuI0",
+  "caseHeadings": [
+    {
+      "t": "3.5.1 CASO DE USO GERENCIAR USUÁRIOS",
+      "level": "HEADING_3"
+    },
+    {
+      "t": "3.5.2 CASO DE USO GERENCIAR AMBIENTES",
+      "level": "HEADING_3"
+    },
+    {
+      "t": "3.5.3 CASO DE USO GERENCIAR RECURSOS",
+      "level": "HEADING_3"
+    },
+    {
+      "t": "3.5.4 CASO DE USO GERENCIAR RESERVAS",
+      "level": "HEADING_3"
+    },
+    {
+      "t": "3.5.5 CASO DE USO GERENCIAR REGRAS",
+      "level": "HEADING_3"
+    }
+  ],
+  "figures": [
+    {
+      "caption": "Figura 1 – Diagrama de Implantação",
+      "image": true,
+      "source": true
+    },
+    {
+      "caption": "Figura 2 – Diagrama de Caso de Uso de Visão Global",
+      "image": true,
+      "source": true
+    },
+    {
+      "caption": "Figura 3 – Diagrama de Classes",
+      "image": true,
+      "source": true
+    },
+    {
+      "caption": "Figura 4 – Diagrama Entidade-Relacionamento – Nível Lógico",
+      "image": true,
+      "source": true
+    },
+    {
+      "caption": "Figura 5 – Interface do Caso de Uso Gerenciar Usuários – Listagem de Usuários",
+      "image": true,
+      "source": true
+    },
+    {
+      "caption": "Figura 6 – Interface do Caso de Uso Gerenciar Usuários – Cadastro/Edição de Usuário",
+      "image": true,
+      "source": true
+    },
+    {
+      "caption": "Figura 7 – Diagrama de Sequência do Caso de Uso Gerenciar Usuários",
+      "image": true,
+      "source": true
+    },
+    {
+      "caption": "Figura 8 – Interface do Caso de Uso Gerenciar Ambientes – Listagem de Ambientes",
+      "image": true,
+      "source": true
+    },
+    {
+      "caption": "Figura 9 – Interface do Caso de Uso Gerenciar Ambientes – Cadastro/Edição de Ambiente",
+      "image": true,
+      "source": true
+    },
+    {
+      "caption": "Figura 10 – Diagrama de Sequência do Caso de Uso Gerenciar Ambientes",
+      "image": true,
+      "source": true
+    },
+    {
+      "caption": "Figura 11 – Interface do Caso de Uso Gerenciar Recursos – Listagem de Recursos",
+      "image": true,
+      "source": true
+    },
+    {
+      "caption": "Figura 12 – Interface do Caso de Uso Gerenciar Recursos – Cadastro/Edição de Recurso",
+      "image": true,
+      "source": true
+    },
+    {
+      "caption": "Figura 13 – Diagrama de Sequência do Caso de Uso Gerenciar Recursos",
+      "image": true,
+      "source": true
+    },
+    {
+      "caption": "Figura 14 – Interface do Caso de Uso Gerenciar Reservas – Listagem de Reservas",
+      "image": true,
+      "source": true
+    },
+    {
+      "caption": "Figura 15 – Interface do Caso de Uso Gerenciar Reservas – Solicitação de Reserva",
+      "image": true,
+      "source": true
+    },
+    {
+      "caption": "Figura 16 – Interface do Caso de Uso Gerenciar Reservas – Análise de Solicitação pelo Gestor",
+      "image": true,
+      "source": true
+    },
+    {
+      "caption": "Figura 17 – Diagrama de Sequência do Caso de Uso Gerenciar Reservas",
+      "image": true,
+      "source": true
+    },
+    {
+      "caption": "Figura 18 – Interface do Caso de Uso Gerenciar Regras – Listagem de Regras",
+      "image": true,
+      "source": true
+    },
+    {
+      "caption": "Figura 19 – Interface do Caso de Uso Gerenciar Regras – Cadastro/Edição de Regra",
+      "image": true,
+      "source": true
+    },
+    {
+      "caption": "Figura 20 – Diagrama de Sequência do Caso de Uso Gerenciar Regras",
+      "image": true,
+      "source": true
+    }
+  ],
+  "appendixLinks": [
+    {
+      "t": "Especificação de Caso de Uso – Suc_Gerenciar_Usuários",
+      "url": "https://docs.google.com/document/u/1/d/1ABf5vGK5QQv-qb-757xjDFw8e09L4SHtBmAdHiqz8-E/edit"
+    },
+    {
+      "t": "Especificação de Caso de Uso – Suc_Gerenciar_Ambientes",
+      "url": "https://docs.google.com/document/u/1/d/1PT9C3fHP502LjS7paOFBkXdxVL2xSeedVobfN7lm7q8/edit"
+    },
+    {
+      "t": "Especificação de Caso de Uso – Suc_Gerenciar_Recursos",
+      "url": "https://docs.google.com/document/u/1/d/10gwzwQMZ5P3AHIOoaFRgDhftm-oq6Z-43yX7ECkaoV4/edit"
+    },
+    {
+      "t": "Especificação de Caso de Uso – Suc_Gerenciar_Reservas",
+      "url": "https://docs.google.com/document/u/1/d/1JIUkIT9eClis4_ihXmLcTVcAnmiEyXOrv2VyagJJl78/edit"
+    },
+    {
+      "t": "Especificação de Caso de Uso – Suc_Gerenciar_Regras",
+      "url": "https://docs.google.com/document/d/10Mhztw9ez8CvokVMHbqJ502HhkiK91Pkw1kAxbUJeTE"
+    },
+    {
+      "t": "Diagrama de Sequência do Caso de Uso Suc_Gerenciar_Usuários.",
+      "url": "https://drive.google.com/file/d/1yF_P2gMvrCVRJh9w1r-tXSE3gr60Yjdo/view"
+    },
+    {
+      "t": "Diagrama de Sequência do Caso de Uso Suc_Gerenciar_Ambientes.",
+      "url": "https://drive.google.com/file/d/136oYStyv2jAuXgbRYgA5QsWEZKCWy8lI/view"
+    },
+    {
+      "t": "Diagrama de Sequência do Caso de Uso Suc_Gerenciar_Recursos.",
+      "url": "https://drive.google.com/file/d/1MTbq1diW-L00T4WvwZIJIajfkXqttQZE/view"
+    },
+    {
+      "t": "Diagrama de Sequência do Caso de Uso Suc_Gerenciar_Reservas.",
+      "url": "https://drive.google.com/file/d/1JbhHnMkxrl3v6OVrU2TIUsaWeutmdtir/view"
+    },
+    {
+      "t": "Diagrama de Sequência do Caso de Uso Suc_Gerenciar_Regras.",
+      "url": "https://drive.google.com/file/d/1P8sC7UweKfF3pCBBYzRSnZr8VWlxdSGW/view"
+    }
+  ],
+  "inlineImageCount": 21,
+  "placeholderCount": 0,
+  "tocEntries": 37,
+  "allFigureGroupsComplete": true,
+  "rulesHeading": "h.fyel5mttcpoy",
+  "visualPagesReviewed": 50,
+  "servicesStopped": true
+}

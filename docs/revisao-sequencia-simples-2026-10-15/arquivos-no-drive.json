@@ -1,0 +1,119 @@
+{
+  "astah": {
+    "success": true,
+    "accepted_input": "file_uri",
+    "id": "1L-n9h1DMjOv8JrZeK-HUtaSGaPLcnHZr",
+    "title": "Sequence Diagram - validacoes simples.asta",
+    "mime_type": "application/x-zip",
+    "url": "https://drive.google.com/file/d/1L-n9h1DMjOv8JrZeK-HUtaSGaPLcnHZr/view?usp=drivesdk",
+    "parent_ids": [
+      "17izfMgccci6FneYQ0AK64oDCeDpkwjEd"
+    ],
+    "modified_time": "2026-10-15T12:40:05.913Z",
+    "size": "65142"
+  },
+  "pdf": {
+    "success": true,
+    "accepted_input": "file_uri",
+    "id": "1VD5-HUvO8Kh91UG7emE-Ve4gAc3v8-v3",
+    "title": "Diagramas de Sequencia - simples.pdf",
+    "mime_type": "application/pdf",
+    "url": "https://drive.google.com/file/d/1VD5-HUvO8Kh91UG7emE-Ve4gAc3v8-v3/view?usp=drivesdk",
+    "parent_ids": [
+      "17izfMgccci6FneYQ0AK64oDCeDpkwjEd"
+    ],
+    "modified_time": "2026-10-15T12:40:16.274Z",
+    "size": "1340371"
+  },
+  "usuarios": {
+    "success": true,
+    "accepted_input": "file_uri",
+    "id": "1yF_P2gMvrCVRJh9w1r-tXSE3gr60Yjdo",
+    "title": "Gerenciar Usuários - Central de Reservas.png",
+    "mime_type": "image/png",
+    "url": "https://drive.google.com/file/d/1yF_P2gMvrCVRJh9w1r-tXSE3gr60Yjdo/view?usp=drivesdk",
+    "parent_ids": [
+      "17izfMgccci6FneYQ0AK64oDCeDpkwjEd"
+    ],
+    "modified_time": "2026-10-15T12:40:38.077Z",
+    "size": "232385"
+  },
+  "ambientes": {
+    "success": true,
+    "accepted_input": "file_uri",
+    "id": "136oYStyv2jAuXgbRYgA5QsWEZKCWy8lI",
+    "title": "Gerenciar Ambientes - Central de Reservas.png",
+    "mime_type": "image/png",
+    "url": "https://drive.google.com/file/d/136oYStyv2jAuXgbRYgA5QsWEZKCWy8lI/view?usp=drivesdk",
+    "parent_ids": [
+      "17izfMgccci6FneYQ0AK64oDCeDpkwjEd"
+    ],
+    "modified_time": "2026-10-15T12:40:44.756Z",
+    "size": "238746"
+  },
+  "recursos": {
+    "success": true,
+    "accepted_input": "file_uri",
+    "id": "1MTbq1diW-L00T4WvwZIJIajfkXqttQZE",
+    "title": "Gerenciar Recursos - Central de Reservas.png",
+    "mime_type": "image/png",
+    "url": "https://drive.google.com/file/d/1MTbq1diW-L00T4WvwZIJIajfkXqttQZE/view?usp=drivesdk",
+    "parent_ids": [
+      "17izfMgccci6FneYQ0AK64oDCeDpkwjEd"
+    ],
+    "modified_time": "2026-10-15T12:40:51.791Z",
+    "size": "224242"
+  },
+  "regras": {
+    "success": true,
+    "accepted_input": "file_uri",
+    "id": "1P8sC7UweKfF3pCBBYzRSnZr8VWlxdSGW",
+    "title": "Gerenciar Regras - Central de Reservas.png",
+    "mime_type": "image/png",
+    "url": "https://drive.google.com/file/d/1P8sC7UweKfF3pCBBYzRSnZr8VWlxdSGW/view?usp=drivesdk",
+    "parent_ids": [
+      "17izfMgccci6FneYQ0AK64oDCeDpkwjEd"
+    ],
+    "modified_time": "2026-10-15T12:41:27.165Z",
+    "size": "264315"
+  },
+  "reservas": {
+    "success": true,
+    "accepted_input": "file_uri",
+    "id": "1JbhHnMkxrl3v6OVrU2TIUsaWeutmdtir",
+    "title": "Gerenciar Reservas - Central de Reservas.png",
+    "mime_type": "image/png",
+    "url": "https://drive.google.com/file/d/1JbhHnMkxrl3v6OVrU2TIUsaWeutmdtir/view?usp=drivesdk",
+    "parent_ids": [
+      "17izfMgccci6FneYQ0AK64oDCeDpkwjEd"
+    ],
+    "modified_time": "2026-10-15T12:41:33.393Z",
+    "size": "371050"
+  },
+  "matriz": {
+    "success": true,
+    "accepted_input": "file_uri",
+    "id": "1qNzL0yw7c3cVr_CmmHAtOSFlqAvGdw1I",
+    "title": "MATRIZ-DE-COBERTURA.md",
+    "mime_type": "text/markdown",
+    "url": "https://drive.google.com/file/d/1qNzL0yw7c3cVr_CmmHAtOSFlqAvGdw1I/view?usp=drivesdk",
+    "parent_ids": [
+      "17izfMgccci6FneYQ0AK64oDCeDpkwjEd"
+    ],
+    "modified_time": "2026-10-15T12:41:38.396Z",
+    "size": "1431"
+  },
+  "readme": {
+    "success": true,
+    "accepted_input": "file_uri",
+    "id": "1BU1GJkk7TgMu3dayY7JDq5QCeGwk_JOH",
+    "title": "LEIA-ME-ALTERACOES.md",
+    "mime_type": "text/markdown",
+    "url": "https://drive.google.com/file/d/1BU1GJkk7TgMu3dayY7JDq5QCeGwk_JOH/view?usp=drivesdk",
+    "parent_ids": [
+      "17izfMgccci6FneYQ0AK64oDCeDpkwjEd"
+    ],
+    "modified_time": "2026-10-15T12:40:21.906Z",
+    "size": "2088"
+  }
+}

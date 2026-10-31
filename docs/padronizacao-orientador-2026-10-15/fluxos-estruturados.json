@@ -1,0 +1,2512 @@
+{
+  "recursos": [
+    {
+      "level": 0,
+      "text": "Fluxo Básico de Eventos"
+    },
+    {
+      "level": 1,
+      "text": "Listagem de Recursos",
+      "num": "2.1"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor acessa a plataforma.",
+      "num": "2.1.1"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor acessa a funcionalidade de gerenciamento de recursos.",
+      "num": "2.1.2"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica se o usuário está autenticado e possui permissão para acessar a funcionalidade. Esta verificação é repetida em cada operação dos fluxos 2.1 a 2.6 (alternativos 3.1 e 3.2).",
+      "num": "2.1.3"
+    },
+    {
+      "level": 2,
+      "text": "O sistema consulta os recursos cadastrados. Em caso de falha, aplica-se o alternativo 3.12.",
+      "num": "2.1.4"
+    },
+    {
+      "level": 2,
+      "text": "O sistema exibe a listagem de recursos ordenada alfabeticamente pelo nome.",
+      "num": "2.1.5"
+    },
+    {
+      "level": 2,
+      "text": "O sistema apresenta, para cada recurso, suas informações disponíveis.",
+      "num": "2.1.6"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor pode informar um termo para filtrar os recursos pelo nome ou descrição.",
+      "num": "2.1.7"
+    },
+    {
+      "level": 2,
+      "text": "O sistema atualiza a listagem de acordo com o filtro informado. Se não houver correspondência, aplica-se o alternativo 3.11.",
+      "num": "2.1.8"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor pode selecionar uma das operações disponíveis para o recurso.",
+      "num": "2.1.9"
+    },
+    {
+      "level": 1,
+      "text": "Cadastro de Recursos",
+      "num": "2.2"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor acessa a funcionalidade de gerenciamento de recursos.",
+      "num": "2.2.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema exibe a listagem de recursos cadastrados.",
+      "num": "2.2.2"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor seleciona a opção “Cadastrar Recurso”.",
+      "num": "2.2.3"
+    },
+    {
+      "level": 2,
+      "text": "O sistema exibe o formulário de cadastro.",
+      "num": "2.2.4"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor informa os dados do recurso: Nome; Descrição, quando necessária.",
+      "num": "2.2.5"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor seleciona a opção “Salvar”.",
+      "num": "2.2.6"
+    },
+    {
+      "level": 2,
+      "text": "O sistema valida os dados informados conforme o subfluxo 4.1 – Validação dos Dados do Recurso. Se o nome estiver ausente ou os limites forem excedidos, aplicam-se os alternativos 3.3, 3.4 e 3.5.",
+      "num": "2.2.7"
+    },
+    {
+      "level": 2,
+      "text": "O sistema remove espaços existentes no início e no final do nome informado.",
+      "num": "2.2.8"
+    },
+    {
+      "level": 2,
+      "text": "Caso a descrição esteja vazia ou contenha apenas espaços, o sistema considera a descrição como não informada.",
+      "num": "2.2.9"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica se já existe outro recurso cadastrado com o mesmo nome, independentemente de letras maiúsculas ou minúsculas. Em caso de duplicidade, aplica-se o alternativo 3.6.",
+      "num": "2.2.10"
+    },
+    {
+      "level": 2,
+      "text": "Não existindo outro recurso com o mesmo nome, o sistema gera automaticamente um identificador único para o recurso.",
+      "num": "2.2.11"
+    },
+    {
+      "level": 2,
+      "text": "O sistema armazena as informações do recurso. Em caso de falha, aplica-se o alternativo 3.12.",
+      "num": "2.2.12"
+    },
+    {
+      "level": 2,
+      "text": "O sistema exibe uma notificação informando que o recurso foi cadastrado com sucesso.",
+      "num": "2.2.13"
+    },
+    {
+      "level": 2,
+      "text": "O sistema atualiza a listagem de recursos.",
+      "num": "2.2.14"
+    },
+    {
+      "level": 2,
+      "text": "O novo recurso é apresentado na listagem respeitando a ordenação alfabética.",
+      "num": "2.2.15"
+    },
+    {
+      "level": 1,
+      "text": "Consulta de Recursos",
+      "num": "2.3"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor acessa a funcionalidade de gerenciamento de recursos.",
+      "num": "2.3.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema exibe a listagem dos recursos cadastrados.",
+      "num": "2.3.2"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor seleciona um recurso.",
+      "num": "2.3.3"
+    },
+    {
+      "level": 2,
+      "text": "O sistema identifica o recurso selecionado por meio de seu identificador único. Se o formato for inválido, aplica-se o alternativo 3.9.",
+      "num": "2.3.4"
+    },
+    {
+      "level": 2,
+      "text": "O sistema consulta as informações cadastradas. Se não existir, aplica-se o alternativo 3.7; em caso de falha interna, o 3.12.",
+      "num": "2.3.5"
+    },
+    {
+      "level": 2,
+      "text": "O sistema apresenta os dados do recurso: Nome; Descrição, quando existente.",
+      "num": "2.3.6"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor pode retornar à listagem ou utilizar outra operação disponível.",
+      "num": "2.3.7"
+    },
+    {
+      "level": 1,
+      "text": "Edição de Recursos",
+      "num": "2.4"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor acessa a funcionalidade de gerenciamento de recursos.",
+      "num": "2.4.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema exibe a listagem dos recursos cadastrados.",
+      "num": "2.4.2"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor seleciona o recurso que deseja alterar.",
+      "num": "2.4.3"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor seleciona a opção de edição.",
+      "num": "2.4.4"
+    },
+    {
+      "level": 2,
+      "text": "O sistema recupera os dados do recurso selecionado na listagem para preencher o formulário.",
+      "num": "2.4.5"
+    },
+    {
+      "level": 2,
+      "text": "O sistema apresenta os dados atualmente cadastrados.",
+      "num": "2.4.6"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor altera as informações desejadas: Nome; Descrição.",
+      "num": "2.4.7"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor confirma a alteração.",
+      "num": "2.4.8"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica a existência do recurso e valida os dados informados, conforme o subfluxo 4.1. Se o identificador for inválido ou o recurso não existir, aplicam-se os alternativos 3.9 e 3.7; para nome ausente ou limites excedidos, os 3.3, 3.4 e 3.5.",
+      "num": "2.4.9"
+    },
+    {
+      "level": 2,
+      "text": "O sistema remove espaços existentes no início e no final do nome informado.",
+      "num": "2.4.10"
+    },
+    {
+      "level": 2,
+      "text": "Caso a descrição esteja vazia ou contenha apenas espaços, o sistema considera a descrição como não informada.",
+      "num": "2.4.11"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica se o nome informado já está sendo utilizado por outro recurso. Em caso de duplicidade, aplica-se o alternativo 3.6.",
+      "num": "2.4.12"
+    },
+    {
+      "level": 2,
+      "text": "Caso os dados sejam válidos, o sistema atualiza as informações do recurso. Em caso de falha, aplica-se o alternativo 3.12.",
+      "num": "2.4.13"
+    },
+    {
+      "level": 2,
+      "text": "O sistema exibe uma notificação informando que o recurso foi atualizado com sucesso.",
+      "num": "2.4.14"
+    },
+    {
+      "level": 2,
+      "text": "O sistema atualiza a listagem de recursos.",
+      "num": "2.4.15"
+    },
+    {
+      "level": 2,
+      "text": "O recurso permanece apresentado de acordo com a ordenação alfabética pelo nome.",
+      "num": "2.4.16"
+    },
+    {
+      "level": 1,
+      "text": "Exclusão de Recursos",
+      "num": "2.5"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor acessa a funcionalidade de gerenciamento de recursos.",
+      "num": "2.5.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema exibe a listagem de recursos cadastrados.",
+      "num": "2.5.2"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor seleciona o recurso que deseja excluir.",
+      "num": "2.5.3"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor solicita a exclusão do recurso.",
+      "num": "2.5.4"
+    },
+    {
+      "level": 2,
+      "text": "O sistema solicita a confirmação da operação.",
+      "num": "2.5.5"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor confirma a exclusão.",
+      "num": "2.5.6"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica se o recurso selecionado existe. Executa o subfluxo 4.2; identificador inválido ou recurso inexistente levam aos alternativos 3.9 ou 3.7.",
+      "num": "2.5.7"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica se o recurso está associado a algum ambiente. Havendo associação, aplica-se o alternativo 3.8.",
+      "num": "2.5.8"
+    },
+    {
+      "level": 2,
+      "text": "Caso o recurso não possua associação com ambientes, o sistema realiza a exclusão. Em caso de falha, aplica-se o alternativo 3.12.",
+      "num": "2.5.9"
+    },
+    {
+      "level": 2,
+      "text": "O sistema exibe uma notificação informando que o recurso foi excluído com sucesso.",
+      "num": "2.5.10"
+    },
+    {
+      "level": 2,
+      "text": "O sistema atualiza a listagem de recursos.",
+      "num": "2.5.11"
+    },
+    {
+      "level": 1,
+      "text": "Associação de Recursos a Ambientes",
+      "num": "2.6"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor acessa a funcionalidade de cadastro ou edição de ambiente.",
+      "num": "2.6.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema apresenta os dados do ambiente.",
+      "num": "2.6.2"
+    },
+    {
+      "level": 2,
+      "text": "O sistema disponibiliza os recursos cadastrados para associação.",
+      "num": "2.6.3"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor seleciona os recursos que deverão estar disponíveis naquele ambiente.",
+      "num": "2.6.4"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor confirma o cadastro ou alteração do ambiente.",
+      "num": "2.6.5"
+    },
+    {
+      "level": 2,
+      "text": "O sistema recebe a relação dos recursos selecionados. Identificadores com formato inválido levam ao alternativo 3.9.",
+      "num": "2.6.6"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica se todos os recursos informados existem. Executa o subfluxo 4.3; recurso inexistente leva ao alternativo 3.10.",
+      "num": "2.6.7"
+    },
+    {
+      "level": 2,
+      "text": "Caso os recursos sejam válidos, o sistema registra as associações entre o ambiente e os recursos. Em caso de falha, aplica-se o alternativo 3.12.",
+      "num": "2.6.8"
+    },
+    {
+      "level": 2,
+      "text": "Caso nenhum recurso seja selecionado, o ambiente é mantido sem recursos associados.",
+      "num": "2.6.9"
+    },
+    {
+      "level": 2,
+      "text": "O sistema conclui o cadastro ou atualização do ambiente. Em caso de falha, aplica-se o alternativo 3.12.",
+      "num": "2.6.10"
+    },
+    {
+      "level": null,
+      "text": "Observação: a associação ocorre durante o gerenciamento de ambientes. Um mesmo recurso pode estar associado a vários ambientes e um mesmo ambiente pode possuir vários recursos."
+    },
+    {
+      "level": 1,
+      "text": "Consulta de Ambientes por Recurso",
+      "num": "2.7"
+    },
+    {
+      "level": 2,
+      "text": "O usuário acessa uma funcionalidade de consulta de ambientes. O sistema verifica a autenticação do usuário; sem autenticação válida, aplica-se o alternativo 3.1.",
+      "num": "2.7.1"
+    },
+    {
+      "level": 2,
+      "text": "O usuário informa ou seleciona um recurso como critério de consulta.",
+      "num": "2.7.2"
+    },
+    {
+      "level": 2,
+      "text": "O sistema identifica o recurso selecionado. Se o formato for inválido, aplica-se o alternativo 3.9.",
+      "num": "2.7.3"
+    },
+    {
+      "level": 2,
+      "text": "O sistema consulta os ambientes associados ao recurso. Em caso de falha, aplica-se o alternativo 3.12.",
+      "num": "2.7.4"
+    },
+    {
+      "level": 2,
+      "text": "O sistema apresenta os ambientes que possuem o recurso selecionado.",
+      "num": "2.7.5"
+    },
+    {
+      "level": 0,
+      "text": "Fluxos Alternativos"
+    },
+    {
+      "level": 1,
+      "text": "Usuário não autenticado",
+      "num": "3.1"
+    },
+    {
+      "level": 2,
+      "text": "Na verificação de autenticação (2.1.3, aplicada às operações 2.1 a 2.6, e 2.7.1), se a autenticação estiver ausente, inválida ou expirada, o sistema impede o acesso.",
+      "num": "3.1.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa a necessidade de autenticação. Após autenticar-se, o usuário reinicia o fluxo desejado.",
+      "num": "3.1.2"
+    },
+    {
+      "level": 1,
+      "text": "Usuário sem perfil autorizado",
+      "num": "3.2"
+    },
+    {
+      "level": 2,
+      "text": "Na verificação de permissão (2.1.3, aplicada a cada operação de gerenciamento dos fluxos 2.1 a 2.6), se o perfil não for Gestor nem Administrador, o sistema impede a operação.",
+      "num": "3.2.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa o acesso negado e encerra a ação sem alteração de dados. A consulta de ambientes em 2.7 segue as permissões do caso de uso Gerenciar Ambientes.",
+      "num": "3.2.2"
+    },
+    {
+      "level": 1,
+      "text": "Nome do recurso não informado",
+      "num": "3.3"
+    },
+    {
+      "level": 2,
+      "text": "Na validação do cadastro (2.2.7) ou da edição (2.4.9), se o nome estiver ausente ou contiver somente espaços, o sistema impede a gravação.",
+      "num": "3.3.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa que o nome é obrigatório. O ator corrige os dados em 2.2.5 ou 2.4.7 e confirma novamente em 2.2.6 ou 2.4.8.",
+      "num": "3.3.2"
+    },
+    {
+      "level": 1,
+      "text": "Nome do recurso acima do limite",
+      "num": "3.4"
+    },
+    {
+      "level": 2,
+      "text": "Na validação do cadastro (2.2.7) ou da edição (2.4.9), se o nome ultrapassar 80 caracteres, o sistema impede a gravação.",
+      "num": "3.4.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa o limite. O ator reduz o nome em 2.2.5 ou 2.4.7 e confirma novamente em 2.2.6 ou 2.4.8.",
+      "num": "3.4.2"
+    },
+    {
+      "level": 1,
+      "text": "Descrição acima do limite",
+      "num": "3.5"
+    },
+    {
+      "level": 2,
+      "text": "Na validação do cadastro (2.2.7) ou da edição (2.4.9), se a descrição ultrapassar 255 caracteres, o sistema impede a gravação.",
+      "num": "3.5.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa o limite. O ator corrige a descrição em 2.2.5 ou 2.4.7 e confirma novamente em 2.2.6 ou 2.4.8.",
+      "num": "3.5.2"
+    },
+    {
+      "level": 1,
+      "text": "Nome de recurso duplicado",
+      "num": "3.6"
+    },
+    {
+      "level": 2,
+      "text": "Na verificação de unicidade (2.2.10 ou 2.4.12), se o nome pertencer a outro recurso, desconsiderando maiúsculas e minúsculas, o sistema impede a gravação.",
+      "num": "3.6.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa a duplicidade. O ator altera o nome em 2.2.5 ou 2.4.7 e confirma novamente em 2.2.6 ou 2.4.8.",
+      "num": "3.6.2"
+    },
+    {
+      "level": 1,
+      "text": "Recurso não encontrado",
+      "num": "3.7"
+    },
+    {
+      "level": 2,
+      "text": "Na localização do recurso (2.3.5, 2.4.9 ou 2.5.7), se o registro não existir, o sistema interrompe a operação e informa a ocorrência.",
+      "num": "3.7.1"
+    },
+    {
+      "level": 2,
+      "text": "O ator atualiza a listagem em 2.3.2, 2.4.2 ou 2.5.2, conforme o fluxo de origem, e seleciona um recurso existente.",
+      "num": "3.7.2"
+    },
+    {
+      "level": 1,
+      "text": "Exclusão de recurso associado a ambiente",
+      "num": "3.8"
+    },
+    {
+      "level": 2,
+      "text": "Na verificação de vínculos para exclusão (2.5.8), se o recurso estiver associado a um ou mais ambientes, o sistema impede a exclusão.",
+      "num": "3.8.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa que é necessário remover as associações antes de excluir. O recurso permanece cadastrado e o ator retorna à listagem em 2.5.2.",
+      "num": "3.8.2"
+    },
+    {
+      "level": 1,
+      "text": "Identificador de recurso inválido",
+      "num": "3.9"
+    },
+    {
+      "level": 2,
+      "text": "Na identificação do recurso (2.3.4, 2.4.9, 2.5.7, 2.6.6 ou 2.7.3), se o identificador estiver em formato inválido, o sistema rejeita a operação.",
+      "num": "3.9.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa a requisição inválida. Para tentar novamente, o usuário seleciona um recurso válido no fluxo de origem.",
+      "num": "3.9.2"
+    },
+    {
+      "level": 1,
+      "text": "Recurso da associação não existe",
+      "num": "3.10"
+    },
+    {
+      "level": 2,
+      "text": "Na validação da associação com o ambiente (2.6.7), se algum recurso selecionado não existir, o sistema impede a conclusão da associação.",
+      "num": "3.10.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa a inconsistência. O ator atualiza a seleção em 2.6.4 e confirma novamente em 2.6.5.",
+      "num": "3.10.2"
+    },
+    {
+      "level": 1,
+      "text": "Nenhum resultado encontrado no filtro",
+      "num": "3.11"
+    },
+    {
+      "level": 2,
+      "text": "Na atualização da listagem filtrada (2.1.8), se nenhum recurso corresponder ao nome ou à descrição informados, o sistema apresenta a listagem sem resultados.",
+      "num": "3.11.1"
+    },
+    {
+      "level": 2,
+      "text": "O ator altera ou remove o filtro em 2.1.7 e o sistema repete a consulta de 2.1.8.",
+      "num": "3.11.2"
+    },
+    {
+      "level": 1,
+      "text": "Falha no processamento",
+      "num": "3.12"
+    },
+    {
+      "level": 2,
+      "text": "Durante a consulta ou gravação (2.1.4, 2.2.12, 2.3.5, 2.4.13, 2.5.9, 2.6.8, 2.6.10 ou 2.7.4), se ocorrer uma falha de serviço, o sistema informa o erro sem confirmar sucesso.",
+      "num": "3.12.1"
+    },
+    {
+      "level": 2,
+      "text": "Antes de repetir uma gravação sem resposta conclusiva, o usuário atualiza a consulta no fluxo de origem para conferir o estado atual dos dados.",
+      "num": "3.12.2"
+    },
+    {
+      "level": 0,
+      "text": "Subfluxos"
+    },
+    {
+      "level": 1,
+      "text": "Validação dos Dados do Recurso",
+      "num": "4.1"
+    },
+    {
+      "level": null,
+      "text": "Invocação: 2.2.7 (cadastro) e 2.4.9 (edição). Ao concluir as validações, retorna ao próximo passo do fluxo de origem; em caso de inconsistência, aciona o alternativo 3.3, 3.4, 3.5 ou 3.6."
+    },
+    {
+      "level": 2,
+      "text": "O sistema recebe os dados informados pelo Gestor.",
+      "num": "4.1.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica se o nome foi informado.",
+      "num": "4.1.2"
+    },
+    {
+      "level": 2,
+      "text": "O sistema remove espaços existentes no início e no final do nome.",
+      "num": "4.1.3"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica se o nome resultante possui conteúdo válido.",
+      "num": "4.1.4"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica se o nome possui no máximo 80 caracteres.",
+      "num": "4.1.5"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica se a descrição possui no máximo 255 caracteres.",
+      "num": "4.1.6"
+    },
+    {
+      "level": 2,
+      "text": "Caso a descrição esteja vazia ou contenha apenas espaços, o sistema considera o campo como não informado.",
+      "num": "4.1.7"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica se existe outro recurso com o mesmo nome, desconsiderando diferenças entre letras maiúsculas e minúsculas.",
+      "num": "4.1.8"
+    },
+    {
+      "level": 2,
+      "text": "Caso todas as validações sejam atendidas, o sistema permite a continuidade da operação.",
+      "num": "4.1.9"
+    },
+    {
+      "level": 2,
+      "text": "Caso alguma validação não seja atendida, o sistema interrompe a operação e direciona para o fluxo alternativo correspondente.",
+      "num": "4.1.10"
+    },
+    {
+      "level": 1,
+      "text": "Validação para Exclusão de Recurso",
+      "num": "4.2"
+    },
+    {
+      "level": null,
+      "text": "Invocação: 2.5.7 e 2.5.8. Após validar existência e ausência de vínculos, retorna a 2.5.9; caso contrário, aciona o alternativo 3.7, 3.8 ou 3.9."
+    },
+    {
+      "level": 2,
+      "text": "O sistema identifica o recurso solicitado para exclusão.",
+      "num": "4.2.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica se o recurso existe.",
+      "num": "4.2.2"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica se existem ambientes associados ao recurso.",
+      "num": "4.2.3"
+    },
+    {
+      "level": 2,
+      "text": "Caso existam associações, o sistema não permite a exclusão.",
+      "num": "4.2.4"
+    },
+    {
+      "level": 2,
+      "text": "Caso não existam associações, o sistema permite a continuidade da operação de exclusão.",
+      "num": "4.2.5"
+    },
+    {
+      "level": 1,
+      "text": "Validação da Associação entre Ambiente e Recursos",
+      "num": "4.3"
+    },
+    {
+      "level": null,
+      "text": "Invocação: 2.6.7. Com os recursos válidos, retorna a 2.6.8; identificador inválido ou recurso inexistente aciona o alternativo 3.9 ou 3.10."
+    },
+    {
+      "level": 2,
+      "text": "O sistema recebe a relação dos identificadores dos recursos selecionados para o ambiente.",
+      "num": "4.3.1"
+    },
+    {
+      "level": 2,
+      "text": "Caso nenhuma relação seja informada ou a relação esteja vazia, o sistema considera que o ambiente não possuirá recursos associados.",
+      "num": "4.3.2"
+    },
+    {
+      "level": 2,
+      "text": "Caso existam recursos selecionados, o sistema verifica individualmente se cada recurso existe.",
+      "num": "4.3.3"
+    },
+    {
+      "level": 2,
+      "text": "Caso todos os recursos existam, o sistema permite o registro das associações.",
+      "num": "4.3.4"
+    },
+    {
+      "level": 2,
+      "text": "Caso algum recurso não exista, o sistema interrompe a operação e informa a inconsistência.",
+      "num": "4.3.5"
+    }
+  ],
+  "regras": [
+    {
+      "level": 0,
+      "text": "Fluxo Básico de Eventos"
+    },
+    {
+      "level": 1,
+      "text": "Listagem de regras",
+      "num": "2.1"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor ou Administrador acessa o gerenciamento de regras.",
+      "num": "2.1.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica a autenticação, o perfil e, para o Gestor, o vínculo com território/campus.",
+      "num": "2.1.2"
+    },
+    {
+      "level": 2,
+      "text": "O ator pode filtrar por situação ativa/inativa, ambiente e tipo de regra.",
+      "num": "2.1.3"
+    },
+    {
+      "level": 2,
+      "text": "O sistema consulta as regras; para o Gestor, restringe o resultado ao campus vinculado ao seu cadastro.",
+      "num": "2.1.4"
+    },
+    {
+      "level": 2,
+      "text": "A API ordena as regras pelo início da vigência. O sistema apresenta ambiente, tipo, curso quando aplicável, vigência, descrição e situação.",
+      "num": "2.1.5"
+    },
+    {
+      "level": 2,
+      "text": "O ator seleciona uma operação. Se não houver resultados, segue o alternativo 3.1.",
+      "num": "2.1.6"
+    },
+    {
+      "level": null,
+      "text": "A tela utiliza regras ativas como filtro inicial. Ao selecionar todas as situações, consulta ativas e inativas e combina os resultados. A API admite consulta sem filtro de situação."
+    },
+    {
+      "level": 1,
+      "text": "Cadastro de regra",
+      "num": "2.2"
+    },
+    {
+      "level": 2,
+      "text": "O ator seleciona a opção de cadastrar regra e o sistema apresenta o formulário.",
+      "num": "2.2.1"
+    },
+    {
+      "level": 2,
+      "text": "O ator informa tipo, ambiente, início e fim da vigência, curso quando aplicável e descrição opcional. A situação ativa pode ser informada.",
+      "num": "2.2.2"
+    },
+    {
+      "level": 2,
+      "text": "O ator confirma o cadastro.",
+      "num": "2.2.3"
+    },
+    {
+      "level": 2,
+      "text": "O sistema executa a validação dos dados descrita no subfluxo 4.1 e a validação de acesso descrita em 4.2.",
+      "num": "2.2.4"
+    },
+    {
+      "level": 2,
+      "text": "O sistema resolve o ambiente e normaliza os campos de texto. Uma exclusividade mantém o curso sem espaços nas extremidades; um bloqueio institucional mantém curso nulo. Descrição vazia é tratada como não informada.",
+      "num": "2.2.5"
+    },
+    {
+      "level": 2,
+      "text": "O sistema cria a regra com identificador único. Se a situação não for informada, assume ativa.",
+      "num": "2.2.6"
+    },
+    {
+      "level": 2,
+      "text": "O sistema persiste a regra e responde com sucesso de criação.",
+      "num": "2.2.7"
+    },
+    {
+      "level": 2,
+      "text": "A interface informa o sucesso, fecha o formulário e atualiza a listagem.",
+      "num": "2.2.8"
+    },
+    {
+      "level": 1,
+      "text": "Visualização de regra",
+      "num": "2.3"
+    },
+    {
+      "level": 2,
+      "text": "O ator seleciona uma regra da listagem autorizada.",
+      "num": "2.3.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema apresenta os detalhes já carregados, sem exigir nova consulta para abrir a visualização na interface atual.",
+      "num": "2.3.2"
+    },
+    {
+      "level": 2,
+      "text": "O ator pode retornar à listagem ou selecionar uma operação disponível.",
+      "num": "2.3.3"
+    },
+    {
+      "level": null,
+      "text": "A API também oferece consulta direta por identificador. Nesse acesso, o sistema localiza a regra, verifica o perfil e o acesso ao ambiente e somente então retorna os dados. Uma regra inexistente segue 3.7; acesso negado segue 3.3."
+    },
+    {
+      "level": 1,
+      "text": "Edição de regra",
+      "num": "2.4"
+    },
+    {
+      "level": 2,
+      "text": "O ator seleciona uma regra e abre a edição com os dados da listagem.",
+      "num": "2.4.1"
+    },
+    {
+      "level": 2,
+      "text": "O ator altera os campos e confirma o envio.",
+      "num": "2.4.2"
+    },
+    {
+      "level": 2,
+      "text": "O sistema localiza a regra pelo identificador e valida o acesso ao ambiente atualmente associado.",
+      "num": "2.4.3"
+    },
+    {
+      "level": 2,
+      "text": "O sistema executa os subfluxos 4.1 e 4.2 para os novos dados e para o ambiente selecionado, mesmo que o ambiente tenha sido alterado.",
+      "num": "2.4.4"
+    },
+    {
+      "level": 2,
+      "text": "O sistema aplica os dados. Situação não informada na atualização preserva o valor anterior.",
+      "num": "2.4.5"
+    },
+    {
+      "level": 2,
+      "text": "O sistema salva a regra, informa o sucesso e atualiza a listagem.",
+      "num": "2.4.6"
+    },
+    {
+      "level": 1,
+      "text": "Inativação de regra",
+      "num": "2.5"
+    },
+    {
+      "level": 2,
+      "text": "O ator solicita a inativação de uma regra.",
+      "num": "2.5.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema solicita confirmação. Se o ator desistir, executa 3.8.",
+      "num": "2.5.2"
+    },
+    {
+      "level": 2,
+      "text": "O sistema localiza a regra e valida o perfil e o acesso ao ambiente.",
+      "num": "2.5.3"
+    },
+    {
+      "level": 2,
+      "text": "O sistema define a situação como inativa e salva a regra.",
+      "num": "2.5.4"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa o sucesso e atualiza a listagem. A regra permanece armazenada e deixa de participar das próximas verificações de reservas.",
+      "num": "2.5.5"
+    },
+    {
+      "level": 1,
+      "text": "Reativação de regra",
+      "num": "2.6"
+    },
+    {
+      "level": 2,
+      "text": "O ator solicita a ativação de uma regra inativa.",
+      "num": "2.6.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema localiza a regra e valida o perfil e o acesso ao ambiente.",
+      "num": "2.6.2"
+    },
+    {
+      "level": 2,
+      "text": "O sistema define a situação como ativa e salva a regra.",
+      "num": "2.6.3"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa o sucesso e atualiza a listagem. A regra volta a participar das verificações quando a vigência se sobrepuser ao período consultado.",
+      "num": "2.6.4"
+    },
+    {
+      "level": null,
+      "text": "A interface atual não solicita confirmação adicional para ativar. Ativar não altera a vigência cadastrada."
+    },
+    {
+      "level": 1,
+      "text": "Aplicação de regras na reserva",
+      "num": "2.7"
+    },
+    {
+      "level": 2,
+      "text": "O caso de uso de Reservas solicita a validação das regras ao criar, editar ou aprovar uma reserva.",
+      "num": "2.7.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema recebe ambiente, solicitante, início e fim do período solicitado.",
+      "num": "2.7.2"
+    },
+    {
+      "level": 2,
+      "text": "O sistema executa o subfluxo 4.3.",
+      "num": "2.7.3"
+    },
+    {
+      "level": 2,
+      "text": "Se a reserva for permitida, devolve o controle ao fluxo de Reservas, que continua suas demais validações e a persistência.",
+      "num": "2.7.4"
+    },
+    {
+      "level": 2,
+      "text": "Se uma regra impedir a reserva, informa o motivo e interrompe a solicitação, edição ou aprovação sem confirmar sucesso.",
+      "num": "2.7.5"
+    },
+    {
+      "level": 0,
+      "text": "Fluxos Alternativos"
+    },
+    {
+      "level": 1,
+      "text": "Nenhuma regra encontrada",
+      "num": "3.1"
+    },
+    {
+      "level": 2,
+      "text": "Na consulta de regras (2.1.4), aplica-se a seguinte condição: O sistema retorna uma listagem vazia com sucesso. A interface informa que nenhum resultado corresponde aos filtros. O ator pode alterar os filtros ou iniciar um cadastro. Não ocorre alteração de dados.",
+      "num": "3.1.1"
+    },
+    {
+      "level": 2,
+      "text": "O ator altera os filtros em 2.1.3 ou inicia o cadastro em 2.2.1.",
+      "num": "3.1.2"
+    },
+    {
+      "level": 1,
+      "text": "Usuário não autenticado",
+      "num": "3.2"
+    },
+    {
+      "level": 2,
+      "text": "Na verificação de autenticação (2.1.2), repetida nas operações protegidas de 2.2 a 2.7, aplica-se a seguinte condição: Em qualquer requisição protegida, um token ausente, inválido ou expirado impede o acesso. O sistema responde 401. A interface informa a necessidade de autenticação e não confirma a operação solicitada.",
+      "num": "3.2.1"
+    },
+    {
+      "level": 2,
+      "text": "Após autenticar-se, o ator reinicia a operação solicitada.",
+      "num": "3.2.2"
+    },
+    {
+      "level": 1,
+      "text": "Perfil ou campus não autorizado",
+      "num": "3.3"
+    },
+    {
+      "level": 2,
+      "text": "Na verificação de perfil e acesso ao campus (2.1.2, 2.2.4, 2.4.3, 2.4.4, 2.5.3 ou 2.6.2), e na consulta direta citada em 2.3, aplica-se a seguinte condição: O usuário não possui perfil ADMIN/GESTOR, o Gestor não possui campus ou tenta acessar ambiente de outro campus. O sistema responde 403 e interrompe a operação. O controle de campus aplica-se à consulta direta, ao cadastro, à edição e às mudanças de situação; a listagem já é filtrada pelo campus do Gestor.",
+      "num": "3.3.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema encerra a operação sem alteração de dados; o ator retorna à área permitida ao seu perfil.",
+      "num": "3.3.2"
+    },
+    {
+      "level": 1,
+      "text": "Dados obrigatórios ausentes ou limite excedido",
+      "num": "3.4"
+    },
+    {
+      "level": 2,
+      "text": "Na validação dos dados (2.2.4 ou 2.4.4), aplica-se a seguinte condição: Tipo, ambiente, início e fim da vigência são obrigatórios. Curso admite até 120 caracteres e descrição até 500. Se a validação falhar, o sistema responde 422, apresenta os campos inválidos e mantém o formulário para correção, sem persistir os dados.",
+      "num": "3.4.1"
+    },
+    {
+      "level": 2,
+      "text": "O ator corrige os campos em 2.2.2 ou 2.4.2 e confirma novamente.",
+      "num": "3.4.2"
+    },
+    {
+      "level": 1,
+      "text": "Tipo ou vigência inválidos",
+      "num": "3.5"
+    },
+    {
+      "level": 2,
+      "text": "Na validação do filtro (2.1.3) ou dos dados da regra (2.2.4 ou 2.4.4), aplica-se a seguinte condição: Tipo diferente de EXCLUSIVIDADE ou BLOQUEIO_INSTITUCIONAL é rejeitado com 422, inclusive quando usado no filtro. O fim da vigência deve ser estritamente posterior ao início; caso contrário, o sistema responde 422. Não existe exigência implementada de início futuro para regras.",
+      "num": "3.5.1"
+    },
+    {
+      "level": 2,
+      "text": "O ator corrige o filtro em 2.1.3 ou os dados em 2.2.2 ou 2.4.2 e confirma novamente.",
+      "num": "3.5.2"
+    },
+    {
+      "level": 1,
+      "text": "Curso incompatível com o tipo",
+      "num": "3.6"
+    },
+    {
+      "level": 2,
+      "text": "Na validação do curso e do tipo (2.2.4 ou 2.4.4), aplica-se a seguinte condição: Uma regra de EXCLUSIVIDADE sem curso preenchido é rejeitada. Uma regra de BLOQUEIO_INSTITUCIONAL com curso preenchido também é rejeitada. O sistema responde 422 e solicita a correção, sem salvar a regra.",
+      "num": "3.6.1"
+    },
+    {
+      "level": 2,
+      "text": "O ator corrige o curso ou o tipo em 2.2.2 ou 2.4.2 e confirma novamente.",
+      "num": "3.6.2"
+    },
+    {
+      "level": 1,
+      "text": "Regra ambiente ou usuário autenticado não encontrado",
+      "num": "3.7"
+    },
+    {
+      "level": 2,
+      "text": "Na localização do cadastro autenticado, do ambiente ou da regra (2.2.4, 2.4.3, 2.4.4, 2.5.3 ou 2.6.2), e na consulta direta citada em 2.3, aplica-se a seguinte condição: O sistema não encontra a regra solicitada, o ambiente informado ou o cadastro correspondente ao usuário autenticado. Responde 404 e interrompe o fluxo. Uma seleção de ambiente desatualizada deve ser corrigida antes de novo envio.",
+      "num": "3.7.1"
+    },
+    {
+      "level": 2,
+      "text": "O ator atualiza a listagem em 2.1.4 ou a seleção de ambiente no formulário antes de tentar novamente.",
+      "num": "3.7.2"
+    },
+    {
+      "level": 1,
+      "text": "Desistência da operação",
+      "num": "3.8"
+    },
+    {
+      "level": 2,
+      "text": "Antes de enviar o cadastro ou a edição (2.2.3 ou 2.4.2), ou na confirmação de inativação (2.5.2), aplica-se a seguinte condição: Fechar o cadastro ou a edição sem salvar descarta as alterações locais. Recusar a confirmação de inativação retorna à listagem. Nenhuma requisição de alteração é enviada e a regra permanece inalterada.",
+      "num": "3.8.1"
+    },
+    {
+      "level": 2,
+      "text": "O ator retorna à listagem em 2.1.4 sem alterar o registro.",
+      "num": "3.8.2"
+    },
+    {
+      "level": 1,
+      "text": "Parâmetro inválido ou falha de processamento",
+      "num": "3.9"
+    },
+    {
+      "level": 2,
+      "text": "Durante a consulta ou gravação (2.1.4, 2.2.7, 2.4.6, 2.5.4 ou 2.6.3), aplica-se a seguinte condição: Um parâmetro de rota ou consulta em formato inválido, como UUID ou Boolean, produz resposta 400. Uma violação de integridade na persistência é tratada como 422. Outras falhas inesperadas produzem 500. A interface apresenta o erro sem confirmar sucesso. Em falha de rede, pode não existir resposta HTTP; o resultado deve ser consultado novamente antes de assumir se a gravação foi concluída.",
+      "num": "3.9.1"
+    },
+    {
+      "level": 2,
+      "text": "O ator consulta o estado atual em 2.1.4 antes de repetir uma gravação sem resposta conclusiva.",
+      "num": "3.9.2"
+    },
+    {
+      "level": 1,
+      "text": "Reserva impedida por regra",
+      "num": "3.10"
+    },
+    {
+      "level": 2,
+      "text": "Na aplicação das regras à reserva (2.7.3 e 2.7.5), por meio do subfluxo 4.3, aplica-se a seguinte condição: Durante o subfluxo 4.3, um bloqueio institucional ativo impede a reserva. Uma exclusividade ativa também impede a reserva se o solicitante não possuir curso ou possuir curso diferente do autorizado. O sistema retorna erro de negócio 422 ao fluxo de Reservas, informa o motivo e não conclui a operação de reserva.",
+      "num": "3.10.1"
+    },
+    {
+      "level": 2,
+      "text": "O fluxo de Reservas recebe o motivo e permite corrigir ambiente ou período antes de uma nova tentativa.",
+      "num": "3.10.2"
+    },
+    {
+      "level": 0,
+      "text": "Subfluxos"
+    },
+    {
+      "level": 1,
+      "text": "Validação dos dados da regra",
+      "num": "4.1"
+    },
+    {
+      "level": null,
+      "text": "Invocado no cadastro (2.2.4) e na edição (2.4.4). Retorna ao próximo passo do fluxo de origem quando os dados forem válidos; inconsistências seguem 3.4 a 3.7."
+    },
+    {
+      "level": 2,
+      "text": "Validar os campos obrigatórios e os limites de curso e descrição.",
+      "num": "4.1.1"
+    },
+    {
+      "level": 2,
+      "text": "Interpretar o tipo, removendo espaços nas extremidades e desconsiderando maiúsculas/minúsculas. Aceitar somente EXCLUSIVIDADE ou BLOQUEIO_INSTITUCIONAL.",
+      "num": "4.1.2"
+    },
+    {
+      "level": 2,
+      "text": "Verificar se o fim da vigência é posterior ao início.",
+      "num": "4.1.3"
+    },
+    {
+      "level": 2,
+      "text": "Exigir curso preenchido para EXCLUSIVIDADE e curso não preenchido para BLOQUEIO_INSTITUCIONAL.",
+      "num": "4.1.4"
+    },
+    {
+      "level": 2,
+      "text": "Localizar o ambiente e executar 4.2.",
+      "num": "4.1.5"
+    },
+    {
+      "level": 2,
+      "text": "Permitir a continuidade somente quando todas as validações forem atendidas.",
+      "num": "4.1.6"
+    },
+    {
+      "level": 1,
+      "text": "Validação de perfil e acesso ao ambiente",
+      "num": "4.2"
+    },
+    {
+      "level": null,
+      "text": "Invocado no cadastro (2.2.4), na edição (2.4.3 e 2.4.4), na inativação (2.5.3) e na reativação (2.6.2). Também se aplica à consulta direta por identificador. Acesso negado segue 3.3."
+    },
+    {
+      "level": 2,
+      "text": "Identificar o usuário pelo contexto de autenticação e localizar seu cadastro.",
+      "num": "4.2.1"
+    },
+    {
+      "level": 2,
+      "text": "Exigir perfil ADMIN ou GESTOR. Para GESTOR, exigir território/campus preenchido.",
+      "num": "4.2.2"
+    },
+    {
+      "level": 2,
+      "text": "Permitir ao ADMIN acesso a todos os ambientes.",
+      "num": "4.2.3"
+    },
+    {
+      "level": 2,
+      "text": "Para GESTOR, comparar o campus do usuário com o do ambiente, removendo espaços nas extremidades e desconsiderando maiúsculas/minúsculas.",
+      "num": "4.2.4"
+    },
+    {
+      "level": 2,
+      "text": "Negar a operação se o ambiente não possuir campus compatível. Na edição, validar o ambiente atual e o novo ambiente selecionado.",
+      "num": "4.2.5"
+    },
+    {
+      "level": 1,
+      "text": "Validação de regras para reserva",
+      "num": "4.3"
+    },
+    {
+      "level": null,
+      "text": "Invocado na validação da reserva em 2.7.3. Retorna a 2.7.4 quando permitido; impedimentos seguem 3.10."
+    },
+    {
+      "level": 2,
+      "text": "Consultar as regras ativas do ambiente cuja vigência se sobreponha ao período da reserva.",
+      "num": "4.3.1"
+    },
+    {
+      "level": 2,
+      "text": "Desconsiderar regras inativas ou sem sobreposição.",
+      "num": "4.3.2"
+    },
+    {
+      "level": 2,
+      "text": "Para cada bloqueio institucional, interromper com erro que identifica o bloqueio.",
+      "num": "4.3.3"
+    },
+    {
+      "level": 2,
+      "text": "Para cada exclusividade, exigir curso do solicitante e correspondência com o curso da regra, desconsiderando maiúsculas/minúsculas e espaços nas extremidades do curso do solicitante.",
+      "num": "4.3.4"
+    },
+    {
+      "level": 2,
+      "text": "Permitir a continuidade somente se nenhuma regra impedir a reserva. Múltiplas regras aplicáveis são todas verificadas.",
+      "num": "4.3.5"
+    }
+  ],
+  "usuarios": [
+    {
+      "level": 0,
+      "text": "Fluxo Básico de Eventos"
+    },
+    {
+      "level": 1,
+      "text": "Listagem de usuários",
+      "num": "2.1"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor ou Administrador acessa o gerenciamento de usuários.",
+      "num": "2.1.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica a autenticação e o perfil do ator.",
+      "num": "2.1.2"
+    },
+    {
+      "level": 2,
+      "text": "O sistema consulta os usuários cadastrados.",
+      "num": "2.1.3"
+    },
+    {
+      "level": 2,
+      "text": "O sistema apresenta a listagem e as ações disponíveis.",
+      "num": "2.1.4"
+    },
+    {
+      "level": 1,
+      "text": "Cadastro de usuário",
+      "num": "2.2"
+    },
+    {
+      "level": 2,
+      "text": "O ator seleciona Cadastrar Usuário.",
+      "num": "2.2.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema apresenta o formulário de cadastro.",
+      "num": "2.2.2"
+    },
+    {
+      "level": 2,
+      "text": "O ator informa nome, e-mail institucional, senha, perfil quando atribuído e os dados exigidos pelo perfil.",
+      "num": "2.2.3"
+    },
+    {
+      "level": 2,
+      "text": "O ator seleciona Salvar.",
+      "num": "2.2.4"
+    },
+    {
+      "level": 2,
+      "text": "O sistema valida os dados conforme o subfluxo 4.1.",
+      "num": "2.2.5"
+    },
+    {
+      "level": 2,
+      "text": "O sistema registra o usuário.",
+      "num": "2.2.6"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa o sucesso e atualiza a listagem.",
+      "num": "2.2.7"
+    },
+    {
+      "level": 1,
+      "text": "Visualização de usuário",
+      "num": "2.3"
+    },
+    {
+      "level": 2,
+      "text": "O ator seleciona um usuário da listagem.",
+      "num": "2.3.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica o acesso e localiza o usuário selecionado.",
+      "num": "2.3.2"
+    },
+    {
+      "level": 2,
+      "text": "O sistema apresenta os dados cadastrados, sem expor a senha.",
+      "num": "2.3.3"
+    },
+    {
+      "level": 2,
+      "text": "O ator retorna à listagem ou seleciona outra ação disponível.",
+      "num": "2.3.4"
+    },
+    {
+      "level": 1,
+      "text": "Edição de usuário",
+      "num": "2.4"
+    },
+    {
+      "level": 2,
+      "text": "O ator seleciona Editar para um usuário da listagem.",
+      "num": "2.4.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica o acesso, localiza o usuário e apresenta seus dados no formulário.",
+      "num": "2.4.2"
+    },
+    {
+      "level": 2,
+      "text": "O ator altera as informações desejadas.",
+      "num": "2.4.3"
+    },
+    {
+      "level": 2,
+      "text": "O ator seleciona Salvar.",
+      "num": "2.4.4"
+    },
+    {
+      "level": 2,
+      "text": "O sistema valida os dados conforme o subfluxo 4.1.",
+      "num": "2.4.5"
+    },
+    {
+      "level": 2,
+      "text": "O sistema atualiza o cadastro; se não houver nova senha, preserva a senha anterior.",
+      "num": "2.4.6"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa o sucesso e atualiza a listagem.",
+      "num": "2.4.7"
+    },
+    {
+      "level": 1,
+      "text": "Inativação de usuário",
+      "num": "2.5"
+    },
+    {
+      "level": 2,
+      "text": "O ator seleciona Inativar para um usuário da listagem.",
+      "num": "2.5.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema solicita a confirmação da operação.",
+      "num": "2.5.2"
+    },
+    {
+      "level": 2,
+      "text": "O ator confirma a inativação.",
+      "num": "2.5.3"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica o acesso e a existência do usuário.",
+      "num": "2.5.4"
+    },
+    {
+      "level": 2,
+      "text": "O sistema inativa o usuário, preservando seus dados e vínculos.",
+      "num": "2.5.5"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa o sucesso e atualiza a listagem.",
+      "num": "2.5.6"
+    },
+    {
+      "level": 1,
+      "text": "Reativação de usuário",
+      "num": "2.6"
+    },
+    {
+      "level": 2,
+      "text": "O ator seleciona Ativar para um usuário inativo.",
+      "num": "2.6.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica o acesso e a existência do usuário.",
+      "num": "2.6.2"
+    },
+    {
+      "level": 2,
+      "text": "O sistema reativa o usuário.",
+      "num": "2.6.3"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa o sucesso e atualiza a listagem.",
+      "num": "2.6.4"
+    },
+    {
+      "level": 0,
+      "text": "Fluxos Alternativos"
+    },
+    {
+      "level": 1,
+      "text": "Tentativa de cadastro ou edição com dados inválidos",
+      "num": "3.1"
+    },
+    {
+      "level": 2,
+      "text": "Na validação dos dados (2.2.5 ou 2.4.5), se faltar um campo obrigatório, houver formato inválido, limite excedido ou dados incompatíveis com o perfil, o sistema impede a gravação.",
+      "num": "3.1.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa os campos inválidos. O ator corrige os dados em 2.2.3 ou 2.4.3 e confirma novamente, repetindo a validação.",
+      "num": "3.1.2"
+    },
+    {
+      "level": 1,
+      "text": "E-mail já cadastrado",
+      "num": "3.2"
+    },
+    {
+      "level": 2,
+      "text": "Na verificação de unicidade do subfluxo 4.1, chamado em 2.2.5 ou 2.4.5, se o e-mail pertencer a outro usuário, o sistema impede a gravação.",
+      "num": "3.2.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa a duplicidade. O ator altera o e-mail em 2.2.3 ou 2.4.3 e confirma novamente.",
+      "num": "3.2.2"
+    },
+    {
+      "level": 1,
+      "text": "Usuário não autenticado ou sem permissão",
+      "num": "3.3"
+    },
+    {
+      "level": 2,
+      "text": "Na verificação de acesso (2.1.2, 2.3.2, 2.4.2, 2.5.4 ou 2.6.2), ou ao enviar o cadastro em 2.2.5, se a autenticação estiver inválida ou o perfil não for Gestor nem Administrador, o sistema impede a operação.",
+      "num": "3.3.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa o motivo. Após obter acesso válido, o ator reinicia a operação desejada.",
+      "num": "3.3.2"
+    },
+    {
+      "level": 1,
+      "text": "Usuário não encontrado",
+      "num": "3.4"
+    },
+    {
+      "level": 2,
+      "text": "Na localização do usuário (2.3.2, 2.4.2, 2.5.4 ou 2.6.2), se o registro não existir, o sistema interrompe a operação e informa a ocorrência.",
+      "num": "3.4.1"
+    },
+    {
+      "level": 2,
+      "text": "O ator retorna à listagem em 2.1.3 e seleciona um registro existente.",
+      "num": "3.4.2"
+    },
+    {
+      "level": 1,
+      "text": "Desistência da operação",
+      "num": "3.5"
+    },
+    {
+      "level": 2,
+      "text": "No formulário de cadastro ou edição (2.2.3 ou 2.4.3), antes do envio, ou na confirmação de inativação (2.5.2), se o ator desistir, o sistema encerra a ação sem gravar alterações.",
+      "num": "3.5.1"
+    },
+    {
+      "level": 2,
+      "text": "O ator retorna à listagem em 2.1.4.",
+      "num": "3.5.2"
+    },
+    {
+      "level": 1,
+      "text": "Nenhum usuário encontrado",
+      "num": "3.6"
+    },
+    {
+      "level": 2,
+      "text": "Na consulta de usuários (2.1.3), se não houver registros correspondentes, o sistema apresenta uma listagem vazia.",
+      "num": "3.6.1"
+    },
+    {
+      "level": 2,
+      "text": "O ator pode refazer a consulta ou iniciar um cadastro em 2.2.1.",
+      "num": "3.6.2"
+    },
+    {
+      "level": 1,
+      "text": "Identificador inválido ou falha no processamento",
+      "num": "3.7"
+    },
+    {
+      "level": 2,
+      "text": "Ao identificar um usuário (2.3.2, 2.4.2, 2.5.4 ou 2.6.2), um identificador em formato inválido impede a operação. Uma falha de serviço durante a consulta ou gravação (2.1.3, 2.2.6, 2.4.6, 2.5.5 ou 2.6.3) impede a confirmação de sucesso.",
+      "num": "3.7.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa o erro. Antes de repetir uma gravação cuja resposta se perdeu, o ator consulta a listagem em 2.1.3 para verificar o estado atual.",
+      "num": "3.7.2"
+    },
+    {
+      "level": 0,
+      "text": "Subfluxos"
+    },
+    {
+      "level": 1,
+      "text": "Validação dos dados do usuário",
+      "num": "4.1"
+    },
+    {
+      "level": null,
+      "text": "Invocado no cadastro (2.2.5) e na edição (2.4.5)."
+    },
+    {
+      "level": 2,
+      "text": "O sistema exige nome com até 120 caracteres e e-mail válido do domínio @unifil.br, com até 160 caracteres.",
+      "num": "4.1.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema normaliza o e-mail e verifica sua unicidade sem diferenciar maiúsculas de minúsculas; na edição, desconsidera o próprio usuário.",
+      "num": "4.1.2"
+    },
+    {
+      "level": 2,
+      "text": "O sistema exige senha no cadastro. Quando informada, a senha deve ter de 6 a 120 caracteres; uma nova senha é armazenada de forma protegida. Na edição, sua omissão preserva a senha anterior.",
+      "num": "4.1.3"
+    },
+    {
+      "level": 2,
+      "text": "O sistema aceita os perfis Administrador, Gestor e Professor. Gestor exige território/campus e Professor exige curso, ambos com até 120 caracteres.",
+      "num": "4.1.4"
+    },
+    {
+      "level": 2,
+      "text": "Com os dados válidos, o sistema retorna a 2.2.6 ou 2.4.6. Caso contrário, segue 3.1 ou 3.2.",
+      "num": "4.1.5"
+    }
+  ],
+  "ambientes": [
+    {
+      "level": 0,
+      "text": "Fluxo Básico de Eventos"
+    },
+    {
+      "level": 1,
+      "text": "Listagem de ambientes",
+      "num": "2.1"
+    },
+    {
+      "level": 2,
+      "text": "O usuário acessa a consulta de ambientes.",
+      "num": "2.1.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica a autenticação e o perfil do usuário.",
+      "num": "2.1.2"
+    },
+    {
+      "level": 2,
+      "text": "O sistema consulta os ambientes conforme os critérios informados.",
+      "num": "2.1.3"
+    },
+    {
+      "level": 2,
+      "text": "O sistema apresenta a listagem e as ações permitidas para o perfil.",
+      "num": "2.1.4"
+    },
+    {
+      "level": 1,
+      "text": "Cadastro de ambiente",
+      "num": "2.2"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor ou Administrador seleciona Cadastrar Ambiente.",
+      "num": "2.2.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema apresenta o formulário.",
+      "num": "2.2.2"
+    },
+    {
+      "level": 2,
+      "text": "O ator informa nome, tipo e capacidade; pode informar território/campus, observações e selecionar recursos cadastrados.",
+      "num": "2.2.3"
+    },
+    {
+      "level": 2,
+      "text": "O ator seleciona Salvar.",
+      "num": "2.2.4"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica o acesso e valida os dados conforme o subfluxo 4.1.",
+      "num": "2.2.5"
+    },
+    {
+      "level": 2,
+      "text": "O sistema registra o ambiente e suas associações com recursos.",
+      "num": "2.2.6"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa o sucesso e atualiza a listagem.",
+      "num": "2.2.7"
+    },
+    {
+      "level": 1,
+      "text": "Visualização de ambiente",
+      "num": "2.3"
+    },
+    {
+      "level": 2,
+      "text": "O usuário seleciona um ambiente da listagem.",
+      "num": "2.3.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica o acesso e localiza o ambiente.",
+      "num": "2.3.2"
+    },
+    {
+      "level": 2,
+      "text": "O sistema apresenta os dados do ambiente e seus recursos.",
+      "num": "2.3.3"
+    },
+    {
+      "level": 2,
+      "text": "O usuário retorna à listagem ou seleciona uma ação permitida.",
+      "num": "2.3.4"
+    },
+    {
+      "level": 1,
+      "text": "Edição de ambiente",
+      "num": "2.4"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor ou Administrador seleciona Editar para um ambiente.",
+      "num": "2.4.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica o acesso, localiza o ambiente e apresenta o formulário preenchido.",
+      "num": "2.4.2"
+    },
+    {
+      "level": 2,
+      "text": "O ator altera os dados e a seleção de recursos.",
+      "num": "2.4.3"
+    },
+    {
+      "level": 2,
+      "text": "O ator seleciona Salvar.",
+      "num": "2.4.4"
+    },
+    {
+      "level": 2,
+      "text": "O sistema valida os dados conforme o subfluxo 4.1.",
+      "num": "2.4.5"
+    },
+    {
+      "level": 2,
+      "text": "O sistema atualiza o ambiente e suas associações.",
+      "num": "2.4.6"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa o sucesso e atualiza a listagem.",
+      "num": "2.4.7"
+    },
+    {
+      "level": 1,
+      "text": "Inativação de ambiente",
+      "num": "2.5"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor ou Administrador seleciona Inativar para um ambiente.",
+      "num": "2.5.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema solicita confirmação.",
+      "num": "2.5.2"
+    },
+    {
+      "level": 2,
+      "text": "O ator confirma a operação.",
+      "num": "2.5.3"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica o acesso e a existência do ambiente.",
+      "num": "2.5.4"
+    },
+    {
+      "level": 2,
+      "text": "O sistema inativa o ambiente, preservando seus dados e vínculos.",
+      "num": "2.5.5"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa o sucesso e atualiza a listagem.",
+      "num": "2.5.6"
+    },
+    {
+      "level": 1,
+      "text": "Reativação de ambiente",
+      "num": "2.6"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor ou Administrador seleciona Ativar para um ambiente inativo.",
+      "num": "2.6.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica o acesso e a existência do ambiente.",
+      "num": "2.6.2"
+    },
+    {
+      "level": 2,
+      "text": "O sistema reativa o ambiente.",
+      "num": "2.6.3"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa o sucesso e atualiza a listagem.",
+      "num": "2.6.4"
+    },
+    {
+      "level": 0,
+      "text": "Fluxos Alternativos"
+    },
+    {
+      "level": 1,
+      "text": "Tentativa de cadastro ou edição com dados inválidos",
+      "num": "3.1"
+    },
+    {
+      "level": 2,
+      "text": "Na validação do cadastro (2.2.5) ou da edição (2.4.5), se faltar nome, tipo ou capacidade, houver limite excedido ou capacidade inferior a 1, o sistema impede a gravação.",
+      "num": "3.1.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa os campos inválidos. O ator corrige os dados em 2.2.3 ou 2.4.3 e confirma novamente.",
+      "num": "3.1.2"
+    },
+    {
+      "level": 1,
+      "text": "Nome de ambiente já cadastrado",
+      "num": "3.2"
+    },
+    {
+      "level": 2,
+      "text": "Na verificação de unicidade do subfluxo 4.1, chamado em 2.2.5 ou 2.4.5, se o nome pertencer a outro ambiente, o sistema impede a gravação.",
+      "num": "3.2.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa a duplicidade. O ator altera o nome em 2.2.3 ou 2.4.3 e confirma novamente.",
+      "num": "3.2.2"
+    },
+    {
+      "level": 1,
+      "text": "Recurso selecionado não encontrado",
+      "num": "3.3"
+    },
+    {
+      "level": 2,
+      "text": "Na validação dos recursos em 2.2.5 ou 2.4.5, se um recurso selecionado não existir, o sistema impede a conclusão do cadastro ou da edição.",
+      "num": "3.3.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa o problema. O ator atualiza a seleção em 2.2.3 ou 2.4.3 e confirma novamente.",
+      "num": "3.3.2"
+    },
+    {
+      "level": 1,
+      "text": "Usuário não autenticado ou sem permissão",
+      "num": "3.4"
+    },
+    {
+      "level": 2,
+      "text": "Na verificação de acesso (2.1.2, 2.2.5, 2.3.2, 2.4.2, 2.5.4 ou 2.6.2), se a autenticação estiver inválida ou o perfil não permitir a ação, o sistema impede a operação.",
+      "num": "3.4.1"
+    },
+    {
+      "level": 2,
+      "text": "A consulta permite Administrador, Gestor e Professor; alterações exigem Administrador ou Gestor. Após regularizar o acesso, o usuário reinicia o fluxo desejado.",
+      "num": "3.4.2"
+    },
+    {
+      "level": 1,
+      "text": "Ambiente não encontrado",
+      "num": "3.5"
+    },
+    {
+      "level": 2,
+      "text": "Na localização do ambiente (2.3.2, 2.4.2, 2.5.4 ou 2.6.2), se o registro não existir, o sistema interrompe a operação e informa a ocorrência.",
+      "num": "3.5.1"
+    },
+    {
+      "level": 2,
+      "text": "O usuário atualiza a listagem em 2.1.3 e seleciona um ambiente existente.",
+      "num": "3.5.2"
+    },
+    {
+      "level": 1,
+      "text": "Desistência da operação",
+      "num": "3.6"
+    },
+    {
+      "level": 2,
+      "text": "No formulário de cadastro ou edição (2.2.3 ou 2.4.3), antes do envio, ou na confirmação de inativação (2.5.2), se o ator desistir, o sistema encerra a ação sem gravar alterações.",
+      "num": "3.6.1"
+    },
+    {
+      "level": 2,
+      "text": "O ator retorna à listagem em 2.1.4.",
+      "num": "3.6.2"
+    },
+    {
+      "level": 1,
+      "text": "Nenhum ambiente encontrado",
+      "num": "3.7"
+    },
+    {
+      "level": 2,
+      "text": "Na consulta de ambientes (2.1.3), se nenhum registro corresponder aos critérios, o sistema apresenta uma listagem vazia.",
+      "num": "3.7.1"
+    },
+    {
+      "level": 2,
+      "text": "O usuário altera os critérios e retorna a 2.1.3 ou, quando autorizado, inicia um cadastro em 2.2.1.",
+      "num": "3.7.2"
+    },
+    {
+      "level": 1,
+      "text": "Identificador inválido ou falha no processamento",
+      "num": "3.8"
+    },
+    {
+      "level": 2,
+      "text": "Na localização de um ambiente (2.3.2, 2.4.2, 2.5.4 ou 2.6.2), um identificador inválido impede a operação. Uma falha de serviço durante consulta ou gravação (2.1.3, 2.2.6, 2.4.6, 2.5.5 ou 2.6.3) impede a confirmação de sucesso.",
+      "num": "3.8.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa o erro. Antes de repetir uma gravação sem resposta conclusiva, o usuário consulta a listagem em 2.1.3 para verificar o estado atual.",
+      "num": "3.8.2"
+    },
+    {
+      "level": 0,
+      "text": "Subfluxos"
+    },
+    {
+      "level": 1,
+      "text": "Validação dos dados do ambiente",
+      "num": "4.1"
+    },
+    {
+      "level": null,
+      "text": "Invocado no cadastro (2.2.5) e na edição (2.4.5)."
+    },
+    {
+      "level": 2,
+      "text": "O sistema exige nome com até 120 caracteres, tipo com até 80 caracteres e capacidade maior ou igual a 1.",
+      "num": "4.1.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema aceita território/campus opcional com até 120 caracteres e observações opcionais com até 500 caracteres.",
+      "num": "4.1.2"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica se o nome já pertence a outro ambiente, desconsiderando o próprio registro na edição.",
+      "num": "4.1.3"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica a existência de todos os recursos selecionados. Uma seleção ausente ou vazia mantém o ambiente sem recursos associados.",
+      "num": "4.1.4"
+    },
+    {
+      "level": 2,
+      "text": "Com os dados válidos, retorna a 2.2.6 ou 2.4.6. Em caso de inconsistência, segue 3.1, 3.2 ou 3.3.",
+      "num": "4.1.5"
+    }
+  ],
+  "reservas": [
+    {
+      "level": 0,
+      "text": "Fluxo Básico de Eventos"
+    },
+    {
+      "level": 1,
+      "text": "Listagem de reservas",
+      "num": "2.1"
+    },
+    {
+      "level": 2,
+      "text": "O Professor, Gestor ou Administrador acessa o gerenciamento de reservas.",
+      "num": "2.1.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica a autenticação e o perfil do ator.",
+      "num": "2.1.2"
+    },
+    {
+      "level": 2,
+      "text": "O ator pode informar os filtros disponíveis.",
+      "num": "2.1.3"
+    },
+    {
+      "level": 2,
+      "text": "O sistema consulta as reservas permitidas para o perfil e os filtros: o Professor consulta suas solicitações e a gestão consulta as reservas sob sua responsabilidade.",
+      "num": "2.1.4"
+    },
+    {
+      "level": 2,
+      "text": "O sistema apresenta ambiente, solicitante, período, finalidade, situação e ações disponíveis.",
+      "num": "2.1.5"
+    },
+    {
+      "level": 1,
+      "text": "Solicitação de reserva",
+      "num": "2.2"
+    },
+    {
+      "level": 2,
+      "text": "O Professor seleciona Nova Reserva.",
+      "num": "2.2.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema apresenta o formulário de solicitação.",
+      "num": "2.2.2"
+    },
+    {
+      "level": 2,
+      "text": "O Professor informa ambiente, data, horários inicial e final, finalidade e público previsto, quando aplicável.",
+      "num": "2.2.3"
+    },
+    {
+      "level": 2,
+      "text": "O Professor confirma a solicitação.",
+      "num": "2.2.4"
+    },
+    {
+      "level": 2,
+      "text": "O sistema identifica o solicitante, valida os dados e as regras do ambiente conforme 4.1 e verifica a disponibilidade conforme 4.2.",
+      "num": "2.2.5"
+    },
+    {
+      "level": 2,
+      "text": "O sistema registra a reserva como Pendente e registra seu histórico.",
+      "num": "2.2.6"
+    },
+    {
+      "level": 2,
+      "text": "O sistema disponibiliza uma notificação interna aos gestores responsáveis.",
+      "num": "2.2.7"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa o sucesso e atualiza a listagem.",
+      "num": "2.2.8"
+    },
+    {
+      "level": 1,
+      "text": "Visualização de reserva",
+      "num": "2.3"
+    },
+    {
+      "level": 2,
+      "text": "O ator seleciona uma reserva da listagem.",
+      "num": "2.3.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema localiza a reserva e verifica o acesso do ator.",
+      "num": "2.3.2"
+    },
+    {
+      "level": 2,
+      "text": "O sistema apresenta ambiente, solicitante, período, finalidade, situação, datas de registro e justificativa, quando existente.",
+      "num": "2.3.3"
+    },
+    {
+      "level": 2,
+      "text": "O sistema apresenta as ações permitidas para o perfil e a situação da reserva.",
+      "num": "2.3.4"
+    },
+    {
+      "level": 1,
+      "text": "Edição de reserva",
+      "num": "2.4"
+    },
+    {
+      "level": 2,
+      "text": "O Professor seleciona Editar para uma de suas reservas.",
+      "num": "2.4.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema localiza a reserva e verifica se ela pertence ao Professor, ainda não iniciou e está Pendente ou Aprovada.",
+      "num": "2.4.2"
+    },
+    {
+      "level": 2,
+      "text": "O sistema apresenta o formulário preenchido.",
+      "num": "2.4.3"
+    },
+    {
+      "level": 2,
+      "text": "O Professor altera os dados e seleciona Salvar.",
+      "num": "2.4.4"
+    },
+    {
+      "level": 2,
+      "text": "O sistema valida os dados e as regras conforme 4.1 e verifica a disponibilidade conforme 4.2, desconsiderando a própria reserva.",
+      "num": "2.4.5"
+    },
+    {
+      "level": 2,
+      "text": "O sistema salva os dados, retorna a reserva para Pendente e limpa o aprovador e o motivo anteriores.",
+      "num": "2.4.6"
+    },
+    {
+      "level": 2,
+      "text": "O sistema registra o histórico, notifica os gestores responsáveis e informa o sucesso.",
+      "num": "2.4.7"
+    },
+    {
+      "level": 2,
+      "text": "O sistema atualiza a listagem.",
+      "num": "2.4.8"
+    },
+    {
+      "level": 1,
+      "text": "Cancelamento de reserva",
+      "num": "2.5"
+    },
+    {
+      "level": 2,
+      "text": "O Professor seleciona Cancelar para uma de suas reservas.",
+      "num": "2.5.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema localiza a reserva e verifica se ela pertence ao Professor, ainda não iniciou e está Pendente ou Aprovada.",
+      "num": "2.5.2"
+    },
+    {
+      "level": 2,
+      "text": "A interface solicita um motivo opcional. O Professor pode informá-lo ou deixá-lo vazio.",
+      "num": "2.5.3"
+    },
+    {
+      "level": 2,
+      "text": "A interface envia o pedido de cancelamento; no comportamento atual, fechar a caixa de motivo também envia o pedido com motivo vazio.",
+      "num": "2.5.4"
+    },
+    {
+      "level": 2,
+      "text": "O sistema valida novamente as condições do passo 2.5.2 e altera a situação para Cancelada.",
+      "num": "2.5.5"
+    },
+    {
+      "level": 2,
+      "text": "O sistema registra o responsável, a data e o motivo no histórico; a reserva deixa de bloquear o período.",
+      "num": "2.5.6"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa o sucesso e atualiza a listagem.",
+      "num": "2.5.7"
+    },
+    {
+      "level": 1,
+      "text": "Aprovação de solicitação",
+      "num": "2.6"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor ou Administrador seleciona uma solicitação Pendente sob sua responsabilidade.",
+      "num": "2.6.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema localiza a reserva e verifica o perfil, o acesso ao campus e a situação Pendente.",
+      "num": "2.6.2"
+    },
+    {
+      "level": 2,
+      "text": "O sistema apresenta os dados da solicitação.",
+      "num": "2.6.3"
+    },
+    {
+      "level": 2,
+      "text": "O ator seleciona Aprovar.",
+      "num": "2.6.4"
+    },
+    {
+      "level": 2,
+      "text": "O sistema revalida as condições da solicitação, o ambiente, o período, a disponibilidade e as regras aplicáveis.",
+      "num": "2.6.5"
+    },
+    {
+      "level": 2,
+      "text": "O sistema altera a situação para Aprovada e registra o responsável e o histórico.",
+      "num": "2.6.6"
+    },
+    {
+      "level": 2,
+      "text": "O sistema disponibiliza uma notificação interna ao Professor.",
+      "num": "2.6.7"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa o sucesso e atualiza a listagem.",
+      "num": "2.6.8"
+    },
+    {
+      "level": 1,
+      "text": "Reprovação de solicitação",
+      "num": "2.7"
+    },
+    {
+      "level": 2,
+      "text": "O Gestor ou Administrador seleciona uma solicitação Pendente sob sua responsabilidade.",
+      "num": "2.7.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema localiza a reserva e verifica o perfil, o acesso ao campus e a situação Pendente.",
+      "num": "2.7.2"
+    },
+    {
+      "level": 2,
+      "text": "O ator seleciona Reprovar.",
+      "num": "2.7.3"
+    },
+    {
+      "level": 2,
+      "text": "O sistema solicita a justificativa.",
+      "num": "2.7.4"
+    },
+    {
+      "level": 2,
+      "text": "O ator informa a justificativa e confirma a reprovação.",
+      "num": "2.7.5"
+    },
+    {
+      "level": 2,
+      "text": "O sistema valida a justificativa e verifica novamente a autorização e a situação Pendente.",
+      "num": "2.7.6"
+    },
+    {
+      "level": 2,
+      "text": "O sistema altera a situação para Reprovada e registra a justificativa, o responsável e o histórico.",
+      "num": "2.7.7"
+    },
+    {
+      "level": 2,
+      "text": "O sistema notifica o Professor, disponibiliza a justificativa e atualiza a listagem com a mensagem de sucesso.",
+      "num": "2.7.8"
+    },
+    {
+      "level": 0,
+      "text": "Fluxos Alternativos"
+    },
+    {
+      "level": 1,
+      "text": "Nenhuma reserva encontrada",
+      "num": "3.1"
+    },
+    {
+      "level": 2,
+      "text": "Na consulta da listagem (2.1.4), se nenhuma reserva corresponder aos critérios, o sistema apresenta uma listagem vazia.",
+      "num": "3.1.1"
+    },
+    {
+      "level": 2,
+      "text": "O ator altera os filtros em 2.1.3 ou, se Professor, inicia uma solicitação em 2.2.1.",
+      "num": "3.1.2"
+    },
+    {
+      "level": 1,
+      "text": "Dados obrigatórios ausentes ou inválidos",
+      "num": "3.2"
+    },
+    {
+      "level": 2,
+      "text": "Na validação da solicitação (2.2.5) ou da edição (2.4.5), se faltar ambiente, período ou finalidade, houver finalidade com mais de 160 caracteres ou público previsto acima da capacidade, o sistema impede a gravação.",
+      "num": "3.2.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa os campos inválidos. O Professor corrige os dados em 2.2.3 ou 2.4.4 e confirma novamente.",
+      "num": "3.2.2"
+    },
+    {
+      "level": 1,
+      "text": "Ambiente indisponível",
+      "num": "3.3"
+    },
+    {
+      "level": 2,
+      "text": "Na verificação da solicitação (2.2.5), da edição (2.4.5) ou da aprovação (2.6.5), se o ambiente estiver inativo ou houver conflito com outra reserva Pendente ou Aprovada, o sistema impede a operação.",
+      "num": "3.3.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa o motivo. Na solicitação ou edição, o Professor altera ambiente ou período em 2.2.3 ou 2.4.4 e confirma novamente. Na aprovação, a solicitação permanece Pendente para nova análise.",
+      "num": "3.3.2"
+    },
+    {
+      "level": 1,
+      "text": "Data ou horário inválido",
+      "num": "3.4"
+    },
+    {
+      "level": 2,
+      "text": "Na validação do período (2.2.5, 2.4.5 ou 2.6.5), se o início já tiver passado ou o fim não for posterior ao início, o sistema impede a operação e informa a inconsistência.",
+      "num": "3.4.1"
+    },
+    {
+      "level": 2,
+      "text": "Na solicitação ou edição, o Professor corrige o período em 2.2.3 ou 2.4.4 e confirma novamente. Na aprovação, a solicitação permanece Pendente. Não há antecedência mínima nem janela institucional adicional implementada.",
+      "num": "3.4.2"
+    },
+    {
+      "level": 1,
+      "text": "Desistência antes do envio",
+      "num": "3.5"
+    },
+    {
+      "level": 2,
+      "text": "Antes de enviar a solicitação, a edição, a aprovação ou a reprovação (2.2.4, 2.4.4, 2.6.4 ou 2.7.5), se o ator desistir, o sistema descarta as alterações locais e retorna à listagem.",
+      "num": "3.5.1"
+    },
+    {
+      "level": 2,
+      "text": "Não ocorre gravação. Este fluxo não se aplica ao fechamento da caixa de motivo do cancelamento, que envia motivo vazio conforme 2.5.4.",
+      "num": "3.5.2"
+    },
+    {
+      "level": 1,
+      "text": "Reserva não encontrada",
+      "num": "3.6"
+    },
+    {
+      "level": 2,
+      "text": "Na localização da reserva (2.3.2, 2.4.2, 2.5.2, 2.6.2 ou 2.7.2), se o registro não existir ou não estiver disponível para o Professor autenticado, o sistema interrompe a operação e informa que a reserva não foi encontrada.",
+      "num": "3.6.1"
+    },
+    {
+      "level": 2,
+      "text": "O ator atualiza a listagem em 2.1.4 antes de selecionar outra reserva.",
+      "num": "3.6.2"
+    },
+    {
+      "level": 1,
+      "text": "Edição não permitida",
+      "num": "3.7"
+    },
+    {
+      "level": 2,
+      "text": "Na verificação de edição (2.4.2), se a reserva não pertencer ao Professor, já tiver iniciado ou não estiver Pendente ou Aprovada, o sistema bloqueia a edição.",
+      "num": "3.7.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa o motivo e mantém a reserva sem alteração. O Professor retorna à listagem em 2.1.4.",
+      "num": "3.7.2"
+    },
+    {
+      "level": 1,
+      "text": "Cancelamento não permitido",
+      "num": "3.8"
+    },
+    {
+      "level": 2,
+      "text": "Na verificação de cancelamento (2.5.2 ou 2.5.5), se a reserva não pertencer ao Professor, já tiver iniciado ou não estiver Pendente ou Aprovada, o sistema impede o cancelamento.",
+      "num": "3.8.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa o motivo e mantém a situação anterior. O Professor retorna à listagem em 2.1.4.",
+      "num": "3.8.2"
+    },
+    {
+      "level": 1,
+      "text": "Parâmetro inválido ou falha no processamento",
+      "num": "3.9"
+    },
+    {
+      "level": 2,
+      "text": "Durante consulta ou gravação (2.1.4, 2.2.6, 2.3.2, 2.4.6, 2.5.5, 2.6.6 ou 2.7.7), se houver parâmetro inválido ou falha de serviço, o sistema informa o erro sem confirmar sucesso.",
+      "num": "3.9.1"
+    },
+    {
+      "level": 2,
+      "text": "Antes de repetir uma gravação sem resposta conclusiva, o ator atualiza a listagem em 2.1.4 para verificar o estado atual.",
+      "num": "3.9.2"
+    },
+    {
+      "level": 1,
+      "text": "Usuário não autenticado ou sem permissão",
+      "num": "3.10"
+    },
+    {
+      "level": 2,
+      "text": "Na verificação de acesso (2.1.2, 2.2.5, 2.3.2, 2.4.2, 2.5.2, 2.6.2 ou 2.7.2), se a autenticação estiver inválida ou o perfil/campus não permitir a ação, o sistema impede a operação.",
+      "num": "3.10.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa o motivo. Após regularizar o acesso, o ator reinicia o fluxo desejado.",
+      "num": "3.10.2"
+    },
+    {
+      "level": 1,
+      "text": "Reserva impedida por regra do ambiente",
+      "num": "3.11"
+    },
+    {
+      "level": 2,
+      "text": "Na validação de regras (2.2.5, 2.4.5 ou 2.6.5), se houver bloqueio institucional ativo ou exclusividade incompatível com o curso do solicitante no período, o sistema impede a solicitação, a edição ou a aprovação.",
+      "num": "3.11.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa a regra impeditiva. Na solicitação ou edição, o Professor pode escolher outro ambiente ou período em 2.2.3 ou 2.4.4 e confirmar novamente; na aprovação, a solicitação permanece Pendente.",
+      "num": "3.11.2"
+    },
+    {
+      "level": 1,
+      "text": "Justificativa de reprovação inválida",
+      "num": "3.12"
+    },
+    {
+      "level": 2,
+      "text": "Na validação da reprovação (2.7.6), se a justificativa estiver vazia, contiver apenas espaços ou ultrapassar 500 caracteres, o sistema impede a mudança de situação.",
+      "num": "3.12.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa o problema. O ator corrige a justificativa em 2.7.5 e confirma novamente.",
+      "num": "3.12.2"
+    },
+    {
+      "level": 1,
+      "text": "Solicitação não está mais Pendente",
+      "num": "3.13"
+    },
+    {
+      "level": 2,
+      "text": "Na verificação da aprovação ou reprovação (2.6.2, 2.6.5, 2.7.2 ou 2.7.6), se a reserva não estiver Pendente, o sistema impede a análise.",
+      "num": "3.13.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema informa o motivo e atualiza a listagem em 2.1.4. A ação não sobrescreve a situação atual.",
+      "num": "3.13.2"
+    },
+    {
+      "level": 0,
+      "text": "Subfluxos"
+    },
+    {
+      "level": 1,
+      "text": "Validação dos dados e das regras da reserva",
+      "num": "4.1"
+    },
+    {
+      "level": null,
+      "text": "Invocado na solicitação (2.2.5) e na edição (2.4.5). As condições pertinentes são revalidadas na aprovação (2.6.5)."
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica os campos obrigatórios, a finalidade com até 160 caracteres e o público previsto, quando informado, limitado à capacidade do ambiente.",
+      "num": "4.1.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema localiza o ambiente e exige sua situação ativa.",
+      "num": "4.1.2"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica se o início não está no passado e se o fim é posterior ao início.",
+      "num": "4.1.3"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica as regras ativas do ambiente com vigência sobreposta ao período, conforme o caso de uso Gerenciar Regras.",
+      "num": "4.1.4"
+    },
+    {
+      "level": 2,
+      "text": "Com os dados válidos, permite a verificação de disponibilidade em 4.2. Caso contrário, segue 3.2, 3.3, 3.4 ou 3.11.",
+      "num": "4.1.5"
+    },
+    {
+      "level": 1,
+      "text": "Verificação de disponibilidade do ambiente",
+      "num": "4.2"
+    },
+    {
+      "level": null,
+      "text": "Invocado em 2.2.5, 2.4.5 e 2.6.5."
+    },
+    {
+      "level": 2,
+      "text": "O sistema recebe o ambiente e o período solicitado.",
+      "num": "4.2.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema consulta as reservas Pendentes e Aprovadas do ambiente, desconsiderando as Canceladas e Reprovadas.",
+      "num": "4.2.2"
+    },
+    {
+      "level": 2,
+      "text": "Na edição e na análise de uma reserva existente, o sistema desconsidera a própria reserva.",
+      "num": "4.2.3"
+    },
+    {
+      "level": 2,
+      "text": "O sistema verifica se existe sobreposição de períodos.",
+      "num": "4.2.4"
+    },
+    {
+      "level": 2,
+      "text": "Sem conflito, retorna a 2.2.6, 2.4.6 ou 2.6.6. Havendo conflito, segue 3.3.",
+      "num": "4.2.5"
+    },
+    {
+      "level": 1,
+      "text": "Registro da mudança de situação",
+      "num": "4.3"
+    },
+    {
+      "level": null,
+      "text": "Aplicado na criação (2.2.6), edição (2.4.6), cancelamento (2.5.5), aprovação (2.6.6) e reprovação (2.7.7)."
+    },
+    {
+      "level": 2,
+      "text": "O sistema define a nova situação: Pendente na criação e edição, Cancelada no cancelamento, Aprovada na aprovação ou Reprovada na reprovação.",
+      "num": "4.3.1"
+    },
+    {
+      "level": 2,
+      "text": "O sistema registra a situação anterior, a nova situação, o responsável, a data e a justificativa, quando aplicável.",
+      "num": "4.3.2"
+    },
+    {
+      "level": 2,
+      "text": "O sistema disponibiliza notificações internas na criação, edição, aprovação e reprovação. O cancelamento registra histórico sem gerar notificação na implementação atual.",
+      "num": "4.3.3"
+    },
+    {
+      "level": 2,
+      "text": "O sistema retorna ao passo seguinte do fluxo de origem. A situação Concluída está prevista no modelo, mas não possui operação manual nem rotina automática implementada nesta entrega.",
+      "num": "4.3.4"
+    }
+  ]
+}

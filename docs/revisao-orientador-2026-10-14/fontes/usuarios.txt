@@ -1,0 +1,393 @@
+﻿UniFil - Central de Reservas
+	Versão: 1.0
+	Especificação de Caso de Uso 
+	Data: 08/05/2026
+	Especificação de Caso de Uso Usuários - Igor Domingues Pereira.doc
+	
+
+________________
+
+
+Núcleo de Prática de Informática - NPI 
+________________
+
+
+UniFil - Central de Reservas 
+Especificação de Caso de Uso
+Versão 1.0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Histórico da Revisão 
+Data 
+	Versão 
+	Descrição 
+	Autor
+	08/05/2026 
+	1.0 
+	Primeira versão do documento Especificação de Caso de Uso
+	Igor Domingues Pereira 
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Índice 
+Especificação de Caso de Uso: Suc_Gerenciar_Usuários        4
+1. BREVE DESCRIÇÃo        4
+2. FLUXO BÁSICO DE EVENTOS        4
+2.1 Listagem de Usuários        4
+2.2 Cadastro de Usuário        5
+2.3 Visualização de Usuário        5
+2.4 Edição de Usuário        5
+2.5 Exclusão de Usuário        6
+3. FLUXOS ALTERNATIVOS        7
+3.1 Usuário Consultando Usuários Cadastrados        7
+3.2 Usuário Editando Cadastro de Usuário        7
+3.3 Usuário Excluindo Cadastro de Usuário        7
+4. SUBFLUXOS        8
+4.1 Validação de Dados do Usuário        8
+5. CENÁRIOS CHAVE        8
+6. CONDIÇÕES PRÉVIAS        8
+6.1 Acesso à Plataforma        9
+6.2 Banco de Dados Disponível        9
+6.3 Aplicação Inicializada        9
+7. CONDIÇÕES POSTERIORES        9
+7.1 Atualização do Banco de Dados        9
+7.2 Atualização da Interface        9
+7.3 Persistência dos dados        10
+8. PONTOS DE EXTENSÃO        10
+9. REQUISITOS ESPECIAIS        10
+10. INFORMAÇÕES ADICIONAIS        10
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Especificação de Caso de Uso: Suc_Gerenciar_Usuários
+1. BREVE DESCRIÇÃO
+        Neste caso de uso, Suc_Gerenciar_Solicitações_de_Reservas, o Professor pode realizar uma solicitação de reserva de um ambiente disponível no sistema.
+Após o envio da solicitação, o sistema registra a reserva com o status Pendente, permitindo que o Gestor consulte a solicitação e realize sua análise.
+O Gestor poderá aprovar ou reprovar a solicitação de reserva. Após a decisão, o sistema atualiza o status da solicitação e envia uma notificação ao Professor informando o resultado.
+O objetivo deste caso de uso é controlar o processo de solicitação e análise de reservas, garantindo que os ambientes sejam utilizados somente após a devida autorização do Gestor.
+
+
+2. FLUXO BÁSICO DE EVENTOS
+2.1 Listagem de Usuários
+1. O usuário acessa a plataforma.
+2. O usuário acessa a funcionalidade de gerenciamento de usuários.
+3. O sistema consulta os usuários cadastrados no banco de dados.
+4. O sistema exibe a tela com a listagem de usuários.
+5. O sistema apresenta as opções de cadastrar, editar, visualizar e excluir usuários, de acordo com as permissões do usuário autenticado.
+2.2 Cadastro de Usuário
+1. O usuário acessa a funcionalidade de gerenciamento de usuários.
+2. O sistema exibe a tela de listagem de usuários.
+3. O usuário seleciona a opção “Cadastrar Usuário”.
+4. O sistema exibe o formulário de cadastro.
+5. O usuário preenche as informações obrigatórias: Nome; E-mail.
+6. O usuário seleciona a opção “Salvar”.
+7. O sistema valida os dados informados.
+8. O sistema armazena as informações no banco de dados.
+9. O sistema exibe uma notificação de sucesso.
+10. O sistema atualiza a listagem de usuários cadastrados.
+2.3 Visualização de Usuário
+1. O usuário acessa a funcionalidade de gerenciamento de usuários.
+2. O sistema exibe a listagem de usuários cadastrados.
+3. O usuário seleciona o usuário que deseja visualizar.
+4. O sistema consulta as informações do usuário selecionado.
+5. O sistema exibe os dados cadastrados do usuário.
+2.4 Edição de Usuário
+1. O usuário acessa a funcionalidade de gerenciamento de usuários.
+2. O sistema exibe a listagem de usuários cadastrados.
+3. O usuário seleciona a opção “Editar” referente ao usuário desejado.
+4. O sistema exibe o formulário preenchido com as informações atuais do usuário.
+5. O usuário altera as informações necessárias.
+6. O usuário seleciona a opção “Salvar”.
+7. O sistema valida os dados informados.
+8. O sistema atualiza as informações no banco de dados.
+9. O sistema exibe uma notificação de sucesso.
+10. O sistema atualiza a listagem de usuários.
+2.5 Exclusão de Usuário
+3. O usuário acessa a funcionalidade de gerenciamento de usuários.
+4. O sistema exibe a listagem de usuários cadastrados.
+5. O usuário seleciona a opção “Excluir” referente ao usuário desejado.
+6. O sistema solicita a confirmação da exclusão.
+7. O usuário confirma a exclusão.
+8. O sistema remove ou inativa o usuário no banco de dados.
+9. O sistema exibe uma notificação de sucesso.
+10. O sistema atualiza a listagem de usuários.
+3. FLUXOS ALTERNATIVOS
+3.1 Usuário Consultando Usuários Cadastrados 
+1. O usuário acessa a plataforma.
+2. O usuário acessa a funcionalidade de gerenciamento de usuários.
+3. O sistema exibe a listagem de usuários cadastrados.
+4. O usuário visualiza as informações disponíveis dos usuários.
+3.2 Usuário Editando Cadastro de Usuário 
+1. O usuário acessa a plataforma.
+2. O usuário acessa a funcionalidade de gerenciamento de usuários.
+3. O sistema exibe a listagem de usuários cadastrados.
+4. O usuário seleciona a opção de editar usuário.
+5. O sistema exibe o formulário preenchido com os dados atuais.
+6. O usuário altera as informações desejadas.
+7. O usuário seleciona a opção “Salvar”.
+8. O sistema valida os dados informados.
+9. O sistema atualiza as informações no banco de dados.
+10. O sistema exibe uma notificação de sucesso na edição.
+11. O sistema atualiza a listagem de usuários.
+3.3 Usuário Excluindo Cadastro de Usuário 
+1. O usuário acessa a plataforma.
+2. O usuário acessa a funcionalidade de gerenciamento de usuários.
+3. O sistema exibe a listagem de usuários cadastrados.
+4. O usuário seleciona a opção de excluir usuário.
+5. O sistema solicita confirmação da exclusão.
+6. O usuário confirma a exclusão.
+7. O sistema remove as informações do banco de dados.
+8. O sistema exibe uma notificação de sucesso na exclusão.
+9. O sistema atualiza a listagem de usuários.
+4. SUBFLUXOS
+4.1 Validação de Dados do Usuário 
+1. O sistema verifica:
+* Campos obrigatórios
+* Formato válido de e-mail
+* Duplicidade de e-mail
+2. Caso os dados estejam válidos, o sistema prossegue com a operação.
+3. Caso contrário, o sistema exibe mensagens de erro.
+5. CENÁRIOS CHAVE
+        Os cenários chave do caso de uso SUC_Gerenciar_Usuarios podem ser definidos por:
+* Cadastro de usuários
+* Consulta de usuários cadastrados
+* Atualização de informações de usuários
+* Exclusão de usuários
+* Persistência das informações no banco de dados
+* Atualização automática da listagem de usuários
+Também fazem parte do cenário principal:
+* Validação de dados obrigatórios
+* Controle de integridade das informações
+* Garantia de persistência dos dados no PostgreSQL
+
+
+6. CONDIÇÕES PRÉVIAS
+6.1 Acesso à Plataforma 
+O usuário deve possuir acesso ao sistema para utilizar as funcionalidades de gerenciamento de usuários. 
+6.2 Banco de Dados Disponível 
+O sistema deve possuir conexão ativa com o banco de dados PostgreSQL para armazenamento e consulta das informações. 
+6.3 Aplicação Inicializada 
+A aplicação deve estar em execução, com os serviços de back-end e persistência funcionando corretamente. 
+7. CONDIÇÕES POSTERIORES
+7.1 Atualização do Banco de Dados
+Após a conclusão das operações de cadastro, edição ou exclusão, o sistema atualiza as informações persistidas no banco de dados PostgreSQL. 
+7.2 Atualização da Interface 
+Após qualquer alteração realizada:
+* o sistema atualiza a listagem de usuários.
+* os dados passam a estar disponíveis para consulta imediata.
+7.3 Persistência dos dados
+As informações permanecem armazenadas no banco de dados mesmo após encerramento da aplicação. 
+8. PONTOS DE EXTENSÃO
+O caso de uso pode se relacionar com os seguintes pontos de extensão:
+* Autenticação de usuários
+* Controle de permissões e perfis de acesso
+* Dashboard administrativo
+* Relatórios de usuários cadastrados
+* Histórico de alterações de usuários
+* Integração futura com outros módulos do sistema
+9. REQUISITOS ESPECIAIS
+        O caso de uso não possui requisitos especiais.
+10. INFORMAÇÕES ADICIONAIS
+        O gerenciamento de usuários representa uma das funcionalidades centrais do sistema, sendo responsável pelo controle das informações básicas de cadastro utilizadas pela aplicação. As operações implementadas contemplam o CRUD completo.
+
+
+
+
+
+
+
+
+Figura 1 – Diagrama de Caso de Uso
+  
+
+Fonte: O Autor.
+
+
+
+
+Confidencial                                  ©Núcleo de Prática de Informática 
+
+
+NPI, 2026

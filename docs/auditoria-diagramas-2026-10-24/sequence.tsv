@@ -1,0 +1,278 @@
+LIFE	Gerenciar Reservas	Professor ou Gestor
+LIFE	Gerenciar Reservas	TelaReservas
+LIFE	Gerenciar Reservas	ControleReservas
+LIFE	Gerenciar Reservas	Reservas
+NOTE	Gerenciar Reservas	ControleReservas representa controller e service.\nReservas representa acesso pelo ReservaRepository.\nCenarios independentes; setas mostram caminhos de sucesso.
+NOTE	Gerenciar Reservas	Um ator por cenario, conforme o perfil:\nProfessor solicita, edita e cancela suas reservas.\nGestor/ADMIN aprova ou reprova; ambos podem listar.\nUsuarioRepository identifica o usuario autenticado.
+NOTE	Gerenciar Reservas	Filtros: status: ReservaStatus; ambienteId: UUID; data: LocalDate.\nProfessor ve suas reservas; Gestor, as do seu campus; ADMIN, todas.\nTela tambem carrega ambientes ativos para o formulario.\nAPI: /api/reservas.
+NOTE	Gerenciar Reservas	dados: ReservaRequest; ambienteId: UUID; finalidade: String;\ninicioEm/fimEm: OffsetDateTime; publicoPrevisto: Integer.\nAntes de save: datas futuras e fim posterior; ambiente ativo,\ncapacidade, disponibilidade e regras de exclusividade/bloqueio.\nAmbienteService e RegraService sao dependencias do controle.\nNova reserva recebe status PENDENTE.
+NOTE	Gerenciar Reservas	Modal usa a reserva da listagem, sem GET por id.\nEditar: propria reserva PENDENTE/APROVADA, ainda futura.\nRevalidar dados, disponibilidade e regras; voltar a PENDENTE\ne limpar aprovador e motivoRejeicao antes de save.
+NOTE	Gerenciar Reservas	motivo: String opcional (CancelarReservaRequest).\nPropria reserva PENDENTE/APROVADA, ainda futura.\nAntes de save: status=CANCELADA; motivoRejeicao=motivo.\nFechar o prompt ainda envia cancelamento com motivo vazio.
+NOTE	Gerenciar Reservas	Somente PENDENTE e ambiente acessivel ao Gestor/ADMIN.\nRevalidar disponibilidade e regras antes de aprovar.\nAntes de save: status=APROVADA e aprovador=usuario.\nConfirmacao cancelada nao envia PATCH.
+NOTE	Gerenciar Reservas	justificativa: String obrigatoria (ReprovarReservaRequest).\nSomente PENDENTE e ambiente acessivel ao Gestor/ADMIN.\nAntes de save: status=REPROVADA; aprovador e motivoRejeicao.\nJustificativa vazia/cancelada nao envia requisicao.
+NOTE	Gerenciar Reservas	Dependencias resumidas, sem novas linhas de vida:\nfindReservasConflitantes(ambienteId, inicioEm, fimEm, statuses,\nignoredReservaId): List<Reserva>; conflito -> impedir (422).\nstatuses = PENDENTE/APROVADA; ignorar a propria reserva no PUT/aprovacao.\nHistorico salvo em todas as alteracoes (ReservaHistoricoRepository).\nSolicitar/editar notifica gestores; aprovar/reprovar marca alerta lido\ne notifica solicitante (NotificacaoRepository). Cancelar so registra historico.
+NOTE	Gerenciar Reservas	Validação rejeitada: informar o erro e encerrar a operação.\nO retorno simples vale também para as demais validações.\nAs operações exibidas são caminhos independentes.
+MSG	Gerenciar Reservas	100.0	Professor ou Gestor	TelaReservas	listarReservas	filtros	false	listarReservas(filtros)
+MSG	Gerenciar Reservas	126.0	TelaReservas	ControleReservas	listarReservas	status, ambienteId, data	false	listarReservas(status, ambienteId, data)
+MSG	Gerenciar Reservas	152.0	ControleReservas	Reservas	findAll	spec, Sort.by(DESC, "inicioEm")	false	findAll(spec, Sort.by(DESC, "inicioEm"))
+MSG	Gerenciar Reservas	177.0	Reservas	ControleReservas	itens: List<Reserva>		true	itens: List<Reserva>()
+MSG	Gerenciar Reservas	197.0	ControleReservas	TelaReservas	200 - List<ReservaResponse>		true	200 - List<ReservaResponse>()
+MSG	Gerenciar Reservas	217.0	TelaReservas	Professor ou Gestor	exibirReservas(itens)		true	exibirReservas(itens)()
+MSG	Gerenciar Reservas	278.0	Professor ou Gestor	TelaReservas	professorEnviaSolicitacao	dados	false	professorEnviaSolicitacao(dados)
+MSG	Gerenciar Reservas	304.0	TelaReservas	ControleReservas	solicitarReserva	dados	false	solicitarReserva(dados)
+MSG	Gerenciar Reservas	330.0	ControleReservas	ControleReservas	validarDados	dados	false	validarDados(dados)
+MSG	Gerenciar Reservas	415.0	ControleReservas	TelaReservas	informarErroValidacao	mensagem	false	informarErroValidacao(mensagem)
+MSG	Gerenciar Reservas	445.0	TelaReservas	Professor ou Gestor	exibirMensagemDeErro		false	exibirMensagemDeErro()
+MSG	Gerenciar Reservas	500.0	ControleReservas	Reservas	save	reserva	false	save(reserva)
+MSG	Gerenciar Reservas	525.0	Reservas	ControleReservas	reservaSalvo: Reserva		true	reservaSalvo: Reserva()
+MSG	Gerenciar Reservas	545.0	ControleReservas	TelaReservas	201 - ReservaResponse		true	201 - ReservaResponse()
+MSG	Gerenciar Reservas	565.0	TelaReservas	Professor ou Gestor	exibir sucesso; fechar modal; recarregar		true	exibir sucesso; fechar modal; recarregar()
+MSG	Gerenciar Reservas	626.0	Professor ou Gestor	TelaReservas	openEditModal	reserva	false	openEditModal(reserva)
+MSG	Gerenciar Reservas	651.0	TelaReservas	Professor ou Gestor	exibirFormulario(reserva da listagem)		true	exibirFormulario(reserva da listagem)()
+MSG	Gerenciar Reservas	677.0	Professor ou Gestor	TelaReservas	professorEnviaAlteracoes	id, dados	false	professorEnviaAlteracoes(id, dados)
+MSG	Gerenciar Reservas	703.0	TelaReservas	ControleReservas	editarReserva	id, dados	false	editarReserva(id, dados)
+MSG	Gerenciar Reservas	729.0	ControleReservas	ControleReservas	validarDados	dados	false	validarDados(dados)
+MSG	Gerenciar Reservas	784.0	ControleReservas	Reservas	findById	id	false	findById(id)
+MSG	Gerenciar Reservas	809.0	Reservas	ControleReservas	Optional<Reserva> - encontrado		true	Optional<Reserva> - encontrado()
+MSG	Gerenciar Reservas	835.0	ControleReservas	Reservas	save	reserva	false	save(reserva)
+MSG	Gerenciar Reservas	860.0	Reservas	ControleReservas	reservaAtualizada: Reserva		true	reservaAtualizada: Reserva()
+MSG	Gerenciar Reservas	880.0	ControleReservas	TelaReservas	200 - ReservaResponse		true	200 - ReservaResponse()
+MSG	Gerenciar Reservas	900.0	TelaReservas	Professor ou Gestor	exibir sucesso; fechar modal; recarregar		true	exibir sucesso; fechar modal; recarregar()
+MSG	Gerenciar Reservas	961.0	Professor ou Gestor	TelaReservas	professorSolicitaCancelamento	id, motivo	false	professorSolicitaCancelamento(id, motivo)
+MSG	Gerenciar Reservas	987.0	TelaReservas	ControleReservas	cancelarReserva	id, motivo	false	cancelarReserva(id, motivo)
+MSG	Gerenciar Reservas	1013.0	ControleReservas	Reservas	findById	id	false	findById(id)
+MSG	Gerenciar Reservas	1038.0	Reservas	ControleReservas	Optional<Reserva> - encontrado		true	Optional<Reserva> - encontrado()
+MSG	Gerenciar Reservas	1064.0	ControleReservas	ControleReservas	validarSituacao	reserva	false	validarSituacao(reserva)
+MSG	Gerenciar Reservas	1119.0	ControleReservas	Reservas	save	reserva	false	save(reserva)
+MSG	Gerenciar Reservas	1144.0	Reservas	ControleReservas	reserva: Reserva		true	reserva: Reserva()
+MSG	Gerenciar Reservas	1164.0	ControleReservas	TelaReservas	200 - ReservaResponse		true	200 - ReservaResponse()
+MSG	Gerenciar Reservas	1184.0	TelaReservas	Professor ou Gestor	exibir "Reserva cancelada."; recarregar		true	exibir "Reserva cancelada."; recarregar()
+MSG	Gerenciar Reservas	1245.0	Professor ou Gestor	TelaReservas	gestorConfirmaAprovacao	id	false	gestorConfirmaAprovacao(id)
+MSG	Gerenciar Reservas	1271.0	TelaReservas	ControleReservas	aprovarReserva	id	false	aprovarReserva(id)
+MSG	Gerenciar Reservas	1297.0	ControleReservas	Reservas	findById	id	false	findById(id)
+MSG	Gerenciar Reservas	1322.0	Reservas	ControleReservas	Optional<Reserva> - encontrado		true	Optional<Reserva> - encontrado()
+MSG	Gerenciar Reservas	1348.0	ControleReservas	ControleReservas	validarDisponibilidade	reserva	false	validarDisponibilidade(reserva)
+MSG	Gerenciar Reservas	1403.0	ControleReservas	Reservas	save	reserva	false	save(reserva)
+MSG	Gerenciar Reservas	1428.0	Reservas	ControleReservas	reserva: Reserva		true	reserva: Reserva()
+MSG	Gerenciar Reservas	1448.0	ControleReservas	TelaReservas	200 - ReservaResponse		true	200 - ReservaResponse()
+MSG	Gerenciar Reservas	1468.0	TelaReservas	Professor ou Gestor	exibir "Reserva aprovada."; recarregar		true	exibir "Reserva aprovada."; recarregar()
+MSG	Gerenciar Reservas	1529.0	Professor ou Gestor	TelaReservas	gestorEnviaReprovacao	id, justificativa	false	gestorEnviaReprovacao(id, justificativa)
+MSG	Gerenciar Reservas	1555.0	TelaReservas	ControleReservas	reprovarReserva	id, justificativa	false	reprovarReserva(id, justificativa)
+MSG	Gerenciar Reservas	1581.0	ControleReservas	Reservas	findById	id	false	findById(id)
+MSG	Gerenciar Reservas	1606.0	Reservas	ControleReservas	Optional<Reserva> - encontrado		true	Optional<Reserva> - encontrado()
+MSG	Gerenciar Reservas	1632.0	ControleReservas	ControleReservas	validarSituacao	reserva	false	validarSituacao(reserva)
+MSG	Gerenciar Reservas	1687.0	ControleReservas	Reservas	save	reserva	false	save(reserva)
+MSG	Gerenciar Reservas	1712.0	Reservas	ControleReservas	reserva: Reserva		true	reserva: Reserva()
+MSG	Gerenciar Reservas	1732.0	ControleReservas	TelaReservas	200 - ReservaResponse		true	200 - ReservaResponse()
+MSG	Gerenciar Reservas	1752.0	TelaReservas	Professor ou Gestor	exibir "Reserva reprovada."; recarregar		true	exibir "Reserva reprovada."; recarregar()
+LIFE	Gerenciar Regras	Gestor
+LIFE	Gerenciar Regras	TelaRegras
+LIFE	Gerenciar Regras	ControleRegras
+LIFE	Gerenciar Regras	Regras
+NOTE	Gerenciar Regras	ControleRegras representa controller e service.\nRegras representa acesso pelo RegraRepository.\nCenarios independentes; setas mostram caminhos de sucesso.
+NOTE	Gerenciar Regras	id, ambienteId: UUID; dados: RegraRequest\ntipo, curso, descricao: String; ativo: Boolean;\ninicioEm, fimEm: OffsetDateTime. API: /api/regras.
+NOTE	Gerenciar Regras	Filtros: ativo: Boolean; ambienteId: UUID; tipo: String.\nUsuarioRepository identifica o usuario autenticado.\nGestor acessa apenas ambientes do seu campus; ADMIN, todos.\nTela carrega ambientes ativos em paralelo para o formulario.
+NOTE	Gerenciar Regras	Validar antes de salvar: fim posterior ao inicio;\nEXCLUSIVIDADE exige curso; BLOQUEIO_INSTITUCIONAL, sem curso.\nAmbienteService.findById resolve o ambiente e valida acesso.\nNo cadastro, ativo nulo assume true.
+NOTE	Gerenciar Regras	Edicao/detalhes usam a regra da listagem, sem GET por id.\nNo PUT: findById, validar acesso e dados, aplicar campos.\nAtivo nulo na atualizacao preserva o valor anterior.
+NOTE	Gerenciar Regras	regra.setAtivo(false) antes de save.\nConfirmacao cancelada nao envia PATCH. Sem exclusao fisica.
+NOTE	Gerenciar Regras	regra.setAtivo(true) antes de save.\nAtivacao nao pede confirmacao na tela.
+NOTE	Gerenciar Regras	Validação rejeitada: informar o erro e encerrar a operação.\nO retorno simples vale também para as demais validações.\nAs operações exibidas são caminhos independentes.
+MSG	Gerenciar Regras	100.0	Gestor	TelaRegras	listarRegras	filtros	false	listarRegras(filtros)
+MSG	Gerenciar Regras	126.0	TelaRegras	ControleRegras	listarRegras	ativo, ambienteId, tipo	false	listarRegras(ativo, ambienteId, tipo)
+MSG	Gerenciar Regras	152.0	ControleRegras	Regras	findAll	spec, Sort.by(ASC, "inicioEm")	false	findAll(spec, Sort.by(ASC, "inicioEm"))
+MSG	Gerenciar Regras	177.0	Regras	ControleRegras	itens: List<Regra>		true	itens: List<Regra>()
+MSG	Gerenciar Regras	197.0	ControleRegras	TelaRegras	200 - List<RegraResponse>		true	200 - List<RegraResponse>()
+MSG	Gerenciar Regras	217.0	TelaRegras	Gestor	exibirRegras(itens)		true	exibirRegras(itens)()
+MSG	Gerenciar Regras	278.0	Gestor	TelaRegras	selecionarDetalhes	regra	false	selecionarDetalhes(regra)
+MSG	Gerenciar Regras	303.0	TelaRegras	Gestor	exibirDetalhes(regra da listagem)		true	exibirDetalhes(regra da listagem)()
+MSG	Gerenciar Regras	364.0	Gestor	TelaRegras	enviarCadastro	dados	false	enviarCadastro(dados)
+MSG	Gerenciar Regras	390.0	TelaRegras	ControleRegras	criarRegra	dados	false	criarRegra(dados)
+MSG	Gerenciar Regras	416.0	ControleRegras	ControleRegras	validarDados	dados	false	validarDados(dados)
+MSG	Gerenciar Regras	501.0	ControleRegras	TelaRegras	informarErroValidacao	mensagem	false	informarErroValidacao(mensagem)
+MSG	Gerenciar Regras	531.0	TelaRegras	Gestor	exibirMensagemDeErro		false	exibirMensagemDeErro()
+MSG	Gerenciar Regras	586.0	ControleRegras	Regras	save	regra	false	save(regra)
+MSG	Gerenciar Regras	611.0	Regras	ControleRegras	regraSalvo: Regra		true	regraSalvo: Regra()
+MSG	Gerenciar Regras	631.0	ControleRegras	TelaRegras	201 - RegraResponse		true	201 - RegraResponse()
+MSG	Gerenciar Regras	651.0	TelaRegras	Gestor	exibir sucesso; fechar modal; recarregar		true	exibir sucesso; fechar modal; recarregar()
+MSG	Gerenciar Regras	712.0	Gestor	TelaRegras	openEditModal	regra	false	openEditModal(regra)
+MSG	Gerenciar Regras	737.0	TelaRegras	Gestor	exibirFormulario(regra da listagem)		true	exibirFormulario(regra da listagem)()
+MSG	Gerenciar Regras	763.0	Gestor	TelaRegras	enviarAlteracoes	id, dados	false	enviarAlteracoes(id, dados)
+MSG	Gerenciar Regras	789.0	TelaRegras	ControleRegras	atualizarRegra	id, dados	false	atualizarRegra(id, dados)
+MSG	Gerenciar Regras	815.0	ControleRegras	ControleRegras	validarDados	dados	false	validarDados(dados)
+MSG	Gerenciar Regras	870.0	ControleRegras	Regras	findById	id	false	findById(id)
+MSG	Gerenciar Regras	895.0	Regras	ControleRegras	Optional<Regra> - encontrado		true	Optional<Regra> - encontrado()
+MSG	Gerenciar Regras	921.0	ControleRegras	Regras	save	regra	false	save(regra)
+MSG	Gerenciar Regras	946.0	Regras	ControleRegras	regraAtualizada: Regra		true	regraAtualizada: Regra()
+MSG	Gerenciar Regras	966.0	ControleRegras	TelaRegras	200 - RegraResponse		true	200 - RegraResponse()
+MSG	Gerenciar Regras	986.0	TelaRegras	Gestor	exibir sucesso; fechar modal; recarregar		true	exibir sucesso; fechar modal; recarregar()
+MSG	Gerenciar Regras	1047.0	Gestor	TelaRegras	confirmarInativacao	id	false	confirmarInativacao(id)
+MSG	Gerenciar Regras	1073.0	TelaRegras	ControleRegras	inativarRegra	id	false	inativarRegra(id)
+MSG	Gerenciar Regras	1099.0	ControleRegras	Regras	findById	id	false	findById(id)
+MSG	Gerenciar Regras	1124.0	Regras	ControleRegras	Optional<Regra> - encontrado		true	Optional<Regra> - encontrado()
+MSG	Gerenciar Regras	1150.0	ControleRegras	Regras	save	regra	false	save(regra)
+MSG	Gerenciar Regras	1175.0	Regras	ControleRegras	regra: Regra		true	regra: Regra()
+MSG	Gerenciar Regras	1195.0	ControleRegras	TelaRegras	200 - RegraResponse		true	200 - RegraResponse()
+MSG	Gerenciar Regras	1215.0	TelaRegras	Gestor	exibir "Regra inativada."; recarregar		true	exibir "Regra inativada."; recarregar()
+MSG	Gerenciar Regras	1276.0	Gestor	TelaRegras	solicitarAtivacao	id	false	solicitarAtivacao(id)
+MSG	Gerenciar Regras	1302.0	TelaRegras	ControleRegras	ativarRegra	id	false	ativarRegra(id)
+MSG	Gerenciar Regras	1328.0	ControleRegras	Regras	findById	id	false	findById(id)
+MSG	Gerenciar Regras	1353.0	Regras	ControleRegras	Optional<Regra> - encontrado		true	Optional<Regra> - encontrado()
+MSG	Gerenciar Regras	1379.0	ControleRegras	Regras	save	regra	false	save(regra)
+MSG	Gerenciar Regras	1404.0	Regras	ControleRegras	regra: Regra		true	regra: Regra()
+MSG	Gerenciar Regras	1424.0	ControleRegras	TelaRegras	200 - RegraResponse		true	200 - RegraResponse()
+MSG	Gerenciar Regras	1444.0	TelaRegras	Gestor	exibir "Regra ativada."; recarregar		true	exibir "Regra ativada."; recarregar()
+LIFE	Gerenciar Recursos	Gestor
+LIFE	Gerenciar Recursos	TelaRecursos
+LIFE	Gerenciar Recursos	ControleRecursos
+LIFE	Gerenciar Recursos	Recursos
+NOTE	Gerenciar Recursos	ControleRecursos representa controller e service.\nRecursos representa acesso pelo RecursoRepository.\nCenarios independentes; setas mostram caminhos de sucesso.
+NOTE	Gerenciar Recursos	id: UUID; dados: RecursoRequest\nnome: String (obrigatorio, ate 80); descricao: String (ate 255).\nRecursoResponse: id, nome, descricao. API: /api/recursos.
+NOTE	Gerenciar Recursos	Busca por nome/descricao e filtro local da tela.\nLista vazia: "Nenhum recurso encontrado."
+NOTE	Gerenciar Recursos	Antes de save: validar dados e nome unico.\nCadastro: findByNomeIgnoreCase(nome) -> Optional<Recurso>.\nEdicao: existsByNomeIgnoreCaseAndIdNot(nome, id) -> boolean.\nNome repetido na lista tambem e barrado pela tela.
+NOTE	Gerenciar Recursos	Editar abre com o objeto da listagem, sem GET por id.\nApos findById: validar nome e aplicar os campos.
+NOTE	Gerenciar Recursos	Antes de delete: AmbienteRepository.findAll() verifica\nse o recurso esta vinculado a algum ambiente.\nSe estiver vinculado, impedir a exclusao (422).\nFluxo apos window.confirm=true; cancelar nao envia DELETE.\nEsta operacao e exclusao fisica, nao inativacao.
+NOTE	Gerenciar Recursos	Validação rejeitada: informar o erro e encerrar a operação.\nO retorno simples vale também para as demais validações.\nAs operações exibidas são caminhos independentes.
+MSG	Gerenciar Recursos	100.0	Gestor	TelaRecursos	listarRecursos		false	listarRecursos()
+MSG	Gerenciar Recursos	126.0	TelaRecursos	ControleRecursos	listarRecursos		false	listarRecursos()
+MSG	Gerenciar Recursos	152.0	ControleRecursos	Recursos	findAllByOrderByNomeAsc		false	findAllByOrderByNomeAsc()
+MSG	Gerenciar Recursos	177.0	Recursos	ControleRecursos	itens: List<Recurso>		true	itens: List<Recurso>()
+MSG	Gerenciar Recursos	197.0	ControleRecursos	TelaRecursos	200 - List<RecursoResponse>		true	200 - List<RecursoResponse>()
+MSG	Gerenciar Recursos	217.0	TelaRecursos	Gestor	exibirRecursos(itens)		true	exibirRecursos(itens)()
+MSG	Gerenciar Recursos	278.0	Gestor	TelaRecursos	enviarCadastro	dados	false	enviarCadastro(dados)
+MSG	Gerenciar Recursos	304.0	TelaRecursos	ControleRecursos	criarRecurso	dados	false	criarRecurso(dados)
+MSG	Gerenciar Recursos	330.0	ControleRecursos	ControleRecursos	validarDados	dados	false	validarDados(dados)
+MSG	Gerenciar Recursos	415.0	ControleRecursos	TelaRecursos	informarErroValidacao	mensagem	false	informarErroValidacao(mensagem)
+MSG	Gerenciar Recursos	445.0	TelaRecursos	Gestor	exibirMensagemDeErro		false	exibirMensagemDeErro()
+MSG	Gerenciar Recursos	500.0	ControleRecursos	Recursos	save	recurso	false	save(recurso)
+MSG	Gerenciar Recursos	525.0	Recursos	ControleRecursos	recursoSalvo: Recurso		true	recursoSalvo: Recurso()
+MSG	Gerenciar Recursos	545.0	ControleRecursos	TelaRecursos	201 - RecursoResponse		true	201 - RecursoResponse()
+MSG	Gerenciar Recursos	565.0	TelaRecursos	Gestor	exibir sucesso; fechar modal; recarregar		true	exibir sucesso; fechar modal; recarregar()
+MSG	Gerenciar Recursos	626.0	Gestor	TelaRecursos	openEditModal	recurso	false	openEditModal(recurso)
+MSG	Gerenciar Recursos	651.0	TelaRecursos	Gestor	exibirFormulario(recurso da listagem)		true	exibirFormulario(recurso da listagem)()
+MSG	Gerenciar Recursos	677.0	Gestor	TelaRecursos	enviarAlteracoes	id, dados	false	enviarAlteracoes(id, dados)
+MSG	Gerenciar Recursos	703.0	TelaRecursos	ControleRecursos	atualizarRecurso	id, dados	false	atualizarRecurso(id, dados)
+MSG	Gerenciar Recursos	729.0	ControleRecursos	ControleRecursos	validarDados	dados	false	validarDados(dados)
+MSG	Gerenciar Recursos	784.0	ControleRecursos	Recursos	findById	id	false	findById(id)
+MSG	Gerenciar Recursos	809.0	Recursos	ControleRecursos	Optional<Recurso> - encontrado		true	Optional<Recurso> - encontrado()
+MSG	Gerenciar Recursos	835.0	ControleRecursos	Recursos	save	recurso	false	save(recurso)
+MSG	Gerenciar Recursos	860.0	Recursos	ControleRecursos	recursoAtualizado: Recurso		true	recursoAtualizado: Recurso()
+MSG	Gerenciar Recursos	880.0	ControleRecursos	TelaRecursos	200 - RecursoResponse		true	200 - RecursoResponse()
+MSG	Gerenciar Recursos	900.0	TelaRecursos	Gestor	exibir sucesso; fechar modal; recarregar		true	exibir sucesso; fechar modal; recarregar()
+MSG	Gerenciar Recursos	961.0	Gestor	TelaRecursos	confirmarExclusao	id	false	confirmarExclusao(id)
+MSG	Gerenciar Recursos	987.0	TelaRecursos	ControleRecursos	excluirRecurso	id	false	excluirRecurso(id)
+MSG	Gerenciar Recursos	1013.0	ControleRecursos	Recursos	findById	id	false	findById(id)
+MSG	Gerenciar Recursos	1038.0	Recursos	ControleRecursos	Optional<Recurso> - encontrado		true	Optional<Recurso> - encontrado()
+MSG	Gerenciar Recursos	1064.0	ControleRecursos	ControleRecursos	validarAusenciaDeVinculos	id	false	validarAusenciaDeVinculos(id)
+MSG	Gerenciar Recursos	1119.0	ControleRecursos	Recursos	delete	recurso	false	delete(recurso)
+MSG	Gerenciar Recursos	1144.0	Recursos	ControleRecursos	void		true	void()
+MSG	Gerenciar Recursos	1164.0	ControleRecursos	TelaRecursos	204 No Content - sem corpo		true	204 No Content - sem corpo()
+MSG	Gerenciar Recursos	1184.0	TelaRecursos	Gestor	exibir "Recurso excluido."; recarregar		true	exibir "Recurso excluido."; recarregar()
+LIFE	Gerenciar Ambientes	Gestor
+LIFE	Gerenciar Ambientes	TelaAmbientes
+LIFE	Gerenciar Ambientes	ControleAmbientes
+LIFE	Gerenciar Ambientes	Ambientes
+NOTE	Gerenciar Ambientes	id: UUID; dados: AmbienteRequest\nnome, tipo, territorioCampus, observacoes: String\ncapacidade: Integer; recursoIds: Set<UUID>
+NOTE	Gerenciar Ambientes	ControleAmbientes representa controller e service.\nAmbientes representa acesso pelo AmbienteRepository.\nOs blocos de mensagens sao cenarios independentes.
+NOTE	Gerenciar Ambientes	Antes de salvar: validar dados e nome unico;\nresolver recursoIds por RecursoService.\nSem IDs, usar conjunto vazio.
+NOTE	Gerenciar Ambientes	A edicao abre com o objeto da listagem, sem GET por id.\nNo PUT: validar dados e unicidade antes de findById;\naplicar campos e recursos antes de save.
+NOTE	Gerenciar Ambientes	ambiente.setAtivo(false) antes de save.\nFluxo mostrado apos confirmar a inativacao.\nCancelar nao envia requisicao. Nao ha exclusao fisica.
+NOTE	Gerenciar Ambientes	ambiente.setAtivo(true) antes de save.
+NOTE	Gerenciar Ambientes	Validação rejeitada: informar o erro e encerrar a operação.\nO retorno simples vale também para as demais validações.\nAs operações exibidas são caminhos independentes.
+MSG	Gerenciar Ambientes	100.0	Gestor	TelaAmbientes	visualizarAmbientes		false	visualizarAmbientes()
+MSG	Gerenciar Ambientes	126.0	TelaAmbientes	ControleAmbientes	visualizarAmbientes	ativo, nome, tipo, campus, recursoId	false	visualizarAmbientes(ativo, nome, tipo, campus, recursoId)
+MSG	Gerenciar Ambientes	152.0	ControleAmbientes	Ambientes	findAll	spec, Sort.by(ASC, "nome")	false	findAll(spec, Sort.by(ASC, "nome"))
+MSG	Gerenciar Ambientes	177.0	Ambientes	ControleAmbientes	itens: List<Ambiente>		true	itens: List<Ambiente>()
+MSG	Gerenciar Ambientes	197.0	ControleAmbientes	TelaAmbientes	200 - List<AmbienteResponse>		true	200 - List<AmbienteResponse>()
+MSG	Gerenciar Ambientes	217.0	TelaAmbientes	Gestor	exibirAmbientes(itens)		true	exibirAmbientes(itens)()
+MSG	Gerenciar Ambientes	278.0	Gestor	TelaAmbientes	enviarCadastro	dados	false	enviarCadastro(dados)
+MSG	Gerenciar Ambientes	304.0	TelaAmbientes	ControleAmbientes	cadastrarAmbientes	dados	false	cadastrarAmbientes(dados)
+MSG	Gerenciar Ambientes	330.0	ControleAmbientes	ControleAmbientes	validarDados	dados	false	validarDados(dados)
+MSG	Gerenciar Ambientes	415.0	ControleAmbientes	TelaAmbientes	informarErroValidacao	mensagem	false	informarErroValidacao(mensagem)
+MSG	Gerenciar Ambientes	445.0	TelaAmbientes	Gestor	exibirMensagemDeErro		false	exibirMensagemDeErro()
+MSG	Gerenciar Ambientes	500.0	ControleAmbientes	Ambientes	save	ambiente	false	save(ambiente)
+MSG	Gerenciar Ambientes	525.0	Ambientes	ControleAmbientes	ambienteSalvo: Ambiente		true	ambienteSalvo: Ambiente()
+MSG	Gerenciar Ambientes	545.0	ControleAmbientes	TelaAmbientes	201 - AmbienteResponse		true	201 - AmbienteResponse()
+MSG	Gerenciar Ambientes	565.0	TelaAmbientes	Gestor	exibir sucesso; fechar modal; recarregar		true	exibir sucesso; fechar modal; recarregar()
+MSG	Gerenciar Ambientes	626.0	Gestor	TelaAmbientes	openEditModal	ambiente	false	openEditModal(ambiente)
+MSG	Gerenciar Ambientes	651.0	TelaAmbientes	Gestor	exibirFormulario(ambiente da listagem)		true	exibirFormulario(ambiente da listagem)()
+MSG	Gerenciar Ambientes	677.0	Gestor	TelaAmbientes	enviarAlteracoes	id, dados	false	enviarAlteracoes(id, dados)
+MSG	Gerenciar Ambientes	703.0	TelaAmbientes	ControleAmbientes	atualizarAmbientes	id, dados	false	atualizarAmbientes(id, dados)
+MSG	Gerenciar Ambientes	729.0	ControleAmbientes	ControleAmbientes	validarDados	dados	false	validarDados(dados)
+MSG	Gerenciar Ambientes	784.0	ControleAmbientes	Ambientes	findById	id	false	findById(id)
+MSG	Gerenciar Ambientes	809.0	Ambientes	ControleAmbientes	Optional<Ambiente> - encontrado		true	Optional<Ambiente> - encontrado()
+MSG	Gerenciar Ambientes	835.0	ControleAmbientes	Ambientes	save	ambiente	false	save(ambiente)
+MSG	Gerenciar Ambientes	860.0	Ambientes	ControleAmbientes	ambienteAtualizado: Ambiente		true	ambienteAtualizado: Ambiente()
+MSG	Gerenciar Ambientes	880.0	ControleAmbientes	TelaAmbientes	200 - AmbienteResponse		true	200 - AmbienteResponse()
+MSG	Gerenciar Ambientes	900.0	TelaAmbientes	Gestor	exibir sucesso; fechar modal; recarregar		true	exibir sucesso; fechar modal; recarregar()
+MSG	Gerenciar Ambientes	961.0	Gestor	TelaAmbientes	solicitarInativacao	id	false	solicitarInativacao(id)
+MSG	Gerenciar Ambientes	987.0	TelaAmbientes	ControleAmbientes	inativarAmbientes	id	false	inativarAmbientes(id)
+MSG	Gerenciar Ambientes	1013.0	ControleAmbientes	Ambientes	findById	id	false	findById(id)
+MSG	Gerenciar Ambientes	1038.0	Ambientes	ControleAmbientes	Optional<Ambiente> - encontrado		true	Optional<Ambiente> - encontrado()
+MSG	Gerenciar Ambientes	1064.0	ControleAmbientes	Ambientes	save	ambiente	false	save(ambiente)
+MSG	Gerenciar Ambientes	1089.0	Ambientes	ControleAmbientes	ambiente: Ambiente		true	ambiente: Ambiente()
+MSG	Gerenciar Ambientes	1109.0	ControleAmbientes	TelaAmbientes	200 - AmbienteResponse		true	200 - AmbienteResponse()
+MSG	Gerenciar Ambientes	1129.0	TelaAmbientes	Gestor	exibir "Ambiente inativado."; recarregar		true	exibir "Ambiente inativado."; recarregar()
+MSG	Gerenciar Ambientes	1190.0	Gestor	TelaAmbientes	solicitarAtivacao	id	false	solicitarAtivacao(id)
+MSG	Gerenciar Ambientes	1216.0	TelaAmbientes	ControleAmbientes	ativarAmbientes	id	false	ativarAmbientes(id)
+MSG	Gerenciar Ambientes	1242.0	ControleAmbientes	Ambientes	findById	id	false	findById(id)
+MSG	Gerenciar Ambientes	1267.0	Ambientes	ControleAmbientes	Optional<Ambiente> - encontrado		true	Optional<Ambiente> - encontrado()
+MSG	Gerenciar Ambientes	1293.0	ControleAmbientes	Ambientes	save	ambiente	false	save(ambiente)
+MSG	Gerenciar Ambientes	1318.0	Ambientes	ControleAmbientes	ambiente: Ambiente		true	ambiente: Ambiente()
+MSG	Gerenciar Ambientes	1338.0	ControleAmbientes	TelaAmbientes	200 - AmbienteResponse		true	200 - AmbienteResponse()
+MSG	Gerenciar Ambientes	1358.0	TelaAmbientes	Gestor	exibir "Ambiente ativado."; recarregar		true	exibir "Ambiente ativado."; recarregar()
+LIFE	Gerenciar Usuários	Gestor
+LIFE	Gerenciar Usuários	TelaUsuarios
+LIFE	Gerenciar Usuários	ControleUsuarios
+LIFE	Gerenciar Usuários	Usuarios
+NOTE	Gerenciar Usuários	id: UUID; dados: UsuarioRequest\nnome, email, senha, perfil, territorioCampus, curso: String
+NOTE	Gerenciar Usuários	ControleUsuarios representa controller e service.\nUsuarios representa acesso pelo UsuarioRepository.\nOs blocos de mensagens sao cenarios independentes.
+NOTE	Gerenciar Usuários	Antes de salvar: validar dados e email unico;\nnormalizar campos e gerar hash da senha.\nNa edicao, senha vazia mantem o hash atual.
+NOTE	Gerenciar Usuários	usuario.setAtivo(false) antes de save.\nFluxo mostrado apos confirmar a inativacao.\nCancelar nao envia requisicao. Nao ha exclusao fisica.
+NOTE	Gerenciar Usuários	usuario.setAtivo(true) antes de save.
+NOTE	Gerenciar Usuários	Validação rejeitada: informar o erro e encerrar a operação.\nO retorno simples vale também para as demais validações.\nAs operações exibidas são caminhos independentes.
+MSG	Gerenciar Usuários	100.0	Gestor	TelaUsuarios	visualizarUsuarios		false	visualizarUsuarios()
+MSG	Gerenciar Usuários	126.0	TelaUsuarios	ControleUsuarios	visualizarUsuarios	ativo, nome, email, perfil	false	visualizarUsuarios(ativo, nome, email, perfil)
+MSG	Gerenciar Usuários	152.0	ControleUsuarios	Usuarios	findAll	spec, Sort.by(ASC, "nome")	false	findAll(spec, Sort.by(ASC, "nome"))
+MSG	Gerenciar Usuários	177.0	Usuarios	ControleUsuarios	itens: List<Usuario>		true	itens: List<Usuario>()
+MSG	Gerenciar Usuários	197.0	ControleUsuarios	TelaUsuarios	200 - List<UsuarioResponse>		true	200 - List<UsuarioResponse>()
+MSG	Gerenciar Usuários	217.0	TelaUsuarios	Gestor	exibirUsuarios(itens)		true	exibirUsuarios(itens)()
+MSG	Gerenciar Usuários	278.0	Gestor	TelaUsuarios	enviarCadastro	dados	false	enviarCadastro(dados)
+MSG	Gerenciar Usuários	304.0	TelaUsuarios	ControleUsuarios	cadastrarUsuarios	dados	false	cadastrarUsuarios(dados)
+MSG	Gerenciar Usuários	330.0	ControleUsuarios	ControleUsuarios	validarDados	dados	false	validarDados(dados)
+MSG	Gerenciar Usuários	415.0	ControleUsuarios	TelaUsuarios	informarErroValidacao	mensagem	false	informarErroValidacao(mensagem)
+MSG	Gerenciar Usuários	445.0	TelaUsuarios	Gestor	exibirMensagemDeErro		false	exibirMensagemDeErro()
+MSG	Gerenciar Usuários	500.0	ControleUsuarios	Usuarios	save	usuario	false	save(usuario)
+MSG	Gerenciar Usuários	525.0	Usuarios	ControleUsuarios	usuarioSalvo: Usuario		true	usuarioSalvo: Usuario()
+MSG	Gerenciar Usuários	545.0	ControleUsuarios	TelaUsuarios	201 - UsuarioResponse		true	201 - UsuarioResponse()
+MSG	Gerenciar Usuários	565.0	TelaUsuarios	Gestor	redirecionar para listagem		true	redirecionar para listagem()
+MSG	Gerenciar Usuários	626.0	Gestor	TelaUsuarios	selecionarUsuario	id	false	selecionarUsuario(id)
+MSG	Gerenciar Usuários	652.0	TelaUsuarios	ControleUsuarios	findUsuarios	id	false	findUsuarios(id)
+MSG	Gerenciar Usuários	678.0	ControleUsuarios	Usuarios	findById	id	false	findById(id)
+MSG	Gerenciar Usuários	703.0	Usuarios	ControleUsuarios	Optional<Usuario> - encontrado		true	Optional<Usuario> - encontrado()
+MSG	Gerenciar Usuários	723.0	ControleUsuarios	TelaUsuarios	200 - UsuarioResponse		true	200 - UsuarioResponse()
+MSG	Gerenciar Usuários	743.0	TelaUsuarios	Gestor	exibirFormulario(usuario)		true	exibirFormulario(usuario)()
+MSG	Gerenciar Usuários	769.0	Gestor	TelaUsuarios	enviarAlteracoes	id, dados	false	enviarAlteracoes(id, dados)
+MSG	Gerenciar Usuários	795.0	TelaUsuarios	ControleUsuarios	atualizarUsuarios	id, dados	false	atualizarUsuarios(id, dados)
+MSG	Gerenciar Usuários	821.0	ControleUsuarios	ControleUsuarios	validarDados	dados	false	validarDados(dados)
+MSG	Gerenciar Usuários	876.0	ControleUsuarios	Usuarios	findById	id	false	findById(id)
+MSG	Gerenciar Usuários	901.0	Usuarios	ControleUsuarios	Optional<Usuario> - encontrado		true	Optional<Usuario> - encontrado()
+MSG	Gerenciar Usuários	927.0	ControleUsuarios	Usuarios	save	usuario	false	save(usuario)
+MSG	Gerenciar Usuários	952.0	Usuarios	ControleUsuarios	usuarioAtualizado: Usuario		true	usuarioAtualizado: Usuario()
+MSG	Gerenciar Usuários	972.0	ControleUsuarios	TelaUsuarios	200 - UsuarioResponse		true	200 - UsuarioResponse()
+MSG	Gerenciar Usuários	992.0	TelaUsuarios	Gestor	redirecionar para listagem		true	redirecionar para listagem()
+MSG	Gerenciar Usuários	1053.0	Gestor	TelaUsuarios	solicitarInativacao	id	false	solicitarInativacao(id)
+MSG	Gerenciar Usuários	1079.0	TelaUsuarios	ControleUsuarios	inativarUsuario	id	false	inativarUsuario(id)
+MSG	Gerenciar Usuários	1105.0	ControleUsuarios	Usuarios	findById	id	false	findById(id)
+MSG	Gerenciar Usuários	1130.0	Usuarios	ControleUsuarios	Optional<Usuario> - encontrado		true	Optional<Usuario> - encontrado()
+MSG	Gerenciar Usuários	1156.0	ControleUsuarios	Usuarios	save	usuario	false	save(usuario)
+MSG	Gerenciar Usuários	1181.0	Usuarios	ControleUsuarios	usuario: Usuario		true	usuario: Usuario()
+MSG	Gerenciar Usuários	1201.0	ControleUsuarios	TelaUsuarios	200 - UsuarioResponse		true	200 - UsuarioResponse()
+MSG	Gerenciar Usuários	1221.0	TelaUsuarios	Gestor	exibir "Usuario inativado."; recarregar		true	exibir "Usuario inativado."; recarregar()
+MSG	Gerenciar Usuários	1282.0	Gestor	TelaUsuarios	solicitarAtivacao	id	false	solicitarAtivacao(id)
+MSG	Gerenciar Usuários	1308.0	TelaUsuarios	ControleUsuarios	ativarUsuario	id	false	ativarUsuario(id)
+MSG	Gerenciar Usuários	1334.0	ControleUsuarios	Usuarios	findById	id	false	findById(id)
+MSG	Gerenciar Usuários	1359.0	Usuarios	ControleUsuarios	Optional<Usuario> - encontrado		true	Optional<Usuario> - encontrado()
+MSG	Gerenciar Usuários	1385.0	ControleUsuarios	Usuarios	save	usuario	false	save(usuario)
+MSG	Gerenciar Usuários	1410.0	Usuarios	ControleUsuarios	usuario: Usuario		true	usuario: Usuario()
+MSG	Gerenciar Usuários	1430.0	ControleUsuarios	TelaUsuarios	200 - UsuarioResponse		true	200 - UsuarioResponse()
+MSG	Gerenciar Usuários	1450.0	TelaUsuarios	Gestor	exibir "Usuario ativado."; recarregar		true	exibir "Usuario ativado."; recarregar()

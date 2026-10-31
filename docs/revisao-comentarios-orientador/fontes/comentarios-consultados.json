@@ -1,0 +1,136 @@
+{
+  "recursos": {
+    "documentId": "10gwzwQMZ5P3AHIOoaFRgDhftm-oq6Z-43yX7ECkaoV4",
+    "comments": [
+      {
+        "id": "AAACIo_MJOY",
+        "kind": "drive#comment",
+        "content": "Todos esses caras seriam pontos da sua lista numerada, e os passos seriam como 1.1 para conseguir referenciar no fluxo alternativo.",
+        "htmlContent": "Todos esses caras seriam pontos da sua lista numerada, e os passos seriam como 1.1 para conseguir referenciar no fluxo alternativo.",
+        "createdTime": "2026-10-14T18:28:29.398Z",
+        "modifiedTime": "2026-10-14T18:28:29.398Z",
+        "resolved": false,
+        "anchor": "kix.svqwj9i4tv99",
+        "deleted": false,
+        "quotedFileContent": {
+          "mimeType": "text/html",
+          "value": "2.1"
+        },
+        "author": {
+          "displayName": "João Marcos Ventura Bortolotti",
+          "emailAddress": null,
+          "me": false,
+          "photoLink": "//lh3.googleusercontent.com/a-/ALV-UjVKyQGEio4HBzDeK3yo6mUHZfAwCkwe7fGprf8K4avSbHwlIrqi=s50-c-k-no"
+        },
+        "replies": []
+      },
+      {
+        "id": "AAACIo_MJOE",
+        "kind": "drive#comment",
+        "content": "Referenciar em qual parte do fluxo básico cada um dos fluxos alternativos acontece.",
+        "htmlContent": "Referenciar em qual parte do fluxo básico cada um dos fluxos alternativos acontece.",
+        "createdTime": "2026-10-14T18:27:14.683Z",
+        "modifiedTime": "2026-10-14T18:27:14.683Z",
+        "resolved": false,
+        "anchor": "kix.ecke8mcyuodj",
+        "deleted": false,
+        "quotedFileContent": {
+          "mimeType": "text/html",
+          "value": "Usu&#225;rio N&#227;o Autenticado"
+        },
+        "author": {
+          "displayName": "João Marcos Ventura Bortolotti",
+          "emailAddress": null,
+          "me": false,
+          "photoLink": "//lh3.googleusercontent.com/a-/ALV-UjVKyQGEio4HBzDeK3yo6mUHZfAwCkwe7fGprf8K4avSbHwlIrqi=s50-c-k-no"
+        },
+        "replies": []
+      },
+      {
+        "id": "AAACIo_MJN8",
+        "kind": "drive#comment",
+        "content": "Quebra de formatação",
+        "htmlContent": "Quebra de formatação",
+        "createdTime": "2026-10-14T18:26:21.566Z",
+        "modifiedTime": "2026-10-14T18:26:21.566Z",
+        "resolved": false,
+        "anchor": "kix.y17o8rquvivg",
+        "deleted": false,
+        "quotedFileContent": null,
+        "author": {
+          "displayName": "João Marcos Ventura Bortolotti",
+          "emailAddress": null,
+          "me": false,
+          "photoLink": "//lh3.googleusercontent.com/a-/ALV-UjVKyQGEio4HBzDeK3yo6mUHZfAwCkwe7fGprf8K4avSbHwlIrqi=s50-c-k-no"
+        },
+        "replies": []
+      }
+    ],
+    "nextPageToken": null,
+    "document_url": "https://docs.google.com/document/d/10gwzwQMZ5P3AHIOoaFRgDhftm-oq6Z-43yX7ECkaoV4"
+  },
+  "usuarios": {
+    "documentId": "1ABf5vGK5QQv-qb-757xjDFw8e09L4SHtBmAdHiqz8-E",
+    "comments": [
+      {
+        "id": "AAACCfPv3cY",
+        "kind": "drive#comment",
+        "content": "Falta os outros fluxos básicos de eventos, não existe só cadastro de usuário como fluxo básico",
+        "htmlContent": "Falta os outros fluxos básicos de eventos, não existe só cadastro de usuário como fluxo básico",
+        "createdTime": "2026-07-04T12:39:12.272Z",
+        "modifiedTime": "2026-08-05T17:37:09.311Z",
+        "resolved": true,
+        "anchor": "kix.fg8wb6o82jri",
+        "deleted": false,
+        "quotedFileContent": {
+          "mimeType": "text/html",
+          "value": "FLUXO B&#193;SICO DE EVENTOS\nCadastro de Usu&#225;rio \nO usu&#225;rio acessa a plataforma.\nO usu&#225;rio acessa a funcionalidade de gerenciamento de usu&#225;rios.\nO sistema exibe a tela de listagem de usu&#225;rios.\nO usu&#225;rio seleciona a op&#231;&#227;o “Cadastrar Usu&#225;rio”.\nO sistema exibe o formul&#225;rio de cadastro.\nO usu&#225;rio preenche as informa&#231;&#245;es obrigat&#243;rias:\nNome\nE-mail\nO usu&#225;rio seleciona a op&#231;&#227;o “Salvar”.\nO sistema valida os dados informados.\nO sistema armazena as informa&#231;&#245;es no banco de dados.\nO sistema exibe uma notifica&#231;&#227;o de sucesso.\nO sistema atualiza a listagem de usu&#225;rios cadastrad"
+        },
+        "author": {
+          "displayName": "Matheus Vinícius Pires da Silva Garvão",
+          "emailAddress": null,
+          "me": false,
+          "photoLink": "//lh3.googleusercontent.com/a-/ALV-UjUrGWMfgsyt1n77cRzpyK87fIsFlvTTGt0IzE2qUphuideoE1w=s50-c-k-no"
+        },
+        "replies": [
+          {
+            "id": "AAACE1wcx0M",
+            "kind": "drive#reply",
+            "content": "",
+            "htmlContent": "",
+            "createdTime": "2026-08-05T17:37:09.311Z",
+            "modifiedTime": "2026-08-05T17:37:09.311Z",
+            "action": "resolve",
+            "deleted": false,
+            "author": {
+              "displayName": "IGOR DOMINGUES PEREIRA",
+              "emailAddress": null,
+              "me": true,
+              "photoLink": "//lh3.googleusercontent.com/a/ACg8ocIzHUiG9dXRthmNchImrhWzI4yl4PX_8NTGKq-Zv1LfIrUji4-h=s50-c-k-no"
+            }
+          }
+        ]
+      }
+    ],
+    "nextPageToken": null,
+    "document_url": "https://docs.google.com/document/d/1ABf5vGK5QQv-qb-757xjDFw8e09L4SHtBmAdHiqz8-E"
+  },
+  "ambientes": {
+    "documentId": "1PT9C3fHP502LjS7paOFBkXdxVL2xSeedVobfN7lm7q8",
+    "comments": [],
+    "nextPageToken": null,
+    "document_url": "https://docs.google.com/document/d/1PT9C3fHP502LjS7paOFBkXdxVL2xSeedVobfN7lm7q8"
+  },
+  "reservas": {
+    "documentId": "1JIUkIT9eClis4_ihXmLcTVcAnmiEyXOrv2VyagJJl78",
+    "comments": [],
+    "nextPageToken": null,
+    "document_url": "https://docs.google.com/document/d/1JIUkIT9eClis4_ihXmLcTVcAnmiEyXOrv2VyagJJl78"
+  },
+  "regras": {
+    "documentId": "1ynnVsTXi1FjDaJavdIkGuw2W8gmAdIzvNPUq6uIKpaA",
+    "comments": [],
+    "nextPageToken": null,
+    "document_url": "https://docs.google.com/document/d/1ynnVsTXi1FjDaJavdIkGuw2W8gmAdIzvNPUq6uIKpaA"
+  }
+}

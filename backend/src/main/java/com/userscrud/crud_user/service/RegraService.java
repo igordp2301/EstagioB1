@@ -142,14 +142,14 @@ public class RegraService {
             return;
         }
         if (!isGestor(usuario)) {
-            throw new AccessDeniedException("Somente administradores e gestores podem executar esta acao.");
+            throw new AccessDeniedException("Somente administradores e gestores podem executar esta ação.");
         }
         if (!StringUtils.hasText(usuario.getTerritorioCampus())) {
-            throw new AccessDeniedException("Gestor sem territorio/campus vinculado.");
+            throw new AccessDeniedException("Gestor sem território/campus vinculado.");
         }
         if (!StringUtils.hasText(ambiente.getTerritorioCampus())
                 || !usuario.getTerritorioCampus().trim().equalsIgnoreCase(ambiente.getTerritorioCampus().trim())) {
-            throw new AccessDeniedException("Ambiente fora do territorio/campus do gestor.");
+            throw new AccessDeniedException("Ambiente fora do território/campus do gestor.");
         }
     }
 
@@ -164,13 +164,13 @@ public class RegraService {
     private Ambiente validarDadosRegra(RegraRequest request, Usuario usuario) {
         RegraTipo tipo = parseTipo(request.tipo());
         if (!request.fimEm().isAfter(request.inicioEm())) {
-            throw new BusinessException("Fim da vigencia deve ser posterior ao inicio.");
+            throw new BusinessException("Fim da vigência deve ser posterior ao início.");
         }
         if (tipo == RegraTipo.EXCLUSIVIDADE && !StringUtils.hasText(request.curso())) {
-            throw new BusinessException("Curso e obrigatorio para regras de exclusividade.");
+            throw new BusinessException("Curso é obrigatório para regras de exclusividade.");
         }
         if (tipo == RegraTipo.BLOQUEIO_INSTITUCIONAL && StringUtils.hasText(request.curso())) {
-            throw new BusinessException("Bloqueio institucional nao deve possuir curso associado.");
+            throw new BusinessException("Bloqueio institucional não deve possuir curso associado.");
         }
         Ambiente ambiente = ambienteService.findById(request.ambienteId());
         validarAcessoAoAmbiente(usuario, ambiente);
@@ -182,22 +182,22 @@ public class RegraService {
             throw new AccessDeniedException("Somente administradores e gestores podem administrar regras.");
         }
         if (isGestor(usuario) && !StringUtils.hasText(usuario.getTerritorioCampus())) {
-            throw new AccessDeniedException("Gestor sem territorio/campus vinculado.");
+            throw new AccessDeniedException("Gestor sem território/campus vinculado.");
         }
     }
 
     private Regra findById(UUID id) {
         return regraRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Regra com id " + id + " nao encontrada."));
+                .orElseThrow(() -> new ResourceNotFoundException("Regra com id " + id + " não encontrada."));
     }
 
     private Usuario usuarioAutenticado() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication == null || !StringUtils.hasText(authentication.getName())) {
-            throw new AccessDeniedException("Usuario autenticado nao identificado.");
+            throw new AccessDeniedException("Usuário autenticado não identificado.");
         }
         return usuarioRepository.findByEmailIgnoreCase(authentication.getName())
-                .orElseThrow(() -> new ResourceNotFoundException("Usuario autenticado nao encontrado."));
+                .orElseThrow(() -> new ResourceNotFoundException("Usuário autenticado não encontrado."));
     }
 
     private RegraTipo parseTipo(String tipo) {

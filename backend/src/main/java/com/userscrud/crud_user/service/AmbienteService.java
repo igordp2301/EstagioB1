@@ -100,7 +100,7 @@ public class AmbienteService {
     @Transactional(readOnly = true)
     public Ambiente findById(UUID id) {
         return ambienteRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Ambiente com id " + id + " nao encontrado."));
+                .orElseThrow(() -> new ResourceNotFoundException("Ambiente com id " + id + " não encontrado."));
     }
 
     @Transactional
@@ -157,7 +157,7 @@ public class AmbienteService {
     public DisponibilidadeResponse verificarDisponibilidade(UUID id) {
         Ambiente ambiente = findById(id);
         boolean disponivel = ambiente.isAtivo();
-        String message = disponivel ? "Ambiente disponivel." : "Ambiente inativo nao esta disponivel.";
+        String message = disponivel ? "Ambiente disponível." : "Ambiente inativo não está disponível.";
         return new DisponibilidadeResponse(id, disponivel, message);
     }
 

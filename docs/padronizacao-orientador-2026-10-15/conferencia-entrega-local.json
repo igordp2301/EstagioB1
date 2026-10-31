@@ -1,0 +1,149 @@
+{
+  "pasta": "C:\\Users\\a930327\\OneDrive - ATOS\\Documents\\Estagio - Igor\\docs\\padronizacao-orientador-2026-10-15\\entrega\\Igor Domingues Pereira - Estágio Supervisionado",
+  "arquivos": 23,
+  "docx": 10,
+  "png": 13,
+  "zip": "C:\\Users\\a930327\\OneDrive - ATOS\\Documents\\Estagio - Igor\\docs\\padronizacao-orientador-2026-10-15\\Igor Domingues Pereira - Estágio Supervisionado.zip",
+  "zip_bytes": 3265140,
+  "sequencias": [
+    {
+      "diagrama": "Usuários",
+      "conteudo_preservado": true
+    },
+    {
+      "diagrama": "Ambientes",
+      "conteudo_preservado": true
+    },
+    {
+      "diagrama": "Recursos",
+      "conteudo_preservado": true
+    },
+    {
+      "diagrama": "Regras",
+      "conteudo_preservado": true
+    },
+    {
+      "diagrama": "Reservas",
+      "conteudo_preservado": true
+    }
+  ],
+  "arquivos_marcadores_no_modelo": 37,
+  "arquivos_modelo_com_conteudo": [],
+  "inventario": [
+    {
+      "arquivo": "1_Documentação/1_Pedido do Investidor - Central de Reservas.docx",
+      "bytes": 24386,
+      "sha256": "beffc3b017d4f9e718b72c61364f62693f67194293087cf8371b77b66cdedcb1"
+    },
+    {
+      "arquivo": "1_Documentação/2_Visão Informal - Central de Reservas.docx",
+      "bytes": 20298,
+      "sha256": "b6131354fa14c33a001693041d07c09a0ba1e9ed8f35f7abfbb7bd8a446800c5"
+    },
+    {
+      "arquivo": "1_Documentação/3_Especificação Complementar - Central de Reservas.docx",
+      "bytes": 24484,
+      "sha256": "b9b753a1b6503043f10ad911f7527859892a97b64a261378846159a049c502c2"
+    },
+    {
+      "arquivo": "1_Documentação/4_Glossário - Central de Reservas.docx",
+      "bytes": 29564,
+      "sha256": "853adfce1b9ac9349e9f6563fd82f74bfb7236de9f9c4ac29b27ed0900c66a28"
+    },
+    {
+      "arquivo": "1_Documentação/Especificações de Caso de Uso/Especificação de Caso de Uso - Gerenciar Ambientes.docx",
+      "bytes": 46698,
+      "sha256": "cc079c1ebb3fbcb9ae676d857072aca774a0fd42b0e49719e91b08e77cd30636"
+    },
+    {
+      "arquivo": "1_Documentação/Especificações de Caso de Uso/Especificação de Caso de Uso - Gerenciar Recursos.docx",
+      "bytes": 50248,
+      "sha256": "03e62ab90ee57b95289cce721ad2c30e7196b4879fb186f6754857228e38f86a"
+    },
+    {
+      "arquivo": "1_Documentação/Especificações de Caso de Uso/Especificação de Caso de Uso - Gerenciar Regras.docx",
+      "bytes": 15827,
+      "sha256": "ea71ab4fad0781ef195886fb65b1d7b0ba7b723ec82c3e3b50dedd9e20ddaee8"
+    },
+    {
+      "arquivo": "1_Documentação/Especificações de Caso de Uso/Especificação de Caso de Uso - Gerenciar Reservas.docx",
+      "bytes": 51345,
+      "sha256": "3ccf205843980c16b4bc9fba9cf18969e38767e342f9e53fe94a089434b4c8f1"
+    },
+    {
+      "arquivo": "1_Documentação/Especificações de Caso de Uso/Especificação de Caso de Uso - Gerenciar Usuários.docx",
+      "bytes": 46559,
+      "sha256": "bb7ff213af1b467e6cef69467fd03a800545d4f9cea20c09d2f23dbba7c0475f"
+    },
+    {
+      "arquivo": "2_Diagramação/1_Caso de Uso - Central de Reservas.png",
+      "bytes": 58726,
+      "sha256": "134555a046951326b1bdadb85bede6c7bf12628113673600ff679f48d854f46b"
+    },
+    {
+      "arquivo": "2_Diagramação/2_Classe - Central de Reservas.png",
+      "bytes": 297827,
+      "sha256": "70224983fcc218d5f4a01cfaf5fe1f00552c96282cf6536a9dd9694b5f43d930"
+    },
+    {
+      "arquivo": "2_Diagramação/3_Entidade Relacionamento - Central de Reservas.png",
+      "bytes": 60643,
+      "sha256": "61e6dbb458fa4996ae19bd3c571a829b60b34e0b9304f924e3fbe6696cbf4083"
+    },
+    {
+      "arquivo": "2_Diagramação/4_Implantação - Central de Reservas.png",
+      "bytes": 73024,
+      "sha256": "dc9f28f203371feaacd21d3832597f23305ef1975ffaa632bacf06a39a713333"
+    },
+    {
+      "arquivo": "2_Diagramação/Diagramas de Estado/Estado - Gerenciar Ambientes.png",
+      "bytes": 74715,
+      "sha256": "502a08a4224493c49a5a2656246684d91562e3bb59f94fd44008ad19ed047091"
+    },
+    {
+      "arquivo": "2_Diagramação/Diagramas de Estado/Estado - Gerenciar Usuários.png",
+      "bytes": 102406,
+      "sha256": "bfa3f4270d267d4a720891ead9e21e9a2a26b42e375a582da119e1a85d7937ce"
+    },
+    {
+      "arquivo": "2_Diagramação/Diagramas de Sequência/Sequência - Gerenciar Ambientes.png",
+      "bytes": 238746,
+      "sha256": "d14e1eae10b8df9deac151c430fb5e66e58b92ac79cdfcfb3c21254e1b6c14ce"
+    },
+    {
+      "arquivo": "2_Diagramação/Diagramas de Sequência/Sequência - Gerenciar Recursos.png",
+      "bytes": 224242,
+      "sha256": "7dbf60e9d1d0846cd70834649a30f4d5ee8ab188828f3429fcb31b463778304c"
+    },
+    {
+      "arquivo": "2_Diagramação/Diagramas de Sequência/Sequência - Gerenciar Regras.png",
+      "bytes": 264315,
+      "sha256": "d017dea9f6b97ca984750b469a685a02653eb6252c7c621c8d6266a3d26f0644"
+    },
+    {
+      "arquivo": "2_Diagramação/Diagramas de Sequência/Sequência - Gerenciar Reservas.png",
+      "bytes": 371050,
+      "sha256": "4cf935a93bfe7d20d51e41611048800c26ac6103cd425c92e0bc0c64b92563fc"
+    },
+    {
+      "arquivo": "2_Diagramação/Diagramas de Sequência/Sequência - Gerenciar Usuários.png",
+      "bytes": 232385,
+      "sha256": "5a8543b870b6a8a6b89a79b8728f27aa525b9f3d315acfe9f89e721aa5d1876e"
+    },
+    {
+      "arquivo": "2_Diagramação/Diagramas WorkFlow/As-Is - Central de Reservas.png",
+      "bytes": 110973,
+      "sha256": "4e86f6962fdf0e32e9b5936b45579f62afe0709369628bc472a7fbc100bf5b0b"
+    },
+    {
+      "arquivo": "2_Diagramação/Diagramas WorkFlow/To-Be - Central de Reservas.png",
+      "bytes": 224126,
+      "sha256": "f61ab1d090d26fc3808b1fe9c0fcd3ffc68215d36618d26559eacffe7e6a526b"
+    },
+    {
+      "arquivo": "Relatório Final - Central de Reservas.docx",
+      "bytes": 1248026,
+      "sha256": "ad8cb4773bfad7d8634f3aaedc7dfaa11b90ffeb48a78ea36717801e3f40e3e7"
+    }
+  ]
+}

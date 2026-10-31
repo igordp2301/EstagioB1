@@ -99,7 +99,7 @@ export function RecursosPage() {
     setFeedback("");
     try {
       await apiRequest(`/recursos/${recurso.id}`, { method: "DELETE" });
-      setFeedback("Recurso excluido.");
+      setFeedback("Recurso excluído.");
       await loadRecursos();
     } catch (requestError) {
       setError(resolveMessage(requestError));
@@ -121,7 +121,7 @@ export function RecursosPage() {
 
       <form className="filters-bar recursos-filter" onSubmit={(event) => event.preventDefault()}>
         <label>Buscar
-          <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Nome ou descricao" />
+          <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Nome ou descrição" />
         </label>
       </form>
 
@@ -133,8 +133,8 @@ export function RecursosPage() {
           <thead>
             <tr>
               <th>Nome</th>
-              <th>Descricao</th>
-              <th>Acoes</th>
+              <th>Descrição</th>
+              <th>Ações</th>
             </tr>
           </thead>
           <tbody>
@@ -144,7 +144,7 @@ export function RecursosPage() {
               filteredRecursos.map((recurso) => (
                 <tr key={recurso.id}>
                   <td><strong>{recurso.nome}</strong></td>
-                  <td>{recurso.descricao || <span className="muted-text">Sem descricao</span>}</td>
+                  <td>{recurso.descricao || <span className="muted-text">Sem descrição</span>}</td>
                   <td>
                     <div className="table-actions">
                       <button className="icon-button" onClick={() => openEditModal(recurso)} type="button">Editar</button>
@@ -171,7 +171,7 @@ export function RecursosPage() {
               <label><span className="label-text">Nome <span className="required">*</span></span>
                 <input required maxLength="80" value={form.nome} onChange={(event) => setForm((current) => ({ ...current, nome: event.target.value }))} />
               </label>
-              <label>Descricao
+              <label>Descrição
                 <textarea maxLength="255" value={form.descricao} onChange={(event) => setForm((current) => ({ ...current, descricao: event.target.value }))} />
               </label>
               <div className="modal-actions">

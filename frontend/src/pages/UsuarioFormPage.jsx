@@ -87,7 +87,7 @@ export function UsuarioFormPage() {
         <label>Nome
           <input required value={form.nome} onChange={(event) => updateField("nome", event.target.value)} />
         </label>
-        <label>Email
+        <label>E-mail
           <input required type="email" pattern="^[^@\s]+@unifil\.br$" title="Use um e-mail institucional @unifil.br" value={form.email} onChange={(event) => updateField("email", event.target.value)} />
         </label>
         <label>Senha
@@ -108,7 +108,7 @@ export function UsuarioFormPage() {
           </select>
         </label>
         {form.perfil === "GESTOR" ? (
-          <label>Territorio/Campus
+          <label>Território/Campus
             <input required value={form.territorioCampus} onChange={(event) => updateField("territorioCampus", event.target.value)} />
           </label>
         ) : null}

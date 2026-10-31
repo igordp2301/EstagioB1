@@ -1,0 +1,5532 @@
+{
+  "documentId": "1ynnVsTXi1FjDaJavdIkGuw2W8gmAdIzvNPUq6uIKpaA",
+  "title": "Especificação Caso de Uso Regras - Central de Reservas",
+  "revisionId": "AHj4eMTQps0CDuEW_oAkl21HLz3AcQyWogRgbPiR9EmjR6RnM-R_ekfRPYM-7E76dG6anALo77KEkN6hOa0ChyUuOKluOKGb7b-P1ZI-Lb8",
+  "suggestionsViewMode": "SUGGESTIONS_INLINE",
+  "url": null,
+  "body": null,
+  "tabs": [
+    {
+      "tabId": "t.0",
+      "title": "Tab 1",
+      "parentTabId": null,
+      "index": 0,
+      "nestingLevel": null,
+      "iconEmoji": null,
+      "body": {
+        "content": [
+          {
+            "endIndex": 1,
+            "sectionBreak": {
+              "sectionStyle": {
+                "columnSeparatorStyle": "NONE",
+                "contentDirection": "LEFT_TO_RIGHT",
+                "sectionType": "CONTINUOUS"
+              }
+            }
+          },
+          {
+            "startIndex": 1,
+            "endIndex": 37,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 1,
+                  "endIndex": 37,
+                  "textRun": {
+                    "content": "Especificação de Caso de Uso Regras\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "TITLE",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 37,
+            "endIndex": 66,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 37,
+                  "endIndex": 66,
+                  "textRun": {
+                    "content": "UniFil - Central de Reservas\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 66,
+            "endIndex": 105,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 66,
+                  "endIndex": 105,
+                  "textRun": {
+                    "content": "Núcleo de Prática de Informática - NPI\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 105,
+            "endIndex": 138,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 105,
+                  "endIndex": 138,
+                  "textRun": {
+                    "content": "Caso de uso Suc_Gerenciar_Regras\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 138,
+            "endIndex": 167,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 138,
+                  "endIndex": 167,
+                  "textRun": {
+                    "content": "Autor Igor Domingues Pereira\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 167,
+            "endIndex": 192,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 167,
+                  "endIndex": 192,
+                  "textRun": {
+                    "content": "Versão 1.0 de 14/10/2026\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 192,
+            "endIndex": 213,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 192,
+                  "endIndex": 213,
+                  "textRun": {
+                    "content": "Histórico da revisão\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_1",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 213,
+            "endIndex": 329,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 213,
+                  "endIndex": 329,
+                  "textRun": {
+                    "content": "14/10/2026 | 1.0 | Criação da quinta especificação e vinculação aos diagramas de sequência | Igor Domingues Pereira\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 329,
+            "endIndex": 347,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 329,
+                  "endIndex": 347,
+                  "textRun": {
+                    "content": "1 BREVE DESCRIÇÃO\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_1",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 347,
+            "endIndex": 613,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 347,
+                  "endIndex": 613,
+                  "textRun": {
+                    "content": "Este caso de uso descreve a manutenção das regras de utilização dos ambientes da UniFil - Central de Reservas. O Gestor ou o Administrador pode listar, visualizar, cadastrar, editar, inativar e reativar regras de exclusividade por curso e de bloqueio institucional.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 613,
+            "endIndex": 910,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 613,
+                  "endIndex": 910,
+                  "textRun": {
+                    "content": "As regras ativas são consideradas na solicitação, na edição e na aprovação de reservas quando sua vigência se sobrepõe ao período solicitado. O bloqueio institucional impede a reserva. A exclusividade permite a reserva somente quando o curso do solicitante corresponde ao curso definido na regra.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 910,
+            "endIndex": 1116,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 910,
+                  "endIndex": 1116,
+                  "textRun": {
+                    "content": "O Gestor administra regras dos ambientes de seu território/campus. O Administrador pode administrar regras de todos os ambientes. O Professor participa como solicitante de reservas e não administra regras.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 1116,
+            "endIndex": 1142,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 1116,
+                  "endIndex": 1142,
+                  "textRun": {
+                    "content": "2 FLUXO BÁSICO DE EVENTOS\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_1",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 1142,
+            "endIndex": 1165,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 1142,
+                  "endIndex": 1165,
+                  "textRun": {
+                    "content": "2.1 Listagem de regras\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_2",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 1165,
+            "endIndex": 1228,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 1165,
+                  "endIndex": 1228,
+                  "textRun": {
+                    "content": "1. O Gestor ou Administrador acessa o gerenciamento de regras.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 1228,
+            "endIndex": 1326,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 1228,
+                  "endIndex": 1326,
+                  "textRun": {
+                    "content": "2. O sistema verifica a autenticação, o perfil e, para o Gestor, o vínculo com território/campus.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 1326,
+            "endIndex": 1403,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 1326,
+                  "endIndex": 1403,
+                  "textRun": {
+                    "content": "3. O ator pode filtrar por situação ativa/inativa, ambiente e tipo de regra.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 1403,
+            "endIndex": 1510,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 1403,
+                  "endIndex": 1510,
+                  "textRun": {
+                    "content": "4. O sistema consulta as regras; para o Gestor, restringe o resultado ao campus vinculado ao seu cadastro.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 1510,
+            "endIndex": 1653,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 1510,
+                  "endIndex": 1653,
+                  "textRun": {
+                    "content": "5. A API ordena as regras pelo início da vigência. O sistema apresenta ambiente, tipo, curso quando aplicável, vigência, descrição e situação.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 1653,
+            "endIndex": 1738,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 1653,
+                  "endIndex": 1738,
+                  "textRun": {
+                    "content": "6. O ator seleciona uma operação. Se não houver resultados, segue o alternativo 3.1.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 1738,
+            "endIndex": 1920,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 1738,
+                  "endIndex": 1920,
+                  "textRun": {
+                    "content": "A tela utiliza regras ativas como filtro inicial. Ao selecionar todas as situações, consulta ativas e inativas e combina os resultados. A API admite consulta sem filtro de situação.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 1920,
+            "endIndex": 1942,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 1920,
+                  "endIndex": 1942,
+                  "textRun": {
+                    "content": "2.2 Cadastro de regra\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_2",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 1942,
+            "endIndex": 2025,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 1942,
+                  "endIndex": 2025,
+                  "textRun": {
+                    "content": "1. O ator seleciona a opção de cadastrar regra e o sistema apresenta o formulário.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 2025,
+            "endIndex": 2167,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 2025,
+                  "endIndex": 2167,
+                  "textRun": {
+                    "content": "2. O ator informa tipo, ambiente, início e fim da vigência, curso quando aplicável e descrição opcional. A situação ativa pode ser informada.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 2167,
+            "endIndex": 2198,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 2167,
+                  "endIndex": 2198,
+                  "textRun": {
+                    "content": "3. O ator confirma o cadastro.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 2198,
+            "endIndex": 2307,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 2198,
+                  "endIndex": 2307,
+                  "textRun": {
+                    "content": "4. O sistema executa a validação dos dados descrita no subfluxo 4.1 e a validação de acesso descrita em 4.2.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 2307,
+            "endIndex": 2525,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 2307,
+                  "endIndex": 2525,
+                  "textRun": {
+                    "content": "5. O sistema resolve o ambiente e normaliza os campos de texto. Uma exclusividade mantém o curso sem espaços nas extremidades; um bloqueio institucional mantém curso nulo. Descrição vazia é tratada como não informada.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 2525,
+            "endIndex": 2623,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 2525,
+                  "endIndex": 2623,
+                  "textRun": {
+                    "content": "6. O sistema cria a regra com identificador único. Se a situação não for informada, assume ativa.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 2623,
+            "endIndex": 2688,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 2623,
+                  "endIndex": 2688,
+                  "textRun": {
+                    "content": "7. O sistema persiste a regra e responde com sucesso de criação.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 2688,
+            "endIndex": 2764,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 2688,
+                  "endIndex": 2764,
+                  "textRun": {
+                    "content": "8. A interface informa o sucesso, fecha o formulário e atualiza a listagem.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 2764,
+            "endIndex": 2790,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 2764,
+                  "endIndex": 2790,
+                  "textRun": {
+                    "content": "2.3 Visualização de regra\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_2",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 2790,
+            "endIndex": 2844,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 2790,
+                  "endIndex": 2844,
+                  "textRun": {
+                    "content": "1. O ator seleciona uma regra da listagem autorizada.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 2844,
+            "endIndex": 2965,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 2844,
+                  "endIndex": 2965,
+                  "textRun": {
+                    "content": "2. O sistema apresenta os detalhes já carregados, sem exigir nova consulta para abrir a visualização na interface atual.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 2965,
+            "endIndex": 3039,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 2965,
+                  "endIndex": 3039,
+                  "textRun": {
+                    "content": "3. O ator pode retornar à listagem ou selecionar uma operação disponível.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 3039,
+            "endIndex": 3270,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 3039,
+                  "endIndex": 3270,
+                  "textRun": {
+                    "content": "A API também oferece consulta direta por identificador. Nesse acesso, o sistema localiza a regra, verifica o perfil e o acesso ao ambiente e somente então retorna os dados. Uma regra inexistente segue 3.7; acesso negado segue 3.3.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 3270,
+            "endIndex": 3290,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 3270,
+                  "endIndex": 3290,
+                  "textRun": {
+                    "content": "2.4 Edição de regra\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_2",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 3290,
+            "endIndex": 3362,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 3290,
+                  "endIndex": 3362,
+                  "textRun": {
+                    "content": "1. O ator seleciona uma regra e abre a edição com os dados da listagem.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 3362,
+            "endIndex": 3409,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 3362,
+                  "endIndex": 3409,
+                  "textRun": {
+                    "content": "2. O ator altera os campos e confirma o envio.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 3409,
+            "endIndex": 3510,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 3409,
+                  "endIndex": 3510,
+                  "textRun": {
+                    "content": "3. O sistema localiza a regra pelo identificador e valida o acesso ao ambiente atualmente associado.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 3510,
+            "endIndex": 3647,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 3510,
+                  "endIndex": 3647,
+                  "textRun": {
+                    "content": "4. O sistema executa os subfluxos 4.1 e 4.2 para os novos dados e para o ambiente selecionado, mesmo que o ambiente tenha sido alterado.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 3647,
+            "endIndex": 3742,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 3647,
+                  "endIndex": 3742,
+                  "textRun": {
+                    "content": "5. O sistema aplica os dados. Situação não informada na atualização preserva o valor anterior.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 3742,
+            "endIndex": 3811,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 3742,
+                  "endIndex": 3811,
+                  "textRun": {
+                    "content": "6. O sistema salva a regra, informa o sucesso e atualiza a listagem.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 3811,
+            "endIndex": 3835,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 3811,
+                  "endIndex": 3835,
+                  "textRun": {
+                    "content": "2.5 Inativação de regra\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_2",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 3835,
+            "endIndex": 3881,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 3835,
+                  "endIndex": 3881,
+                  "textRun": {
+                    "content": "1. O ator solicita a inativação de uma regra.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 3881,
+            "endIndex": 3949,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 3881,
+                  "endIndex": 3949,
+                  "textRun": {
+                    "content": "2. O sistema solicita confirmação. Se o ator desistir, executa 3.8.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 3949,
+            "endIndex": 4021,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 3949,
+                  "endIndex": 4021,
+                  "textRun": {
+                    "content": "3. O sistema localiza a regra e valida o perfil e o acesso ao ambiente.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 4021,
+            "endIndex": 4082,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 4021,
+                  "endIndex": 4082,
+                  "textRun": {
+                    "content": "4. O sistema define a situação como inativa e salva a regra.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 4082,
+            "endIndex": 4226,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 4082,
+                  "endIndex": 4226,
+                  "textRun": {
+                    "content": "5. O sistema informa o sucesso e atualiza a listagem. A regra permanece armazenada e deixa de participar das próximas verificações de reservas.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 4226,
+            "endIndex": 4250,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 4226,
+                  "endIndex": 4250,
+                  "textRun": {
+                    "content": "2.6 Reativação de regra\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_2",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 4250,
+            "endIndex": 4302,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 4250,
+                  "endIndex": 4302,
+                  "textRun": {
+                    "content": "1. O ator solicita a ativação de uma regra inativa.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 4302,
+            "endIndex": 4374,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 4302,
+                  "endIndex": 4374,
+                  "textRun": {
+                    "content": "2. O sistema localiza a regra e valida o perfil e o acesso ao ambiente.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 4374,
+            "endIndex": 4433,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 4374,
+                  "endIndex": 4433,
+                  "textRun": {
+                    "content": "3. O sistema define a situação como ativa e salva a regra.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 4433,
+            "endIndex": 4586,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 4433,
+                  "endIndex": 4586,
+                  "textRun": {
+                    "content": "4. O sistema informa o sucesso e atualiza a listagem. A regra volta a participar das verificações quando a vigência se sobrepuser ao período consultado.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 4586,
+            "endIndex": 4693,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 4586,
+                  "endIndex": 4693,
+                  "textRun": {
+                    "content": "A interface atual não solicita confirmação adicional para ativar. Ativar não altera a vigência cadastrada.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 4693,
+            "endIndex": 4728,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 4693,
+                  "endIndex": 4728,
+                  "textRun": {
+                    "content": "2.7 Aplicação de regras na reserva\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_2",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 4728,
+            "endIndex": 4830,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 4728,
+                  "endIndex": 4830,
+                  "textRun": {
+                    "content": "1. O caso de uso de Reservas solicita a validação das regras ao criar, editar ou aprovar uma reserva.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 4830,
+            "endIndex": 4909,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 4830,
+                  "endIndex": 4909,
+                  "textRun": {
+                    "content": "2. O sistema recebe ambiente, solicitante, início e fim do período solicitado.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 4909,
+            "endIndex": 4946,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 4909,
+                  "endIndex": 4946,
+                  "textRun": {
+                    "content": "3. O sistema executa o subfluxo 4.3.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 4946,
+            "endIndex": 5072,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 4946,
+                  "endIndex": 5072,
+                  "textRun": {
+                    "content": "4. Se a reserva for permitida, devolve o controle ao fluxo de Reservas, que continua suas demais validações e a persistência.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 5072,
+            "endIndex": 5195,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 5072,
+                  "endIndex": 5195,
+                  "textRun": {
+                    "content": "5. Se uma regra impedir a reserva, informa o motivo e interrompe a solicitação, edição ou aprovação sem confirmar sucesso.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 5195,
+            "endIndex": 5217,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 5195,
+                  "endIndex": 5217,
+                  "textRun": {
+                    "content": "3 FLUXOS ALTERNATIVOS\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_1",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 5217,
+            "endIndex": 5246,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 5217,
+                  "endIndex": 5246,
+                  "textRun": {
+                    "content": "3.1 Nenhuma regra encontrada\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_2",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 5246,
+            "endIndex": 5448,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 5246,
+                  "endIndex": 5448,
+                  "textRun": {
+                    "content": "O sistema retorna uma listagem vazia com sucesso. A interface informa que nenhum resultado corresponde aos filtros. O ator pode alterar os filtros ou iniciar um cadastro. Não ocorre alteração de dados.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 5448,
+            "endIndex": 5476,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 5448,
+                  "endIndex": 5476,
+                  "textRun": {
+                    "content": "3.2 Usuário não autenticado\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_2",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 5476,
+            "endIndex": 5678,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 5476,
+                  "endIndex": 5678,
+                  "textRun": {
+                    "content": "Em qualquer requisição protegida, um token ausente, inválido ou expirado impede o acesso. O sistema responde 401. A interface informa a necessidade de autenticação e não confirma a operação solicitada.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 5678,
+            "endIndex": 5714,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 5678,
+                  "endIndex": 5714,
+                  "textRun": {
+                    "content": "3.3 Perfil ou campus não autorizado\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_2",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 5714,
+            "endIndex": 6021,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 5714,
+                  "endIndex": 6021,
+                  "textRun": {
+                    "content": "O usuário não possui perfil ADMIN/GESTOR, o Gestor não possui campus ou tenta acessar ambiente de outro campus. O sistema responde 403 e interrompe a operação. O controle de campus aplica-se à consulta direta, ao cadastro, à edição e às mudanças de situação; a listagem já é filtrada pelo campus do Gestor.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 6021,
+            "endIndex": 6072,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 6021,
+                  "endIndex": 6072,
+                  "textRun": {
+                    "content": "3.4 Dados obrigatórios ausentes ou limite excedido\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_2",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 6072,
+            "endIndex": 6322,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 6072,
+                  "endIndex": 6322,
+                  "textRun": {
+                    "content": "Tipo, ambiente, início e fim da vigência são obrigatórios. Curso admite até 120 caracteres e descrição até 500. Se a validação falhar, o sistema responde 422, apresenta os campos inválidos e mantém o formulário para correção, sem persistir os dados.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 6322,
+            "endIndex": 6353,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 6322,
+                  "endIndex": 6353,
+                  "textRun": {
+                    "content": "3.5 Tipo ou vigência inválidos\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_2",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 6353,
+            "endIndex": 6631,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 6353,
+                  "endIndex": 6631,
+                  "textRun": {
+                    "content": "Tipo diferente de EXCLUSIVIDADE ou BLOQUEIO_INSTITUCIONAL é rejeitado com 422, inclusive quando usado no filtro. O fim da vigência deve ser estritamente posterior ao início; caso contrário, o sistema responde 422. Não existe exigência implementada de início futuro para regras.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 6631,
+            "endIndex": 6665,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 6631,
+                  "endIndex": 6665,
+                  "textRun": {
+                    "content": "3.6 Curso incompatível com o tipo\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_2",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 6665,
+            "endIndex": 6869,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 6665,
+                  "endIndex": 6869,
+                  "textRun": {
+                    "content": "Uma regra de EXCLUSIVIDADE sem curso preenchido é rejeitada. Uma regra de BLOQUEIO_INSTITUCIONAL com curso preenchido também é rejeitada. O sistema responde 422 e solicita a correção, sem salvar a regra.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 6869,
+            "endIndex": 6926,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 6869,
+                  "endIndex": 6926,
+                  "textRun": {
+                    "content": "3.7 Regra ambiente ou usuário autenticado não encontrado\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_2",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 6926,
+            "endIndex": 7156,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 6926,
+                  "endIndex": 7156,
+                  "textRun": {
+                    "content": "O sistema não encontra a regra solicitada, o ambiente informado ou o cadastro correspondente ao usuário autenticado. Responde 404 e interrompe o fluxo. Uma seleção de ambiente desatualizada deve ser corrigida antes de novo envio.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 7156,
+            "endIndex": 7184,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 7156,
+                  "endIndex": 7184,
+                  "textRun": {
+                    "content": "3.8 Desistência da operação\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_2",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 7184,
+            "endIndex": 7386,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 7184,
+                  "endIndex": 7386,
+                  "textRun": {
+                    "content": "Fechar o cadastro ou a edição sem salvar descarta as alterações locais. Recusar a confirmação de inativação retorna à listagem. Nenhuma requisição de alteração é enviada e a regra permanece inalterada.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 7386,
+            "endIndex": 7435,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 7386,
+                  "endIndex": 7435,
+                  "textRun": {
+                    "content": "3.9 Parâmetro inválido ou falha de processamento\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_2",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 7435,
+            "endIndex": 7826,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 7435,
+                  "endIndex": 7826,
+                  "textRun": {
+                    "content": "Um parâmetro de rota ou consulta em formato inválido, como UUID ou Boolean, produz resposta 400. Uma violação de integridade na persistência é tratada como 422. Outras falhas inesperadas produzem 500. A interface apresenta o erro sem confirmar sucesso. Em falha de rede, pode não existir resposta HTTP; o resultado deve ser consultado novamente antes de assumir se a gravação foi concluída.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 7826,
+            "endIndex": 7858,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 7826,
+                  "endIndex": 7858,
+                  "textRun": {
+                    "content": "3.10 Reserva impedida por regra\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_2",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 7858,
+            "endIndex": 8171,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 7858,
+                  "endIndex": 8171,
+                  "textRun": {
+                    "content": "Durante o subfluxo 4.3, um bloqueio institucional ativo impede a reserva. Uma exclusividade ativa também impede a reserva se o solicitante não possuir curso ou possuir curso diferente do autorizado. O sistema retorna erro de negócio 422 ao fluxo de Reservas, informa o motivo e não conclui a operação de reserva.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 8171,
+            "endIndex": 8183,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 8171,
+                  "endIndex": 8183,
+                  "textRun": {
+                    "content": "4 SUBFLUXOS\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_1",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 8183,
+            "endIndex": 8216,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 8183,
+                  "endIndex": 8216,
+                  "textRun": {
+                    "content": "4.1 Validação dos dados da regra\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_2",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 8216,
+            "endIndex": 8285,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 8216,
+                  "endIndex": 8285,
+                  "textRun": {
+                    "content": "1. Validar os campos obrigatórios e os limites de curso e descrição.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 8285,
+            "endIndex": 8441,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 8285,
+                  "endIndex": 8441,
+                  "textRun": {
+                    "content": "2. Interpretar o tipo, removendo espaços nas extremidades e desconsiderando maiúsculas/minúsculas. Aceitar somente EXCLUSIVIDADE ou BLOQUEIO_INSTITUCIONAL.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 8441,
+            "endIndex": 8498,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 8441,
+                  "endIndex": 8498,
+                  "textRun": {
+                    "content": "3. Verificar se o fim da vigência é posterior ao início.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 8498,
+            "endIndex": 8596,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 8498,
+                  "endIndex": 8596,
+                  "textRun": {
+                    "content": "4. Exigir curso preenchido para EXCLUSIVIDADE e curso não preenchido para BLOQUEIO_INSTITUCIONAL.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 8596,
+            "endIndex": 8636,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 8596,
+                  "endIndex": 8636,
+                  "textRun": {
+                    "content": "5. Localizar o ambiente e executar 4.2.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 8636,
+            "endIndex": 8715,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 8636,
+                  "endIndex": 8715,
+                  "textRun": {
+                    "content": "6. Permitir a continuidade somente quando todas as validações forem atendidas.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 8715,
+            "endIndex": 8760,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 8715,
+                  "endIndex": 8760,
+                  "textRun": {
+                    "content": "4.2 Validação de perfil e acesso ao ambiente\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_2",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 8760,
+            "endIndex": 8841,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 8760,
+                  "endIndex": 8841,
+                  "textRun": {
+                    "content": "1. Identificar o usuário pelo contexto de autenticação e localizar seu cadastro.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 8841,
+            "endIndex": 8925,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 8841,
+                  "endIndex": 8925,
+                  "textRun": {
+                    "content": "2. Exigir perfil ADMIN ou GESTOR. Para GESTOR, exigir território/campus preenchido.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 8925,
+            "endIndex": 8975,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 8925,
+                  "endIndex": 8975,
+                  "textRun": {
+                    "content": "3. Permitir ao ADMIN acesso a todos os ambientes.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 8975,
+            "endIndex": 9115,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 8975,
+                  "endIndex": 9115,
+                  "textRun": {
+                    "content": "4. Para GESTOR, comparar o campus do usuário com o do ambiente, removendo espaços nas extremidades e desconsiderando maiúsculas/minúsculas.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 9115,
+            "endIndex": 9247,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 9115,
+                  "endIndex": 9247,
+                  "textRun": {
+                    "content": "5. Negar a operação se o ambiente não possuir campus compatível. Na edição, validar o ambiente atual e o novo ambiente selecionado.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 9247,
+            "endIndex": 9284,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 9247,
+                  "endIndex": 9284,
+                  "textRun": {
+                    "content": "4.3 Validação de regras para reserva\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_2",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 9284,
+            "endIndex": 9377,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 9284,
+                  "endIndex": 9377,
+                  "textRun": {
+                    "content": "1. Consultar as regras ativas do ambiente cuja vigência se sobreponha ao período da reserva.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 9377,
+            "endIndex": 9431,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 9377,
+                  "endIndex": 9431,
+                  "textRun": {
+                    "content": "2. Desconsiderar regras inativas ou sem sobreposição.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 9431,
+            "endIndex": 9516,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 9431,
+                  "endIndex": 9516,
+                  "textRun": {
+                    "content": "3. Para cada bloqueio institucional, interromper com erro que identifica o bloqueio.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 9516,
+            "endIndex": 9702,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 9516,
+                  "endIndex": 9702,
+                  "textRun": {
+                    "content": "4. Para cada exclusividade, exigir curso do solicitante e correspondência com o curso da regra, desconsiderando maiúsculas/minúsculas e espaços nas extremidades do curso do solicitante.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 9702,
+            "endIndex": 9824,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 9702,
+                  "endIndex": 9824,
+                  "textRun": {
+                    "content": "5. Permitir a continuidade somente se nenhuma regra impedir a reserva. Múltiplas regras aplicáveis são todas verificadas.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 9824,
+            "endIndex": 9844,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 9824,
+                  "endIndex": 9844,
+                  "textRun": {
+                    "content": "5 REGRAS DE NEGÓCIO\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_1",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 9844,
+            "endIndex": 9920,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 9844,
+                  "endIndex": 9920,
+                  "textRun": {
+                    "content": "RN01 A administração de regras exige autenticação e perfil ADMIN ou GESTOR.\n",
+                    "textStyle": {
+                      "bold": false,
+                      "italic": false,
+                      "underline": false,
+                      "strikethrough": false,
+                      "smallCaps": false,
+                      "backgroundColor": {},
+                      "foregroundColor": {
+                        "color": {
+                          "rgbColor": {}
+                        }
+                      },
+                      "fontSize": {
+                        "magnitude": 11,
+                        "unit": "PT"
+                      },
+                      "weightedFontFamily": {
+                        "fontFamily": "Arial",
+                        "weight": 400
+                      },
+                      "baselineOffset": "NONE"
+                    }
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "alignment": "START",
+                "lineSpacing": 107.916664,
+                "direction": "LEFT_TO_RIGHT",
+                "spacingMode": "NEVER_COLLAPSE",
+                "spaceAbove": {
+                  "unit": "PT"
+                },
+                "spaceBelow": {
+                  "unit": "PT"
+                },
+                "borderBetween": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderTop": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderBottom": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderLeft": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderRight": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "magnitude": 18,
+                  "unit": "PT"
+                },
+                "indentEnd": {
+                  "unit": "PT"
+                },
+                "keepLinesTogether": false,
+                "keepWithNext": false,
+                "avoidWidowAndOrphan": true,
+                "shading": {
+                  "backgroundColor": {}
+                },
+                "pageBreakBefore": false
+              },
+              "bullet": {
+                "listId": "kix.list.1",
+                "textStyle": {}
+              }
+            }
+          },
+          {
+            "startIndex": 9920,
+            "endIndex": 10023,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 9920,
+                  "endIndex": 10023,
+                  "textRun": {
+                    "content": "RN02 O Gestor administra apenas ambientes do seu território/campus; o ADMIN não possui essa restrição.\n",
+                    "textStyle": {
+                      "bold": false,
+                      "italic": false,
+                      "underline": false,
+                      "strikethrough": false,
+                      "smallCaps": false,
+                      "backgroundColor": {},
+                      "foregroundColor": {
+                        "color": {
+                          "rgbColor": {}
+                        }
+                      },
+                      "fontSize": {
+                        "magnitude": 11,
+                        "unit": "PT"
+                      },
+                      "weightedFontFamily": {
+                        "fontFamily": "Arial",
+                        "weight": 400
+                      },
+                      "baselineOffset": "NONE"
+                    }
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "alignment": "START",
+                "lineSpacing": 107.916664,
+                "direction": "LEFT_TO_RIGHT",
+                "spacingMode": "NEVER_COLLAPSE",
+                "spaceAbove": {
+                  "unit": "PT"
+                },
+                "spaceBelow": {
+                  "unit": "PT"
+                },
+                "borderBetween": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderTop": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderBottom": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderLeft": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderRight": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "magnitude": 18,
+                  "unit": "PT"
+                },
+                "indentEnd": {
+                  "unit": "PT"
+                },
+                "keepLinesTogether": false,
+                "keepWithNext": false,
+                "avoidWidowAndOrphan": true,
+                "shading": {
+                  "backgroundColor": {}
+                },
+                "pageBreakBefore": false
+              },
+              "bullet": {
+                "listId": "kix.list.1",
+                "textStyle": {}
+              }
+            }
+          },
+          {
+            "startIndex": 10023,
+            "endIndex": 10094,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 10023,
+                  "endIndex": 10094,
+                  "textRun": {
+                    "content": "RN03 Somente EXCLUSIVIDADE e BLOQUEIO_INSTITUCIONAL são tipos aceitos.\n",
+                    "textStyle": {
+                      "bold": false,
+                      "italic": false,
+                      "underline": false,
+                      "strikethrough": false,
+                      "smallCaps": false,
+                      "backgroundColor": {},
+                      "foregroundColor": {
+                        "color": {
+                          "rgbColor": {}
+                        }
+                      },
+                      "fontSize": {
+                        "magnitude": 11,
+                        "unit": "PT"
+                      },
+                      "weightedFontFamily": {
+                        "fontFamily": "Arial",
+                        "weight": 400
+                      },
+                      "baselineOffset": "NONE"
+                    }
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "alignment": "START",
+                "lineSpacing": 107.916664,
+                "direction": "LEFT_TO_RIGHT",
+                "spacingMode": "NEVER_COLLAPSE",
+                "spaceAbove": {
+                  "unit": "PT"
+                },
+                "spaceBelow": {
+                  "unit": "PT"
+                },
+                "borderBetween": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderTop": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderBottom": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderLeft": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderRight": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "magnitude": 18,
+                  "unit": "PT"
+                },
+                "indentEnd": {
+                  "unit": "PT"
+                },
+                "keepLinesTogether": false,
+                "keepWithNext": false,
+                "avoidWidowAndOrphan": true,
+                "shading": {
+                  "backgroundColor": {}
+                },
+                "pageBreakBefore": false
+              },
+              "bullet": {
+                "listId": "kix.list.1",
+                "textStyle": {}
+              }
+            }
+          },
+          {
+            "startIndex": 10094,
+            "endIndex": 10187,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 10094,
+                  "endIndex": 10187,
+                  "textRun": {
+                    "content": "RN04 A vigência termina após seu início. O cadastro não exige que o início esteja no futuro.\n",
+                    "textStyle": {
+                      "bold": false,
+                      "italic": false,
+                      "underline": false,
+                      "strikethrough": false,
+                      "smallCaps": false,
+                      "backgroundColor": {},
+                      "foregroundColor": {
+                        "color": {
+                          "rgbColor": {}
+                        }
+                      },
+                      "fontSize": {
+                        "magnitude": 11,
+                        "unit": "PT"
+                      },
+                      "weightedFontFamily": {
+                        "fontFamily": "Arial",
+                        "weight": 400
+                      },
+                      "baselineOffset": "NONE"
+                    }
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "alignment": "START",
+                "lineSpacing": 107.916664,
+                "direction": "LEFT_TO_RIGHT",
+                "spacingMode": "NEVER_COLLAPSE",
+                "spaceAbove": {
+                  "unit": "PT"
+                },
+                "spaceBelow": {
+                  "unit": "PT"
+                },
+                "borderBetween": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderTop": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderBottom": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderLeft": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderRight": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "magnitude": 18,
+                  "unit": "PT"
+                },
+                "indentEnd": {
+                  "unit": "PT"
+                },
+                "keepLinesTogether": false,
+                "keepWithNext": false,
+                "avoidWidowAndOrphan": true,
+                "shading": {
+                  "backgroundColor": {}
+                },
+                "pageBreakBefore": false
+              },
+              "bullet": {
+                "listId": "kix.list.1",
+                "textStyle": {}
+              }
+            }
+          },
+          {
+            "startIndex": 10187,
+            "endIndex": 10270,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 10187,
+                  "endIndex": 10270,
+                  "textRun": {
+                    "content": "RN05 Exclusividade exige curso; bloqueio institucional não admite curso associado.\n",
+                    "textStyle": {
+                      "bold": false,
+                      "italic": false,
+                      "underline": false,
+                      "strikethrough": false,
+                      "smallCaps": false,
+                      "backgroundColor": {},
+                      "foregroundColor": {
+                        "color": {
+                          "rgbColor": {}
+                        }
+                      },
+                      "fontSize": {
+                        "magnitude": 11,
+                        "unit": "PT"
+                      },
+                      "weightedFontFamily": {
+                        "fontFamily": "Arial",
+                        "weight": 400
+                      },
+                      "baselineOffset": "NONE"
+                    }
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "alignment": "START",
+                "lineSpacing": 107.916664,
+                "direction": "LEFT_TO_RIGHT",
+                "spacingMode": "NEVER_COLLAPSE",
+                "spaceAbove": {
+                  "unit": "PT"
+                },
+                "spaceBelow": {
+                  "unit": "PT"
+                },
+                "borderBetween": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderTop": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderBottom": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderLeft": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderRight": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "magnitude": 18,
+                  "unit": "PT"
+                },
+                "indentEnd": {
+                  "unit": "PT"
+                },
+                "keepLinesTogether": false,
+                "keepWithNext": false,
+                "avoidWidowAndOrphan": true,
+                "shading": {
+                  "backgroundColor": {}
+                },
+                "pageBreakBefore": false
+              },
+              "bullet": {
+                "listId": "kix.list.1",
+                "textStyle": {}
+              }
+            }
+          },
+          {
+            "startIndex": 10270,
+            "endIndex": 10343,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 10270,
+                  "endIndex": 10343,
+                  "textRun": {
+                    "content": "RN06 Curso possui até 120 caracteres; descrição opcional possui até 500.\n",
+                    "textStyle": {
+                      "bold": false,
+                      "italic": false,
+                      "underline": false,
+                      "strikethrough": false,
+                      "smallCaps": false,
+                      "backgroundColor": {},
+                      "foregroundColor": {
+                        "color": {
+                          "rgbColor": {}
+                        }
+                      },
+                      "fontSize": {
+                        "magnitude": 11,
+                        "unit": "PT"
+                      },
+                      "weightedFontFamily": {
+                        "fontFamily": "Arial",
+                        "weight": 400
+                      },
+                      "baselineOffset": "NONE"
+                    }
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "alignment": "START",
+                "lineSpacing": 107.916664,
+                "direction": "LEFT_TO_RIGHT",
+                "spacingMode": "NEVER_COLLAPSE",
+                "spaceAbove": {
+                  "unit": "PT"
+                },
+                "spaceBelow": {
+                  "unit": "PT"
+                },
+                "borderBetween": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderTop": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderBottom": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderLeft": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderRight": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "magnitude": 18,
+                  "unit": "PT"
+                },
+                "indentEnd": {
+                  "unit": "PT"
+                },
+                "keepLinesTogether": false,
+                "keepWithNext": false,
+                "avoidWidowAndOrphan": true,
+                "shading": {
+                  "backgroundColor": {}
+                },
+                "pageBreakBefore": false
+              },
+              "bullet": {
+                "listId": "kix.list.1",
+                "textStyle": {}
+              }
+            }
+          },
+          {
+            "startIndex": 10343,
+            "endIndex": 10438,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 10343,
+                  "endIndex": 10438,
+                  "textRun": {
+                    "content": "RN07 Situação não informada assume ativa no cadastro e preserva a situação anterior na edição.\n",
+                    "textStyle": {
+                      "bold": false,
+                      "italic": false,
+                      "underline": false,
+                      "strikethrough": false,
+                      "smallCaps": false,
+                      "backgroundColor": {},
+                      "foregroundColor": {
+                        "color": {
+                          "rgbColor": {}
+                        }
+                      },
+                      "fontSize": {
+                        "magnitude": 11,
+                        "unit": "PT"
+                      },
+                      "weightedFontFamily": {
+                        "fontFamily": "Arial",
+                        "weight": 400
+                      },
+                      "baselineOffset": "NONE"
+                    }
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "alignment": "START",
+                "lineSpacing": 107.916664,
+                "direction": "LEFT_TO_RIGHT",
+                "spacingMode": "NEVER_COLLAPSE",
+                "spaceAbove": {
+                  "unit": "PT"
+                },
+                "spaceBelow": {
+                  "unit": "PT"
+                },
+                "borderBetween": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderTop": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderBottom": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderLeft": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderRight": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "magnitude": 18,
+                  "unit": "PT"
+                },
+                "indentEnd": {
+                  "unit": "PT"
+                },
+                "keepLinesTogether": false,
+                "keepWithNext": false,
+                "avoidWidowAndOrphan": true,
+                "shading": {
+                  "backgroundColor": {}
+                },
+                "pageBreakBefore": false
+              },
+              "bullet": {
+                "listId": "kix.list.1",
+                "textStyle": {}
+              }
+            }
+          },
+          {
+            "startIndex": 10438,
+            "endIndex": 10512,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 10438,
+                  "endIndex": 10512,
+                  "textRun": {
+                    "content": "RN08 Inativar preserva a regra; não há exclusão física neste caso de uso.\n",
+                    "textStyle": {
+                      "bold": false,
+                      "italic": false,
+                      "underline": false,
+                      "strikethrough": false,
+                      "smallCaps": false,
+                      "backgroundColor": {},
+                      "foregroundColor": {
+                        "color": {
+                          "rgbColor": {}
+                        }
+                      },
+                      "fontSize": {
+                        "magnitude": 11,
+                        "unit": "PT"
+                      },
+                      "weightedFontFamily": {
+                        "fontFamily": "Arial",
+                        "weight": 400
+                      },
+                      "baselineOffset": "NONE"
+                    }
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "alignment": "START",
+                "lineSpacing": 107.916664,
+                "direction": "LEFT_TO_RIGHT",
+                "spacingMode": "NEVER_COLLAPSE",
+                "spaceAbove": {
+                  "unit": "PT"
+                },
+                "spaceBelow": {
+                  "unit": "PT"
+                },
+                "borderBetween": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderTop": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderBottom": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderLeft": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderRight": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "magnitude": 18,
+                  "unit": "PT"
+                },
+                "indentEnd": {
+                  "unit": "PT"
+                },
+                "keepLinesTogether": false,
+                "keepWithNext": false,
+                "avoidWidowAndOrphan": true,
+                "shading": {
+                  "backgroundColor": {}
+                },
+                "pageBreakBefore": false
+              },
+              "bullet": {
+                "listId": "kix.list.1",
+                "textStyle": {}
+              }
+            }
+          },
+          {
+            "startIndex": 10512,
+            "endIndex": 10592,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 10512,
+                  "endIndex": 10592,
+                  "textRun": {
+                    "content": "RN09 Apenas regras ativas com sobreposição participam da validação de reservas.\n",
+                    "textStyle": {
+                      "bold": false,
+                      "italic": false,
+                      "underline": false,
+                      "strikethrough": false,
+                      "smallCaps": false,
+                      "backgroundColor": {},
+                      "foregroundColor": {
+                        "color": {
+                          "rgbColor": {}
+                        }
+                      },
+                      "fontSize": {
+                        "magnitude": 11,
+                        "unit": "PT"
+                      },
+                      "weightedFontFamily": {
+                        "fontFamily": "Arial",
+                        "weight": 400
+                      },
+                      "baselineOffset": "NONE"
+                    }
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "alignment": "START",
+                "lineSpacing": 107.916664,
+                "direction": "LEFT_TO_RIGHT",
+                "spacingMode": "NEVER_COLLAPSE",
+                "spaceAbove": {
+                  "unit": "PT"
+                },
+                "spaceBelow": {
+                  "unit": "PT"
+                },
+                "borderBetween": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderTop": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderBottom": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderLeft": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderRight": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "magnitude": 18,
+                  "unit": "PT"
+                },
+                "indentEnd": {
+                  "unit": "PT"
+                },
+                "keepLinesTogether": false,
+                "keepWithNext": false,
+                "avoidWidowAndOrphan": true,
+                "shading": {
+                  "backgroundColor": {}
+                },
+                "pageBreakBefore": false
+              },
+              "bullet": {
+                "listId": "kix.list.1",
+                "textStyle": {}
+              }
+            }
+          },
+          {
+            "startIndex": 10592,
+            "endIndex": 10683,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 10592,
+                  "endIndex": 10683,
+                  "textRun": {
+                    "content": "RN10 Bloqueio impede a reserva; exclusividade exige curso compatível com o do solicitante.\n",
+                    "textStyle": {
+                      "bold": false,
+                      "italic": false,
+                      "underline": false,
+                      "strikethrough": false,
+                      "smallCaps": false,
+                      "backgroundColor": {},
+                      "foregroundColor": {
+                        "color": {
+                          "rgbColor": {}
+                        }
+                      },
+                      "fontSize": {
+                        "magnitude": 11,
+                        "unit": "PT"
+                      },
+                      "weightedFontFamily": {
+                        "fontFamily": "Arial",
+                        "weight": 400
+                      },
+                      "baselineOffset": "NONE"
+                    }
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "alignment": "START",
+                "lineSpacing": 107.916664,
+                "direction": "LEFT_TO_RIGHT",
+                "spacingMode": "NEVER_COLLAPSE",
+                "spaceAbove": {
+                  "unit": "PT"
+                },
+                "spaceBelow": {
+                  "unit": "PT"
+                },
+                "borderBetween": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderTop": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderBottom": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderLeft": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderRight": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "magnitude": 18,
+                  "unit": "PT"
+                },
+                "indentEnd": {
+                  "unit": "PT"
+                },
+                "keepLinesTogether": false,
+                "keepWithNext": false,
+                "avoidWidowAndOrphan": true,
+                "shading": {
+                  "backgroundColor": {}
+                },
+                "pageBreakBefore": false
+              },
+              "bullet": {
+                "listId": "kix.list.1",
+                "textStyle": {}
+              }
+            }
+          },
+          {
+            "startIndex": 10683,
+            "endIndex": 10780,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 10683,
+                  "endIndex": 10780,
+                  "textRun": {
+                    "content": "RN11 A implementação não impõe unicidade de regras nem impede vigências sobrepostas no cadastro.\n",
+                    "textStyle": {
+                      "bold": false,
+                      "italic": false,
+                      "underline": false,
+                      "strikethrough": false,
+                      "smallCaps": false,
+                      "backgroundColor": {},
+                      "foregroundColor": {
+                        "color": {
+                          "rgbColor": {}
+                        }
+                      },
+                      "fontSize": {
+                        "magnitude": 11,
+                        "unit": "PT"
+                      },
+                      "weightedFontFamily": {
+                        "fontFamily": "Arial",
+                        "weight": 400
+                      },
+                      "baselineOffset": "NONE"
+                    }
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "alignment": "START",
+                "lineSpacing": 107.916664,
+                "direction": "LEFT_TO_RIGHT",
+                "spacingMode": "NEVER_COLLAPSE",
+                "spaceAbove": {
+                  "unit": "PT"
+                },
+                "spaceBelow": {
+                  "unit": "PT"
+                },
+                "borderBetween": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderTop": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderBottom": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderLeft": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderRight": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "magnitude": 18,
+                  "unit": "PT"
+                },
+                "indentEnd": {
+                  "unit": "PT"
+                },
+                "keepLinesTogether": false,
+                "keepWithNext": false,
+                "avoidWidowAndOrphan": true,
+                "shading": {
+                  "backgroundColor": {}
+                },
+                "pageBreakBefore": false
+              },
+              "bullet": {
+                "listId": "kix.list.1",
+                "textStyle": {}
+              }
+            }
+          },
+          {
+            "startIndex": 10780,
+            "endIndex": 11001,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 10780,
+                  "endIndex": 11001,
+                  "textRun": {
+                    "content": "RN12 A implementação do cadastro de regras verifica a existência e o acesso ao ambiente, sem exigir que o ambiente esteja ativo. A tela oferece ambientes ativos; o fluxo de Reservas verifica a situação ativa do ambiente.\n",
+                    "textStyle": {
+                      "bold": false,
+                      "italic": false,
+                      "underline": false,
+                      "strikethrough": false,
+                      "smallCaps": false,
+                      "backgroundColor": {},
+                      "foregroundColor": {
+                        "color": {
+                          "rgbColor": {}
+                        }
+                      },
+                      "fontSize": {
+                        "magnitude": 11,
+                        "unit": "PT"
+                      },
+                      "weightedFontFamily": {
+                        "fontFamily": "Arial",
+                        "weight": 400
+                      },
+                      "baselineOffset": "NONE"
+                    }
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "alignment": "START",
+                "lineSpacing": 107.916664,
+                "direction": "LEFT_TO_RIGHT",
+                "spacingMode": "NEVER_COLLAPSE",
+                "spaceAbove": {
+                  "unit": "PT"
+                },
+                "spaceBelow": {
+                  "magnitude": 6,
+                  "unit": "PT"
+                },
+                "borderBetween": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderTop": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderBottom": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderLeft": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "borderRight": {
+                  "color": {},
+                  "width": {
+                    "unit": "PT"
+                  },
+                  "padding": {
+                    "unit": "PT"
+                  },
+                  "dashStyle": "SOLID"
+                },
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "magnitude": 18,
+                  "unit": "PT"
+                },
+                "indentEnd": {
+                  "unit": "PT"
+                },
+                "keepLinesTogether": false,
+                "keepWithNext": false,
+                "avoidWidowAndOrphan": true,
+                "shading": {
+                  "backgroundColor": {}
+                },
+                "pageBreakBefore": false
+              },
+              "bullet": {
+                "listId": "kix.list.1",
+                "textStyle": {}
+              }
+            }
+          },
+          {
+            "startIndex": 11001,
+            "endIndex": 11021,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 11001,
+                  "endIndex": 11021,
+                  "textRun": {
+                    "content": "6 CONDIÇÕES PRÉVIAS\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_1",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 11021,
+            "endIndex": 11316,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 11021,
+                  "endIndex": 11316,
+                  "textRun": {
+                    "content": "O sistema, os serviços e o banco de dados devem estar disponíveis. O ator deve estar autenticado com perfil ADMIN/GESTOR e, se Gestor, possuir campus vinculado. O ambiente deve existir e ser acessível ao ator. Para visualizar por identificador, editar, inativar ou ativar, a regra deve existir.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 11316,
+            "endIndex": 11340,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 11316,
+                  "endIndex": 11340,
+                  "textRun": {
+                    "content": "7 CONDIÇÕES POSTERIORES\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_1",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 11340,
+            "endIndex": 11362,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 11340,
+                  "endIndex": 11362,
+                  "textRun": {
+                    "content": "7.1 Cadastro e edição\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_2",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 11362,
+            "endIndex": 11642,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 11362,
+                  "endIndex": 11642,
+                  "textRun": {
+                    "content": "A regra válida permanece persistida com seu ambiente, tipo, vigência, curso quando aplicável, descrição e situação. A listagem é atualizada. A alteração passa a ser considerada nas próximas validações de reservas; não ocorre reprocessamento automático de reservas já registradas.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 11642,
+            "endIndex": 11670,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 11642,
+                  "endIndex": 11670,
+                  "textRun": {
+                    "content": "7.2 Inativação e reativação\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_2",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 11670,
+            "endIndex": 11838,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 11670,
+                  "endIndex": 11838,
+                  "textRun": {
+                    "content": "A regra mantém seu identificador e seus dados. Inativada, é ignorada nas próximas verificações; reativada, volta a ser avaliada quando houver sobreposição de vigência.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 11838,
+            "endIndex": 11863,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 11838,
+                  "endIndex": 11863,
+                  "textRun": {
+                    "content": "7.3 Falha ou desistência\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_2",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 11863,
+            "endIndex": 12132,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 11863,
+                  "endIndex": 12132,
+                  "textRun": {
+                    "content": "Uma validação rejeitada não persiste a alteração. Uma exceção transacional impede a confirmação de uma gravação incompleta. Uma desistência antes do envio mantém a regra inalterada. Se a resposta se perder após o envio, consultar o estado antes de assumir o resultado.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 12132,
+            "endIndex": 12153,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 12132,
+                  "endIndex": 12153,
+                  "textRun": {
+                    "content": "8 PONTOS DE EXTENSÃO\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_1",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 12153,
+            "endIndex": 12411,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 12153,
+                  "endIndex": 12411,
+                  "textRun": {
+                    "content": "Gerenciar Ambientes fornece os ambientes associados às regras. Gerenciar Usuários fornece perfil, território/campus e curso. Gerenciar Reservas chama a validação de regras durante solicitação, edição e aprovação. A autenticação fornece a identidade do ator.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 12411,
+            "endIndex": 12434,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 12411,
+                  "endIndex": 12434,
+                  "textRun": {
+                    "content": "9 REQUISITOS ESPECIAIS\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_1",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 12434,
+            "endIndex": 12799,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 12434,
+                  "endIndex": 12799,
+                  "textRun": {
+                    "content": "As mensagens de erro devem identificar a condição que impede o fluxo e permitir a correção dos dados. Datas são recebidas com informação de fuso por OffsetDateTime. O acesso deve respeitar perfil e campus. A interface deve atualizar a listagem após uma operação confirmada e apresentar falhas sem indicar sucesso indevido. Não há envio de e-mail neste caso de uso.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 12799,
+            "endIndex": 12825,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 12799,
+                  "endIndex": 12825,
+                  "textRun": {
+                    "content": "10 INFORMAÇÕES ADICIONAIS\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "HEADING_1",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 12825,
+            "endIndex": 13239,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 12825,
+                  "endIndex": 13239,
+                  "textRun": {
+                    "content": "O diagrama Gerenciar Regras utiliza G00 para acesso e falhas comuns, G01 para listagem, G02 para cadastro, G03 para visualização/edição, G04 para inativação/ativação, G05 para validações e G06 para aplicação na reserva. O alternativo 3.10 é detalhado em G06; o alternativo 3.7 inclui a resolução do usuário autenticado nas operações de regras. As validações de reservas são complementadas por R02, R03, R05 e R07.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          },
+          {
+            "startIndex": 13239,
+            "endIndex": 13470,
+            "paragraph": {
+              "elements": [
+                {
+                  "startIndex": 13239,
+                  "endIndex": 13470,
+                  "textRun": {
+                    "content": "Referências de implementação: RegraController, RegraService, RegraRepository, RegraRequest, RegraResponse, ReservaService e RegrasPage.jsx. A matriz de cobertura da revisão identifica os fluxos correspondentes nos cinco diagramas.\n",
+                    "textStyle": {}
+                  }
+                }
+              ],
+              "paragraphStyle": {
+                "namedStyleType": "NORMAL_TEXT",
+                "direction": "LEFT_TO_RIGHT"
+              }
+            }
+          }
+        ]
+      },
+      "headers": null,
+      "footers": {
+        "kix.hf0": {
+          "footerId": "kix.hf0",
+          "content": [
+            {
+              "endIndex": 42,
+              "paragraph": {
+                "elements": [
+                  {
+                    "endIndex": 40,
+                    "textRun": {
+                      "content": "UniFil - Central de Reservas | Regras | ",
+                      "textStyle": {
+                        "bold": false,
+                        "italic": false,
+                        "underline": false,
+                        "strikethrough": false,
+                        "smallCaps": false,
+                        "backgroundColor": {},
+                        "foregroundColor": {
+                          "color": {
+                            "rgbColor": {}
+                          }
+                        },
+                        "fontSize": {
+                          "magnitude": 11,
+                          "unit": "PT"
+                        },
+                        "weightedFontFamily": {
+                          "fontFamily": "Arial",
+                          "weight": 400
+                        },
+                        "baselineOffset": "NONE"
+                      }
+                    }
+                  },
+                  {
+                    "startIndex": 40,
+                    "endIndex": 41,
+                    "autoText": {
+                      "type": "PAGE_NUMBER",
+                      "textStyle": {
+                        "bold": false,
+                        "italic": false,
+                        "underline": false,
+                        "strikethrough": false,
+                        "smallCaps": false,
+                        "backgroundColor": {},
+                        "foregroundColor": {
+                          "color": {
+                            "rgbColor": {}
+                          }
+                        },
+                        "fontSize": {
+                          "magnitude": 11,
+                          "unit": "PT"
+                        },
+                        "weightedFontFamily": {
+                          "fontFamily": "Arial",
+                          "weight": 400
+                        },
+                        "baselineOffset": "NONE"
+                      }
+                    }
+                  },
+                  {
+                    "startIndex": 41,
+                    "endIndex": 42,
+                    "textRun": {
+                      "content": "\n",
+                      "textStyle": {
+                        "bold": false,
+                        "italic": false,
+                        "underline": false,
+                        "strikethrough": false,
+                        "smallCaps": false,
+                        "backgroundColor": {},
+                        "foregroundColor": {
+                          "color": {
+                            "rgbColor": {}
+                          }
+                        },
+                        "fontSize": {
+                          "magnitude": 11,
+                          "unit": "PT"
+                        },
+                        "weightedFontFamily": {
+                          "fontFamily": "Arial",
+                          "weight": 400
+                        },
+                        "baselineOffset": "NONE"
+                      }
+                    }
+                  }
+                ],
+                "paragraphStyle": {
+                  "namedStyleType": "NORMAL_TEXT",
+                  "alignment": "END",
+                  "lineSpacing": 100,
+                  "direction": "LEFT_TO_RIGHT",
+                  "spacingMode": "NEVER_COLLAPSE",
+                  "spaceAbove": {
+                    "unit": "PT"
+                  },
+                  "spaceBelow": {
+                    "unit": "PT"
+                  },
+                  "borderBetween": {
+                    "color": {},
+                    "width": {
+                      "unit": "PT"
+                    },
+                    "padding": {
+                      "unit": "PT"
+                    },
+                    "dashStyle": "SOLID"
+                  },
+                  "borderTop": {
+                    "color": {},
+                    "width": {
+                      "unit": "PT"
+                    },
+                    "padding": {
+                      "unit": "PT"
+                    },
+                    "dashStyle": "SOLID"
+                  },
+                  "borderBottom": {
+                    "color": {},
+                    "width": {
+                      "unit": "PT"
+                    },
+                    "padding": {
+                      "unit": "PT"
+                    },
+                    "dashStyle": "SOLID"
+                  },
+                  "borderLeft": {
+                    "color": {},
+                    "width": {
+                      "unit": "PT"
+                    },
+                    "padding": {
+                      "unit": "PT"
+                    },
+                    "dashStyle": "SOLID"
+                  },
+                  "borderRight": {
+                    "color": {},
+                    "width": {
+                      "unit": "PT"
+                    },
+                    "padding": {
+                      "unit": "PT"
+                    },
+                    "dashStyle": "SOLID"
+                  },
+                  "indentFirstLine": {
+                    "unit": "PT"
+                  },
+                  "indentStart": {
+                    "unit": "PT"
+                  },
+                  "indentEnd": {
+                    "unit": "PT"
+                  },
+                  "tabStops": [
+                    {
+                      "offset": {
+                        "magnitude": 234,
+                        "unit": "PT"
+                      },
+                      "alignment": "CENTER"
+                    },
+                    {
+                      "offset": {
+                        "magnitude": 468,
+                        "unit": "PT"
+                      },
+                      "alignment": "END"
+                    }
+                  ],
+                  "keepLinesTogether": false,
+                  "keepWithNext": false,
+                  "avoidWidowAndOrphan": true,
+                  "shading": {
+                    "backgroundColor": {}
+                  },
+                  "pageBreakBefore": false
+                }
+              }
+            }
+          ]
+        }
+      },
+      "footnotes": null,
+      "documentStyle": {
+        "background": {
+          "color": {}
+        },
+        "defaultFooterId": "kix.hf0",
+        "pageNumberStart": 1,
+        "marginTop": {
+          "magnitude": 51.85,
+          "unit": "PT"
+        },
+        "marginBottom": {
+          "magnitude": 51.85,
+          "unit": "PT"
+        },
+        "marginRight": {
+          "magnitude": 68.4,
+          "unit": "PT"
+        },
+        "marginLeft": {
+          "magnitude": 65.5,
+          "unit": "PT"
+        },
+        "pageSize": {
+          "height": {
+            "magnitude": 792,
+            "unit": "PT"
+          },
+          "width": {
+            "magnitude": 612,
+            "unit": "PT"
+          }
+        },
+        "marginHeader": {
+          "magnitude": 36,
+          "unit": "PT"
+        },
+        "marginFooter": {
+          "magnitude": 36,
+          "unit": "PT"
+        },
+        "useCustomHeaderFooterMargins": true,
+        "documentFormat": {
+          "documentMode": "PAGES"
+        }
+      },
+      "suggestedDocumentStyleChanges": null,
+      "namedStyles": {
+        "styles": [
+          {
+            "namedStyleType": "NORMAL_TEXT",
+            "textStyle": {
+              "bold": false,
+              "italic": false,
+              "underline": false,
+              "strikethrough": false,
+              "smallCaps": false,
+              "backgroundColor": {},
+              "foregroundColor": {
+                "color": {
+                  "rgbColor": {}
+                }
+              },
+              "fontSize": {
+                "magnitude": 11,
+                "unit": "PT"
+              },
+              "weightedFontFamily": {
+                "fontFamily": "Arial",
+                "weight": 400
+              },
+              "baselineOffset": "NONE"
+            },
+            "paragraphStyle": {
+              "namedStyleType": "NORMAL_TEXT",
+              "alignment": "START",
+              "lineSpacing": 107.916664,
+              "direction": "LEFT_TO_RIGHT",
+              "spacingMode": "NEVER_COLLAPSE",
+              "spaceAbove": {
+                "unit": "PT"
+              },
+              "spaceBelow": {
+                "magnitude": 6,
+                "unit": "PT"
+              },
+              "borderBetween": {
+                "color": {},
+                "width": {
+                  "unit": "PT"
+                },
+                "padding": {
+                  "unit": "PT"
+                },
+                "dashStyle": "SOLID"
+              },
+              "borderTop": {
+                "color": {},
+                "width": {
+                  "unit": "PT"
+                },
+                "padding": {
+                  "unit": "PT"
+                },
+                "dashStyle": "SOLID"
+              },
+              "borderBottom": {
+                "color": {},
+                "width": {
+                  "unit": "PT"
+                },
+                "padding": {
+                  "unit": "PT"
+                },
+                "dashStyle": "SOLID"
+              },
+              "borderLeft": {
+                "color": {},
+                "width": {
+                  "unit": "PT"
+                },
+                "padding": {
+                  "unit": "PT"
+                },
+                "dashStyle": "SOLID"
+              },
+              "borderRight": {
+                "color": {},
+                "width": {
+                  "unit": "PT"
+                },
+                "padding": {
+                  "unit": "PT"
+                },
+                "dashStyle": "SOLID"
+              },
+              "indentFirstLine": {
+                "unit": "PT"
+              },
+              "indentStart": {
+                "unit": "PT"
+              },
+              "indentEnd": {
+                "unit": "PT"
+              },
+              "keepLinesTogether": false,
+              "keepWithNext": false,
+              "avoidWidowAndOrphan": true,
+              "shading": {
+                "backgroundColor": {}
+              },
+              "pageBreakBefore": false
+            }
+          },
+          {
+            "namedStyleType": "HEADING_1",
+            "textStyle": {
+              "bold": true,
+              "foregroundColor": {
+                "color": {
+                  "rgbColor": {}
+                }
+              },
+              "fontSize": {
+                "magnitude": 12,
+                "unit": "PT"
+              },
+              "weightedFontFamily": {
+                "fontFamily": "Arial",
+                "weight": 400
+              }
+            },
+            "paragraphStyle": {
+              "namedStyleType": "NORMAL_TEXT",
+              "direction": "LEFT_TO_RIGHT",
+              "spaceAbove": {
+                "magnitude": 12,
+                "unit": "PT"
+              },
+              "spaceBelow": {
+                "magnitude": 6,
+                "unit": "PT"
+              },
+              "keepLinesTogether": true,
+              "keepWithNext": true
+            }
+          },
+          {
+            "namedStyleType": "HEADING_2",
+            "textStyle": {
+              "bold": true,
+              "foregroundColor": {
+                "color": {
+                  "rgbColor": {}
+                }
+              },
+              "fontSize": {
+                "magnitude": 12,
+                "unit": "PT"
+              },
+              "weightedFontFamily": {
+                "fontFamily": "Arial",
+                "weight": 400
+              }
+            },
+            "paragraphStyle": {
+              "namedStyleType": "NORMAL_TEXT",
+              "direction": "LEFT_TO_RIGHT",
+              "spaceAbove": {
+                "magnitude": 12,
+                "unit": "PT"
+              },
+              "spaceBelow": {
+                "magnitude": 6,
+                "unit": "PT"
+              },
+              "keepLinesTogether": true,
+              "keepWithNext": true
+            }
+          },
+          {
+            "namedStyleType": "HEADING_3",
+            "textStyle": {
+              "bold": true,
+              "foregroundColor": {
+                "color": {
+                  "rgbColor": {
+                    "red": 0.30980393,
+                    "green": 0.5058824,
+                    "blue": 0.7411765
+                  }
+                }
+              },
+              "weightedFontFamily": {
+                "fontFamily": "Calibri",
+                "weight": 400
+              }
+            },
+            "paragraphStyle": {
+              "namedStyleType": "NORMAL_TEXT",
+              "direction": "LEFT_TO_RIGHT",
+              "spaceAbove": {
+                "magnitude": 10,
+                "unit": "PT"
+              },
+              "spaceBelow": {
+                "unit": "PT"
+              },
+              "keepLinesTogether": true,
+              "keepWithNext": true
+            }
+          },
+          {
+            "namedStyleType": "HEADING_4",
+            "textStyle": {
+              "bold": true,
+              "italic": true,
+              "foregroundColor": {
+                "color": {
+                  "rgbColor": {
+                    "red": 0.30980393,
+                    "green": 0.5058824,
+                    "blue": 0.7411765
+                  }
+                }
+              },
+              "weightedFontFamily": {
+                "fontFamily": "Calibri",
+                "weight": 400
+              }
+            },
+            "paragraphStyle": {
+              "namedStyleType": "NORMAL_TEXT",
+              "direction": "LEFT_TO_RIGHT",
+              "spaceAbove": {
+                "magnitude": 10,
+                "unit": "PT"
+              },
+              "spaceBelow": {
+                "unit": "PT"
+              },
+              "keepLinesTogether": true,
+              "keepWithNext": true
+            }
+          },
+          {
+            "namedStyleType": "HEADING_5",
+            "textStyle": {
+              "foregroundColor": {
+                "color": {
+                  "rgbColor": {
+                    "red": 0.14117648,
+                    "green": 0.24705882,
+                    "blue": 0.38039216
+                  }
+                }
+              },
+              "weightedFontFamily": {
+                "fontFamily": "Calibri",
+                "weight": 400
+              }
+            },
+            "paragraphStyle": {
+              "namedStyleType": "NORMAL_TEXT",
+              "direction": "LEFT_TO_RIGHT",
+              "spaceAbove": {
+                "magnitude": 10,
+                "unit": "PT"
+              },
+              "spaceBelow": {
+                "unit": "PT"
+              },
+              "keepLinesTogether": true,
+              "keepWithNext": true
+            }
+          },
+          {
+            "namedStyleType": "HEADING_6",
+            "textStyle": {
+              "italic": true,
+              "foregroundColor": {
+                "color": {
+                  "rgbColor": {
+                    "red": 0.14117648,
+                    "green": 0.24705882,
+                    "blue": 0.38039216
+                  }
+                }
+              },
+              "weightedFontFamily": {
+                "fontFamily": "Calibri",
+                "weight": 400
+              }
+            },
+            "paragraphStyle": {
+              "namedStyleType": "NORMAL_TEXT",
+              "direction": "LEFT_TO_RIGHT",
+              "spaceAbove": {
+                "magnitude": 10,
+                "unit": "PT"
+              },
+              "spaceBelow": {
+                "unit": "PT"
+              },
+              "keepLinesTogether": true,
+              "keepWithNext": true
+            }
+          },
+          {
+            "namedStyleType": "TITLE",
+            "textStyle": {
+              "foregroundColor": {
+                "color": {
+                  "rgbColor": {}
+                }
+              },
+              "fontSize": {
+                "magnitude": 17,
+                "unit": "PT"
+              },
+              "weightedFontFamily": {
+                "fontFamily": "Arial",
+                "weight": 400
+              }
+            },
+            "paragraphStyle": {
+              "namedStyleType": "NORMAL_TEXT",
+              "lineSpacing": 100,
+              "direction": "LEFT_TO_RIGHT",
+              "spacingMode": "NEVER_COLLAPSE",
+              "spaceAbove": {
+                "magnitude": 12,
+                "unit": "PT"
+              },
+              "spaceBelow": {
+                "magnitude": 6,
+                "unit": "PT"
+              },
+              "keepWithNext": true
+            }
+          },
+          {
+            "namedStyleType": "SUBTITLE",
+            "textStyle": {
+              "italic": true,
+              "foregroundColor": {
+                "color": {
+                  "rgbColor": {
+                    "red": 0.30980393,
+                    "green": 0.5058824,
+                    "blue": 0.7411765
+                  }
+                }
+              },
+              "fontSize": {
+                "magnitude": 12,
+                "unit": "PT"
+              },
+              "weightedFontFamily": {
+                "fontFamily": "Calibri",
+                "weight": 400
+              }
+            },
+            "paragraphStyle": {
+              "namedStyleType": "NORMAL_TEXT",
+              "direction": "LEFT_TO_RIGHT"
+            }
+          }
+        ]
+      },
+      "suggestedNamedStylesChanges": null,
+      "lists": {
+        "kix.list.1": {
+          "listProperties": {
+            "nestingLevels": [
+              {
+                "bulletAlignment": "START",
+                "glyphSymbol": "●",
+                "glyphFormat": "%0",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "magnitude": 18,
+                  "unit": "PT"
+                },
+                "textStyle": {
+                  "weightedFontFamily": {
+                    "fontFamily": "Noto Sans Symbols",
+                    "weight": 400
+                  }
+                },
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              }
+            ]
+          }
+        },
+        "kix.list.2": {
+          "listProperties": {
+            "nestingLevels": [
+              {
+                "bulletAlignment": "START",
+                "glyphSymbol": "●",
+                "glyphFormat": "%0",
+                "indentFirstLine": {
+                  "magnitude": 18,
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "magnitude": 36,
+                  "unit": "PT"
+                },
+                "textStyle": {
+                  "weightedFontFamily": {
+                    "fontFamily": "Noto Sans Symbols",
+                    "weight": 400
+                  }
+                },
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              }
+            ]
+          }
+        },
+        "kix.list.3": {
+          "listProperties": {
+            "nestingLevels": [
+              {
+                "bulletAlignment": "START",
+                "glyphSymbol": "●",
+                "glyphFormat": "%0",
+                "indentFirstLine": {
+                  "magnitude": 36,
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "magnitude": 54,
+                  "unit": "PT"
+                },
+                "textStyle": {
+                  "weightedFontFamily": {
+                    "fontFamily": "Noto Sans Symbols",
+                    "weight": 400
+                  }
+                },
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              }
+            ]
+          }
+        },
+        "kix.list.4": {
+          "listProperties": {
+            "nestingLevels": [
+              {
+                "bulletAlignment": "START",
+                "glyphSymbol": "●",
+                "glyphFormat": "%0",
+                "indentFirstLine": {
+                  "magnitude": 54,
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "magnitude": 72,
+                  "unit": "PT"
+                },
+                "textStyle": {
+                  "weightedFontFamily": {
+                    "fontFamily": "Noto Sans Symbols",
+                    "weight": 400
+                  }
+                },
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              }
+            ]
+          }
+        },
+        "kix.list.5": {
+          "listProperties": {
+            "nestingLevels": [
+              {
+                "bulletAlignment": "START",
+                "glyphType": "DECIMAL",
+                "glyphFormat": "%0.",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "magnitude": 18,
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              }
+            ]
+          }
+        },
+        "kix.list.6": {
+          "listProperties": {
+            "nestingLevels": [
+              {
+                "bulletAlignment": "START",
+                "glyphType": "DECIMAL",
+                "glyphFormat": "%0.",
+                "indentFirstLine": {
+                  "magnitude": 18,
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "magnitude": 36,
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              }
+            ]
+          }
+        },
+        "kix.list.7": {
+          "listProperties": {
+            "nestingLevels": [
+              {
+                "bulletAlignment": "START",
+                "glyphType": "DECIMAL",
+                "glyphFormat": "%0.",
+                "indentFirstLine": {
+                  "magnitude": 36,
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "magnitude": 54,
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              }
+            ]
+          }
+        },
+        "kix.list.8": {
+          "listProperties": {
+            "nestingLevels": [
+              {
+                "bulletAlignment": "START",
+                "glyphType": "DECIMAL",
+                "glyphFormat": "%0.",
+                "indentFirstLine": {
+                  "magnitude": 54,
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "magnitude": 72,
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              }
+            ]
+          }
+        },
+        "kix.list.9": {
+          "listProperties": {
+            "nestingLevels": [
+              {
+                "bulletAlignment": "START",
+                "glyphType": "DECIMAL",
+                "glyphFormat": "%0.",
+                "indentFirstLine": {
+                  "magnitude": 72,
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "magnitude": 90,
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              },
+              {
+                "bulletAlignment": "START",
+                "glyphType": "NONE",
+                "indentFirstLine": {
+                  "unit": "PT"
+                },
+                "indentStart": {
+                  "unit": "PT"
+                },
+                "textStyle": {},
+                "startNumber": 1
+              }
+            ]
+          }
+        }
+      },
+      "dropdownDefinitions": null,
+      "namedRanges": null,
+      "inlineObjects": null,
+      "positionedObjects": null,
+      "documentId": "1ynnVsTXi1FjDaJavdIkGuw2W8gmAdIzvNPUq6uIKpaA",
+      "document_url": "https://docs.google.com/document/d/1ynnVsTXi1FjDaJavdIkGuw2W8gmAdIzvNPUq6uIKpaA"
+    }
+  ],
+  "document_url": "https://docs.google.com/document/d/1ynnVsTXi1FjDaJavdIkGuw2W8gmAdIzvNPUq6uIKpaA"
+}

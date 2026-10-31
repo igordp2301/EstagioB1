@@ -1,0 +1,1138 @@
+{
+  "initial": {
+    "usuarios": [
+      [
+        "Neste caso de uso, Suc_Gerenciar_Solicitações_de_Reservas, o Professor pode realizar uma solicitação de reserva de um ambiente disponível no sistema.",
+        "Neste caso de uso, Suc_Gerenciar_Usuários, o Gestor ou o Administrador gerencia os usuários da plataforma UniFil – Central de Reservas."
+      ],
+      [
+        "Após o envio da solicitação, o sistema registra a reserva com o status Pendente, permitindo que o Gestor consulte a solicitação e realize sua análise.",
+        "O gerenciamento permite listar, consultar, cadastrar, editar, inativar e reativar usuários, respeitando as permissões do perfil autenticado."
+      ],
+      [
+        "O Gestor poderá aprovar ou reprovar a solicitação de reserva. Após a decisão, o sistema atualiza o status da solicitação e envia uma notificação ao Professor informando o resultado.",
+        "No cadastro são informados nome, e-mail institucional, senha e perfil, quando atribuído. Gestores exigem território/campus; professores exigem curso."
+      ],
+      [
+        "O objetivo deste caso de uso é controlar o processo de solicitação e análise de reservas, garantindo que os ambientes sejam utilizados somente após a devida autorização do Gestor.",
+        "O objetivo é manter os dados e a situação dos usuários consistentes. A inativação preserva o registro e seus vínculos; não ocorre exclusão física."
+      ],
+      [
+        "O usuário preenche as informações obrigatórias: Nome; E-mail.",
+        "O usuário preenche nome, e-mail institucional @unifil.br, senha e, quando atribuído, perfil. Informa território/campus para GESTOR e curso para PROFESSOR."
+      ],
+      [
+        "O sistema remove ou inativa o usuário no banco de dados.",
+        "O sistema define ativo=false e preserva o usuário e seus vínculos no banco de dados."
+      ],
+      [
+        "O sistema remove as informações do banco de dados.",
+        "O sistema define ativo=false, preservando as informações e os vínculos do usuário."
+      ],
+      [
+        "Campos obrigatórios",
+        "Nome obrigatório com até 120 caracteres; e-mail obrigatório, válido, do domínio @unifil.br e com até 160 caracteres"
+      ],
+      [
+        "Formato válido de e-mail",
+        "Senha obrigatória no cadastro; quando fornecida, de 6 a 120 caracteres. Na edição, senha omitida preserva o hash; a nova senha é protegida com BCrypt"
+      ],
+      [
+        "Duplicidade de e-mail",
+        "E-mail normalizado e único, desconsiderando maiúsculas/minúsculas e o próprio usuário na edição; perfil ADMIN, GESTOR ou PROFESSOR; GESTOR exige campus e PROFESSOR exige curso, ambos com até 120 caracteres"
+      ],
+      [
+        "Exclusão",
+        "Inativação"
+      ],
+      [
+        "exclusão",
+        "inativação"
+      ],
+      [
+        "excluir",
+        "inativar"
+      ],
+      [
+        "Excluindo",
+        "Inativando"
+      ],
+      [
+        "As operações implementadas contemplam o CRUD completo.",
+        "As operações contemplam cadastro, consulta, atualização e inativação lógica. A reativação usa a ação Ativar e define ativo=true. Cancelar uma confirmação ou sair do formulário sem salvar não altera os dados. Dados inválidos retornam 422; registro inexistente, 404; falta de autenticação, 401; falta de permissão, 403; parâmetros inválidos, 400; falhas inesperadas, 500. A interface apresenta o erro sem confirmar sucesso. Revisão 1.1 em 14/10/2026: descrição, dados obrigatórios e inativação alinhados aos diagramas U00 a U05."
+      ]
+    ],
+    "ambientes": [
+      [
+        "O sistema remove as informações do banco de dados.",
+        "O sistema define ativo=false e preserva o ambiente e seus vínculos no banco de dados."
+      ],
+      [
+        "Campos obrigatórios",
+        "Nome obrigatório com até 120 caracteres; tipo obrigatório com até 80 caracteres; capacidade obrigatória e maior ou igual a 1"
+      ],
+      [
+        "Integridade das informações",
+        "Território/campus opcional com até 120 caracteres; observações opcionais com até 500 caracteres; todos os recursos selecionados devem existir"
+      ],
+      [
+        "Existência de cadastro duplicado",
+        "Nome único, desconsiderando o próprio ambiente na edição; recursos não informados ou lista vazia resultam em ambiente sem recursos associados"
+      ],
+      [
+        "Exclusão",
+        "Inativação"
+      ],
+      [
+        "exclusão",
+        "inativação"
+      ],
+      [
+        "excluir",
+        "inativar"
+      ],
+      [
+        "Excluindo",
+        "Inativando"
+      ],
+      [
+        "o sistema atualiza a listagem de usuários.",
+        "o sistema atualiza a listagem de ambientes."
+      ],
+      [
+        "As operações implementadas contemplam um CRUD completo.",
+        "As operações contemplam cadastro, consulta, edição, inativação e reativação lógica. A reativação define ativo=true; a inativação preserva os dados e não executa exclusão física. Consultas permitem ADMIN, GESTOR ou PROFESSOR; alterações exigem ADMIN ou GESTOR. Cancelar a confirmação ou fechar o formulário sem salvar não altera os dados. Dados inválidos ou nome duplicado retornam 422; ambiente ou recurso inexistente, 404; falta de autenticação, 401; falta de permissão, 403; parâmetro inválido, 400; falha inesperada, 500. Revisão 1.1 em 14/10/2026: validações, associação de recursos e inativação alinhadas aos cenários A00 a A05."
+      ]
+    ],
+    "reservas": [
+      [
+        "Caso a data, o horário ou o ambiente tenham sido alterados, o sistema realiza uma nova verificação de disponibilidade.",
+        "Em toda edição, o sistema revalida os dados, a disponibilidade e as regras do ambiente, desconsiderando a própria reserva na busca de conflitos."
+      ],
+      [
+        "O sistema atualiza a situação da reserva, quando necessário, conforme as regras da aplicação.",
+        "O sistema sempre retorna a reserva editada para Pendente, limpa o aprovador e o motivo anterior e envia a solicitação para nova análise, com histórico e notificação aos gestores."
+      ],
+      [
+        "O sistema solicita a confirmação do cancelamento.",
+        "Na interface atual, o sistema solicita o motivo opcional do cancelamento em uma caixa de diálogo."
+      ],
+      [
+        "O sistema pode solicitar que o Professor informe o motivo do cancelamento.",
+        "O Professor informa o motivo ou o deixa vazio. Fechar a caixa de diálogo também envia o cancelamento com motivo vazio, conforme o comportamento atual da interface."
+      ],
+      [
+        "Este fluxo alternativo pode ocorrer durante a solicitação, edição ou cancelamento de uma reserva.",
+        "Este fluxo alternativo aplica-se ao fechamento do formulário de solicitação/edição e à desistência da aprovação ou reprovação antes do envio. No cancelamento de reserva, fechar a caixa de motivo não interrompe a operação: a interface envia motivo vazio, conforme o item 2.5."
+      ],
+      [
+        "O usuário informa uma data ou horário fora do período permitido para reservas.",
+        "O período deve ser futuro e o horário final deve ser posterior ao inicial. O código atual não define uma janela adicional de horários institucionais."
+      ],
+      [
+        "Se a reserva está dentro dos horários permitidos;",
+        "Se o período é futuro e termina após o início; não há janela institucional adicional configurada na implementação atual;"
+      ],
+      [
+        "O prazo permitido para edição foi encerrado.",
+        "O início da reserva já foi alcançado; não há antecedência mínima adicional implementada."
+      ],
+      [
+        "O prazo permitido para cancelamento foi encerrado.",
+        "O início da reserva já foi alcançado; não há antecedência mínima adicional implementada."
+      ],
+      [
+        "Após sua utilização, a reserva poderá ser alterada para Concluída, conforme as regras da aplicação.",
+        "Concluída está prevista no modelo de estados, mas ainda não possui operação manual nem rotina automática implementada; não integra os fluxos executáveis desta entrega."
+      ],
+      [
+        "Após a aprovação de uma reserva, o período correspondente passa a ser considerado ocupado pelo sistema.",
+        "Reservas Pendentes e Aprovadas ocupam o período na verificação de conflitos. Canceladas e Reprovadas são desconsideradas; a própria reserva é ignorada durante edição e aprovação."
+      ],
+      [
+        "Somente usuários com perfil Gestor podem aprovar ou reprovar solicitações de reservas;",
+        "Usuários com perfil Gestor ou Administrador podem aprovar ou reprovar solicitações; o Gestor acessa somente ambientes de seu território/campus;"
+      ],
+      [
+        "As operações contempladas neste caso de uso incluem consulta, solicitação, visualização, edição, cancelamento, aprovação e reprovação de reservas.",
+        "As operações contempladas incluem consulta, solicitação, visualização, edição, cancelamento, aprovação e reprovação. Revisão 1.1 em 14/10/2026: fluxos alinhados aos cenários R00 a R08. A solicitação, edição e cancelamento exigem PROFESSOR; edição/cancelamento exigem reserva própria, futura e PENDENTE/APROVADA. A análise exige reserva PENDENTE e perfil/campus autorizado. Reserva alheia a um Professor retorna 404; acesso negado, 403; registro inexistente, 404; dados, conflitos ou regras inválidos, 422. O campo finalidade tem até 160 caracteres; público previsto, quando informado, não pode exceder a capacidade. Reprovação exige justificativa não vazia com até 500 caracteres. O cancelamento registra histórico, sem gerar notificação no código atual. Aprovar/reprovar revalida as condições específicas e notifica o solicitante."
+      ]
+    ]
+  },
+  "recursos": [
+    [
+      "O gerenciamento de recursos é realizado pelo usuário com perfil Gestor, permitindo listar, consultar, cadastrar, editar e excluir recursos.",
+      "O gerenciamento de recursos é realizado por usuários com perfil Gestor ou Administrador, permitindo listar, consultar, cadastrar, editar e excluir recursos."
+    ],
+    [
+      "Somente usuários autenticados com perfil Gestor podem realizar operações de gerenciamento de recursos.",
+      "Somente usuários autenticados com perfil Gestor ou Administrador podem realizar operações de gerenciamento de recursos."
+    ],
+    [
+      "Para cadastrar, editar ou excluir recursos, o usuário deve possuir perfil Gestor.",
+      "Para cadastrar, editar ou excluir recursos, o usuário deve possuir perfil Gestor ou Administrador."
+    ],
+    [
+      "O usuário está autenticado, porém não possui o perfil Gestor.",
+      "O usuário está autenticado, porém não possui perfil Gestor nem Administrador."
+    ]
+  ],
+  "metadata": {
+    "version": "1.1",
+    "date": "14/10/2026",
+    "revisionHistoryUpdated": true
+  },
+  "finalCorrections": [
+    [
+      "não ocorre inativação física.",
+      "não ocorre exclusão física."
+    ],
+    [
+      "“Excluir”",
+      "“Inativar”"
+    ]
+  ],
+  "tableOfContents": {
+    "usuarios": {
+      "id": "1ABf5vGK5QQv-qb-757xjDFw8e09L4SHtBmAdHiqz8-E",
+      "revision": "AHj4eMT1xjpv5SNZYZOZgckt77wqBk0sgUIS7TIyQwaZUIYnlLVcf1A21cqYTJFeXdoYVGCdyTu88_lzwPSU7S2OxDcsHEMI8cn1mnGe44o",
+      "tabId": "t.0",
+      "entries": [
+        {
+          "label": "Especificação de Caso de Uso: Suc_Gerenciar_Usuários",
+          "number": "4",
+          "start": 530,
+          "end": 531,
+          "new": "4"
+        },
+        {
+          "label": "1. BREVE DESCRIÇÃo",
+          "number": "4",
+          "start": 551,
+          "end": 552,
+          "new": "4"
+        },
+        {
+          "label": "2. FLUXO BÁSICO DE EVENTOS",
+          "number": "4",
+          "start": 580,
+          "end": 581,
+          "new": "4"
+        },
+        {
+          "label": "2.1 Listagem de Usuários",
+          "number": "4",
+          "start": 607,
+          "end": 608,
+          "new": "4"
+        },
+        {
+          "label": "2.2 Cadastro de Usuário",
+          "number": "5",
+          "start": 633,
+          "end": 634,
+          "new": "5"
+        },
+        {
+          "label": "2.3 Visualização de Usuário",
+          "number": "5",
+          "start": 663,
+          "end": 664,
+          "new": "5"
+        },
+        {
+          "label": "2.4 Edição de Usuário",
+          "number": "5",
+          "start": 687,
+          "end": 688,
+          "new": "6"
+        },
+        {
+          "label": "2.5 Inativação de Usuário",
+          "number": "6",
+          "start": 715,
+          "end": 716,
+          "new": "6"
+        },
+        {
+          "label": "3. FLUXOS ALTERNATIVOS",
+          "number": "7",
+          "start": 740,
+          "end": 741,
+          "new": "7"
+        },
+        {
+          "label": "3.1 Usuário Consultando Usuários Cadastrados",
+          "number": "7",
+          "start": 787,
+          "end": 788,
+          "new": "7"
+        },
+        {
+          "label": "3.2 Usuário Editando Cadastro de Usuário",
+          "number": "7",
+          "start": 830,
+          "end": 831,
+          "new": "7"
+        },
+        {
+          "label": "3.3 Usuário Inativando Cadastro de Usuário",
+          "number": "7",
+          "start": 875,
+          "end": 876,
+          "new": "7"
+        },
+        {
+          "label": "4. SUBFLUXOS",
+          "number": "8",
+          "start": 890,
+          "end": 891,
+          "new": "8"
+        },
+        {
+          "label": "4.1 Validação de Dados do Usuário",
+          "number": "8",
+          "start": 926,
+          "end": 927,
+          "new": "8"
+        },
+        {
+          "label": "5. CENÁRIOS CHAVE",
+          "number": "8",
+          "start": 946,
+          "end": 947,
+          "new": "8"
+        },
+        {
+          "label": "6. CONDIÇÕES PRÉVIAS",
+          "number": "8",
+          "start": 969,
+          "end": 970,
+          "new": "9"
+        },
+        {
+          "label": "6.1 Acesso à Plataforma",
+          "number": "9",
+          "start": 995,
+          "end": 996,
+          "new": "9"
+        },
+        {
+          "label": "6.2 Banco de Dados Disponível",
+          "number": "9",
+          "start": 1027,
+          "end": 1028,
+          "new": "9"
+        },
+        {
+          "label": "6.3 Aplicação Inicializada",
+          "number": "9",
+          "start": 1056,
+          "end": 1057,
+          "new": "9"
+        },
+        {
+          "label": "7. CONDIÇÕES POSTERIORES",
+          "number": "9",
+          "start": 1083,
+          "end": 1084,
+          "new": "9"
+        },
+        {
+          "label": "7.1 Atualização do Banco de Dados",
+          "number": "9",
+          "start": 1119,
+          "end": 1120,
+          "new": "9"
+        },
+        {
+          "label": "7.2 Atualização da Interface",
+          "number": "9",
+          "start": 1150,
+          "end": 1151,
+          "new": "9"
+        },
+        {
+          "label": "7.3 Persistência dos dados",
+          "number": "10",
+          "start": 1179,
+          "end": 1181,
+          "new": "10"
+        },
+        {
+          "label": "8. PONTOS DE EXTENSÃO",
+          "number": "10",
+          "start": 1204,
+          "end": 1206,
+          "new": "10"
+        },
+        {
+          "label": "9. REQUISITOS ESPECIAIS",
+          "number": "10",
+          "start": 1231,
+          "end": 1233,
+          "new": "10"
+        },
+        {
+          "label": "10. INFORMAÇÕES ADICIONAIS",
+          "number": "10",
+          "start": 1261,
+          "end": 1263,
+          "new": "10"
+        }
+      ]
+    },
+    "ambientes": {
+      "id": "1PT9C3fHP502LjS7paOFBkXdxVL2xSeedVobfN7lm7q8",
+      "revision": "AHj4eMQOMbGP0d6z8jRQtzu-CBAjUjZbihJOF-K5qbO3xi6_yywdVaez5LZAS2MKaBSzptYBPF7_EppLqWilQtDGZtecDb5DaxcGAWsIVzY",
+      "tabId": "t.0",
+      "entries": [
+        {
+          "label": "Especificação de Caso de Uso: Suc_Gerenciar_Ambientes",
+          "number": "4",
+          "start": 531,
+          "end": 532,
+          "new": "5"
+        },
+        {
+          "label": "1. BREVE DESCRIÇÃO",
+          "number": "4",
+          "start": 552,
+          "end": 553,
+          "new": "5"
+        },
+        {
+          "label": "2. FLUXO BÁSICO DE EVENTOS",
+          "number": "4",
+          "start": 581,
+          "end": 582,
+          "new": "5"
+        },
+        {
+          "label": "2.1 Cadastro de Ambiente",
+          "number": "4",
+          "start": 608,
+          "end": 609,
+          "new": "5"
+        },
+        {
+          "label": "3. FLUXOS ALTERNATIVOS",
+          "number": "5",
+          "start": 633,
+          "end": 634,
+          "new": "6"
+        },
+        {
+          "label": "3.1 Usuário Consultando Ambientes",
+          "number": "5",
+          "start": 669,
+          "end": 670,
+          "new": "6"
+        },
+        {
+          "label": "3.2 Usuário Editando Ambiente",
+          "number": "5",
+          "start": 701,
+          "end": 702,
+          "new": "6"
+        },
+        {
+          "label": "3.3 Usuário Inativando Ambiente",
+          "number": "5",
+          "start": 735,
+          "end": 736,
+          "new": "6"
+        },
+        {
+          "label": "4. SUBFLUXOS",
+          "number": "6",
+          "start": 750,
+          "end": 751,
+          "new": "7"
+        },
+        {
+          "label": "4.1 Validação de Dados do Ambiente",
+          "number": "6",
+          "start": 787,
+          "end": 788,
+          "new": "7"
+        },
+        {
+          "label": "5. CENÁRIOS CHAVE",
+          "number": "6",
+          "start": 807,
+          "end": 808,
+          "new": "7"
+        },
+        {
+          "label": "6. CONDIÇÕES PRÉVIAS",
+          "number": "7",
+          "start": 830,
+          "end": 831,
+          "new": "8"
+        },
+        {
+          "label": "6.1 Acesso à Plataforma",
+          "number": "7",
+          "start": 856,
+          "end": 857,
+          "new": "8"
+        },
+        {
+          "label": "6.2 Banco de Dados Disponível",
+          "number": "7",
+          "start": 888,
+          "end": 889,
+          "new": "8"
+        },
+        {
+          "label": "6.3 Aplicação Inicializada",
+          "number": "7",
+          "start": 917,
+          "end": 918,
+          "new": "8"
+        },
+        {
+          "label": "6.4 Permissão de acesso",
+          "number": "7",
+          "start": 943,
+          "end": 944,
+          "new": "8"
+        },
+        {
+          "label": "7. CONDIÇÕES POSTERIORES",
+          "number": "7",
+          "start": 970,
+          "end": 971,
+          "new": "9"
+        },
+        {
+          "label": "7.1 Atualização do Banco de Dados",
+          "number": "7",
+          "start": 1006,
+          "end": 1007,
+          "new": "9"
+        },
+        {
+          "label": "7.2 Atualização da Interface",
+          "number": "7",
+          "start": 1037,
+          "end": 1038,
+          "new": "9"
+        },
+        {
+          "label": "7.3 Persistência dos dados",
+          "number": "8",
+          "start": 1066,
+          "end": 1067,
+          "new": "10"
+        },
+        {
+          "label": "8. PONTOS DE EXTENSÃO",
+          "number": "8",
+          "start": 1090,
+          "end": 1091,
+          "new": "10"
+        },
+        {
+          "label": "9. REQUISITOS ESPECIAIS",
+          "number": "8",
+          "start": 1116,
+          "end": 1117,
+          "new": "10"
+        },
+        {
+          "label": "10. INFORMAÇÕES ADICIONAIS",
+          "number": "8",
+          "start": 1145,
+          "end": 1146,
+          "new": "10"
+        }
+      ]
+    },
+    "recursos": {
+      "id": "10gwzwQMZ5P3AHIOoaFRgDhftm-oq6Z-43yX7ECkaoV4",
+      "revision": "AHj4eMQAT1rSasM4_eyP_AJw-KMtUYJ_qkAdStfBZ-IHnHYwK49PlnENpgpRMIw8xwfzty1yvjh7q_LNWn2mo5MX33IuoM4-jx9qapGvFVU",
+      "tabId": "t.0",
+      "entries": [
+        {
+          "label": "Especificação de Caso de Uso: Suc_Gerenciar_Recursos",
+          "number": "4",
+          "start": 530,
+          "end": 531,
+          "new": "5"
+        },
+        {
+          "label": "1. BREVE DESCRIÇÃO",
+          "number": "4",
+          "start": 551,
+          "end": 552,
+          "new": "5"
+        },
+        {
+          "label": "2. FLUXO BÁSICO DE EVENTOS",
+          "number": "4",
+          "start": 580,
+          "end": 581,
+          "new": "5"
+        },
+        {
+          "label": "2.1 Listagem de Recursos",
+          "number": "4",
+          "start": 607,
+          "end": 608,
+          "new": "5"
+        },
+        {
+          "label": "2.2 Cadastro de Recursos",
+          "number": "5",
+          "start": 634,
+          "end": 635,
+          "new": "6"
+        },
+        {
+          "label": "2.3 Consulta de Recursos",
+          "number": "6",
+          "start": 661,
+          "end": 662,
+          "new": "7"
+        },
+        {
+          "label": "2.4 Edição de Recursos",
+          "number": "6",
+          "start": 686,
+          "end": 687,
+          "new": "7"
+        },
+        {
+          "label": "2.5 Exclusão de Recursos",
+          "number": "7",
+          "start": 713,
+          "end": 714,
+          "new": "8"
+        },
+        {
+          "label": "2.6 Associação de Recursos a Ambientes",
+          "number": "7",
+          "start": 754,
+          "end": 755,
+          "new": "8"
+        },
+        {
+          "label": "2.7 Consulta de Ambientes por Recurso",
+          "number": "8",
+          "start": 794,
+          "end": 795,
+          "new": "9"
+        },
+        {
+          "label": "3. FLUXOS ALTERNATIVOS",
+          "number": "9",
+          "start": 819,
+          "end": 820,
+          "new": "10"
+        },
+        {
+          "label": "3.1 Usuário Não Autenticado",
+          "number": "9",
+          "start": 849,
+          "end": 850,
+          "new": "10"
+        },
+        {
+          "label": "3.2 Usuário Sem Perfil de Gestor",
+          "number": "9",
+          "start": 884,
+          "end": 885,
+          "new": "10"
+        },
+        {
+          "label": "3.3 Nome do Recurso Não Informado",
+          "number": "9",
+          "start": 920,
+          "end": 921,
+          "new": "10"
+        },
+        {
+          "label": "3.4 Nome do Recurso Acima do Limite Permitido",
+          "number": "9",
+          "start": 968,
+          "end": 969,
+          "new": "10"
+        },
+        {
+          "label": "3.5 Descrição Acima do Limite Permitido",
+          "number": "10",
+          "start": 1010,
+          "end": 1012,
+          "new": "11"
+        },
+        {
+          "label": "3.6 Nome de Recurso Duplicado",
+          "number": "10",
+          "start": 1043,
+          "end": 1045,
+          "new": "11"
+        },
+        {
+          "label": "3.7 Recurso Não Encontrado",
+          "number": "10",
+          "start": 1073,
+          "end": 1075,
+          "new": "11"
+        },
+        {
+          "label": "3.8 Exclusão de Recurso Associado a Ambiente",
+          "number": "11",
+          "start": 1121,
+          "end": 1123,
+          "new": "12"
+        },
+        {
+          "label": "3.9 Identificador de Recurso Inválido",
+          "number": "11",
+          "start": 1162,
+          "end": 1164,
+          "new": "12"
+        },
+        {
+          "label": "3.10 Recurso Informado na Associação com Ambiente Não Existe",
+          "number": "12",
+          "start": 1226,
+          "end": 1228,
+          "new": "13"
+        },
+        {
+          "label": "3.11 Nenhum Resultado Encontrado no Filtro",
+          "number": "12",
+          "start": 1272,
+          "end": 1274,
+          "new": "13"
+        },
+        {
+          "label": "3.12 Erro Interno do Sistema",
+          "number": "12",
+          "start": 1304,
+          "end": 1306,
+          "new": "13"
+        },
+        {
+          "label": "4. SUBFLUXOS",
+          "number": "13",
+          "start": 1320,
+          "end": 1322,
+          "new": "14"
+        },
+        {
+          "label": "4.1 Validação dos Dados do Recurso",
+          "number": "13",
+          "start": 1358,
+          "end": 1360,
+          "matches": [
+            6,
+            7,
+            14
+          ],
+          "new": "14"
+        },
+        {
+          "label": "4.2 Validação para Exclusão de Recurso",
+          "number": "13",
+          "start": 1400,
+          "end": 1402,
+          "new": "14"
+        },
+        {
+          "label": "4.3 Validação da Associação entre Ambiente e Recursos",
+          "number": "14",
+          "start": 1457,
+          "end": 1459,
+          "new": "15"
+        },
+        {
+          "label": "5. REGRAS DE NEGÓCIO",
+          "number": "14",
+          "start": 1481,
+          "end": 1483,
+          "new": "15"
+        },
+        {
+          "label": "6. CONDIÇÕES PRÉVIAS",
+          "number": "15",
+          "start": 1505,
+          "end": 1507,
+          "new": "16"
+        },
+        {
+          "label": "7. CONDIÇÕES POSTERIORES",
+          "number": "16",
+          "start": 1533,
+          "end": 1535,
+          "new": "17"
+        },
+        {
+          "label": "7.1 Cadastro",
+          "number": "16",
+          "start": 1549,
+          "end": 1551,
+          "new": "17"
+        },
+        {
+          "label": "7.2 Edição",
+          "number": "16",
+          "start": 1563,
+          "end": 1565,
+          "new": "17"
+        },
+        {
+          "label": "7.3 Exclusão",
+          "number": "16",
+          "start": 1579,
+          "end": 1581,
+          "new": "17"
+        },
+        {
+          "label": "7.4 Associação com Ambiente",
+          "number": "17",
+          "start": 1610,
+          "end": 1612,
+          "new": "18"
+        },
+        {
+          "label": "8. PONTOS DE EXTENSÃO",
+          "number": "17",
+          "start": 1635,
+          "end": 1637,
+          "new": "18"
+        },
+        {
+          "label": "8.1 Gerenciar Ambientes",
+          "number": "17",
+          "start": 1662,
+          "end": 1664,
+          "new": "18"
+        },
+        {
+          "label": "8.2 Consultar Ambientes",
+          "number": "17",
+          "start": 1689,
+          "end": 1691,
+          "new": "18"
+        },
+        {
+          "label": "9. REQUISITOS ESPECIAIS",
+          "number": "18",
+          "start": 1716,
+          "end": 1718,
+          "new": "19"
+        },
+        {
+          "label": "10. INFORMAÇÕES ADICIONAIS",
+          "number": "18",
+          "start": 1746,
+          "end": 1748,
+          "new": "19"
+        }
+      ]
+    },
+    "reservas": {
+      "id": "1JIUkIT9eClis4_ihXmLcTVcAnmiEyXOrv2VyagJJl78",
+      "revision": "AHj4eMQAJDVjdEds0yIZoepPvBGYD65S3cl5RHjGeTcVbWtX9m3HgwMyWI3KmtWNiEgARqSqcGyP3DyMsOfP-t8aa7Obepp1N5k_5I5V4DE",
+      "tabId": "t.0",
+      "entries": [
+        {
+          "label": "Especificação de Caso de Uso: Suc_Gerenciar_Reservas",
+          "number": "5",
+          "start": 527,
+          "end": 528,
+          "new": "5"
+        },
+        {
+          "label": "1. BREVE DESCRIÇÃO",
+          "number": "5",
+          "start": 548,
+          "end": 549,
+          "new": "5"
+        },
+        {
+          "label": "2. FLUXO BÁSICO DE EVENTOS",
+          "number": "6",
+          "start": 577,
+          "end": 578,
+          "new": "5"
+        },
+        {
+          "label": "2.1 Listagem de Reservas",
+          "number": "6",
+          "start": 604,
+          "end": 605,
+          "matches": [
+            5,
+            10
+          ],
+          "new": "5"
+        },
+        {
+          "label": "2.2 Solicitação de Reservas",
+          "number": "7",
+          "start": 634,
+          "end": 635,
+          "new": "6"
+        },
+        {
+          "label": "2.3 Visualização de Reservas",
+          "number": "7",
+          "start": 665,
+          "end": 666,
+          "new": "7"
+        },
+        {
+          "label": "2.4 Edição de Reserva",
+          "number": "8",
+          "start": 689,
+          "end": 690,
+          "matches": [
+            8,
+            13
+          ],
+          "new": "8"
+        },
+        {
+          "label": "2.5 Cancelamento de Reserva",
+          "number": "9",
+          "start": 719,
+          "end": 720,
+          "matches": [
+            8,
+            14
+          ],
+          "new": "8"
+        },
+        {
+          "label": "3. FLUXOS ALTERNATIVOS",
+          "number": "10",
+          "start": 744,
+          "end": 746,
+          "new": "10"
+        },
+        {
+          "label": "3.1 Nenhuma Reserva Encontrada",
+          "number": "10",
+          "start": 778,
+          "end": 780,
+          "new": "10"
+        },
+        {
+          "label": "3.2 Campos Obrigatórios Não Preenchidos",
+          "number": "10",
+          "start": 821,
+          "end": 823,
+          "new": "10"
+        },
+        {
+          "label": "3.3 Ambiente Indisponível",
+          "number": "10",
+          "start": 850,
+          "end": 852,
+          "new": "10"
+        },
+        {
+          "label": "3.4 Data ou Horário Inválido",
+          "number": "11",
+          "start": 882,
+          "end": 884,
+          "new": "11"
+        },
+        {
+          "label": "3.5 Cancelamento da Operação",
+          "number": "12",
+          "start": 914,
+          "end": 916,
+          "new": "12"
+        },
+        {
+          "label": "3.6 Reserva Não Encontrada",
+          "number": "12",
+          "start": 944,
+          "end": 946,
+          "new": "12"
+        },
+        {
+          "label": "3.7 Edição Não Permitida",
+          "number": "13",
+          "start": 972,
+          "end": 974,
+          "new": "13"
+        },
+        {
+          "label": "3.8 Cancelamento Não Permitido",
+          "number": "14",
+          "start": 1006,
+          "end": 1008,
+          "new": "14"
+        },
+        {
+          "label": "3.9 Falha no Processamento da Reserva",
+          "number": "15",
+          "start": 1047,
+          "end": 1049,
+          "new": "15"
+        },
+        {
+          "label": "3.10 Gestor Aprovando Solicitação de Reserva",
+          "number": "15",
+          "start": 1095,
+          "end": 1097,
+          "new": "15"
+        },
+        {
+          "label": "3.11 Gestor Reprovando Solicitação de Reserva",
+          "number": "16",
+          "start": 1144,
+          "end": 1146,
+          "new": "16"
+        },
+        {
+          "label": "4. SUBFLUXOS",
+          "number": "17",
+          "start": 1160,
+          "end": 1162,
+          "new": "17"
+        },
+        {
+          "label": "4.1 Validação dos Dados da Reserva",
+          "number": "17",
+          "start": 1198,
+          "end": 1200,
+          "new": "17"
+        },
+        {
+          "label": "4.2 Verificação de Disponibilidade do Ambiente",
+          "number": "17",
+          "start": 1248,
+          "end": 1250,
+          "new": "17"
+        },
+        {
+          "label": "4.3 Atualização da Situação da Reserva",
+          "number": "18",
+          "start": 1290,
+          "end": 1292,
+          "new": "18"
+        },
+        {
+          "label": "5. CENÁRIOS CHAVE",
+          "number": "20",
+          "start": 1311,
+          "end": 1313,
+          "new": "20"
+        },
+        {
+          "label": "6. CONDIÇÕES PRÉVIAS",
+          "number": "20",
+          "start": 1335,
+          "end": 1337,
+          "new": "20"
+        },
+        {
+          "label": "6.1 Acesso à Plataforma",
+          "number": "20",
+          "start": 1362,
+          "end": 1364,
+          "new": "20"
+        },
+        {
+          "label": "6.2 Professor Autenticado",
+          "number": "20",
+          "start": 1391,
+          "end": 1393,
+          "new": "20"
+        },
+        {
+          "label": "6.3 Gestor Cadastrados",
+          "number": "21",
+          "start": 1417,
+          "end": 1419,
+          "new": "21"
+        },
+        {
+          "label": "6.4 Banco de Dados Disponível",
+          "number": "21",
+          "start": 1450,
+          "end": 1452,
+          "new": "21"
+        },
+        {
+          "label": "6.5 Aplicação Inicializada",
+          "number": "21",
+          "start": 1480,
+          "end": 1482,
+          "new": "21"
+        },
+        {
+          "label": "6.6 Ambientes Cadastrados",
+          "number": "21",
+          "start": 1509,
+          "end": 1511,
+          "new": "21"
+        },
+        {
+          "label": "7. CONDIÇÕES POSTERIORES",
+          "number": "22",
+          "start": 1537,
+          "end": 1539,
+          "new": "22"
+        },
+        {
+          "label": "7.1 Atualização do Banco de Dados",
+          "number": "22",
+          "start": 1574,
+          "end": 1576,
+          "new": "22"
+        },
+        {
+          "label": "7.2 Atualização da Interface",
+          "number": "22",
+          "start": 1606,
+          "end": 1608,
+          "new": "22"
+        },
+        {
+          "label": "7.3 Persistência dos Dados",
+          "number": "22",
+          "start": 1636,
+          "end": 1638,
+          "new": "22"
+        },
+        {
+          "label": "7.4 Disponibilidade do Ambiente Atualizada",
+          "number": "22",
+          "start": 1682,
+          "end": 1684,
+          "new": "22"
+        },
+        {
+          "label": "8. PONTOS DE EXTENSÃO",
+          "number": "23",
+          "start": 1707,
+          "end": 1709,
+          "new": "23"
+        },
+        {
+          "label": "9. REQUISITOS ESPECIAIS",
+          "number": "23",
+          "start": 1734,
+          "end": 1736,
+          "new": "23"
+        },
+        {
+          "label": "10. INFORMAÇÕES ADICIONAIS",
+          "number": "24",
+          "start": 1764,
+          "end": 1766,
+          "new": "25"
+        }
+      ]
+    }
+  }
+}

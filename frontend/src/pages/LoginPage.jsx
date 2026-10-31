@@ -5,8 +5,8 @@ import { useAuth } from "../modules/auth/AuthContext";
 export function LoginPage() {
   const navigate = useNavigate();
   const { login } = useAuth();
-  const [email, setEmail] = useState("admin@unifil.br");
-  const [password, setPassword] = useState("Admin@123");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -32,14 +32,13 @@ export function LoginPage() {
         <div className="login-brand">
           <div className="brand-badge large">UniFil</div>
           <div>
-            <h1>Painel NPI</h1>
-            <p>Login inicial com JWT para acessar os CRUDs.</p>
+            <h1>Central de Reservas</h1>
           </div>
         </div>
 
-        <form className="login-form" onSubmit={handleSubmit}>
+        <form autoComplete="off" className="login-form" onSubmit={handleSubmit}>
           <label>
-            Email
+            E-mail
             <input onChange={(event) => setEmail(event.target.value)} type="email" value={email} />
           </label>
 
@@ -65,9 +64,6 @@ export function LoginPage() {
           </button>
         </form>
 
-        <div className="login-hint">
-          Usuario inicial: <strong>admin@unifil.br</strong> | Senha: <strong>Admin@123</strong>
-        </div>
       </section>
     </div>
   );

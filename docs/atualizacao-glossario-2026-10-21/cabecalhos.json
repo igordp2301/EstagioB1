@@ -1,0 +1,374 @@
+[
+  {
+    "id": "h.38au01v11c2e",
+    "text": "1. INTRODUÇÃO"
+  },
+  {
+    "id": "h.ds4sbhkytryw",
+    "text": "1.1 Objetivo"
+  },
+  {
+    "id": "h.g6fepf9jfidv",
+    "text": "1.2 Escopo"
+  },
+  {
+    "id": "h.71uxa6oz9ods",
+    "text": "1.3 Referências"
+  },
+  {
+    "id": "h.c9jprxnti8gt",
+    "text": "1.4 Visão Geral"
+  },
+  {
+    "id": "h.irshd7h9pcjn",
+    "text": "2. DEFINIÇÕES"
+  },
+  {
+    "id": "h.mbr1my2hsmkb",
+    "text": "2.1 Administrador (ADMIN)"
+  },
+  {
+    "id": "h.45wb0riuldwq",
+    "text": "2.2 Ambiente"
+  },
+  {
+    "id": "h.2sdto11e1b9p",
+    "text": "2.3 Aprovação"
+  },
+  {
+    "id": "h.bfvfnhwctf5y",
+    "text": "2.4 Ator"
+  },
+  {
+    "id": "h.9f0m4t3hya3r",
+    "text": "2.5 Auditoria"
+  },
+  {
+    "id": "h.3os5ydd5ag6",
+    "text": "2.6 Cancelamento"
+  },
+  {
+    "id": "h.lmem7w55crfm",
+    "text": "2.7 Caso de uso"
+  },
+  {
+    "id": "h.qdb4xsa9dt8a",
+    "text": "2.8 Conflito de reserva (choque de horário)"
+  },
+  {
+    "id": "h.d5n0fq5xcybx",
+    "text": "2.9 Coordenador"
+  },
+  {
+    "id": "h.hjmr9xkf1sh8",
+    "text": "2.10 CRUD"
+  },
+  {
+    "id": "h.ez3at7mhu8v1",
+    "text": "2.11 Disponibilidade do ambiente"
+  },
+  {
+    "id": "h.geqdi6umnfcd",
+    "text": "2.12 Escopo"
+  },
+  {
+    "id": "h.q5zatnhcg5mo",
+    "text": "2.13 Especificação suplementar"
+  },
+  {
+    "id": "h.zh6h43cxfxdx",
+    "text": "2.14 Gestor"
+  },
+  {
+    "id": "h.a4wcfrnfjquc",
+    "text": "2.15 Histórico"
+  },
+  {
+    "id": "h.p7161zxiknrh",
+    "text": "2.16 Módulo"
+  },
+  {
+    "id": "h.khwaqx8ul0hy",
+    "text": "2.17 Notificação"
+  },
+  {
+    "id": "h.351u7qewebbp",
+    "text": "2.18 Operacional"
+  },
+  {
+    "id": "h.fk5mdbr1evfk",
+    "text": "2.19 Pedido do investidor"
+  },
+  {
+    "id": "h.ohnofzd6bmlu",
+    "text": "2.20 Perfil de acesso"
+  },
+  {
+    "id": "h.ic0gs84w0yuj",
+    "text": "2.21 Professor"
+  },
+  {
+    "id": "h.iymb3tgg4tw4",
+    "text": "2.22 Regra de negócio"
+  },
+  {
+    "id": "h.g7xovjnknm33",
+    "text": "2.23 Reprovação (rejeição)"
+  },
+  {
+    "id": "h.4z6lrluifcox",
+    "text": "2.24 Reserva"
+  },
+  {
+    "id": "h.gy01wksjd9wr",
+    "text": "2.25 Solicitação de reserva"
+  },
+  {
+    "id": "h.abednpqpok1f",
+    "text": "2.26 Status"
+  },
+  {
+    "id": "h.naa5xh677hcg",
+    "text": "2.27 ABNT"
+  },
+  {
+    "id": "h.dciw9ms7nzfr",
+    "text": "2.28 API"
+  },
+  {
+    "id": "h.wukxtiobeyz9",
+    "text": "2.29 Autenticação"
+  },
+  {
+    "id": "h.ayinj52liruz",
+    "text": "2.30 Autorização"
+  },
+  {
+    "id": "h.5e14ml66rtvf",
+    "text": "2.31 Backend"
+  },
+  {
+    "id": "h.gcdb0ekly0k1",
+    "text": "2.32 Banco de Dados (BD)"
+  },
+  {
+    "id": "h.pa0ghzlhghip",
+    "text": "2.33 BPMN"
+  },
+  {
+    "id": "h.4756cotsnjhl",
+    "text": "2.34 Recurso"
+  },
+  {
+    "id": "h.7rz9jlcc48ao",
+    "text": "2.35 Endpoint"
+  },
+  {
+    "id": "h.28lnd8614dxk",
+    "text": "2.36 Frontend"
+  },
+  {
+    "id": "h.p7zj5hubxfjf",
+    "text": "2.37 HTTP"
+  },
+  {
+    "id": "h.mlx148p767e6",
+    "text": "2.38 Interface"
+  },
+  {
+    "id": "h.paf8eykaorjo",
+    "text": "2.39 Java"
+  },
+  {
+    "id": "h.1ijpr648b26l",
+    "text": "2.40 Log"
+  },
+  {
+    "id": "h.qkn091rlt1tq",
+    "text": "2.41 Método HTTP"
+  },
+  {
+    "id": "h.kg4r2zsgueti",
+    "text": "2.42 Requisito Funcional (RF)"
+  },
+  {
+    "id": "h.8dkv59iz2aog",
+    "text": "2.43 Requisito Não Funcional (RNF)"
+  },
+  {
+    "id": "h.i8mhkah17cdi",
+    "text": "2.44 Spring"
+  },
+  {
+    "id": "h.8hv0n9kxml9e",
+    "text": "2.45 Stakeholder"
+  },
+  {
+    "id": "h.dbseutr1huaq",
+    "text": "2.46 UML"
+  },
+  {
+    "id": "h.vllsjzd2z6y",
+    "text": "2.47 Use Case"
+  },
+  {
+    "id": "h.3ik86lpuott",
+    "text": "2.48 Padrão MVC"
+  },
+  {
+    "id": "h.l3hso22l9iu",
+    "text": "2.49 Controller"
+  },
+  {
+    "id": "h.gt2xkoaafxye",
+    "text": "2.50 DER — Diagrama Entidade-Relacionamento"
+  },
+  {
+    "id": "h.88l6q47h6z5c",
+    "text": "2.51 Diagrama de Classes"
+  },
+  {
+    "id": "h.hlt2fz2xh7o3",
+    "text": "2.52 Diagrama de Estado"
+  },
+  {
+    "id": "h.to4npjuhcif5",
+    "text": "2.53 Diagrama de Implantação"
+  },
+  {
+    "id": "h.ph3cejz00u2p",
+    "text": "2.54 DTO — Data Transfer Object"
+  },
+  {
+    "id": "h.hffocqujttmo",
+    "text": "2.55 Entidade"
+  },
+  {
+    "id": "h.x6nbeijck1mr",
+    "text": "2.56 Interface de Caso de Uso"
+  },
+  {
+    "id": "h.dm5nxw9g6eah",
+    "text": "2.57 Mapper"
+  },
+  {
+    "id": "h.h7u9wyspc0kr",
+    "text": "2.58 Migration"
+  },
+  {
+    "id": "h.h0na92v2176b",
+    "text": "2.59 Modelo Conceitual"
+  },
+  {
+    "id": "h.n9m7vhyvt8y2",
+    "text": "2.60 PostgreSQL"
+  },
+  {
+    "id": "h.m9avifgxqdsk",
+    "text": "2.61 Repository"
+  },
+  {
+    "id": "h.aipjv2u3cdo3",
+    "text": "2.62 Request"
+  },
+  {
+    "id": "h.xtfmz4aohwah",
+    "text": "2.63 Response"
+  },
+  {
+    "id": "h.cclfn46qivx0",
+    "text": "2.64 Service"
+  },
+  {
+    "id": "h.jo6x6tn2icg1",
+    "text": "2.65 Swagger/OpenAPI"
+  },
+  {
+    "id": "h.73zo6c4hy9kl",
+    "text": "2.66 Usuário"
+  },
+  {
+    "id": "h.fhwz4uifza8f",
+    "text": "2.67 UUID — Universally Unique Identifier"
+  },
+  {
+    "id": "h.b05wfxec5542",
+    "text": "2.68 Regra de utilização"
+  },
+  {
+    "id": "h.9mg3veoabwjc",
+    "text": "2.69 Exclusividade por curso"
+  },
+  {
+    "id": "h.u6vkre17pkr0",
+    "text": "2.70 Bloqueio institucional"
+  },
+  {
+    "id": "h.kk2jgv4xp1aq",
+    "text": "2.71 Vigência"
+  },
+  {
+    "id": "h.wohnhkydty1l",
+    "text": "2.72 Território/campus"
+  },
+  {
+    "id": "h.g34622qf1ucp",
+    "text": "2.73 Curso"
+  },
+  {
+    "id": "h.s8v1fw37s7lu",
+    "text": "2.74 Inativação e reativação"
+  },
+  {
+    "id": "h.7xvrjrxh1qlv",
+    "text": "2.75 Estado persistente"
+  },
+  {
+    "id": "h.rw3rtotc3ifi",
+    "text": "2.76 Estado transitório"
+  },
+  {
+    "id": "h.5dvycupdggly",
+    "text": "2.77 Diagrama de sequência"
+  },
+  {
+    "id": "h.tvcgog9y7qzt",
+    "text": "2.78 ORM e JPA"
+  },
+  {
+    "id": "h.po3ka372zye3",
+    "text": "2.79 Associação ambiente–recurso"
+  },
+  {
+    "id": "h.31o3d07b4dhr",
+    "text": "2.80 JWT"
+  },
+  {
+    "id": "h.fmvb6zbo88xl",
+    "text": "2.81 Flyway"
+  },
+  {
+    "id": "h.iakr0qik0534",
+    "text": "3. ESTEREÓTIPOS UML"
+  },
+  {
+    "id": "h.bf0uoampmus7",
+    "text": "3.1 «actor»"
+  },
+  {
+    "id": "h.h5ofzoox8u1r",
+    "text": "3.2 «boundary»"
+  },
+  {
+    "id": "h.v4sogmiuexdt",
+    "text": "3.3 «control»"
+  },
+  {
+    "id": "h.1yah3c8jmofh",
+    "text": "3.4 «entity»"
+  },
+  {
+    "id": "h.4jvj43ypdiky",
+    "text": "REFERÊNCIAS (ABNT – NBR 6023)"
+  }
+]

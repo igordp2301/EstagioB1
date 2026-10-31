@@ -1,0 +1,392 @@
+[
+  {
+    "label": "Especificação de Caso de Uso: Suc_Gerenciar_Recursos",
+    "number": "5",
+    "start": 680,
+    "end": 681,
+    "matches": [
+      5
+    ],
+    "new": "5"
+  },
+  {
+    "label": "1. BREVE DESCRIÇÃO",
+    "number": "5",
+    "start": 701,
+    "end": 702,
+    "matches": [
+      5
+    ],
+    "new": "5"
+  },
+  {
+    "label": "2. FLUXO BÁSICO DE EVENTOS",
+    "number": "5",
+    "start": 730,
+    "end": 731,
+    "matches": [
+      5
+    ],
+    "new": "5"
+  },
+  {
+    "label": "1. Listagem de Recursos",
+    "number": "5",
+    "start": 756,
+    "end": 757,
+    "matches": [
+      5
+    ],
+    "new": "5"
+  },
+  {
+    "label": "2. Cadastro de Recursos",
+    "number": "6",
+    "start": 782,
+    "end": 783,
+    "matches": [
+      6
+    ],
+    "new": "6"
+  },
+  {
+    "label": "3. Consulta de Recursos",
+    "number": "7",
+    "start": 808,
+    "end": 809,
+    "matches": [
+      7
+    ],
+    "new": "7"
+  },
+  {
+    "label": "4. Edição de Recursos",
+    "number": "7",
+    "start": 832,
+    "end": 833,
+    "matches": [
+      7
+    ],
+    "new": "7"
+  },
+  {
+    "label": "5. Exclusão de Recursos",
+    "number": "8",
+    "start": 858,
+    "end": 859,
+    "matches": [
+      8
+    ],
+    "new": "8"
+  },
+  {
+    "label": "6. Associação de Recursos a Ambientes",
+    "number": "8",
+    "start": 898,
+    "end": 899,
+    "matches": [
+      9
+    ],
+    "new": "9"
+  },
+  {
+    "label": "7. Consulta de Ambientes por Recurso",
+    "number": "9",
+    "start": 937,
+    "end": 938,
+    "matches": [
+      10
+    ],
+    "new": "10"
+  },
+  {
+    "label": "3. FLUXOS ALTERNATIVOS",
+    "number": "10",
+    "start": 962,
+    "end": 964,
+    "matches": [
+      10
+    ],
+    "new": "10"
+  },
+  {
+    "label": "3.1 Usuário Não Autenticado",
+    "number": "10",
+    "start": 993,
+    "end": 995,
+    "matches": [
+      10
+    ],
+    "new": "10"
+  },
+  {
+    "label": "3.2 Usuário sem Perfil Autorizado",
+    "number": "10",
+    "start": 1030,
+    "end": 1032,
+    "matches": [
+      11
+    ],
+    "new": "11"
+  },
+  {
+    "label": "3.3 Nome do Recurso Não Informado",
+    "number": "10",
+    "start": 1067,
+    "end": 1069,
+    "matches": [
+      11
+    ],
+    "new": "11"
+  },
+  {
+    "label": "3.4 Nome do Recurso Acima do Limite Permitido",
+    "number": "10",
+    "start": 1116,
+    "end": 1118,
+    "matches": [
+      11
+    ],
+    "new": "11"
+  },
+  {
+    "label": "3.5 Descrição Acima do Limite Permitido",
+    "number": "11",
+    "start": 1159,
+    "end": 1161,
+    "matches": [
+      12
+    ],
+    "new": "12"
+  },
+  {
+    "label": "3.6 Nome de Recurso Duplicado",
+    "number": "11",
+    "start": 1192,
+    "end": 1194,
+    "matches": [
+      12
+    ],
+    "new": "12"
+  },
+  {
+    "label": "3.7 Recurso Não Encontrado",
+    "number": "11",
+    "start": 1222,
+    "end": 1224,
+    "matches": [
+      13
+    ],
+    "new": "13"
+  },
+  {
+    "label": "3.8 Exclusão de Recurso Associado a Ambiente",
+    "number": "12",
+    "start": 1270,
+    "end": 1272,
+    "matches": [
+      13
+    ],
+    "new": "13"
+  },
+  {
+    "label": "3.9 Identificador de Recurso Inválido",
+    "number": "12",
+    "start": 1311,
+    "end": 1313,
+    "matches": [
+      14
+    ],
+    "new": "14"
+  },
+  {
+    "label": "3.10 Recurso Informado na Associação com Ambiente Não Existe",
+    "number": "13",
+    "start": 1375,
+    "end": 1377,
+    "matches": [
+      14
+    ],
+    "new": "14"
+  },
+  {
+    "label": "3.11 Nenhum Resultado Encontrado no Filtro",
+    "number": "13",
+    "start": 1421,
+    "end": 1423,
+    "matches": [
+      14
+    ],
+    "new": "14"
+  },
+  {
+    "label": "3.12 Erro Interno do Sistema",
+    "number": "13",
+    "start": 1453,
+    "end": 1455,
+    "matches": [
+      15
+    ],
+    "new": "15"
+  },
+  {
+    "label": "4. SUBFLUXOS",
+    "number": "14",
+    "start": 1469,
+    "end": 1471,
+    "matches": [
+      15
+    ],
+    "new": "15"
+  },
+  {
+    "label": "4.1 Validação dos Dados do Recurso",
+    "number": "14",
+    "start": 1507,
+    "end": 1509,
+    "matches": [
+      6,
+      15
+    ]
+  },
+  {
+    "label": "4.2 Validação para Exclusão de Recurso",
+    "number": "14",
+    "start": 1549,
+    "end": 1551,
+    "matches": [
+      16
+    ],
+    "new": "16"
+  },
+  {
+    "label": "4.3 Validação da Associação entre Ambiente e Recursos",
+    "number": "15",
+    "start": 1606,
+    "end": 1608,
+    "matches": [
+      16
+    ],
+    "new": "16"
+  },
+  {
+    "label": "5. REGRAS DE NEGÓCIO",
+    "number": "15",
+    "start": 1630,
+    "end": 1632,
+    "matches": [
+      17
+    ],
+    "new": "17"
+  },
+  {
+    "label": "6. CONDIÇÕES PRÉVIAS",
+    "number": "16",
+    "start": 1654,
+    "end": 1656,
+    "matches": [
+      17
+    ],
+    "new": "17"
+  },
+  {
+    "label": "7. CONDIÇÕES POSTERIORES",
+    "number": "17",
+    "start": 1682,
+    "end": 1684,
+    "matches": [
+      18
+    ],
+    "new": "18"
+  },
+  {
+    "label": "7.1 Cadastro",
+    "number": "17",
+    "start": 1698,
+    "end": 1700,
+    "matches": [
+      18
+    ],
+    "new": "18"
+  },
+  {
+    "label": "7.2 Edição",
+    "number": "17",
+    "start": 1712,
+    "end": 1714,
+    "matches": [
+      18
+    ],
+    "new": "18"
+  },
+  {
+    "label": "7.3 Exclusão",
+    "number": "17",
+    "start": 1728,
+    "end": 1730,
+    "matches": [
+      18
+    ],
+    "new": "18"
+  },
+  {
+    "label": "7.4 Associação com Ambiente",
+    "number": "18",
+    "start": 1759,
+    "end": 1761,
+    "matches": [
+      19
+    ],
+    "new": "19"
+  },
+  {
+    "label": "8. PONTOS DE EXTENSÃO",
+    "number": "18",
+    "start": 1784,
+    "end": 1786,
+    "matches": [
+      19
+    ],
+    "new": "19"
+  },
+  {
+    "label": "8.1 Gerenciar Ambientes",
+    "number": "18",
+    "start": 1811,
+    "end": 1813,
+    "matches": [
+      19
+    ],
+    "new": "19"
+  },
+  {
+    "label": "8.2 Consultar Ambientes",
+    "number": "18",
+    "start": 1838,
+    "end": 1840,
+    "matches": [
+      19
+    ],
+    "new": "19"
+  },
+  {
+    "label": "9. REQUISITOS ESPECIAIS",
+    "number": "19",
+    "start": 1865,
+    "end": 1867,
+    "matches": [
+      19
+    ],
+    "new": "19"
+  },
+  {
+    "label": "10. INFORMAÇÕES ADICIONAIS",
+    "number": "19",
+    "start": 1895,
+    "end": 1897,
+    "matches": [
+      19
+    ],
+    "new": "19"
+  }
+]

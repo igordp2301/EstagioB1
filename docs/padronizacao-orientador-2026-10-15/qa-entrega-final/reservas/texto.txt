@@ -1,0 +1,2123 @@
+PÁGINA 1
+ 
+ Núcleo  de  Prática  de  Informática  -  NPI    UniFil  -  Central  de  Reservas   Especificação  de  Caso  de  Uso  
+Versão  2.0                                       
+ 
+
+PÁGINA 2
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Reservas.docx  
+ 
+Histórico  da  Revisão   
+Data   Versão   Descrição   Autor  
+06/08/2026   1.0   Primeira  versão  do  documento  Especificação  de  Caso  de  Uso  14/10/2026  -  Revisão  1.1:  correções  de  fluxos  e  validações  conforme  orientação;  correspondência  com  os  diagramas  de  sequência.  
+Igor  Domingues  Pereira   
+15/10/2026  2.0  Padronização  dos  fluxos,  referências  e  formatação  conforme  orientações  do  supervisor.  
+Igor  Domingues  Pereira  
+                      
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 2  
+NPI,  2026
+  
+
+PÁGINA 3
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Reservas.docx  
+ 
+Índice   
+1.  BREVE  DESCRIÇÃO...................................................................................................... 5  2.  Fluxo  Básico  de  Eventos.............................................................................................. 5  2.1.  Listagem  de  reservas................................................................................................ 5  2.2.  Solicitação  de  reserva............................................................................................... 6  2.3.  Visualização  de  reserva............................................................................................ 6  2.4.  Edição  de  reserva..................................................................................................... 7  2.5.  Cancelamento  de  reserva......................................................................................... 7  2.6.  Aprovação  de  solicitação.......................................................................................... 8  2.7.  Reprovação  de  solicitação........................................................................................ 8  3.  Fluxos  Alternativos....................................................................................................... 9  3.1.  Nenhuma  reserva  encontrada................................................................................... 9  3.2.  Dados  obrigatórios  ausentes  ou  inválidos................................................................ 9  3.3.  Ambiente  indisponível............................................................................................... 9  3.4.  Data  ou  horário  inválido.......................................................................................... 10  3.5.  Desistência  antes  do  envio..................................................................................... 10  3.6.  Reserva  não  encontrada......................................................................................... 10  3.7.  Edição  não  permitida.............................................................................................. 10  3.8.  Cancelamento  não  permitido................................................................................... 11  3.9.  Parâmetro  inválido  ou  falha  no  processamento...................................................... 11  3.10.  Usuário  não  autenticado  ou  sem  permissão......................................................... 11  3.11.  Reserva  impedida  por  regra  do  ambiente............................................................. 11  3.12.  Justificativa  de  reprovação  inválida...................................................................... 12  3.13.  Solicitação  não  está  mais  Pendente..................................................................... 12  4.  Subfluxos..................................................................................................................... 12  4.1.  Validação  dos  dados  e  das  regras  da  reserva........................................................ 12  4.2.  Verificação  de  disponibilidade  do  ambiente............................................................ 13  4.3.  Registro  da  mudança  de  situação........................................................................... 13  5.  CENÁRIOS  CHAVE....................................................................................................... 14  6.  CONDIÇÕES  PRÉVIAS................................................................................................ 14  
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 3  
+NPI,  2026
+  
+
+PÁGINA 4
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Reservas.docx  
+ 
+6.1.  Acesso  à  Plataforma............................................................................................... 14  6.2.  Professor  Autenticado............................................................................................. 14  6.3.  Gestor  Cadastrado.................................................................................................. 15  6.4.  Banco  de  Dados  Disponível.................................................................................... 15  6.5.  Aplicação  Inicializada.............................................................................................. 15  6.6.  Ambientes  Cadastrados.......................................................................................... 15  7.  CONDIÇÕES  POSTERIORES...................................................................................... 15  7.1.  Atualização  do  Banco  de  Dados............................................................................. 15  7.2.  Atualização  da  Interface.......................................................................................... 15  7.3.  Persistência  dos  Dados.......................................................................................... 16  7.4.  Disponibilidade  do  Ambiente  Atualizada................................................................. 16  8.  PONTOS  DE  EXTENSÃO............................................................................................. 16  9.  REQUISITOS  ESPECIAIS............................................................................................. 17  10.  INFORMAÇÕES  ADICIONAIS.................................................................................... 18                                         
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 4  
+NPI,  2026
+  
+
+PÁGINA 5
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Reservas.docx  
+ 
+Especificação  de  Caso  de  Uso:  Suc_Gerenciar_Reservas  
+1.  BREVE  DESCRIÇÃO  
+Neste  caso  de  uso,  SUC_Gerenciar_Reservas,  o  Professor  pode  consultar,  solicitar,  
+visualizar,
+ 
+editar
+ 
+e
+ 
+cancelar
+ 
+reservas
+ 
+de
+ 
+ambientes,
+ 
+conforme
+ 
+as
+ 
+permissões
+ 
+e
+ 
+regras
+ 
+estabelecidas
+ 
+pela
+ 
+aplicação.
+ 
+As  solicitações  de  reserva  realizadas  pelo  Professor  são  registradas  inicialmente  com  a  
+situação
+ 
+Pendente,
+ 
+ficando
+ 
+disponíveis
+ 
+para
+ 
+análise
+ 
+do
+ 
+Gestor.
+ 
+O  Gestor  é  responsável  por  analisar  as  solicitações  pendentes,  podendo  aprovar  ou  
+reprovar
+ 
+uma
+ 
+reserva
+ 
+solicitada.
+ 
+O  gerenciamento  de  reservas  tem  como  objetivo  organizar  a  utilização  dos  ambientes  
+cadastrados
+ 
+no
+ 
+sistema,
+ 
+evitando
+ 
+conflitos
+ 
+de
+ 
+datas
+ 
+e
+ 
+horários
+ 
+e
+ 
+garantindo
+ 
+o
+ 
+correto
+ 
+acompanhamento
+ 
+do
+ 
+ciclo
+ 
+de
+ 
+vida
+ 
+da
+ 
+reserva.
+ 
+O  sistema  verifica  a  disponibilidade  do  ambiente  antes  do  registro  ou  alteração  de  uma  
+reserva
+ 
+e
+ 
+mantém
+ 
+atualizada
+ 
+sua
+ 
+situação
+ 
+conforme
+ 
+as
+ 
+operações
+ 
+realizadas.
+ 
+Quando  ocorrer  uma  alteração  relevante  na  situação  da  reserva,  o  sistema  disponibiliza  
+uma
+ 
+notificação
+ 
+interna
+ 
+na
+ 
+própria
+ 
+aplicação
+ 
+ao
+ 
+usuário
+ 
+relacionado
+ 
+à
+ 
+operação.
+ 
+2.  Fluxo  Básico  de  Eventos  2.1.  Listagem  de  reservas  2.1.1.  O  Professor,  Gestor  ou  Administrador  acessa  o  gerenciamento  de  reservas.  
+2.1.2.  O  sistema  verifica  a  autenticação  e  o  perfil  do  ator.  
+2.1.3.  O  ator  pode  informar  os  filtros  disponíveis.  
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 5  
+NPI,  2026
+  
+
+PÁGINA 6
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Reservas.docx  
+ 
+2.1.4.  O  sistema  consulta  as  reservas  permitidas  para  o  perfil  e  os  filtros:  o  
+Professor
+ 
+consulta
+ 
+suas
+ 
+solicitações
+ 
+e
+ 
+a
+ 
+gestão
+ 
+consulta
+ 
+as
+ 
+reservas
+ 
+sob
+ 
+sua
+ 
+responsabilidade.
+ 
+2.1.5.  O  sistema  apresenta  ambiente,  solicitante,  período,  finalidade,  situação  e  
+ações
+ 
+disponíveis.
+ 
+2.2.  Solicitação  de  reserva  2.2.1.  O  Professor  seleciona  Nova  Reserva.  
+2.2.2.  O  sistema  apresenta  o  formulário  de  solicitação.  
+2.2.3.  O  Professor  informa  ambiente,  data,  horários  inicial  e  final,  finalidade  e  
+público
+ 
+previsto,
+ 
+quando
+ 
+aplicável.
+ 
+2.2.4.  O  Professor  confirma  a  solicitação.  
+2.2.5.  O  sistema  identifica  o  solicitante,  valida  os  dados  e  as  regras  do  ambiente  
+conforme
+ 
+4.1
+ 
+e
+ 
+verifica
+ 
+a
+ 
+disponibilidade
+ 
+conforme
+ 
+4.2.
+ 
+2.2.6.  O  sistema  registra  a  reserva  como  Pendente  e  registra  seu  histórico.  
+2.2.7.  O  sistema  disponibiliza  uma  notificação  interna  aos  gestores  responsáveis.  
+2.2.8.  O  sistema  informa  o  sucesso  e  atualiza  a  listagem.  
+2.3.  Visualização  de  reserva  2.3.1.  O  ator  seleciona  uma  reserva  da  listagem.  
+2.3.2.  O  sistema  localiza  a  reserva  e  verifica  o  acesso  do  ator.  
+2.3.3.  O  sistema  apresenta  ambiente,  solicitante,  período,  finalidade,  situação,  
+datas
+ 
+de
+ 
+registro
+ 
+e
+ 
+justificativa,
+ 
+quando
+ 
+existente.
+ 
+2.3.4.  O  sistema  apresenta  as  ações  permitidas  para  o  perfil  e  a  situação  da  
+reserva.
+ 
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 6  
+NPI,  2026
+  
+
+PÁGINA 7
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Reservas.docx  
+ 
+2.4.  Edição  de  reserva  2.4.1.  O  Professor  seleciona  Editar  para  uma  de  suas  reservas.  
+2.4.2.  O  sistema  localiza  a  reserva  e  verifica  se  ela  pertence  ao  Professor,  ainda  
+não
+ 
+iniciou
+ 
+e
+ 
+está
+ 
+Pendente
+ 
+ou
+ 
+Aprovada.
+ 
+2.4.3.  O  sistema  apresenta  o  formulário  preenchido.  
+2.4.4.  O  Professor  altera  os  dados  e  seleciona  Salvar.  
+2.4.5.  O  sistema  valida  os  dados  e  as  regras  conforme  4.1  e  verifica  a  
+disponibilidade
+ 
+conforme
+ 
+4.2,
+ 
+desconsiderando
+ 
+a
+ 
+própria
+ 
+reserva.
+ 
+2.4.6.  O  sistema  salva  os  dados,  retorna  a  reserva  para  Pendente  e  limpa  o  
+aprovador
+ 
+e
+ 
+o
+ 
+motivo
+ 
+anteriores.
+ 
+2.4.7.  O  sistema  registra  o  histórico,  notifica  os  gestores  responsáveis  e  informa  o  
+sucesso.
+ 
+2.4.8.  O  sistema  atualiza  a  listagem.  
+2.5.  Cancelamento  de  reserva  2.5.1.  O  Professor  seleciona  Cancelar  para  uma  de  suas  reservas.  
+2.5.2.  O  sistema  localiza  a  reserva  e  verifica  se  ela  pertence  ao  Professor,  ainda  
+não
+ 
+iniciou
+ 
+e
+ 
+está
+ 
+Pendente
+ 
+ou
+ 
+Aprovada.
+ 
+2.5.3.  A  interface  solicita  um  motivo  opcional.  O  Professor  pode  informá-lo  ou  
+deixá-lo
+ 
+vazio.
+ 
+2.5.4.  A  interface  envia  o  pedido  de  cancelamento;  no  comportamento  atual,  fechar  
+a
+ 
+caixa
+ 
+de
+ 
+motivo
+ 
+também
+ 
+envia
+ 
+o
+ 
+pedido
+ 
+com
+ 
+motivo
+ 
+vazio.
+ 
+2.5.5.  O  sistema  valida  novamente  as  condições  do  passo  2.5.2  e  altera  a  situação  
+para
+ 
+Cancelada.
+ 
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 7  
+NPI,  2026
+  
+
+PÁGINA 8
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Reservas.docx  
+ 
+2.5.6.  O  sistema  registra  o  responsável,  a  data  e  o  motivo  no  histórico;  a  reserva  
+deixa
+ 
+de
+ 
+bloquear
+ 
+o
+ 
+período.
+ 
+2.5.7.  O  sistema  informa  o  sucesso  e  atualiza  a  listagem.  
+2.6.  Aprovação  de  solicitação  2.6.1.  O  Gestor  ou  Administrador  seleciona  uma  solicitação  Pendente  sob  sua  
+responsabilidade.
+ 
+2.6.2.  O  sistema  localiza  a  reserva  e  verifica  o  perfil,  o  acesso  ao  campus  e  a  
+situação
+ 
+Pendente.
+ 
+2.6.3.  O  sistema  apresenta  os  dados  da  solicitação.  
+2.6.4.  O  ator  seleciona  Aprovar.  
+2.6.5.  O  sistema  revalida  a  autorização,  a  situação  Pendente,  a  disponibilidade  do  
+ambiente
+ 
+conforme
+ 
+4.2
+ 
+e
+ 
+as
+ 
+regras
+ 
+aplicáveis
+ 
+ao
+ 
+período
+ 
+da
+ 
+reserva.
+ 
+2.6.6.  O  sistema  altera  a  situação  para  Aprovada  e  registra  o  responsável  e  o  
+histórico.
+ 
+2.6.7.  O  sistema  disponibiliza  uma  notificação  interna  ao  Professor.  
+2.6.8.  O  sistema  informa  o  sucesso  e  atualiza  a  listagem.  
+2.7.  Reprovação  de  solicitação  2.7.1.  O  Gestor  ou  Administrador  seleciona  uma  solicitação  Pendente  sob  sua  
+responsabilidade.
+ 
+2.7.2.  O  sistema  localiza  a  reserva  e  verifica  o  perfil,  o  acesso  ao  campus  e  a  
+situação
+ 
+Pendente.
+ 
+2.7.3.  O  ator  seleciona  Reprovar.  
+2.7.4.  O  sistema  solicita  a  justificativa.  
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 8  
+NPI,  2026
+  
+
+PÁGINA 9
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Reservas.docx  
+ 
+2.7.5.  O  ator  informa  a  justificativa  e  confirma  a  reprovação.  
+2.7.6.  O  sistema  valida  a  justificativa  e  verifica  novamente  a  autorização  e  a  
+situação
+ 
+Pendente.
+ 
+2.7.7.  O  sistema  altera  a  situação  para  Reprovada  e  registra  a  justificativa,  o  
+responsável
+ 
+e
+ 
+o
+ 
+histórico.
+ 
+2.7.8.  O  sistema  notifica  o  Professor,  disponibiliza  a  justificativa  e  atualiza  a  
+listagem
+ 
+com
+ 
+a
+ 
+mensagem
+ 
+de
+ 
+sucesso.
+ 
+3.  Fluxos  Alternativos  3.1.  Nenhuma  reserva  encontrada  3.1.1.  Na  consulta  da  listagem  (2.1.4),  se  nenhuma  reserva  corresponder  aos  
+critérios,
+ 
+o
+ 
+sistema
+ 
+apresenta
+ 
+uma
+ 
+listagem
+ 
+vazia.
+ 
+3.1.2.  O  ator  altera  os  filtros  em  2.1.3  ou,  se  Professor,  inicia  uma  solicitação  em  
+2.2.1.
+ 
+3.2.  Dados  obrigatórios  ausentes  ou  inválidos  3.2.1.  Na  validação  da  solicitação  (2.2.5)  ou  da  edição  (2.4.5),  se  faltar  ambiente,  
+período
+ 
+ou
+ 
+finalidade,
+ 
+houver
+ 
+finalidade
+ 
+com
+ 
+mais
+ 
+de
+ 
+160
+ 
+caracteres
+ 
+ou
+ 
+público
+ 
+previsto
+ 
+acima
+ 
+da
+ 
+capacidade,
+ 
+o
+ 
+sistema
+ 
+impede
+ 
+a
+ 
+gravação.
+ 
+3.2.2.  O  sistema  informa  os  campos  inválidos.  O  Professor  corrige  os  dados  em  
+2.2.3
+ 
+ou
+ 
+2.4.4
+ 
+e
+ 
+confirma
+ 
+novamente.
+ 
+3.3.  Ambiente  indisponível  3.3.1.  Na  validação  da  solicitação  ou  edição  (2.2.5  ou  2.4.5),  um  ambiente  inativo  
+impede
+ 
+a
+ 
+operação.
+ 
+Na
+ 
+verificação
+ 
+de
+ 
+disponibilidade
+ 
+(2.2.5,
+ 
+2.4.5
+ 
+ou
+ 
+2.6.5),
+ 
+um
+ 
+conflito
+ 
+com
+ 
+outra
+ 
+reserva
+ 
+Pendente
+ 
+ou
+ 
+Aprovada
+ 
+também
+ 
+impede
+ 
+a
+ 
+operação.
+ 
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 9  
+NPI,  2026
+  
+
+PÁGINA 10
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Reservas.docx  
+ 
+3.3.2.  O  sistema  informa  o  motivo.  Na  solicitação  ou  edição,  o  Professor  altera  
+ambiente
+ 
+ou
+ 
+período
+ 
+em
+ 
+2.2.3
+ 
+ou
+ 
+2.4.4
+ 
+e
+ 
+confirma
+ 
+novamente.
+ 
+Na
+ 
+aprovação,
+ 
+a
+ 
+solicitação
+ 
+permanece
+ 
+Pendente
+ 
+para
+ 
+nova
+ 
+análise.
+ 
+3.4.  Data  ou  horário  inválido  3.4.1.  Na  validação  do  período  da  solicitação  ou  edição  (2.2.5  ou  2.4.5),  se  o  início  
+já
+ 
+tiver
+ 
+passado
+ 
+ou
+ 
+o
+ 
+fim
+ 
+não
+ 
+for
+ 
+posterior
+ 
+ao
+ 
+início,
+ 
+o
+ 
+sistema
+ 
+impede
+ 
+a
+ 
+operação
+ 
+e
+ 
+informa
+ 
+a
+ 
+inconsistência.
+ 
+3.4.2.  O  Professor  corrige  o  período  em  2.2.3  ou  2.4.4  e  confirma  novamente.  Não  
+há
+ 
+antecedência
+ 
+mínima
+ 
+nem
+ 
+janela
+ 
+institucional
+ 
+adicional
+ 
+implementada.
+ 
+3.5.  Desistência  antes  do  envio  3.5.1.  Antes  de  enviar  a  solicitação,  a  edição,  a  aprovação  ou  a  reprovação  (2.2.4,  
+2.4.4,
+ 
+2.6.4
+ 
+ou
+ 
+2.7.5),
+ 
+se
+ 
+o
+ 
+ator
+ 
+desistir,
+ 
+o
+ 
+sistema
+ 
+descarta
+ 
+as
+ 
+alterações
+ 
+locais
+ 
+e
+ 
+retorna
+ 
+à
+ 
+listagem.
+ 
+3.5.2.  Não  ocorre  gravação.  Este  fluxo  não  se  aplica  ao  fechamento  da  caixa  de  
+motivo
+ 
+do
+ 
+cancelamento,
+ 
+que
+ 
+envia
+ 
+motivo
+ 
+vazio
+ 
+conforme
+ 
+2.5.4.
+ 
+3.6.  Reserva  não  encontrada  3.6.1.  Na  localização  da  reserva  (2.3.2,  2.4.2,  2.5.2,  2.6.2  ou  2.7.2),  se  o  registro  
+não
+ 
+existir
+ 
+ou
+ 
+não
+ 
+estiver
+ 
+disponível
+ 
+para
+ 
+o
+ 
+Professor
+ 
+autenticado,
+ 
+o
+ 
+sistema
+ 
+interrompe
+ 
+a
+ 
+operação
+ 
+e
+ 
+informa
+ 
+que
+ 
+a
+ 
+reserva
+ 
+não
+ 
+foi
+ 
+encontrada.
+ 
+3.6.2.  O  ator  atualiza  a  listagem  em  2.1.4  antes  de  selecionar  outra  reserva.  
+3.7.  Edição  não  permitida  3.7.1.  Na  verificação  de  edição  (2.4.2),  se  a  reserva  não  pertencer  ao  Professor,  já  
+tiver
+ 
+iniciado
+ 
+ou
+ 
+não
+ 
+estiver
+ 
+Pendente
+ 
+ou
+ 
+Aprovada,
+ 
+o
+ 
+sistema
+ 
+bloqueia
+ 
+a
+ 
+edição.
+ 
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 10  
+NPI,  2026
+  
+
+PÁGINA 11
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Reservas.docx  
+ 
+3.7.2.  O  sistema  informa  o  motivo  e  mantém  a  reserva  sem  alteração.  O  Professor  
+retorna
+ 
+à
+ 
+listagem
+ 
+em
+ 
+2.1.4.
+ 
+3.8.  Cancelamento  não  permitido  3.8.1.  Na  verificação  de  cancelamento  (2.5.2  ou  2.5.5),  se  a  reserva  não  pertencer  
+ao
+ 
+Professor,
+ 
+já
+ 
+tiver
+ 
+iniciado
+ 
+ou
+ 
+não
+ 
+estiver
+ 
+Pendente
+ 
+ou
+ 
+Aprovada,
+ 
+o
+ 
+sistema
+ 
+impede
+ 
+o
+ 
+cancelamento.
+ 
+3.8.2.  O  sistema  informa  o  motivo  e  mantém  a  situação  anterior.  O  Professor  
+retorna
+ 
+à
+ 
+listagem
+ 
+em
+ 
+2.1.4.
+ 
+3.9.  Parâmetro  inválido  ou  falha  no  processamento  3.9.1.  Durante  consulta  ou  gravação  (2.1.4,  2.2.6,  2.3.2,  2.4.6,  2.5.5,  2.6.6  ou  
+2.7.7),
+ 
+se
+ 
+houver
+ 
+parâmetro
+ 
+inválido
+ 
+ou
+ 
+falha
+ 
+de
+ 
+serviço,
+ 
+o
+ 
+sistema
+ 
+informa
+ 
+o
+ 
+erro
+ 
+sem
+ 
+confirmar
+ 
+sucesso.
+ 
+3.9.2.  Antes  de  repetir  uma  gravação  sem  resposta  conclusiva,  o  ator  atualiza  a  
+listagem
+ 
+em
+ 
+2.1.4
+ 
+para
+ 
+verificar
+ 
+o
+ 
+estado
+ 
+atual.
+ 
+3.10.  Usuário  não  autenticado  ou  sem  permissão  3.10.1.  Na  verificação  de  acesso  (2.1.2,  2.2.5,  2.3.2,  2.4.2,  2.5.2,  2.6.2  ou  2.7.2),  se  
+a
+ 
+autenticação
+ 
+estiver
+ 
+inválida
+ 
+ou
+ 
+o
+ 
+perfil/campus
+ 
+não
+ 
+permitir
+ 
+a
+ 
+ação,
+ 
+o
+ 
+sistema
+ 
+impede
+ 
+a
+ 
+operação.
+ 
+3.10.2.  O  sistema  informa  o  motivo.  Após  regularizar  o  acesso,  o  ator  reinicia  o  fluxo  
+desejado.
+ 
+3.11.  Reserva  impedida  por  regra  do  ambiente  3.11.1.  Na  validação  de  regras  (2.2.5,  2.4.5  ou  2.6.5),  se  houver  bloqueio  
+institucional
+ 
+ativo
+ 
+ou
+ 
+exclusividade
+ 
+incompatível
+ 
+com
+ 
+o
+ 
+curso
+ 
+do
+ 
+solicitante
+ 
+no
+ 
+período,
+ 
+o
+ 
+sistema
+ 
+impede
+ 
+a
+ 
+solicitação,
+ 
+a
+ 
+edição
+ 
+ou
+ 
+a
+ 
+aprovação.
+ 
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 11  
+NPI,  2026
+  
+
+PÁGINA 12
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Reservas.docx  
+ 
+3.11.2.  O  sistema  informa  a  regra  impeditiva.  Na  solicitação  ou  edição,  o  Professor  
+pode
+ 
+escolher
+ 
+outro
+ 
+ambiente
+ 
+ou
+ 
+período
+ 
+em
+ 
+2.2.3
+ 
+ou
+ 
+2.4.4
+ 
+e
+ 
+confirmar
+ 
+novamente;
+ 
+na
+ 
+aprovação,
+ 
+a
+ 
+solicitação
+ 
+permanece
+ 
+Pendente.
+ 
+3.12.  Justificativa  de  reprovação  inválida  3.12.1.  Na  validação  da  reprovação  (2.7.6),  se  a  justificativa  estiver  vazia,  contiver  
+apenas
+ 
+espaços
+ 
+ou
+ 
+ultrapassar
+ 
+500
+ 
+caracteres,
+ 
+o
+ 
+sistema
+ 
+impede
+ 
+a
+ 
+mudança
+ 
+de
+ 
+situação.
+ 
+3.12.2.  O  sistema  informa  o  problema.  O  ator  corrige  a  justificativa  em  2.7.5  e  
+confirma
+ 
+novamente.
+ 
+3.13.  Solicitação  não  está  mais  Pendente  3.13.1.  Na  verificação  da  aprovação  ou  reprovação  (2.6.2,  2.6.5,  2.7.2  ou  2.7.6),  se  a  
+reserva
+ 
+não
+ 
+estiver
+ 
+Pendente,
+ 
+o
+ 
+sistema
+ 
+impede
+ 
+a
+ 
+análise.
+ 
+3.13.2.  O  sistema  informa  o  motivo  e  atualiza  a  listagem  em  2.1.4.  A  ação  não  
+sobrescreve
+ 
+a
+ 
+situação
+ 
+atual.
+ 
+4.  Subfluxos  4.1.  Validação  dos  dados  e  das  regras  da  reserva  
+Invocado  na  solicitação  (2.2.5)  e  na  edição  (2.4.5).  Na  aprovação  (2.6.5),  o  sistema  
+revalida
+ 
+a
+ 
+autorização,
+ 
+a
+ 
+situação
+ 
+Pendente,
+ 
+a
+ 
+disponibilidade
+ 
+e
+ 
+as
+ 
+regras
+ 
+aplicáveis;
+ 
+a
+ 
+implementação
+ 
+não
+ 
+repete
+ 
+todas
+ 
+as
+ 
+validações
+ 
+de
+ 
+cadastro.
+ 
+4.1.1.  O  sistema  verifica  os  campos  obrigatórios,  a  finalidade  com  até  160  
+caracteres
+ 
+e
+ 
+o
+ 
+público
+ 
+previsto,
+ 
+quando
+ 
+informado,
+ 
+limitado
+ 
+à
+ 
+capacidade
+ 
+do
+ 
+ambiente.
+ 
+4.1.2.  O  sistema  localiza  o  ambiente  e  exige  sua  situação  ativa.  
+4.1.3.  O  sistema  verifica  se  o  início  não  está  no  passado  e  se  o  fim  é  posterior  ao  
+início.
+ 
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 12  
+NPI,  2026
+  
+
+PÁGINA 13
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Reservas.docx  
+ 
+4.1.4.  O  sistema  verifica  as  regras  ativas  do  ambiente  com  vigência  sobreposta  ao  
+período,
+ 
+conforme
+ 
+o
+ 
+caso
+ 
+de
+ 
+uso
+ 
+Gerenciar
+ 
+Regras.
+ 
+4.1.5.  Com  os  dados  válidos,  permite  a  verificação  de  disponibilidade  em  4.2.  Caso  
+contrário,
+ 
+segue
+ 
+3.2,
+ 
+3.3,
+ 
+3.4
+ 
+ou
+ 
+3.11.
+ 
+4.2.  Verificação  de  disponibilidade  do  ambiente  
+Invocado  em  2.2.5,  2.4.5  e  2.6.5.  
+4.2.1.  O  sistema  recebe  o  ambiente  e  o  período  solicitado.  
+4.2.2.  O  sistema  consulta  as  reservas  Pendentes  e  Aprovadas  do  ambiente,  
+desconsiderando
+ 
+as
+ 
+Canceladas
+ 
+e
+ 
+Reprovadas.
+ 
+4.2.3.  Na  edição  e  na  análise  de  uma  reserva  existente,  o  sistema  desconsidera  a  
+própria
+ 
+reserva.
+ 
+4.2.4.  O  sistema  verifica  se  existe  sobreposição  de  períodos.  
+4.2.5.  Sem  conflito,  retorna  a  2.2.6,  2.4.6  ou  2.6.6.  Havendo  conflito,  segue  3.3.  
+4.3.  Registro  da  mudança  de  situação  
+Aplicado  na  criação  (2.2.6),  edição  (2.4.6),  cancelamento  (2.5.5),  aprovação  (2.6.6)  e  
+reprovação
+ 
+(2.7.7).
+ 
+4.3.1.  O  sistema  define  a  nova  situação:  Pendente  na  criação  e  edição,  Cancelada  
+no
+ 
+cancelamento,
+ 
+Aprovada
+ 
+na
+ 
+aprovação
+ 
+ou
+ 
+Reprovada
+ 
+na
+ 
+reprovação.
+ 
+4.3.2.  O  sistema  registra  a  situação  anterior,  a  nova  situação,  o  responsável,  a  data  
+e
+ 
+a
+ 
+justificativa,
+ 
+quando
+ 
+aplicável.
+ 
+4.3.3.  O  sistema  disponibiliza  notificações  internas  na  criação,  edição,  aprovação  e  
+reprovação.
+ 
+O
+ 
+cancelamento
+ 
+registra
+ 
+histórico
+ 
+sem
+ 
+gerar
+ 
+notificação
+ 
+na
+ 
+implementação
+ 
+atual.
+ 
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 13  
+NPI,  2026
+  
+
+PÁGINA 14
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Reservas.docx  
+ 
+4.3.4.  O  sistema  retorna  ao  passo  seguinte  do  fluxo  de  origem.  A  situação  
+Concluída
+ 
+está
+ 
+prevista
+ 
+no
+ 
+modelo,
+ 
+mas
+ 
+não
+ 
+possui
+ 
+operação
+ 
+manual
+ 
+nem
+ 
+rotina
+ 
+automática
+ 
+implementada
+ 
+nesta
+ 
+entrega.
+ 
+5.  CENÁRIOS  CHAVE  
+Os  cenários-chave  do  caso  de  uso  SUC_Gerenciar_Reservas  podem  ser  definidos  por:  
+●  Solicitação  de  reserva  pelo  Professor;  ●  Consulta  das  reservas;  ●  Visualização  de  reserva;  ●  Edição  de  reserva;  ●  Cancelamento  de  reserva;  ●  Análise  de  solicitações  pendentes  pelo  Gestor;  ●  Aprovação  de  reserva  pelo  Gestor;  ●  Reprovação  de  reserva  pelo  Gestor;  ●  Atualização  da  situação  da  reserva;  ●  Disponibilização  de  notificações  internas;  ●  Verificação  da  disponibilidade;  ●  Prevenção  de  conflitos  de  data  e  horário;  ●  Persistência  das  informações.  6.  CONDIÇÕES  PRÉVIAS  6.1.  Acesso  à  Plataforma  
+O  usuário  deve  possuir  acesso  ao  sistema  para  utilizar  as  funcionalidades  de  
+gerenciamento
+ 
+de
+ 
+reservas.
+ 
+ 
+6.2.  Professor  Autenticado  
+O  Professor  deve  estar  autenticado  na  aplicação  e  possuir  permissão  para  consultar,  
+solicitar,
+ 
+visualizar,
+ 
+editar
+ 
+ou
+ 
+cancelar
+ 
+suas
+ 
+reservas
+ 
+conforme
+ 
+as
+ 
+regras
+ 
+do
+ 
+sistema.
+ 
+ 
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 14  
+NPI,  2026
+  
+
+PÁGINA 15
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Reservas.docx  
+ 
+6.3.  Gestor  Cadastrado  
+O  Gestor  deve  estar  autenticado  na  aplicação  e  possuir  permissão  para  consultar,  
+analisar,
+ 
+aprovar
+ 
+ou
+ 
+reprovar
+ 
+solicitações
+ 
+de
+ 
+reservas.
+ 
+ 
+6.4.  Banco  de  Dados  Disponível  
+O  sistema  deve  possuir  conexão  ativa  com  o  banco  de  dados  PostgreSQL  para  
+armazenamento
+ 
+e
+ 
+consulta
+ 
+das
+ 
+informações
+ 
+das
+ 
+reservas.
+ 
+6.5.  Aplicação  Inicializada  
+A  aplicação  deve  estar  em  execução,  com  os  serviços  de  front-end,  back-end  e  
+persistência
+ 
+funcionando
+ 
+corretamente.
+ 
+6.6.  Ambientes  Cadastrados  
+A  aplicação  deve  estar  com  os  ambientes  cadastrados  previamente  para  acontecer  as  
+reservas.
+ 
+7.  CONDIÇÕES  POSTERIORES  7.1.  Atualização  do  Banco  de  Dados  
+Após  a  conclusão  das  operações  de  solicitação,  edição,  cancelamento,  aprovação  ou  
+reprovação
+ 
+de
+ 
+uma
+ 
+reserva,
+ 
+o
+ 
+sistema
+ 
+atualiza
+ 
+as
+ 
+informações
+ 
+persistidas
+ 
+no
+ 
+banco
+ 
+de
+ 
+dados
+ 
+PostgreSQL.
+ 
+ 
+7.2.  Atualização  da  Interface  
+Após  qualquer  alteração  realizada:  
+●  O  sistema  atualiza  a  listagem  de  reservas;  ●  Os  dados  atualizados  ficam  disponíveis  para  consulta;  ●  A  situação  atual  da  reserva  é  apresentada  ao  usuário;  ●  As  ações  permitidas  são  atualizadas  conforme  a  nova  situação.  
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 15  
+NPI,  2026
+  
+
+PÁGINA 16
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Reservas.docx  
+ 
+7.3.  Persistência  dos  Dados  
+As  informações  das  reservas  permanecem  armazenadas  no  banco  de  dados  mesmo  
+após
+ 
+o
+ 
+encerramento
+ 
+da
+ 
+aplicação.
+ 
+As  reservas  canceladas,  rejeitadas  ou  concluídas  devem  ser  mantidas  para  fins  de  
+histórico,
+ 
+auditoria
+ 
+e
+ 
+emissão
+ 
+de
+ 
+relatórios.
+ 
+7.4.  Disponibilidade  do  Ambiente  Atualizada  
+Reservas  Pendentes  e  Aprovadas  ocupam  o  período  na  verificação  de  conflitos.  
+Canceladas
+ 
+e
+ 
+Reprovadas
+ 
+são
+ 
+desconsideradas;
+ 
+a
+ 
+própria
+ 
+reserva
+ 
+é
+ 
+ignorada
+ 
+durante
+ 
+edição
+ 
+e
+ 
+aprovação.
+ 
+Após  o  cancelamento  ou  reprovação  de  uma  reserva,  o  período  poderá  permanecer  
+disponível
+ 
+para
+ 
+novas
+ 
+solicitações.
+ 
+8.  PONTOS  DE  EXTENSÃO  
+O  caso  de  uso  pode  se  relacionar  com  os  seguintes  pontos  de  extensão:  
+●  Autenticação  de  usuários;  ●  Controle  de  permissões  e  perfis  de  acesso;  ●  Gerenciamento  de  usuários;  ●  Gerenciamento  de  ambientes;  ●  Definição  de  regras  de  reservas;  ●  Calendário  de  disponibilidade  dos  ambientes;  ●  Dashboard  administrativo;  ●  Histórico  de  alterações;  ●  Relatórios  de  utilização  dos  ambientes;  ●  Registro  de  auditoria;  ●  Integração  futura  com  calendários  externos;  ●  Integração  futura  com  outros  módulos  do  sistema.  
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 16  
+NPI,  2026
+  
+
+PÁGINA 17
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Reservas.docx  
+ 
+9.  REQUISITOS  ESPECIAIS  
+O  caso  de  uso  deve  atender  aos  seguintes  requisitos  especiais:  
+●  O  sistema  não  deve  permitir  duas  reservas  conflitantes  para  o  mesmo  ambiente;  ●  A  verificação  de  disponibilidade  deve  ocorrer  antes  da  criação  ou  alteração  de  
+uma
+ 
+reserva;
+ ●  As  operações  devem  respeitar  as  permissões  do  usuário  autenticado;  ●  As  reservas  não  devem  ser  excluídas  definitivamente,  sendo  utilizado  o  
+cancelamento
+ 
+lógico;
+ ●  O  sistema  deve  manter  o  histórico  das  alterações  realizadas;  ●  As  datas  e  horários  devem  seguir  um  padrão  único  em  toda  a  aplicação;  ●  O  sistema  deve  garantir  a  integridade  dos  dados  durante  operações  simultâneas;  ●  As  operações  devem  ser  realizadas  por  meio  de  conexão  segura;  ●  As  mensagens  de  erro  devem  ser  claras  e  informar  ao  usuário  como  corrigir  o  
+problema;
+ ●  O  sistema  deve  apresentar  somente  ambientes  ativos  e  disponíveis  para  reserva;  ●  O  sistema  deve  registrar  falhas  técnicas  nos  logs  da  aplicação;  ●  A  interface  deve  ser  responsiva  e  permitir  a  utilização  nos  navegadores  
+compatíveis
+ 
+com
+ 
+o
+ 
+sistema.
+ ●  Usuários  com  perfil  Gestor  ou  Administrador  podem  aprovar  ou  reprovar  
+solicitações;
+ 
+o
+ 
+Gestor
+ 
+acessa
+ 
+somente
+ 
+ambientes
+ 
+de
+ 
+seu
+ 
+território/campus;
+ ●  As  solicitações  realizadas  pelo  Professor  devem  ser  registradas  inicialmente  com  
+situação
+ 
+Pendente;
+ ●  O  sistema  deve  registrar  o  Gestor  responsável  pela  aprovação  ou  reprovação;  ●  Em  caso  de  reprovação,  o  sistema  deve  registrar  a  justificativa;  ●  O  sistema  deve  disponibilizar  notificações  relacionadas  às  alterações  da  reserva  
+dentro
+ 
+da
+ 
+própria
+ 
+aplicação;
+ ●  O  sistema  não  utilizará  envio  de  e-mail  para  as  notificações  desse  fluxo.  
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 17  
+NPI,  2026
+  
+
+PÁGINA 18
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Reservas.docx  
+ 
+10.  INFORMAÇÕES  ADICIONAIS  
+O  gerenciamento  de  reservas  representa  uma  das  funcionalidades  centrais  da  plataforma  
+UniFil
+ 
+–
+ 
+Central
+ 
+de
+ 
+Reservas,
+ 
+sendo
+ 
+responsável
+ 
+pela
+ 
+organização
+ 
+e
+ 
+pelo
+ 
+controle
+ 
+da
+ 
+utilização
+ 
+dos
+ 
+ambientes
+ 
+disponibilizados
+ 
+pela
+ 
+instituição.
+ 
+As  operações  contempladas  incluem  consulta,  solicitação,  visualização,  edição,  
+cancelamento,
+ 
+aprovação
+ 
+e
+ 
+reprovação.
+ 
+As
+ 
+condições
+ 
+de
+ 
+acesso,
+ 
+as
+ 
+validações
+ 
+e
+ 
+as
+ 
+situações
+ 
+de
+ 
+falha
+ 
+estão
+ 
+descritas
+ 
+nas
+ 
+seções
+ 
+2
+ 
+a
+ 
+4.
+ 
+As
+ 
+notificações
+ 
+são
+ 
+internas
+ 
+à
+ 
+aplicação.
+ 
+O  Professor  é  responsável  pela  solicitação  das  reservas,  enquanto  o  Gestor  é  
+responsável
+ 
+pela
+ 
+análise
+ 
+das
+ 
+solicitações
+ 
+pendentes,
+ 
+podendo
+ 
+aprová-las
+ 
+ou
+ 
+reprová-las.
+ 
+Toda  nova  solicitação  realizada  pelo  Professor  é  inicialmente  registrada  com  a  situação  
+Pendente.
+ 
+Uma  reserva  não  deve  ser  excluída  definitivamente  do  sistema.  Quando  cancelada  ou  
+reprovada,
+ 
+sua
+ 
+situação
+ 
+é
+ 
+atualizada,
+ 
+mantendo
+ 
+o
+ 
+histórico
+ 
+das
+ 
+operações
+ 
+realizadas.
+ 
+O  sistema  deve  impedir  conflitos  de  data  e  horário  e  garantir  a  correta  utilização  dos  
+ambientes.
+ 
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 18  
+NPI,  2026
+  
+
+PÁGINA 19
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Reservas.docx  
+ 
+Figura  1  –  Diagrama  de  Caso  de  Uso
+ 
+Fonte:  O  Autor.  
+ 
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 19  
+NPI,  2026
+  

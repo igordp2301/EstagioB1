@@ -1,0 +1,578 @@
+[0.049s][warning][cds] A jar file is not the one used while building the shared archive file: C:\Program Files\astah-UML\jre\lib\modules
+[0.049s][warning][cds] A jar file is not the one used while building the shared archive file: C:\Program Files\astah-UML\jre\lib\modules
+[0.049s][warning][cds] C:\Program Files\astah-UML\jre\lib\modules timestamp has changed.
+2026-10-15 09:18:02,163 [AWT-EventQueue-0] JP.co.esm.caddies.jomt.jutil.m <INFO> - stack=5m
+ASTAH UML 10.1.0 API 10.1.0
+DIAGRAM Gerenciar Reservas
+PROPERTIES sd Gerenciar Reservas {fill.color=#FFFFFF, stereotype_visibility=true, line.color=#000000, visibility=true, notation_type=normal, line.type=line, font.color=#000000, rect.type=null, line.width=1, constraint_visibility=true, auto_resize=true}
+5j0u9-cf204f0c9698276b40cd6ed60b6aa58c Frame name= label=sd Gerenciar Reservas pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=10.0,y=-15.09375,w=1786.0,h=1801.46875]
+PROPERTIES  : Professor ou Gestor {fill.color=#FFFFCC, stereotype_visibility=true, name_visibility=true, line.color=#000000, visibility=true, line.type=line, icons=, font.color=#000000, rect.type=null, line.width=1, constraint_visibility=true, base_visibility=true, fill.color.alpha=FF, notation_type=icon, auto_resize=true, lifeline_length=1696.28125}
+5j0w9-cf204f0c9698276b40cd6ed60b6aa58c Lifeline name= label= : Professor ou Gestor pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=95.0,y=30.0,w=20.0,h=25.0]
+PROPERTIES  : TelaReservas {fill.color=#FFFFCC, stereotype_visibility=true, name_visibility=true, line.color=#000000, visibility=true, line.type=line, icons=, font.color=#000000, rect.type=null, line.width=1, constraint_visibility=true, base_visibility=true, fill.color.alpha=FF, notation_type=icon, auto_resize=true, lifeline_length=1696.28125}
+5j0x3-cf204f0c9698276b40cd6ed60b6aa58c Lifeline name= label= : TelaReservas pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=345.0,y=30.0,w=40.0,h=25.0]
+PROPERTIES  : ControleReservas {fill.color=#FFFFCC, stereotype_visibility=true, name_visibility=true, line.color=#000000, visibility=true, line.type=line, icons=, font.color=#000000, rect.type=null, line.width=1, constraint_visibility=true, base_visibility=true, fill.color.alpha=FF, notation_type=icon, auto_resize=true, lifeline_length=1696.28125}
+5j0yd-cf204f0c9698276b40cd6ed60b6aa58c Lifeline name= label= : ControleReservas pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=782.5,y=30.0,w=25.0,h=25.0]
+PROPERTIES  : Reservas {fill.color=#FFFFCC, stereotype_visibility=true, name_visibility=true, line.color=#000000, visibility=true, line.type=line, icons=, font.color=#000000, rect.type=null, line.width=1, constraint_visibility=true, base_visibility=true, fill.color.alpha=FF, notation_type=icon, auto_resize=true, lifeline_length=1696.28125}
+5j103-cf204f0c9698276b40cd6ed60b6aa58c Lifeline name= label= : Reservas pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1202.5,y=30.0,w=25.0,h=25.0]
+5j126-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=ControleReservas representa controller e service.
+Reservas representa acesso pelo ReservaRepository.
+Cenarios independentes; setas mostram caminhos de sucesso. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=20.0,w=376.0,h=53.28125]
+5j134-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=Um ator por cenario, conforme o perfil:
+Professor solicita, edita e cancela suas reservas.
+Gestor/ADMIN aprova ou reprova; ambos podem listar.
+UsuarioRepository identifica o usuario autenticado. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=100.0,w=318.0,h=68.375]
+5j14i-cf204f0c9698276b40cd6ed60b6aa58c Message name=listarReservas label=listarReservas(filtros) pos=[Point2D.Double[109.9, 100.0], Point2D.Double[360.1, 100.0]]
+  MESSAGE  ->  return=false arg=filtros
+5j15p-cf204f0c9698276b40cd6ed60b6aa58c Message name=listarReservas label=listarReservas(status, ambienteId, data) pos=[Point2D.Double[369.9, 126.0], Point2D.Double[790.1, 126.0]]
+  MESSAGE  ->  return=false arg=status, ambienteId, data
+5j173-cf204f0c9698276b40cd6ed60b6aa58c Message name=findAll label=findAll(spec, Sort.by(DESC, "inicioEm")) pos=[Point2D.Double[799.9, 152.0], Point2D.Double[1210.1, 152.0]]
+  MESSAGE  ->  return=false arg=spec, Sort.by(DESC, "inicioEm")
+5j18t-cf204f0c9698276b40cd6ed60b6aa58c Message name=itens: List<Reserva> label=itens: List<Reserva>() pos=[Point2D.Double[1210.1, 177.0], Point2D.Double[799.9, 177.0]]
+  MESSAGE  ->  return=true arg=
+5j18w-cf204f0c9698276b40cd6ed60b6aa58c Message name=200 - List<ReservaResponse> label=200 - List<ReservaResponse>() pos=[Point2D.Double[790.1, 197.0], Point2D.Double[369.9, 197.0]]
+  MESSAGE  ->  return=true arg=
+5j18z-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibirReservas(itens) label=exibirReservas(itens)() pos=[Point2D.Double[360.1, 217.0], Point2D.Double[109.9, 217.0]]
+  MESSAGE  ->  return=true arg=
+5j192-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=Filtros: status: ReservaStatus; ambienteId: UUID; data: LocalDate.
+Professor ve suas reservas; Gestor, as do seu campus; ADMIN, todas.
+Tela tambem carrega ambientes ativos para o formulario.
+API: /api/reservas. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=188.0,w=406.0,h=68.375]
+5j1ag-cf204f0c9698276b40cd6ed60b6aa58c Message name=professorEnviaSolicitacao label=professorEnviaSolicitacao(dados) pos=[Point2D.Double[109.9, 278.0], Point2D.Double[360.1, 278.0]]
+  MESSAGE  ->  return=false arg=dados
+5j1bn-cf204f0c9698276b40cd6ed60b6aa58c Message name=solicitarReserva label=solicitarReserva(dados) pos=[Point2D.Double[369.9, 304.0], Point2D.Double[790.1, 304.0]]
+  MESSAGE  ->  return=false arg=dados
+5j1d1-cf204f0c9698276b40cd6ed60b6aa58c Message name=save label=save(reserva) pos=[Point2D.Double[799.9, 330.0], Point2D.Double[1210.1, 330.0]]
+  MESSAGE  ->  return=false arg=reserva
+5j1er-cf204f0c9698276b40cd6ed60b6aa58c Message name=reservaSalvo: Reserva label=reservaSalvo: Reserva() pos=[Point2D.Double[1210.1, 355.0], Point2D.Double[799.9, 355.0]]
+  MESSAGE  ->  return=true arg=
+5j1eu-cf204f0c9698276b40cd6ed60b6aa58c Message name=201 - ReservaResponse label=201 - ReservaResponse() pos=[Point2D.Double[790.1, 375.0], Point2D.Double[369.9, 375.0]]
+  MESSAGE  ->  return=true arg=
+5j1ex-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibir sucesso; fechar modal; recarregar label=exibir sucesso; fechar modal; recarregar() pos=[Point2D.Double[360.1, 395.0], Point2D.Double[109.9, 395.0]]
+  MESSAGE  ->  return=true arg=
+5j1f0-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=dados: ReservaRequest; ambienteId: UUID; finalidade: String;
+inicioEm/fimEm: OffsetDateTime; publicoPrevisto: Integer.
+Antes de save: datas futuras e fim posterior; ambiente ativo,
+capacidade, disponibilidade e regras de exclusividade/bloqueio.
+AmbienteService e RegraService sao dependencias do controle.
+Nova reserva recebe status PENDENTE. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=298.0,w=372.0,h=98.5625]
+5j1gu-cf204f0c9698276b40cd6ed60b6aa58c Message name=openEditModal label=openEditModal(reserva) pos=[Point2D.Double[109.9, 456.0], Point2D.Double[360.1, 456.0]]
+  MESSAGE  ->  return=false arg=reserva
+5j1hx-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibirFormulario(reserva da listagem) label=exibirFormulario(reserva da listagem)() pos=[Point2D.Double[360.1, 481.0], Point2D.Double[109.9, 481.0]]
+  MESSAGE  ->  return=true arg=
+5j1i8-cf204f0c9698276b40cd6ed60b6aa58c Message name=professorEnviaAlteracoes label=professorEnviaAlteracoes(id, dados) pos=[Point2D.Double[109.9, 507.0], Point2D.Double[360.1, 507.0]]
+  MESSAGE  ->  return=false arg=id, dados
+5j1jf-cf204f0c9698276b40cd6ed60b6aa58c Message name=editarReserva label=editarReserva(id, dados) pos=[Point2D.Double[369.9, 533.0], Point2D.Double[790.1, 533.0]]
+  MESSAGE  ->  return=false arg=id, dados
+5j1kt-cf204f0c9698276b40cd6ed60b6aa58c Message name=findById label=findById(id) pos=[Point2D.Double[799.9, 559.0], Point2D.Double[1210.1, 559.0]]
+  MESSAGE  ->  return=false arg=id
+5j1mj-cf204f0c9698276b40cd6ed60b6aa58c Message name=Optional<Reserva> - encontrado label=Optional<Reserva> - encontrado() pos=[Point2D.Double[1210.1, 584.0], Point2D.Double[799.9, 584.0]]
+  MESSAGE  ->  return=true arg=
+5j1mq-cf204f0c9698276b40cd6ed60b6aa58c Message name=save label=save(reserva) pos=[Point2D.Double[799.9, 610.0], Point2D.Double[1210.1, 610.0]]
+  MESSAGE  ->  return=false arg=reserva
+5j1og-cf204f0c9698276b40cd6ed60b6aa58c Message name=reservaAtualizada: Reserva label=reservaAtualizada: Reserva() pos=[Point2D.Double[1210.1, 635.0], Point2D.Double[799.9, 635.0]]
+  MESSAGE  ->  return=true arg=
+5j1oj-cf204f0c9698276b40cd6ed60b6aa58c Message name=200 - ReservaResponse label=200 - ReservaResponse() pos=[Point2D.Double[790.1, 655.0], Point2D.Double[369.9, 655.0]]
+  MESSAGE  ->  return=true arg=
+5j1om-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibir sucesso; fechar modal; recarregar label=exibir sucesso; fechar modal; recarregar() pos=[Point2D.Double[360.1, 675.0], Point2D.Double[109.9, 675.0]]
+  MESSAGE  ->  return=true arg=
+5j1op-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=Modal usa a reserva da listagem, sem GET por id.
+Editar: propria reserva PENDENTE/APROVADA, ainda futura.
+Revalidar dados, disponibilidade e regras; voltar a PENDENTE
+e limpar aprovador e motivoRejeicao antes de save. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=572.0,w=364.0,h=68.375]
+5j1q3-cf204f0c9698276b40cd6ed60b6aa58c Message name=professorSolicitaCancelamento label=professorSolicitaCancelamento(id, motivo) pos=[Point2D.Double[109.9, 736.0], Point2D.Double[360.1, 736.0]]
+  MESSAGE  ->  return=false arg=id, motivo
+5j1ra-cf204f0c9698276b40cd6ed60b6aa58c Message name=cancelarReserva label=cancelarReserva(id, motivo) pos=[Point2D.Double[369.9, 762.0], Point2D.Double[790.1, 762.0]]
+  MESSAGE  ->  return=false arg=id, motivo
+5j1so-cf204f0c9698276b40cd6ed60b6aa58c Message name=findById label=findById(id) pos=[Point2D.Double[799.9, 788.0], Point2D.Double[1210.1, 788.0]]
+  MESSAGE  ->  return=false arg=id
+5j1ue-cf204f0c9698276b40cd6ed60b6aa58c Message name=Optional<Reserva> - encontrado label=Optional<Reserva> - encontrado() pos=[Point2D.Double[1210.1, 813.0], Point2D.Double[799.9, 813.0]]
+  MESSAGE  ->  return=true arg=
+5j1ul-cf204f0c9698276b40cd6ed60b6aa58c Message name=save label=save(reserva) pos=[Point2D.Double[799.9, 839.0], Point2D.Double[1210.1, 839.0]]
+  MESSAGE  ->  return=false arg=reserva
+5j1wb-cf204f0c9698276b40cd6ed60b6aa58c Message name=reserva: Reserva label=reserva: Reserva() pos=[Point2D.Double[1210.1, 864.0], Point2D.Double[799.9, 864.0]]
+  MESSAGE  ->  return=true arg=
+5j1we-cf204f0c9698276b40cd6ed60b6aa58c Message name=200 - ReservaResponse label=200 - ReservaResponse() pos=[Point2D.Double[790.1, 884.0], Point2D.Double[369.9, 884.0]]
+  MESSAGE  ->  return=true arg=
+5j1wh-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibir "Reserva cancelada."; recarregar label=exibir "Reserva cancelada."; recarregar() pos=[Point2D.Double[360.1, 904.0], Point2D.Double[109.9, 904.0]]
+  MESSAGE  ->  return=true arg=
+5j1wk-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=motivo: String opcional (CancelarReservaRequest).
+Propria reserva PENDENTE/APROVADA, ainda futura.
+Antes de save: status=CANCELADA; motivoRejeicao=motivo.
+Fechar o prompt ainda envia cancelamento com motivo vazio. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=801.0,w=356.0,h=68.375]
+5j1xy-cf204f0c9698276b40cd6ed60b6aa58c Message name=gestorConfirmaAprovacao label=gestorConfirmaAprovacao(id) pos=[Point2D.Double[109.9, 965.0], Point2D.Double[360.1, 965.0]]
+  MESSAGE  ->  return=false arg=id
+5j1z5-cf204f0c9698276b40cd6ed60b6aa58c Message name=aprovarReserva label=aprovarReserva(id) pos=[Point2D.Double[369.9, 991.0], Point2D.Double[790.1, 991.0]]
+  MESSAGE  ->  return=false arg=id
+5j20j-cf204f0c9698276b40cd6ed60b6aa58c Message name=findById label=findById(id) pos=[Point2D.Double[799.9, 1017.0], Point2D.Double[1210.1, 1017.0]]
+  MESSAGE  ->  return=false arg=id
+5j229-cf204f0c9698276b40cd6ed60b6aa58c Message name=Optional<Reserva> - encontrado label=Optional<Reserva> - encontrado() pos=[Point2D.Double[1210.1, 1042.0], Point2D.Double[799.9, 1042.0]]
+  MESSAGE  ->  return=true arg=
+5j22g-cf204f0c9698276b40cd6ed60b6aa58c Message name=save label=save(reserva) pos=[Point2D.Double[799.9, 1068.0], Point2D.Double[1210.1, 1068.0]]
+  MESSAGE  ->  return=false arg=reserva
+5j246-cf204f0c9698276b40cd6ed60b6aa58c Message name=reserva: Reserva label=reserva: Reserva() pos=[Point2D.Double[1210.1, 1093.0], Point2D.Double[799.9, 1093.0]]
+  MESSAGE  ->  return=true arg=
+5j249-cf204f0c9698276b40cd6ed60b6aa58c Message name=200 - ReservaResponse label=200 - ReservaResponse() pos=[Point2D.Double[790.1, 1113.0], Point2D.Double[369.9, 1113.0]]
+  MESSAGE  ->  return=true arg=
+5j24c-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibir "Reserva aprovada."; recarregar label=exibir "Reserva aprovada."; recarregar() pos=[Point2D.Double[360.1, 1133.0], Point2D.Double[109.9, 1133.0]]
+  MESSAGE  ->  return=true arg=
+5j24f-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=Somente PENDENTE e ambiente acessivel ao Gestor/ADMIN.
+Revalidar disponibilidade e regras antes de aprovar.
+Antes de save: status=APROVADA e aprovador=usuario.
+Confirmacao cancelada nao envia PATCH. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=1030.0,w=359.0,h=68.375]
+5j25t-cf204f0c9698276b40cd6ed60b6aa58c Message name=gestorEnviaReprovacao label=gestorEnviaReprovacao(id, justificativa) pos=[Point2D.Double[109.9, 1194.0], Point2D.Double[360.1, 1194.0]]
+  MESSAGE  ->  return=false arg=id, justificativa
+5j270-cf204f0c9698276b40cd6ed60b6aa58c Message name=reprovarReserva label=reprovarReserva(id, justificativa) pos=[Point2D.Double[369.9, 1220.0], Point2D.Double[790.1, 1220.0]]
+  MESSAGE  ->  return=false arg=id, justificativa
+5j28e-cf204f0c9698276b40cd6ed60b6aa58c Message name=findById label=findById(id) pos=[Point2D.Double[799.9, 1246.0], Point2D.Double[1210.1, 1246.0]]
+  MESSAGE  ->  return=false arg=id
+5j2a4-cf204f0c9698276b40cd6ed60b6aa58c Message name=Optional<Reserva> - encontrado label=Optional<Reserva> - encontrado() pos=[Point2D.Double[1210.1, 1271.0], Point2D.Double[799.9, 1271.0]]
+  MESSAGE  ->  return=true arg=
+5j2ab-cf204f0c9698276b40cd6ed60b6aa58c Message name=save label=save(reserva) pos=[Point2D.Double[799.9, 1297.0], Point2D.Double[1210.1, 1297.0]]
+  MESSAGE  ->  return=false arg=reserva
+5j2c1-cf204f0c9698276b40cd6ed60b6aa58c Message name=reserva: Reserva label=reserva: Reserva() pos=[Point2D.Double[1210.1, 1322.0], Point2D.Double[799.9, 1322.0]]
+  MESSAGE  ->  return=true arg=
+5j2c4-cf204f0c9698276b40cd6ed60b6aa58c Message name=200 - ReservaResponse label=200 - ReservaResponse() pos=[Point2D.Double[790.1, 1342.0], Point2D.Double[369.9, 1342.0]]
+  MESSAGE  ->  return=true arg=
+5j2c7-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibir "Reserva reprovada."; recarregar label=exibir "Reserva reprovada."; recarregar() pos=[Point2D.Double[360.1, 1362.0], Point2D.Double[109.9, 1362.0]]
+  MESSAGE  ->  return=true arg=
+5j2ca-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=justificativa: String obrigatoria (ReprovarReservaRequest).
+Somente PENDENTE e ambiente acessivel ao Gestor/ADMIN.
+Antes de save: status=REPROVADA; aprovador e motivoRejeicao.
+Justificativa vazia/cancelada nao envia requisicao. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=1259.0,w=379.0,h=68.375]
+5j2dg-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=Dependencias resumidas, sem novas linhas de vida:
+findReservasConflitantes(ambienteId, inicioEm, fimEm, statuses,
+ignoredReservaId): List<Reserva>; conflito -> impedir (422).
+statuses = PENDENTE/APROVADA; ignorar a propria reserva no PUT/aprovacao.
+Historico salvo em todas as alteracoes (ReservaHistoricoRepository).
+Solicitar/editar notifica gestores; aprovar/reprovar marca alerta lido
+e notifica solicitante (NotificacaoRepository). Cancelar so registra historico. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=1423.0,w=461.0,h=113.65625]
+5j2fa-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=Erros simples: validacao/conflito/regras (422), ausencia (404),
+acesso negado (403): exibir mensagem e interromper, sem sucesso.
+Lista vazia e sucesso (200). Sem exclusao fisica de reserva. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=1563.0,w=402.0,h=53.28125]
+DIAGRAM Gerenciar Recursos
+PROPERTIES sd Gerenciar Recursos {fill.color=#FFFFFF, stereotype_visibility=true, line.color=#000000, visibility=true, notation_type=normal, line.type=line, font.color=#000000, rect.type=null, line.width=1, constraint_visibility=true, auto_resize=true}
+5ixwg-cf204f0c9698276b40cd6ed60b6aa58c Frame name= label=sd Gerenciar Recursos pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=10.0,y=-15.09375,w=1704.0,h=1203.46875]
+PROPERTIES  : Gestor {fill.color=#FFFFCC, stereotype_visibility=true, name_visibility=true, line.color=#000000, visibility=true, line.type=line, icons=, font.color=#000000, rect.type=null, line.width=1, constraint_visibility=true, base_visibility=true, fill.color.alpha=FF, notation_type=icon, auto_resize=true, lifeline_length=1098.28125}
+5ixyg-cf204f0c9698276b40cd6ed60b6aa58c Lifeline name= label= : Gestor pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=95.0,y=30.0,w=20.0,h=25.0]
+PROPERTIES  : TelaRecursos {fill.color=#FFFFCC, stereotype_visibility=true, name_visibility=true, line.color=#000000, visibility=true, line.type=line, icons=, font.color=#000000, rect.type=null, line.width=1, constraint_visibility=true, base_visibility=true, fill.color.alpha=FF, notation_type=icon, auto_resize=true, lifeline_length=1098.28125}
+5ixza-cf204f0c9698276b40cd6ed60b6aa58c Lifeline name= label= : TelaRecursos pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=345.0,y=30.0,w=40.0,h=25.0]
+PROPERTIES  : ControleRecursos {fill.color=#FFFFCC, stereotype_visibility=true, name_visibility=true, line.color=#000000, visibility=true, line.type=line, icons=, font.color=#000000, rect.type=null, line.width=1, constraint_visibility=true, base_visibility=true, fill.color.alpha=FF, notation_type=icon, auto_resize=true, lifeline_length=1098.28125}
+5iy0k-cf204f0c9698276b40cd6ed60b6aa58c Lifeline name= label= : ControleRecursos pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=782.5,y=30.0,w=25.0,h=25.0]
+PROPERTIES  : Recursos {fill.color=#FFFFCC, stereotype_visibility=true, name_visibility=true, line.color=#000000, visibility=true, line.type=line, icons=, font.color=#000000, rect.type=null, line.width=1, constraint_visibility=true, base_visibility=true, fill.color.alpha=FF, notation_type=icon, auto_resize=true, lifeline_length=1098.28125}
+5iy2a-cf204f0c9698276b40cd6ed60b6aa58c Lifeline name= label= : Recursos pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1202.5,y=30.0,w=25.0,h=25.0]
+5iy4d-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=ControleRecursos representa controller e service.
+Recursos representa acesso pelo RecursoRepository.
+Cenarios independentes; setas mostram caminhos de sucesso. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=20.0,w=376.0,h=53.28125]
+5iy5b-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=id: UUID; dados: RecursoRequest
+nome: String (obrigatorio, ate 80); descricao: String (ate 255).
+RecursoResponse: id, nome, descricao. API: /api/recursos. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=100.0,w=353.0,h=53.28125]
+5iy6h-cf204f0c9698276b40cd6ed60b6aa58c Message name=listarRecursos label=listarRecursos() pos=[Point2D.Double[109.9, 100.0], Point2D.Double[360.1, 100.0]]
+  MESSAGE  ->  return=false arg=
+5iy7m-cf204f0c9698276b40cd6ed60b6aa58c Message name=listarRecursos label=listarRecursos() pos=[Point2D.Double[369.9, 126.0], Point2D.Double[790.1, 126.0]]
+  MESSAGE  ->  return=false arg=
+5iy8y-cf204f0c9698276b40cd6ed60b6aa58c Message name=findAllByOrderByNomeAsc label=findAllByOrderByNomeAsc() pos=[Point2D.Double[799.9, 152.0], Point2D.Double[1210.1, 152.0]]
+  MESSAGE  ->  return=false arg=
+5iyam-cf204f0c9698276b40cd6ed60b6aa58c Message name=itens: List<Recurso> label=itens: List<Recurso>() pos=[Point2D.Double[1210.1, 177.0], Point2D.Double[799.9, 177.0]]
+  MESSAGE  ->  return=true arg=
+5iyap-cf204f0c9698276b40cd6ed60b6aa58c Message name=200 - List<RecursoResponse> label=200 - List<RecursoResponse>() pos=[Point2D.Double[790.1, 197.0], Point2D.Double[369.9, 197.0]]
+  MESSAGE  ->  return=true arg=
+5iyas-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibirRecursos(itens) label=exibirRecursos(itens)() pos=[Point2D.Double[360.1, 217.0], Point2D.Double[109.9, 217.0]]
+  MESSAGE  ->  return=true arg=
+5iyav-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=Busca por nome/descricao e filtro local da tela.
+Lista vazia: "Nenhum recurso encontrado." pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=178.0,w=276.0,h=38.1875]
+5iybt-cf204f0c9698276b40cd6ed60b6aa58c Message name=enviarCadastro label=enviarCadastro(dados) pos=[Point2D.Double[109.9, 278.0], Point2D.Double[360.1, 278.0]]
+  MESSAGE  ->  return=false arg=dados
+5iyd0-cf204f0c9698276b40cd6ed60b6aa58c Message name=criarRecurso label=criarRecurso(dados) pos=[Point2D.Double[369.9, 304.0], Point2D.Double[790.1, 304.0]]
+  MESSAGE  ->  return=false arg=dados
+5iyee-cf204f0c9698276b40cd6ed60b6aa58c Message name=save label=save(recurso) pos=[Point2D.Double[799.9, 330.0], Point2D.Double[1210.1, 330.0]]
+  MESSAGE  ->  return=false arg=recurso
+5iyg4-cf204f0c9698276b40cd6ed60b6aa58c Message name=recursoSalvo: Recurso label=recursoSalvo: Recurso() pos=[Point2D.Double[1210.1, 355.0], Point2D.Double[799.9, 355.0]]
+  MESSAGE  ->  return=true arg=
+5iyg7-cf204f0c9698276b40cd6ed60b6aa58c Message name=201 - RecursoResponse label=201 - RecursoResponse() pos=[Point2D.Double[790.1, 375.0], Point2D.Double[369.9, 375.0]]
+  MESSAGE  ->  return=true arg=
+5iyga-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibir sucesso; fechar modal; recarregar label=exibir sucesso; fechar modal; recarregar() pos=[Point2D.Double[360.1, 395.0], Point2D.Double[109.9, 395.0]]
+  MESSAGE  ->  return=true arg=
+5iygd-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=Antes de save: validar dados e nome unico.
+Cadastro: findByNomeIgnoreCase(nome) -> Optional<Recurso>.
+Edicao: existsByNomeIgnoreCaseAndIdNot(nome, id) -> boolean.
+Nome repetido na lista tambem e barrado pela tela. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=356.0,w=379.0,h=68.375]
+5iyhr-cf204f0c9698276b40cd6ed60b6aa58c Message name=openEditModal label=openEditModal(recurso) pos=[Point2D.Double[109.9, 456.0], Point2D.Double[360.1, 456.0]]
+  MESSAGE  ->  return=false arg=recurso
+5iyiu-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibirFormulario(recurso da listagem) label=exibirFormulario(recurso da listagem)() pos=[Point2D.Double[360.1, 481.0], Point2D.Double[109.9, 481.0]]
+  MESSAGE  ->  return=true arg=
+5iyj5-cf204f0c9698276b40cd6ed60b6aa58c Message name=enviarAlteracoes label=enviarAlteracoes(id, dados) pos=[Point2D.Double[109.9, 507.0], Point2D.Double[360.1, 507.0]]
+  MESSAGE  ->  return=false arg=id, dados
+5iykc-cf204f0c9698276b40cd6ed60b6aa58c Message name=atualizarRecurso label=atualizarRecurso(id, dados) pos=[Point2D.Double[369.9, 533.0], Point2D.Double[790.1, 533.0]]
+  MESSAGE  ->  return=false arg=id, dados
+5iylq-cf204f0c9698276b40cd6ed60b6aa58c Message name=findById label=findById(id) pos=[Point2D.Double[799.9, 559.0], Point2D.Double[1210.1, 559.0]]
+  MESSAGE  ->  return=false arg=id
+5iyng-cf204f0c9698276b40cd6ed60b6aa58c Message name=Optional<Recurso> - encontrado label=Optional<Recurso> - encontrado() pos=[Point2D.Double[1210.1, 584.0], Point2D.Double[799.9, 584.0]]
+  MESSAGE  ->  return=true arg=
+5iynn-cf204f0c9698276b40cd6ed60b6aa58c Message name=save label=save(recurso) pos=[Point2D.Double[799.9, 610.0], Point2D.Double[1210.1, 610.0]]
+  MESSAGE  ->  return=false arg=recurso
+5iypd-cf204f0c9698276b40cd6ed60b6aa58c Message name=recursoAtualizado: Recurso label=recursoAtualizado: Recurso() pos=[Point2D.Double[1210.1, 635.0], Point2D.Double[799.9, 635.0]]
+  MESSAGE  ->  return=true arg=
+5iypg-cf204f0c9698276b40cd6ed60b6aa58c Message name=200 - RecursoResponse label=200 - RecursoResponse() pos=[Point2D.Double[790.1, 655.0], Point2D.Double[369.9, 655.0]]
+  MESSAGE  ->  return=true arg=
+5iypj-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibir sucesso; fechar modal; recarregar label=exibir sucesso; fechar modal; recarregar() pos=[Point2D.Double[360.1, 675.0], Point2D.Double[109.9, 675.0]]
+  MESSAGE  ->  return=true arg=
+5iypm-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=Editar abre com o objeto da listagem, sem GET por id.
+Apos findById: validar nome e aplicar os campos. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=616.0,w=317.0,h=38.1875]
+5iyqk-cf204f0c9698276b40cd6ed60b6aa58c Message name=confirmarExclusao label=confirmarExclusao(id) pos=[Point2D.Double[109.9, 736.0], Point2D.Double[360.1, 736.0]]
+  MESSAGE  ->  return=false arg=id
+5iyrr-cf204f0c9698276b40cd6ed60b6aa58c Message name=excluirRecurso label=excluirRecurso(id) pos=[Point2D.Double[369.9, 762.0], Point2D.Double[790.1, 762.0]]
+  MESSAGE  ->  return=false arg=id
+5iyt5-cf204f0c9698276b40cd6ed60b6aa58c Message name=findById label=findById(id) pos=[Point2D.Double[799.9, 788.0], Point2D.Double[1210.1, 788.0]]
+  MESSAGE  ->  return=false arg=id
+5iyuv-cf204f0c9698276b40cd6ed60b6aa58c Message name=Optional<Recurso> - encontrado label=Optional<Recurso> - encontrado() pos=[Point2D.Double[1210.1, 813.0], Point2D.Double[799.9, 813.0]]
+  MESSAGE  ->  return=true arg=
+5iyv2-cf204f0c9698276b40cd6ed60b6aa58c Message name=delete label=delete(recurso) pos=[Point2D.Double[799.9, 839.0], Point2D.Double[1210.1, 839.0]]
+  MESSAGE  ->  return=false arg=recurso
+5iyws-cf204f0c9698276b40cd6ed60b6aa58c Message name=void label=void() pos=[Point2D.Double[1210.1, 864.0], Point2D.Double[799.9, 864.0]]
+  MESSAGE  ->  return=true arg=
+5iywv-cf204f0c9698276b40cd6ed60b6aa58c Message name=204 No Content - sem corpo label=204 No Content - sem corpo() pos=[Point2D.Double[790.1, 884.0], Point2D.Double[369.9, 884.0]]
+  MESSAGE  ->  return=true arg=
+5iywy-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibir "Recurso excluido."; recarregar label=exibir "Recurso excluido."; recarregar() pos=[Point2D.Double[360.1, 904.0], Point2D.Double[109.9, 904.0]]
+  MESSAGE  ->  return=true arg=
+5iyx1-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=Antes de delete: AmbienteRepository.findAll() verifica
+se o recurso esta vinculado a algum ambiente.
+Se estiver vinculado, impedir a exclusao (422).
+Fluxo apos window.confirm=true; cancelar nao envia DELETE.
+Esta operacao e exclusao fisica, nao inativacao. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=825.0,w=359.0,h=83.46875]
+5iyyf-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=Erros simples: dados invalidos/duplicados ou vinculo (422);
+registro ausente (404). Exibir mensagem e interromper,
+sem concluir a alteracao ou mostrar sucesso. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=965.0,w=348.0,h=53.28125]
+DIAGRAM Gerenciar Regras
+PROPERTIES sd Gerenciar Regras {fill.color=#FFFFFF, stereotype_visibility=true, line.color=#000000, visibility=true, notation_type=normal, line.type=line, font.color=#000000, rect.type=null, line.width=1, constraint_visibility=true, auto_resize=true}
+5iz8v-cf204f0c9698276b40cd6ed60b6aa58c Frame name= label=sd Gerenciar Regras pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=10.0,y=-15.09375,w=1738.4453125,h=1518.46875]
+PROPERTIES  : Gestor {fill.color=#FFFFCC, stereotype_visibility=true, name_visibility=true, line.color=#000000, visibility=true, line.type=line, icons=, font.color=#000000, rect.type=null, line.width=1, constraint_visibility=true, base_visibility=true, fill.color.alpha=FF, notation_type=icon, auto_resize=true, lifeline_length=1413.28125}
+5izav-cf204f0c9698276b40cd6ed60b6aa58c Lifeline name= label= : Gestor pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=95.0,y=30.0,w=20.0,h=25.0]
+PROPERTIES  : TelaRegras {fill.color=#FFFFCC, stereotype_visibility=true, name_visibility=true, line.color=#000000, visibility=true, line.type=line, icons=, font.color=#000000, rect.type=null, line.width=1, constraint_visibility=true, base_visibility=true, fill.color.alpha=FF, notation_type=icon, auto_resize=true, lifeline_length=1413.28125}
+5izbp-cf204f0c9698276b40cd6ed60b6aa58c Lifeline name= label= : TelaRegras pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=345.0,y=30.0,w=40.0,h=25.0]
+PROPERTIES  : ControleRegras {fill.color=#FFFFCC, stereotype_visibility=true, name_visibility=true, line.color=#000000, visibility=true, line.type=line, icons=, font.color=#000000, rect.type=null, line.width=1, constraint_visibility=true, base_visibility=true, fill.color.alpha=FF, notation_type=icon, auto_resize=true, lifeline_length=1413.28125}
+5izcz-cf204f0c9698276b40cd6ed60b6aa58c Lifeline name= label= : ControleRegras pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=782.5,y=30.0,w=25.0,h=25.0]
+PROPERTIES  : Regras {fill.color=#FFFFCC, stereotype_visibility=true, name_visibility=true, line.color=#000000, visibility=true, line.type=line, icons=, font.color=#000000, rect.type=null, line.width=1, constraint_visibility=true, base_visibility=true, fill.color.alpha=FF, notation_type=icon, auto_resize=true, lifeline_length=1413.28125}
+5izep-cf204f0c9698276b40cd6ed60b6aa58c Lifeline name= label= : Regras pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1202.5,y=30.0,w=25.0,h=25.0]
+5izgs-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=ControleRegras representa controller e service.
+Regras representa acesso pelo RegraRepository.
+Cenarios independentes; setas mostram caminhos de sucesso. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=20.0,w=376.0,h=53.28125]
+5izhq-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=id, ambienteId: UUID; dados: RegraRequest
+tipo, curso, descricao: String; ativo: Boolean;
+inicioEm, fimEm: OffsetDateTime. API: /api/regras. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=100.0,w=294.0,h=53.28125]
+5iziw-cf204f0c9698276b40cd6ed60b6aa58c Message name=listarRegras label=listarRegras(filtros) pos=[Point2D.Double[109.9, 100.0], Point2D.Double[360.1, 100.0]]
+  MESSAGE  ->  return=false arg=filtros
+5izk3-cf204f0c9698276b40cd6ed60b6aa58c Message name=listarRegras label=listarRegras(ativo, ambienteId, tipo) pos=[Point2D.Double[369.9, 126.0], Point2D.Double[790.1, 126.0]]
+  MESSAGE  ->  return=false arg=ativo, ambienteId, tipo
+5izlh-cf204f0c9698276b40cd6ed60b6aa58c Message name=findAll label=findAll(spec, Sort.by(ASC, "inicioEm")) pos=[Point2D.Double[799.9, 152.0], Point2D.Double[1210.1, 152.0]]
+  MESSAGE  ->  return=false arg=spec, Sort.by(ASC, "inicioEm")
+5izn7-cf204f0c9698276b40cd6ed60b6aa58c Message name=itens: List<Regra> label=itens: List<Regra>() pos=[Point2D.Double[1210.1, 177.0], Point2D.Double[799.9, 177.0]]
+  MESSAGE  ->  return=true arg=
+5izna-cf204f0c9698276b40cd6ed60b6aa58c Message name=200 - List<RegraResponse> label=200 - List<RegraResponse>() pos=[Point2D.Double[790.1, 197.0], Point2D.Double[369.9, 197.0]]
+  MESSAGE  ->  return=true arg=
+5iznd-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibirRegras(itens) label=exibirRegras(itens)() pos=[Point2D.Double[360.1, 217.0], Point2D.Double[109.9, 217.0]]
+  MESSAGE  ->  return=true arg=
+5izng-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=Filtros: ativo: Boolean; ambienteId: UUID; tipo: String.
+UsuarioRepository identifica o usuario autenticado.
+Gestor acessa apenas ambientes do seu campus; ADMIN, todos.
+Tela carrega ambientes ativos em paralelo para o formulario. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=168.0,w=380.0,h=68.375]
+5izou-cf204f0c9698276b40cd6ed60b6aa58c Message name=selecionarDetalhes label=selecionarDetalhes(regra) pos=[Point2D.Double[109.9, 278.0], Point2D.Double[360.1, 278.0]]
+  MESSAGE  ->  return=false arg=regra
+5izpx-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibirDetalhes(regra da listagem) label=exibirDetalhes(regra da listagem)() pos=[Point2D.Double[360.1, 303.0], Point2D.Double[109.9, 303.0]]
+  MESSAGE  ->  return=true arg=
+5izq8-cf204f0c9698276b40cd6ed60b6aa58c Message name=enviarCadastro label=enviarCadastro(dados) pos=[Point2D.Double[109.9, 364.0], Point2D.Double[360.1, 364.0]]
+  MESSAGE  ->  return=false arg=dados
+5izrf-cf204f0c9698276b40cd6ed60b6aa58c Message name=criarRegra label=criarRegra(dados) pos=[Point2D.Double[369.9, 390.0], Point2D.Double[790.1, 390.0]]
+  MESSAGE  ->  return=false arg=dados
+5izst-cf204f0c9698276b40cd6ed60b6aa58c Message name=save label=save(regra) pos=[Point2D.Double[799.9, 416.0], Point2D.Double[1210.1, 416.0]]
+  MESSAGE  ->  return=false arg=regra
+5izuj-cf204f0c9698276b40cd6ed60b6aa58c Message name=regraSalvo: Regra label=regraSalvo: Regra() pos=[Point2D.Double[1210.1, 441.0], Point2D.Double[799.9, 441.0]]
+  MESSAGE  ->  return=true arg=
+5izum-cf204f0c9698276b40cd6ed60b6aa58c Message name=201 - RegraResponse label=201 - RegraResponse() pos=[Point2D.Double[790.1, 461.0], Point2D.Double[369.9, 461.0]]
+  MESSAGE  ->  return=true arg=
+5izup-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibir sucesso; fechar modal; recarregar label=exibir sucesso; fechar modal; recarregar() pos=[Point2D.Double[360.1, 481.0], Point2D.Double[109.9, 481.0]]
+  MESSAGE  ->  return=true arg=
+5izus-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=Validar antes de salvar: fim posterior ao inicio;
+EXCLUSIVIDADE exige curso; BLOQUEIO_INSTITUCIONAL, sem curso.
+AmbienteService.findById resolve o ambiente e valida acesso.
+No cadastro, ativo nulo assume true. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=402.0,w=413.4453125,h=68.375]
+5izw6-cf204f0c9698276b40cd6ed60b6aa58c Message name=openEditModal label=openEditModal(regra) pos=[Point2D.Double[109.9, 542.0], Point2D.Double[360.1, 542.0]]
+  MESSAGE  ->  return=false arg=regra
+5izx9-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibirFormulario(regra da listagem) label=exibirFormulario(regra da listagem)() pos=[Point2D.Double[360.1, 567.0], Point2D.Double[109.9, 567.0]]
+  MESSAGE  ->  return=true arg=
+5izxk-cf204f0c9698276b40cd6ed60b6aa58c Message name=enviarAlteracoes label=enviarAlteracoes(id, dados) pos=[Point2D.Double[109.9, 593.0], Point2D.Double[360.1, 593.0]]
+  MESSAGE  ->  return=false arg=id, dados
+5izyr-cf204f0c9698276b40cd6ed60b6aa58c Message name=atualizarRegra label=atualizarRegra(id, dados) pos=[Point2D.Double[369.9, 619.0], Point2D.Double[790.1, 619.0]]
+  MESSAGE  ->  return=false arg=id, dados
+5j005-cf204f0c9698276b40cd6ed60b6aa58c Message name=findById label=findById(id) pos=[Point2D.Double[799.9, 645.0], Point2D.Double[1210.1, 645.0]]
+  MESSAGE  ->  return=false arg=id
+5j01v-cf204f0c9698276b40cd6ed60b6aa58c Message name=Optional<Regra> - encontrado label=Optional<Regra> - encontrado() pos=[Point2D.Double[1210.1, 670.0], Point2D.Double[799.9, 670.0]]
+  MESSAGE  ->  return=true arg=
+5j022-cf204f0c9698276b40cd6ed60b6aa58c Message name=save label=save(regra) pos=[Point2D.Double[799.9, 696.0], Point2D.Double[1210.1, 696.0]]
+  MESSAGE  ->  return=false arg=regra
+5j03s-cf204f0c9698276b40cd6ed60b6aa58c Message name=regraAtualizada: Regra label=regraAtualizada: Regra() pos=[Point2D.Double[1210.1, 721.0], Point2D.Double[799.9, 721.0]]
+  MESSAGE  ->  return=true arg=
+5j03v-cf204f0c9698276b40cd6ed60b6aa58c Message name=200 - RegraResponse label=200 - RegraResponse() pos=[Point2D.Double[790.1, 741.0], Point2D.Double[369.9, 741.0]]
+  MESSAGE  ->  return=true arg=
+5j03y-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibir sucesso; fechar modal; recarregar label=exibir sucesso; fechar modal; recarregar() pos=[Point2D.Double[360.1, 761.0], Point2D.Double[109.9, 761.0]]
+  MESSAGE  ->  return=true arg=
+5j041-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=Edicao/detalhes usam a regra da listagem, sem GET por id.
+No PUT: findById, validar acesso e dados, aplicar campos.
+Ativo nulo na atualizacao preserva o valor anterior. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=682.0,w=349.0,h=53.28125]
+5j057-cf204f0c9698276b40cd6ed60b6aa58c Message name=confirmarInativacao label=confirmarInativacao(id) pos=[Point2D.Double[109.9, 822.0], Point2D.Double[360.1, 822.0]]
+  MESSAGE  ->  return=false arg=id
+5j06e-cf204f0c9698276b40cd6ed60b6aa58c Message name=inativarRegra label=inativarRegra(id) pos=[Point2D.Double[369.9, 848.0], Point2D.Double[790.1, 848.0]]
+  MESSAGE  ->  return=false arg=id
+5j07s-cf204f0c9698276b40cd6ed60b6aa58c Message name=findById label=findById(id) pos=[Point2D.Double[799.9, 874.0], Point2D.Double[1210.1, 874.0]]
+  MESSAGE  ->  return=false arg=id
+5j09i-cf204f0c9698276b40cd6ed60b6aa58c Message name=Optional<Regra> - encontrado label=Optional<Regra> - encontrado() pos=[Point2D.Double[1210.1, 899.0], Point2D.Double[799.9, 899.0]]
+  MESSAGE  ->  return=true arg=
+5j09p-cf204f0c9698276b40cd6ed60b6aa58c Message name=save label=save(regra) pos=[Point2D.Double[799.9, 925.0], Point2D.Double[1210.1, 925.0]]
+  MESSAGE  ->  return=false arg=regra
+5j0bf-cf204f0c9698276b40cd6ed60b6aa58c Message name=regra: Regra label=regra: Regra() pos=[Point2D.Double[1210.1, 950.0], Point2D.Double[799.9, 950.0]]
+  MESSAGE  ->  return=true arg=
+5j0bi-cf204f0c9698276b40cd6ed60b6aa58c Message name=200 - RegraResponse label=200 - RegraResponse() pos=[Point2D.Double[790.1, 970.0], Point2D.Double[369.9, 970.0]]
+  MESSAGE  ->  return=true arg=
+5j0bl-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibir "Regra inativada."; recarregar label=exibir "Regra inativada."; recarregar() pos=[Point2D.Double[360.1, 990.0], Point2D.Double[109.9, 990.0]]
+  MESSAGE  ->  return=true arg=
+5j0bo-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=regra.setAtivo(false) antes de save.
+Confirmacao cancelada nao envia PATCH. Sem exclusao fisica. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=887.0,w=369.0,h=38.1875]
+5j0cm-cf204f0c9698276b40cd6ed60b6aa58c Message name=solicitarAtivacao label=solicitarAtivacao(id) pos=[Point2D.Double[109.9, 1051.0], Point2D.Double[360.1, 1051.0]]
+  MESSAGE  ->  return=false arg=id
+5j0dt-cf204f0c9698276b40cd6ed60b6aa58c Message name=ativarRegra label=ativarRegra(id) pos=[Point2D.Double[369.9, 1077.0], Point2D.Double[790.1, 1077.0]]
+  MESSAGE  ->  return=false arg=id
+5j0f7-cf204f0c9698276b40cd6ed60b6aa58c Message name=findById label=findById(id) pos=[Point2D.Double[799.9, 1103.0], Point2D.Double[1210.1, 1103.0]]
+  MESSAGE  ->  return=false arg=id
+5j0gx-cf204f0c9698276b40cd6ed60b6aa58c Message name=Optional<Regra> - encontrado label=Optional<Regra> - encontrado() pos=[Point2D.Double[1210.1, 1128.0], Point2D.Double[799.9, 1128.0]]
+  MESSAGE  ->  return=true arg=
+5j0h4-cf204f0c9698276b40cd6ed60b6aa58c Message name=save label=save(regra) pos=[Point2D.Double[799.9, 1154.0], Point2D.Double[1210.1, 1154.0]]
+  MESSAGE  ->  return=false arg=regra
+5j0iu-cf204f0c9698276b40cd6ed60b6aa58c Message name=regra: Regra label=regra: Regra() pos=[Point2D.Double[1210.1, 1179.0], Point2D.Double[799.9, 1179.0]]
+  MESSAGE  ->  return=true arg=
+5j0ix-cf204f0c9698276b40cd6ed60b6aa58c Message name=200 - RegraResponse label=200 - RegraResponse() pos=[Point2D.Double[790.1, 1199.0], Point2D.Double[369.9, 1199.0]]
+  MESSAGE  ->  return=true arg=
+5j0j0-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibir "Regra ativada."; recarregar label=exibir "Regra ativada."; recarregar() pos=[Point2D.Double[360.1, 1219.0], Point2D.Double[109.9, 1219.0]]
+  MESSAGE  ->  return=true arg=
+5j0j3-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=regra.setAtivo(true) antes de save.
+Ativacao nao pede confirmacao na tela. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=1116.0,w=234.0,h=38.1875]
+5j0jt-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=Erros simples: dados invalidos (422), registro ausente (404),
+acesso negado (403). Exibir mensagem e interromper,
+sem salvar ou mostrar sucesso. Lista vazia e sucesso (200). pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=1280.0,w=354.0,h=53.28125]
+DIAGRAM Gerenciar Ambientes
+PROPERTIES sd Gerenciar Ambientes {fill.color=#FFFFFF, stereotype_visibility=true, line.color=#000000, visibility=true, notation_type=normal, line.type=line, font.color=#000000, rect.type=null, line.width=1, constraint_visibility=true, auto_resize=true}
+rx3a-3d394b87591cf53246668309f459e436 Frame name= label=sd Gerenciar Ambientes pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=10.0,y=-15.09375,w=1668.0,h=1399.1875]
+PROPERTIES  : Gestor {fill.color=#FFFFCC, stereotype_visibility=true, name_visibility=true, line.color=#000000, visibility=true, line.type=line, icons=, font.color=#000000, rect.type=null, line.width=1, constraint_visibility=true, base_visibility=true, fill.color.alpha=FF, notation_type=icon, auto_resize=true, lifeline_length=1294.0}
+5ar9q-cf204f0c9698276b40cd6ed60b6aa58c Lifeline name= label= : Gestor pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=95.0,y=30.0,w=20.0,h=25.0]
+PROPERTIES  : TelaAmbientes {fill.color=#FFFFCC, stereotype_visibility=true, name_visibility=true, line.color=#000000, visibility=true, line.type=line, icons=, font.color=#000000, rect.type=null, line.width=1, constraint_visibility=true, base_visibility=true, fill.color.alpha=FF, notation_type=icon, auto_resize=true, lifeline_length=1294.0}
+5arah-cf204f0c9698276b40cd6ed60b6aa58c Lifeline name= label= : TelaAmbientes pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=345.0,y=30.0,w=40.0,h=25.0]
+PROPERTIES  : ControleAmbientes {fill.color=#FFFFCC, stereotype_visibility=true, name_visibility=true, line.color=#000000, visibility=true, line.type=line, icons=, font.color=#000000, rect.type=null, line.width=1, constraint_visibility=true, base_visibility=true, fill.color.alpha=FF, notation_type=icon, auto_resize=true, lifeline_length=1294.0}
+5arbo-cf204f0c9698276b40cd6ed60b6aa58c Lifeline name= label= : ControleAmbientes pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=782.5,y=30.0,w=25.0,h=25.0]
+PROPERTIES  : Ambientes {fill.color=#FFFFCC, stereotype_visibility=true, name_visibility=true, line.color=#000000, visibility=true, line.type=line, icons=, font.color=#000000, rect.type=null, line.width=1, constraint_visibility=true, base_visibility=true, fill.color.alpha=FF, notation_type=icon, auto_resize=true, lifeline_length=1294.0}
+5ardb-cf204f0c9698276b40cd6ed60b6aa58c Lifeline name= label= : Ambientes pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1202.5,y=30.0,w=25.0,h=25.0]
+5arfe-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=id: UUID; dados: AmbienteRequest
+nome, tipo, territorioCampus, observacoes: String
+capacidade: Integer; recursoIds: Set<UUID> pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=20.0,w=292.0,h=53.28125]
+5argc-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=ControleAmbientes representa controller e service.
+Ambientes representa acesso pelo AmbienteRepository.
+Os blocos de mensagens sao cenarios independentes. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=100.0,w=330.0,h=53.28125]
+5arhi-cf204f0c9698276b40cd6ed60b6aa58c Message name=visualizarAmbientes label=visualizarAmbientes() pos=[Point2D.Double[109.9, 100.0], Point2D.Double[360.1, 100.0]]
+  MESSAGE  ->  return=false arg=
+5arin-cf204f0c9698276b40cd6ed60b6aa58c Message name=visualizarAmbientes label=visualizarAmbientes(ativo, nome, tipo, campus, recursoId) pos=[Point2D.Double[369.9, 126.0], Point2D.Double[790.1, 126.0]]
+  MESSAGE  ->  return=false arg=ativo, nome, tipo, campus, recursoId
+5ark1-cf204f0c9698276b40cd6ed60b6aa58c Message name=findAll label=findAll(spec, Sort.by(ASC, "nome")) pos=[Point2D.Double[799.9, 152.0], Point2D.Double[1210.1, 152.0]]
+  MESSAGE  ->  return=false arg=spec, Sort.by(ASC, "nome")
+5arlr-cf204f0c9698276b40cd6ed60b6aa58c Message name=itens: List<Ambiente> label=itens: List<Ambiente>() pos=[Point2D.Double[1210.1, 177.0], Point2D.Double[799.9, 177.0]]
+  MESSAGE  ->  return=true arg=
+5arlu-cf204f0c9698276b40cd6ed60b6aa58c Message name=200 - List<AmbienteResponse> label=200 - List<AmbienteResponse>() pos=[Point2D.Double[790.1, 197.0], Point2D.Double[369.9, 197.0]]
+  MESSAGE  ->  return=true arg=
+5arlx-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibirAmbientes(itens) label=exibirAmbientes(itens)() pos=[Point2D.Double[360.1, 217.0], Point2D.Double[109.9, 217.0]]
+  MESSAGE  ->  return=true arg=
+5arm8-cf204f0c9698276b40cd6ed60b6aa58c Message name=enviarCadastro label=enviarCadastro(dados) pos=[Point2D.Double[109.9, 278.0], Point2D.Double[360.1, 278.0]]
+  MESSAGE  ->  return=false arg=dados
+5arnf-cf204f0c9698276b40cd6ed60b6aa58c Message name=cadastrarAmbientes label=cadastrarAmbientes(dados) pos=[Point2D.Double[369.9, 304.0], Point2D.Double[790.1, 304.0]]
+  MESSAGE  ->  return=false arg=dados
+5arot-cf204f0c9698276b40cd6ed60b6aa58c Message name=save label=save(ambiente) pos=[Point2D.Double[799.9, 330.0], Point2D.Double[1210.1, 330.0]]
+  MESSAGE  ->  return=false arg=ambiente
+5arqj-cf204f0c9698276b40cd6ed60b6aa58c Message name=ambienteSalvo: Ambiente label=ambienteSalvo: Ambiente() pos=[Point2D.Double[1210.1, 355.0], Point2D.Double[799.9, 355.0]]
+  MESSAGE  ->  return=true arg=
+5arqm-cf204f0c9698276b40cd6ed60b6aa58c Message name=201 - AmbienteResponse label=201 - AmbienteResponse() pos=[Point2D.Double[790.1, 375.0], Point2D.Double[369.9, 375.0]]
+  MESSAGE  ->  return=true arg=
+5arqp-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibir sucesso; fechar modal; recarregar label=exibir sucesso; fechar modal; recarregar() pos=[Point2D.Double[360.1, 395.0], Point2D.Double[109.9, 395.0]]
+  MESSAGE  ->  return=true arg=
+5arqs-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=Antes de salvar: validar dados e nome unico;
+resolver recursoIds por RecursoService.
+Sem IDs, usar conjunto vazio. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=278.0,w=265.0,h=53.28125]
+5arry-cf204f0c9698276b40cd6ed60b6aa58c Message name=openEditModal label=openEditModal(ambiente) pos=[Point2D.Double[109.9, 456.0], Point2D.Double[360.1, 456.0]]
+  MESSAGE  ->  return=false arg=ambiente
+5art1-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibirFormulario(ambiente da listagem) label=exibirFormulario(ambiente da listagem)() pos=[Point2D.Double[360.1, 481.0], Point2D.Double[109.9, 481.0]]
+  MESSAGE  ->  return=true arg=
+5artc-cf204f0c9698276b40cd6ed60b6aa58c Message name=enviarAlteracoes label=enviarAlteracoes(id, dados) pos=[Point2D.Double[109.9, 507.0], Point2D.Double[360.1, 507.0]]
+  MESSAGE  ->  return=false arg=id, dados
+5aruj-cf204f0c9698276b40cd6ed60b6aa58c Message name=atualizarAmbientes label=atualizarAmbientes(id, dados) pos=[Point2D.Double[369.9, 533.0], Point2D.Double[790.1, 533.0]]
+  MESSAGE  ->  return=false arg=id, dados
+5arvx-cf204f0c9698276b40cd6ed60b6aa58c Message name=findById label=findById(id) pos=[Point2D.Double[799.9, 559.0], Point2D.Double[1210.1, 559.0]]
+  MESSAGE  ->  return=false arg=id
+5arxn-cf204f0c9698276b40cd6ed60b6aa58c Message name=Optional<Ambiente> - encontrado label=Optional<Ambiente> - encontrado() pos=[Point2D.Double[1210.1, 584.0], Point2D.Double[799.9, 584.0]]
+  MESSAGE  ->  return=true arg=
+5arxu-cf204f0c9698276b40cd6ed60b6aa58c Message name=save label=save(ambiente) pos=[Point2D.Double[799.9, 610.0], Point2D.Double[1210.1, 610.0]]
+  MESSAGE  ->  return=false arg=ambiente
+5arzk-cf204f0c9698276b40cd6ed60b6aa58c Message name=ambienteAtualizado: Ambiente label=ambienteAtualizado: Ambiente() pos=[Point2D.Double[1210.1, 635.0], Point2D.Double[799.9, 635.0]]
+  MESSAGE  ->  return=true arg=
+5arzn-cf204f0c9698276b40cd6ed60b6aa58c Message name=200 - AmbienteResponse label=200 - AmbienteResponse() pos=[Point2D.Double[790.1, 655.0], Point2D.Double[369.9, 655.0]]
+  MESSAGE  ->  return=true arg=
+5arzq-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibir sucesso; fechar modal; recarregar label=exibir sucesso; fechar modal; recarregar() pos=[Point2D.Double[360.1, 675.0], Point2D.Double[109.9, 675.0]]
+  MESSAGE  ->  return=true arg=
+5arzt-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=A edicao abre com o objeto da listagem, sem GET por id.
+No PUT: validar dados e unicidade antes de findById;
+aplicar campos e recursos antes de save. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=531.0,w=332.0,h=53.28125]
+5as0z-cf204f0c9698276b40cd6ed60b6aa58c Message name=solicitarInativacao label=solicitarInativacao(id) pos=[Point2D.Double[109.9, 736.0], Point2D.Double[360.1, 736.0]]
+  MESSAGE  ->  return=false arg=id
+5as26-cf204f0c9698276b40cd6ed60b6aa58c Message name=inativarAmbientes label=inativarAmbientes(id) pos=[Point2D.Double[369.9, 762.0], Point2D.Double[790.1, 762.0]]
+  MESSAGE  ->  return=false arg=id
+5as3k-cf204f0c9698276b40cd6ed60b6aa58c Message name=findById label=findById(id) pos=[Point2D.Double[799.9, 788.0], Point2D.Double[1210.1, 788.0]]
+  MESSAGE  ->  return=false arg=id
+5as5a-cf204f0c9698276b40cd6ed60b6aa58c Message name=Optional<Ambiente> - encontrado label=Optional<Ambiente> - encontrado() pos=[Point2D.Double[1210.1, 813.0], Point2D.Double[799.9, 813.0]]
+  MESSAGE  ->  return=true arg=
+5as5h-cf204f0c9698276b40cd6ed60b6aa58c Message name=save label=save(ambiente) pos=[Point2D.Double[799.9, 839.0], Point2D.Double[1210.1, 839.0]]
+  MESSAGE  ->  return=false arg=ambiente
+5as77-cf204f0c9698276b40cd6ed60b6aa58c Message name=ambiente: Ambiente label=ambiente: Ambiente() pos=[Point2D.Double[1210.1, 864.0], Point2D.Double[799.9, 864.0]]
+  MESSAGE  ->  return=true arg=
+5as7a-cf204f0c9698276b40cd6ed60b6aa58c Message name=200 - AmbienteResponse label=200 - AmbienteResponse() pos=[Point2D.Double[790.1, 884.0], Point2D.Double[369.9, 884.0]]
+  MESSAGE  ->  return=true arg=
+5as7d-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibir "Ambiente inativado."; recarregar label=exibir "Ambiente inativado."; recarregar() pos=[Point2D.Double[360.1, 904.0], Point2D.Double[109.9, 904.0]]
+  MESSAGE  ->  return=true arg=
+5as7g-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=ambiente.setAtivo(false) antes de save.
+Fluxo mostrado apos confirmar a inativacao.
+Cancelar nao envia requisicao. Nao ha exclusao fisica. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=801.0,w=320.0,h=53.28125]
+5as8m-cf204f0c9698276b40cd6ed60b6aa58c Message name=solicitarAtivacao label=solicitarAtivacao(id) pos=[Point2D.Double[109.9, 965.0], Point2D.Double[360.1, 965.0]]
+  MESSAGE  ->  return=false arg=id
+5as9t-cf204f0c9698276b40cd6ed60b6aa58c Message name=ativarAmbientes label=ativarAmbientes(id) pos=[Point2D.Double[369.9, 991.0], Point2D.Double[790.1, 991.0]]
+  MESSAGE  ->  return=false arg=id
+5asb7-cf204f0c9698276b40cd6ed60b6aa58c Message name=findById label=findById(id) pos=[Point2D.Double[799.9, 1017.0], Point2D.Double[1210.1, 1017.0]]
+  MESSAGE  ->  return=false arg=id
+5ascx-cf204f0c9698276b40cd6ed60b6aa58c Message name=Optional<Ambiente> - encontrado label=Optional<Ambiente> - encontrado() pos=[Point2D.Double[1210.1, 1042.0], Point2D.Double[799.9, 1042.0]]
+  MESSAGE  ->  return=true arg=
+5asd4-cf204f0c9698276b40cd6ed60b6aa58c Message name=save label=save(ambiente) pos=[Point2D.Double[799.9, 1068.0], Point2D.Double[1210.1, 1068.0]]
+  MESSAGE  ->  return=false arg=ambiente
+5aseu-cf204f0c9698276b40cd6ed60b6aa58c Message name=ambiente: Ambiente label=ambiente: Ambiente() pos=[Point2D.Double[1210.1, 1093.0], Point2D.Double[799.9, 1093.0]]
+  MESSAGE  ->  return=true arg=
+5asex-cf204f0c9698276b40cd6ed60b6aa58c Message name=200 - AmbienteResponse label=200 - AmbienteResponse() pos=[Point2D.Double[790.1, 1113.0], Point2D.Double[369.9, 1113.0]]
+  MESSAGE  ->  return=true arg=
+5asf0-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibir "Ambiente ativado."; recarregar label=exibir "Ambiente ativado."; recarregar() pos=[Point2D.Double[360.1, 1133.0], Point2D.Double[109.9, 1133.0]]
+  MESSAGE  ->  return=true arg=
+5asf3-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=ambiente.setAtivo(true) antes de save. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=1030.0,w=229.0,h=23.09375]
+5asfl-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=Erro simples: dados invalidos ou duplicados (422),
+registro nao encontrado (404): exibir mensagem na tela
+e interromper a operacao, sem salvar ou mostrar sucesso.
+Listagem vazia e sucesso (200), nao erro. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=1184.0,w=343.0,h=68.375]
+DIAGRAM Gerenciar Usuários
+PROPERTIES sd Gerenciar Usuários {fill.color=#FFFFFF, stereotype_visibility=true, line.color=#000000, visibility=true, notation_type=normal, line.type=line, font.color=#000000, rect.type=null, line.width=1, constraint_visibility=true, auto_resize=false}
+da7t-3d394b87591cf53246668309f459e436 Frame name= label=sd Gerenciar Usuários pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=3.542982537691728,y=-15.09375,w=1674.4570174623082,h=1491.1875]
+PROPERTIES  : Gestor {fill.color=#FFFFCC, stereotype_visibility=true, name_visibility=true, line.color=#000000, visibility=true, line.type=line, icons=, font.color=#000000, rect.type=null, line.width=1, constraint_visibility=true, base_visibility=true, fill.color.alpha=FF, notation_type=icon, auto_resize=true, lifeline_length=1386.0}
+5apld-cf204f0c9698276b40cd6ed60b6aa58c Lifeline name= label= : Gestor pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=95.0,y=30.0,w=20.0,h=25.0]
+PROPERTIES  : TelaUsuarios {fill.color=#FFFFCC, stereotype_visibility=true, name_visibility=true, line.color=#000000, visibility=true, line.type=line, icons=, font.color=#000000, rect.type=null, line.width=1, constraint_visibility=true, base_visibility=true, fill.color.alpha=FF, notation_type=icon, auto_resize=true, lifeline_length=1386.0}
+5apm4-cf204f0c9698276b40cd6ed60b6aa58c Lifeline name= label= : TelaUsuarios pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=345.0,y=30.0,w=40.0,h=25.0]
+PROPERTIES  : ControleUsuarios {fill.color=#FFFFCC, stereotype_visibility=true, name_visibility=true, line.color=#000000, visibility=true, line.type=line, icons=, font.color=#000000, rect.type=null, line.width=1, constraint_visibility=true, base_visibility=true, fill.color.alpha=FF, notation_type=icon, auto_resize=true, lifeline_length=1386.0}
+5apnb-cf204f0c9698276b40cd6ed60b6aa58c Lifeline name= label= : ControleUsuarios pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=782.5,y=30.0,w=25.0,h=25.0]
+PROPERTIES  : Usuarios {fill.color=#FFFFCC, stereotype_visibility=true, name_visibility=true, line.color=#000000, visibility=true, line.type=line, icons=, font.color=#000000, rect.type=null, line.width=1, constraint_visibility=true, base_visibility=true, fill.color.alpha=FF, notation_type=icon, auto_resize=true, lifeline_length=1386.0}
+5apoy-cf204f0c9698276b40cd6ed60b6aa58c Lifeline name= label= : Usuarios pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1202.5,y=30.0,w=25.0,h=25.0]
+5apr1-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=id: UUID; dados: UsuarioRequest
+nome, email, senha, perfil, territorioCampus, curso: String pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=20.0,w=337.0,h=38.1875]
+5aprr-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=ControleUsuarios representa controller e service.
+Usuarios representa acesso pelo UsuarioRepository.
+Os blocos de mensagens sao cenarios independentes. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=100.0,w=327.0,h=53.28125]
+5apsx-cf204f0c9698276b40cd6ed60b6aa58c Message name=visualizarUsuarios label=visualizarUsuarios() pos=[Point2D.Double[109.9, 100.0], Point2D.Double[360.1, 100.0]]
+  MESSAGE  ->  return=false arg=
+5apu2-cf204f0c9698276b40cd6ed60b6aa58c Message name=visualizarUsuarios label=visualizarUsuarios(ativo, nome, email, perfil) pos=[Point2D.Double[369.9, 126.0], Point2D.Double[790.1, 126.0]]
+  MESSAGE  ->  return=false arg=ativo, nome, email, perfil
+5apvg-cf204f0c9698276b40cd6ed60b6aa58c Message name=findAll label=findAll(spec, Sort.by(ASC, "nome")) pos=[Point2D.Double[799.9, 152.0], Point2D.Double[1210.1, 152.0]]
+  MESSAGE  ->  return=false arg=spec, Sort.by(ASC, "nome")
+5apx6-cf204f0c9698276b40cd6ed60b6aa58c Message name=itens: List<Usuario> label=itens: List<Usuario>() pos=[Point2D.Double[1210.1, 177.0], Point2D.Double[799.9, 177.0]]
+  MESSAGE  ->  return=true arg=
+5apx9-cf204f0c9698276b40cd6ed60b6aa58c Message name=200 - List<UsuarioResponse> label=200 - List<UsuarioResponse>() pos=[Point2D.Double[790.1, 197.0], Point2D.Double[369.9, 197.0]]
+  MESSAGE  ->  return=true arg=
+5apxc-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibirUsuarios(itens) label=exibirUsuarios(itens)() pos=[Point2D.Double[360.1, 217.0], Point2D.Double[109.9, 217.0]]
+  MESSAGE  ->  return=true arg=
+5apxn-cf204f0c9698276b40cd6ed60b6aa58c Message name=enviarCadastro label=enviarCadastro(dados) pos=[Point2D.Double[109.9, 278.0], Point2D.Double[360.1, 278.0]]
+  MESSAGE  ->  return=false arg=dados
+5apyu-cf204f0c9698276b40cd6ed60b6aa58c Message name=cadastrarUsuarios label=cadastrarUsuarios(dados) pos=[Point2D.Double[369.9, 304.0], Point2D.Double[790.1, 304.0]]
+  MESSAGE  ->  return=false arg=dados
+5aq08-cf204f0c9698276b40cd6ed60b6aa58c Message name=save label=save(usuario) pos=[Point2D.Double[799.9, 330.0], Point2D.Double[1210.1, 330.0]]
+  MESSAGE  ->  return=false arg=usuario
+5aq1y-cf204f0c9698276b40cd6ed60b6aa58c Message name=usuarioSalvo: Usuario label=usuarioSalvo: Usuario() pos=[Point2D.Double[1210.1, 355.0], Point2D.Double[799.9, 355.0]]
+  MESSAGE  ->  return=true arg=
+5aq21-cf204f0c9698276b40cd6ed60b6aa58c Message name=201 - UsuarioResponse label=201 - UsuarioResponse() pos=[Point2D.Double[790.1, 375.0], Point2D.Double[369.9, 375.0]]
+  MESSAGE  ->  return=true arg=
+5aq24-cf204f0c9698276b40cd6ed60b6aa58c Message name=redirecionar para listagem label=redirecionar para listagem() pos=[Point2D.Double[360.1, 395.0], Point2D.Double[109.9, 395.0]]
+  MESSAGE  ->  return=true arg=
+5aq27-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=Antes de salvar: validar dados e email unico;
+normalizar campos e gerar hash da senha.
+Na edicao, senha vazia mantem o hash atual. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=278.0,w=270.0,h=53.28125]
+5aq3d-cf204f0c9698276b40cd6ed60b6aa58c Message name=selecionarUsuario label=selecionarUsuario(id) pos=[Point2D.Double[109.9, 456.0], Point2D.Double[360.1, 456.0]]
+  MESSAGE  ->  return=false arg=id
+5aq4k-cf204f0c9698276b40cd6ed60b6aa58c Message name=findUsuarios label=findUsuarios(id) pos=[Point2D.Double[369.9, 482.0], Point2D.Double[790.1, 482.0]]
+  MESSAGE  ->  return=false arg=id
+5aq5y-cf204f0c9698276b40cd6ed60b6aa58c Message name=findById label=findById(id) pos=[Point2D.Double[799.9, 508.0], Point2D.Double[1210.1, 508.0]]
+  MESSAGE  ->  return=false arg=id
+5aq7o-cf204f0c9698276b40cd6ed60b6aa58c Message name=Optional<Usuario> - encontrado label=Optional<Usuario> - encontrado() pos=[Point2D.Double[1210.1, 533.0], Point2D.Double[799.9, 533.0]]
+  MESSAGE  ->  return=true arg=
+5aq7r-cf204f0c9698276b40cd6ed60b6aa58c Message name=200 - UsuarioResponse label=200 - UsuarioResponse() pos=[Point2D.Double[790.1, 553.0], Point2D.Double[369.9, 553.0]]
+  MESSAGE  ->  return=true arg=
+5aq7u-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibirFormulario(usuario) label=exibirFormulario(usuario)() pos=[Point2D.Double[360.1, 573.0], Point2D.Double[109.9, 573.0]]
+  MESSAGE  ->  return=true arg=
+5aq85-cf204f0c9698276b40cd6ed60b6aa58c Message name=enviarAlteracoes label=enviarAlteracoes(id, dados) pos=[Point2D.Double[109.9, 599.0], Point2D.Double[360.1, 599.0]]
+  MESSAGE  ->  return=false arg=id, dados
+5aq9c-cf204f0c9698276b40cd6ed60b6aa58c Message name=atualizarUsuarios label=atualizarUsuarios(id, dados) pos=[Point2D.Double[369.9, 625.0], Point2D.Double[790.1, 625.0]]
+  MESSAGE  ->  return=false arg=id, dados
+5aqaq-cf204f0c9698276b40cd6ed60b6aa58c Message name=findById label=findById(id) pos=[Point2D.Double[799.9, 651.0], Point2D.Double[1210.1, 651.0]]
+  MESSAGE  ->  return=false arg=id
+5aqcg-cf204f0c9698276b40cd6ed60b6aa58c Message name=Optional<Usuario> - encontrado label=Optional<Usuario> - encontrado() pos=[Point2D.Double[1210.1, 676.0], Point2D.Double[799.9, 676.0]]
+  MESSAGE  ->  return=true arg=
+5aqcn-cf204f0c9698276b40cd6ed60b6aa58c Message name=save label=save(usuario) pos=[Point2D.Double[799.9, 702.0], Point2D.Double[1210.1, 702.0]]
+  MESSAGE  ->  return=false arg=usuario
+5aqed-cf204f0c9698276b40cd6ed60b6aa58c Message name=usuarioAtualizado: Usuario label=usuarioAtualizado: Usuario() pos=[Point2D.Double[1210.1, 727.0], Point2D.Double[799.9, 727.0]]
+  MESSAGE  ->  return=true arg=
+5aqeg-cf204f0c9698276b40cd6ed60b6aa58c Message name=200 - UsuarioResponse label=200 - UsuarioResponse() pos=[Point2D.Double[790.1, 747.0], Point2D.Double[369.9, 747.0]]
+  MESSAGE  ->  return=true arg=
+5aqej-cf204f0c9698276b40cd6ed60b6aa58c Message name=redirecionar para listagem label=redirecionar para listagem() pos=[Point2D.Double[360.1, 767.0], Point2D.Double[109.9, 767.0]]
+  MESSAGE  ->  return=true arg=
+5aqeu-cf204f0c9698276b40cd6ed60b6aa58c Message name=solicitarInativacao label=solicitarInativacao(id) pos=[Point2D.Double[109.9, 828.0], Point2D.Double[360.1, 828.0]]
+  MESSAGE  ->  return=false arg=id
+5aqg1-cf204f0c9698276b40cd6ed60b6aa58c Message name=inativarUsuario label=inativarUsuario(id) pos=[Point2D.Double[369.9, 854.0], Point2D.Double[790.1, 854.0]]
+  MESSAGE  ->  return=false arg=id
+5aqhf-cf204f0c9698276b40cd6ed60b6aa58c Message name=findById label=findById(id) pos=[Point2D.Double[799.9, 880.0], Point2D.Double[1210.1, 880.0]]
+  MESSAGE  ->  return=false arg=id
+5aqj5-cf204f0c9698276b40cd6ed60b6aa58c Message name=Optional<Usuario> - encontrado label=Optional<Usuario> - encontrado() pos=[Point2D.Double[1210.1, 905.0], Point2D.Double[799.9, 905.0]]
+  MESSAGE  ->  return=true arg=
+5aqjc-cf204f0c9698276b40cd6ed60b6aa58c Message name=save label=save(usuario) pos=[Point2D.Double[799.9, 931.0], Point2D.Double[1210.1, 931.0]]
+  MESSAGE  ->  return=false arg=usuario
+5aql2-cf204f0c9698276b40cd6ed60b6aa58c Message name=usuario: Usuario label=usuario: Usuario() pos=[Point2D.Double[1210.1, 956.0], Point2D.Double[799.9, 956.0]]
+  MESSAGE  ->  return=true arg=
+5aql5-cf204f0c9698276b40cd6ed60b6aa58c Message name=200 - UsuarioResponse label=200 - UsuarioResponse() pos=[Point2D.Double[790.1, 976.0], Point2D.Double[369.9, 976.0]]
+  MESSAGE  ->  return=true arg=
+5aql8-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibir "Usuario inativado."; recarregar label=exibir "Usuario inativado."; recarregar() pos=[Point2D.Double[360.1, 996.0], Point2D.Double[109.9, 996.0]]
+  MESSAGE  ->  return=true arg=
+5aqlb-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=usuario.setAtivo(false) antes de save.
+Fluxo mostrado apos confirmar a inativacao.
+Cancelar nao envia requisicao. Nao ha exclusao fisica. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=893.0,w=320.0,h=53.28125]
+5aqmh-cf204f0c9698276b40cd6ed60b6aa58c Message name=solicitarAtivacao label=solicitarAtivacao(id) pos=[Point2D.Double[109.9, 1057.0], Point2D.Double[360.1, 1057.0]]
+  MESSAGE  ->  return=false arg=id
+5aqno-cf204f0c9698276b40cd6ed60b6aa58c Message name=ativarUsuario label=ativarUsuario(id) pos=[Point2D.Double[369.9, 1083.0], Point2D.Double[790.1, 1083.0]]
+  MESSAGE  ->  return=false arg=id
+5aqp2-cf204f0c9698276b40cd6ed60b6aa58c Message name=findById label=findById(id) pos=[Point2D.Double[799.9, 1109.0], Point2D.Double[1210.1, 1109.0]]
+  MESSAGE  ->  return=false arg=id
+5aqqs-cf204f0c9698276b40cd6ed60b6aa58c Message name=Optional<Usuario> - encontrado label=Optional<Usuario> - encontrado() pos=[Point2D.Double[1210.1, 1134.0], Point2D.Double[799.9, 1134.0]]
+  MESSAGE  ->  return=true arg=
+5aqqz-cf204f0c9698276b40cd6ed60b6aa58c Message name=save label=save(usuario) pos=[Point2D.Double[799.9, 1160.0], Point2D.Double[1210.1, 1160.0]]
+  MESSAGE  ->  return=false arg=usuario
+5aqsp-cf204f0c9698276b40cd6ed60b6aa58c Message name=usuario: Usuario label=usuario: Usuario() pos=[Point2D.Double[1210.1, 1185.0], Point2D.Double[799.9, 1185.0]]
+  MESSAGE  ->  return=true arg=
+5aqss-cf204f0c9698276b40cd6ed60b6aa58c Message name=200 - UsuarioResponse label=200 - UsuarioResponse() pos=[Point2D.Double[790.1, 1205.0], Point2D.Double[369.9, 1205.0]]
+  MESSAGE  ->  return=true arg=
+5aqsv-cf204f0c9698276b40cd6ed60b6aa58c Message name=exibir "Usuario ativado."; recarregar label=exibir "Usuario ativado."; recarregar() pos=[Point2D.Double[360.1, 1225.0], Point2D.Double[109.9, 1225.0]]
+  MESSAGE  ->  return=true arg=
+5aqsy-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=usuario.setAtivo(true) antes de save. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=1122.0,w=219.0,h=23.09375]
+5aqtg-cf204f0c9698276b40cd6ed60b6aa58c Note name= label=Erro simples: dados invalidos ou duplicados (422),
+registro nao encontrado (404): exibir mensagem na tela
+e interromper a operacao, sem salvar ou mostrar sucesso.
+Listagem vazia e sucesso (200), nao erro. pos=JP.co.esm.caddies.golf.geom2D.Rectangle2d[x=1320.0,y=1276.0,w=343.0,h=68.375]
+2026-10-15 09:18:07,579 [main] JP.co.esm.caddies.uml.mindmap.MMUserIconManager <INFO> - file: C:\Users\a930327\.astah\uml\JudeMMUserIconP.xml

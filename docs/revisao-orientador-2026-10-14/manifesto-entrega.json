@@ -1,0 +1,97 @@
+[
+  {
+    "arquivo": "especificacoes\\ambientes.docx",
+    "bytes": 46647,
+    "sha256": "22506bf5634409587c3362f77a4afdb044255a41cf563a59eba9072ebcb38107"
+  },
+  {
+    "arquivo": "especificacoes\\recursos.docx",
+    "bytes": 53902,
+    "sha256": "0f33c1bf9ec3214e76ae4e3cebc45bffdc007dd5ad2a6dc4dc973e9eac4eb63d"
+  },
+  {
+    "arquivo": "especificacoes\\regras.docx",
+    "bytes": 201554,
+    "sha256": "16b332c1faac5fe3e35f66bc88237d1ab5476e0305893e155bcb46a7f80ab021"
+  },
+  {
+    "arquivo": "especificacoes\\reservas.docx",
+    "bytes": 56904,
+    "sha256": "908e0200e18ab8ab74fb0c76d0579a689f9320cd472c43aadf8fe73a5a9e4bd9"
+  },
+  {
+    "arquivo": "especificacoes\\usuarios.docx",
+    "bytes": 47964,
+    "sha256": "49ce369948aa387c4a9b640411a5bead701b83cf85c65e7377e5423c7ddb1b63"
+  },
+  {
+    "arquivo": "especificacoes\\ambientes.pdf",
+    "bytes": 175020,
+    "sha256": "2ff158607002a9052e72db81b5ec085ea60f940b72442db74154b9fed328bf20"
+  },
+  {
+    "arquivo": "especificacoes\\recursos.pdf",
+    "bytes": 253355,
+    "sha256": "48e504a75bf8cd0c9bb548cc06fbe914602f039df6b43567a30d8d4f5d0f9689"
+  },
+  {
+    "arquivo": "especificacoes\\regras.pdf",
+    "bytes": 138268,
+    "sha256": "50093cb57fdc12853a925e53e53cb99c013f2d1cebdc003016671ebb184b4972"
+  },
+  {
+    "arquivo": "especificacoes\\reservas.pdf",
+    "bytes": 298720,
+    "sha256": "270bc5540c78fedb165f720d88846cda0c2aea0d99a69bbd9babf50f603d8244"
+  },
+  {
+    "arquivo": "especificacoes\\usuarios.pdf",
+    "bytes": 187268,
+    "sha256": "28506d9b773a1ebbcd51e705bbad9d299570e97017cb66cae0f9f514c6d97c17"
+  },
+  {
+    "arquivo": "diagramas\\Sequence Diagram - validacoes completas\\RevisaoOrientador20261014\\Ambientes\\Gerenciar Ambientes.png",
+    "bytes": 771953,
+    "sha256": "04d7377ada8b30291a35e398abfbe241d8a2c02879151500ab9636c75d3b9d2c"
+  },
+  {
+    "arquivo": "diagramas\\Sequence Diagram - validacoes completas\\RevisaoOrientador20261014\\Recursos\\Gerenciar Recursos.png",
+    "bytes": 881760,
+    "sha256": "780f7c86bcc16d8861925dd886034ec562d48ebb61d63fa523ad492526ff1f90"
+  },
+  {
+    "arquivo": "diagramas\\Sequence Diagram - validacoes completas\\RevisaoOrientador20261014\\Regras\\Gerenciar Regras.png",
+    "bytes": 1116408,
+    "sha256": "c6a89fdcf310cdde1e7ae6bf283f512deef854b84ba81db47083dce8c97c89a1"
+  },
+  {
+    "arquivo": "diagramas\\Sequence Diagram - validacoes completas\\RevisaoOrientador20261014\\Reservas\\Gerenciar Reservas.png",
+    "bytes": 1445157,
+    "sha256": "8321403feb9d6acde12d75ea500707cf9c1272c0d4a0656fb92f3e8e5cb402ef"
+  },
+  {
+    "arquivo": "diagramas\\Sequence Diagram - validacoes completas\\RevisaoOrientador20261014\\Usuários\\Gerenciar Usuários.png",
+    "bytes": 811417,
+    "sha256": "8bfd19e85c84bed496b6930a5ce7a468267f2d41a05c615c58b1cac852223bdf"
+  },
+  {
+    "arquivo": "Sequence Diagram - validacoes completas.asta",
+    "bytes": 198470,
+    "sha256": "47a655dc844ec1710d255650f83240e8a234dc02f2692376c6b3c1b77ac99a15"
+  },
+  {
+    "arquivo": "Diagramas de Sequencia - leitura por cenario.pdf",
+    "bytes": 5269387,
+    "sha256": "57baea854fbd6b11d69f1552bcd12b307af36d5371e36fd76e17c78b50334d4e"
+  },
+  {
+    "arquivo": "MATRIZ-DE-COBERTURA.md",
+    "bytes": 6696,
+    "sha256": "9e878d672dcf886901be9637f89345179aebf0ada27470f7b6b348a9aabac762"
+  },
+  {
+    "arquivo": "LEIA-ME-ALTERACOES.md",
+    "bytes": 3433,
+    "sha256": "4351313c6aec6d5623dc9d23b3860e48470048e9c1cc6b7dca114024751240eb"
+  }
+]

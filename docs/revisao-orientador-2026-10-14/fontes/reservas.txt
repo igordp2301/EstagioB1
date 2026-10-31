@@ -1,0 +1,623 @@
+﻿UniFil - Central de Reservas
+	Versão: 1.0
+	Especificação de Caso de Uso 
+	Data: 06/08/2026
+	Especificação de Caso de Uso Reservas- Igor Domingues Pereira.doc
+	
+
+________________
+
+
+Núcleo de Prática de Informática - NPI 
+________________
+
+
+UniFil - Central de Reservas 
+Especificação de Caso de Uso
+Versão 1.0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Histórico da Revisão 
+Data 
+	Versão 
+	Descrição 
+	Autor
+	06/08/2026 
+	1.0 
+	Primeira versão do documento Especificação de Caso de Uso
+	Igor Domingues Pereira 
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Índice 
+Especificação de Caso de Uso: Suc_Gerenciar_Reservas        5
+1. BREVE DESCRIÇÃO        5
+2. FLUXO BÁSICO DE EVENTOS        6
+2.1 Listagem de Reservas        6
+2.2 Solicitação de Reservas        7
+2.3 Visualização de Reservas        7
+2.4 Edição de Reserva        8
+2.5 Cancelamento de Reserva        9
+3. FLUXOS ALTERNATIVOS        10
+3.1 Nenhuma Reserva Encontrada        10
+3.2 Campos Obrigatórios Não Preenchidos        10
+3.3 Ambiente Indisponível        10
+3.4 Data ou Horário Inválido        11
+3.5 Cancelamento da Operação        12
+3.6 Reserva Não Encontrada        12
+3.7 Edição Não Permitida        13
+3.8 Cancelamento Não Permitido        14
+3.9 Falha no Processamento da Reserva        15
+3.10 Gestor Aprovando Solicitação de Reserva        15
+3.11 Gestor Reprovando Solicitação de Reserva        16
+4. SUBFLUXOS        17
+4.1 Validação dos Dados da Reserva        17
+4.2 Verificação de Disponibilidade do Ambiente        17
+4.3 Atualização da Situação da Reserva        18
+5. CENÁRIOS CHAVE        20
+6. CONDIÇÕES PRÉVIAS        20
+6.1 Acesso à Plataforma        20
+6.2 Professor Autenticado        20
+6.3 Gestor Cadastrados        21
+6.4 Banco de Dados Disponível        21
+6.5 Aplicação Inicializada        21
+6.6 Ambientes Cadastrados        21
+7. CONDIÇÕES POSTERIORES        22
+7.1 Atualização do Banco de Dados        22
+7.2 Atualização da Interface        22
+7.3 Persistência dos Dados        22
+7.4 Disponibilidade do Ambiente Atualizada        22
+8. PONTOS DE EXTENSÃO        23
+9. REQUISITOS ESPECIAIS        23
+10. INFORMAÇÕES ADICIONAIS        24
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Especificação de Caso de Uso: Suc_Gerenciar_Reservas
+1. BREVE DESCRIÇÃO
+        Neste caso de uso, SUC_Gerenciar_Reservas, o Professor pode consultar, solicitar, visualizar, editar e cancelar reservas de ambientes, conforme as permissões e regras estabelecidas pela aplicação.
+As solicitações de reserva realizadas pelo Professor são registradas inicialmente com a situação Pendente, ficando disponíveis para análise do Gestor.
+O Gestor é responsável por analisar as solicitações pendentes, podendo aprovar ou reprovar uma reserva solicitada.
+O gerenciamento de reservas tem como objetivo organizar a utilização dos ambientes cadastrados no sistema, evitando conflitos de datas e horários e garantindo o correto acompanhamento do ciclo de vida da reserva.
+O sistema verifica a disponibilidade do ambiente antes do registro ou alteração de uma reserva e mantém atualizada sua situação conforme as operações realizadas.
+Quando ocorrer uma alteração relevante na situação da reserva, o sistema disponibiliza uma notificação interna na própria aplicação ao usuário relacionado à operação.
+
+
+2. FLUXO BÁSICO DE EVENTOS
+2.1 Listagem de Reservas
+1. O Professor ou o Gestor acessa a plataforma.
+2. O ator acessa a funcionalidade de gerenciamento de reservas.
+3. O sistema identifica o perfil do usuário autenticado.
+4. O sistema consulta as reservas cadastradas no banco de dados.
+5. Para o Professor, o sistema apresenta as reservas relacionadas às suas solicitações.
+6. Para o Gestor, o sistema apresenta as reservas disponíveis para gerenciamento, incluindo as solicitações pendentes de análise.
+7. O sistema apresenta as principais informações:
+* Ambiente;
+* Solicitante;
+* Data da reserva;
+* Horário inicial;
+* Horário final;
+* Finalidade;
+* Situação da reserva.
+8. O sistema disponibiliza os filtros permitidos de acordo com o perfil autenticado.
+9. O sistema apresenta as ações disponíveis conforme o perfil e a situação da reserva.
+
+
+2.2 Solicitação de Reservas
+1. O Professor acessa a funcionalidade de gerenciamento de reservas.
+2. O sistema exibe a tela de listagem de reservas.
+3. O Professor seleciona a opção “Nova Reserva” ou “Solicitar Reserva”.
+4. O sistema exibe o formulário de solicitação.
+5. O Professor informa:
+* Ambiente;
+* Data da reserva;
+* Horário inicial;
+* Horário final;
+* Finalidade ou descrição da utilização.
+6. O sistema identifica o Professor solicitante por meio do usuário autenticado.
+7. O Professor seleciona a opção “Solicitar Reserva”.
+8. O sistema valida os dados informados.
+9. O sistema verifica se o ambiente está disponível na data e horário selecionados.
+10. O sistema registra a solicitação no banco de dados.
+11. O sistema define a situação inicial da reserva como Pendente.
+12. O sistema disponibiliza uma notificação interna ao Gestor informando que existe uma nova solicitação aguardando análise.
+13. O sistema exibe uma mensagem ao Professor informando que a solicitação foi registrada com sucesso.
+14. O sistema atualiza a listagem de reservas.
+2.3 Visualização de Reservas
+1. O Professor ou o Gestor acessa a funcionalidade de gerenciamento de reservas.
+2. O sistema apresenta as reservas disponíveis de acordo com o perfil autenticado.
+3. O ator seleciona a reserva que deseja visualizar.
+4. O sistema verifica a permissão de acesso à reserva.
+5. O sistema consulta as informações da reserva selecionada.
+6. O sistema apresenta:
+* Código da reserva;
+* Ambiente;
+* Professor solicitante;
+* Data;
+* Horário inicial;
+* Horário final;
+* Finalidade;
+* Situação;
+* Data de criação;
+* Data da última alteração;
+* Justificativa de reprovação ou cancelamento, quando existente.
+7. O sistema apresenta as ações disponíveis de acordo com o perfil autenticado e a situação da reserva.
+2.4 Edição de Reserva
+1. O Professor acessa a funcionalidade de gerenciamento de reservas.
+2. O sistema exibe a listagem de reservas cadastradas.
+3. O Professor seleciona a opção “Editar” referente à reserva desejada.
+4. O sistema verifica se a reserva pode ser editada.
+5. O sistema exibe o formulário preenchido com as informações atuais da reserva.
+6. O Professor altera as informações necessárias.
+7. O Professor seleciona a opção “Salvar”.
+8. O sistema valida os dados informados.
+9. Caso a data, o horário ou o ambiente tenham sido alterados, o sistema realiza uma nova verificação de disponibilidade.
+10. O sistema atualiza as informações da reserva no banco de dados.
+11. O sistema atualiza a situação da reserva, quando necessário, conforme as regras da aplicação.
+12. O sistema exibe uma notificação de sucesso na edição.
+13. O sistema atualiza a listagem de reservas.
+2.5 Cancelamento de Reserva
+1. O Professor acessa a funcionalidade de gerenciamento de reservas.
+2. O sistema exibe a listagem de reservas cadastradas.
+3. O Professor seleciona a opção “Cancelar” referente à reserva desejada.
+4. O sistema verifica se a reserva pode ser cancelada.
+5. O sistema solicita a confirmação do cancelamento.
+6. O sistema pode solicitar que o Professor informe o motivo do cancelamento.
+7. O Professor confirma o cancelamento da reserva.
+8. O sistema altera a situação da reserva para “Cancelada”.
+9. O sistema registra a data, o usuário responsável e o motivo do cancelamento.
+10. O sistema libera o ambiente para novas reservas na data e no horário anteriormente reservados.
+11. O sistema exibe uma notificação de sucesso.
+12. O sistema atualiza a listagem de reservas.
+3. FLUXOS ALTERNATIVOS
+3.1 Nenhuma Reserva Encontrada
+Este fluxo alternativo ocorre durante a execução do fluxo descrito no item 2.1 – Listagem de Reservas.
+1. O sistema consulta as reservas cadastradas no banco de dados.
+2. O sistema não encontra reservas correspondentes aos critérios da consulta ou dos filtros selecionados.
+3. O sistema exibe uma mensagem informando que nenhuma reserva foi encontrada.
+4. O sistema mantém disponível a opção de solicitar uma nova reserva.
+3.2 Campos Obrigatórios Não Preenchidos
+Este fluxo alternativo pode ocorrer durante a solicitação ou edição de uma reserva.
+1. O Professor seleciona a opção “Solicitar Reserva” sem preencher todos os campos obrigatórios. 
+2. O sistema identifica os campos não preenchidos.
+3. O sistema não registra ou atualiza a reserva.
+4. O sistema destaca os campos que precisam ser preenchidos.
+5. O sistema exibe uma mensagem informando que existem campos obrigatórios pendentes.
+6. O usuário preenche os campos indicados.
+7. O fluxo retorna para a etapa de validação dos dados.
+3.3 Ambiente Indisponível 
+Este fluxo alternativo pode ocorrer durante a solicitação ou edição de uma reserva.
+1. O Professor informa o ambiente, a data e o período desejados. 
+2. O sistema verifica a disponibilidade do ambiente.
+3. O sistema identifica que existe outra reserva ativa ou pendente para o mesmo ambiente em um período conflitante.
+4. O sistema não registra ou atualiza a reserva.
+5. O sistema exibe uma mensagem informando que o ambiente não está disponível no período selecionado.
+6. O sistema permite que o usuário altere:
+* O ambiente;
+* A data;
+* O horário inicial;
+* O horário final.
+7. Após a alteração, o sistema realiza uma nova verificação de disponibilidade.
+3.4 Data ou Horário Inválido 
+Este fluxo alternativo pode ocorrer durante a solicitação ou edição de uma reserva.
+1. O usuário informa uma data anterior à data atual.
+2. O usuário informa um horário final igual ou anterior ao horário inicial.
+3. O usuário informa uma data ou horário fora do período permitido para reservas.
+4. O sistema identifica a inconsistência.
+5. O sistema não registra ou atualiza a reserva.
+6. O sistema exibe uma mensagem informando o motivo da validação.
+7. O usuário corrige os dados informados.
+8. O fluxo retorna para a etapa de validação.
+3.5 Cancelamento da Operação
+Este fluxo alternativo pode ocorrer durante a solicitação, edição ou cancelamento de uma reserva.
+1. O usuário inicia uma operação.
+2. Antes da confirmação, o usuário seleciona a opção “Cancelar” ou retorna à tela anterior.
+3. O sistema descarta as alterações que ainda não foram salvas.
+4. O sistema retorna para a listagem ou para a visualização da reserva.
+5. Nenhuma alteração é realizada no banco de dados.
+3.6 Reserva Não Encontrada 
+Este fluxo alternativo pode ocorrer durante a visualização, edição ou cancelamento de uma reserva.
+1. O usuário seleciona uma reserva.
+2. O sistema consulta a reserva no banco de dados.
+3. O sistema não encontra o registro ou identifica que ele não está disponível para o usuário autenticado.
+4. O sistema exibe uma mensagem informando que a reserva não foi encontrada ou não está disponível.
+5. O sistema retorna para a listagem de reservas.
+3.7 Edição Não Permitida 
+Este fluxo alternativo ocorre durante o fluxo descrito no item 2.4 – Edição de Reserva.
+1. O perfil autenticado não possui permissão para editar a reserva. 
+2. O sistema verifica a situação da reserva e as permissões do usuário.
+3. O sistema identifica que a reserva não pode ser editada por um dos seguintes motivos:
+* A reserva já foi cancelada;
+* A reserva foi rejeitada;
+* A data ou o horário da reserva já passou;
+* A reserva já está em utilização;
+* O usuário não possui permissão;
+* O prazo permitido para edição foi encerrado.
+4. O sistema bloqueia a edição.
+5. O sistema exibe uma mensagem informando o motivo do bloqueio.
+6. O sistema mantém o usuário na tela de visualização ou retorna para a listagem de reservas.
+3.8 Cancelamento Não Permitido
+Este fluxo alternativo ocorre durante o fluxo descrito no item 2.5 – Cancelamento de Reserva.
+1. O usuário seleciona a opção “Cancelar”.
+2. O sistema verifica a situação da reserva e as permissões do usuário.
+3. O sistema identifica que a reserva não pode ser cancelada por um dos seguintes motivos:
+* A reserva já foi cancelada;
+* A reserva já foi rejeitada;
+* A data da reserva já passou;
+* O usuário não possui permissão;
+* O prazo permitido para cancelamento foi encerrado.
+4. O sistema não altera a situação da reserva.
+5. O sistema exibe uma mensagem informando o motivo do bloqueio.
+3.9 Falha no Processamento da Reserva
+Este fluxo alternativo pode ocorrer durante qualquer operação que dependa do banco de dados ou dos serviços da aplicação.
+1. O sistema identifica uma falha durante a consulta, criação, edição ou cancelamento da reserva.
+2. O sistema interrompe a operação.
+3. O sistema não confirma nenhuma alteração incompleta.
+4. O sistema mantém a integridade dos dados armazenados.
+5. O sistema exibe uma mensagem informando que não foi possível concluir a operação.
+6. O sistema orienta o usuário a tentar novamente.
+7. A falha pode ser registrada nos logs da aplicação para análise técnica.
+3.10 Gestor Aprovando Solicitação de Reserva 
+1. O Gestor acessa a plataforma.
+2. O Gestor acessa a funcionalidade de gerenciamento de reservas.
+3. O sistema apresenta as solicitações com situação Pendente.
+4. O Gestor seleciona a solicitação que deseja analisar.
+5. O sistema apresenta os dados completos da reserva solicitada.
+6. O Gestor analisa as informações da solicitação.
+7. O Gestor seleciona a opção “Aprovar”.
+8. O sistema solicita a confirmação da operação.
+9. O Gestor confirma a aprovação.
+10. O sistema verifica novamente a disponibilidade do ambiente.
+11. O sistema altera a situação da reserva de Pendente para Aprovada.
+12. O sistema registra a data, o horário e o Gestor responsável pela aprovação.
+13. O sistema atualiza as informações no banco de dados.
+14. O sistema disponibiliza uma notificação interna ao Professor informando que a reserva foi aprovada.
+15. O sistema exibe uma mensagem de sucesso ao Gestor.
+16. O sistema atualiza a listagem de reservas.
+3.11 Gestor Reprovando Solicitação de Reserva 
+1. O Gestor acessa a plataforma.
+2. O Gestor acessa a funcionalidade de gerenciamento de reservas.
+3. O sistema apresenta as solicitações com situação Pendente.
+4. O Gestor seleciona a solicitação que deseja analisar.
+5. O sistema apresenta os dados completos da reserva solicitada.
+6. O Gestor analisa as informações.
+7. O Gestor seleciona a opção “Reprovar”.
+8. O sistema solicita ao Gestor o motivo da reprovação.
+9. O Gestor informa a justificativa.
+10. O Gestor confirma a reprovação.
+11. O sistema altera a situação da reserva de Pendente para Reprovada.
+12. O sistema registra a data, o horário, o Gestor responsável e a justificativa da reprovação.
+13. O sistema atualiza as informações no banco de dados.
+14. O sistema disponibiliza uma notificação interna ao Professor informando que a solicitação foi reprovada.
+15. O sistema disponibiliza ao Professor a justificativa informada pelo Gestor.
+16. O sistema exibe uma mensagem de sucesso ao Gestor.
+17. O sistema atualiza a listagem de reservas.
+
+
+4. SUBFLUXOS
+4.1 Validação dos Dados da Reserva
+O sistema verifica:
+* Preenchimento dos campos obrigatórios;
+* Existência do ambiente selecionado;
+* Situação ativa do ambiente;
+* Validade da data informada;
+* Validade do horário inicial;
+* Validade do horário final;
+* Se o horário final é posterior ao horário inicial;
+* Se a reserva está dentro dos horários permitidos;
+* Se a finalidade ou descrição foi informada;
+* Se o usuário possui permissão para realizar a operação;
+* Se a reserva respeita as regras definidas para o ambiente.
+Caso os dados estejam válidos, o sistema prossegue com a operação.
+Caso os dados estejam inválidos, o sistema exibe as respectivas mensagens de erro e não conclui a operação.
+4.2 Verificação de Disponibilidade do Ambiente
+1. O sistema recebe o ambiente, a data, o horário inicial e o horário final informados.
+2. O sistema consulta as reservas existentes para o ambiente selecionado.
+3. O sistema desconsidera reservas canceladas ou rejeitadas.
+4. Durante uma edição, o sistema desconsidera a própria reserva que está sendo alterada.
+5. O sistema verifica se o período solicitado possui sobreposição com outra reserva válida.
+6. Caso não exista conflito, o ambiente é considerado disponível.
+7. Caso exista conflito, o ambiente é considerado indisponível.
+8. O sistema informa o resultado da verificação ao usuário.
+4.3 Atualização da Situação da Reserva
+A reserva pode possuir as seguintes situações:
+* Pendente;
+* Aprovada;
+* Reprovada;
+* Cancelada;
+* Concluída.
+As alterações de situação ocorrem conforme as seguintes regras:
+* Uma nova solicitação realizada pelo Professor é registrada como Pendente;
+* Quando o Gestor aprova a solicitação, a situação é alterada para Aprovada;
+* Quando o Gestor reprova a solicitação, a situação é alterada para Reprovada;
+* Quando uma reserva é cancelada, sua situação é alterada para Cancelada;
+* Após sua utilização, a reserva poderá ser alterada para Concluída, conforme as regras da aplicação.
+Sempre que houver uma alteração de situação, o sistema deve registrar:
+* Situação anterior;
+* Nova situação;
+* Data e horário da alteração;
+* Usuário responsável pela alteração;
+* Justificativa, quando necessária.
+Quando a alteração exigir ciência de outro usuário, o sistema disponibiliza uma notificação interna na aplicação.
+5. CENÁRIOS CHAVE
+        Os cenários-chave do caso de uso SUC_Gerenciar_Reservas podem ser definidos por:
+* Solicitação de reserva pelo Professor;
+* Consulta das reservas;
+* Visualização de reserva;
+* Edição de reserva;
+* Cancelamento de reserva;
+* Análise de solicitações pendentes pelo Gestor;
+* Aprovação de reserva pelo Gestor;
+* Reprovação de reserva pelo Gestor;
+* Atualização da situação da reserva;
+* Disponibilização de notificações internas;
+* Verificação da disponibilidade;
+* Prevenção de conflitos de data e horário;
+* Persistência das informações.
+
+
+6. CONDIÇÕES PRÉVIAS
+6.1 Acesso à Plataforma 
+O usuário deve possuir acesso ao sistema para utilizar as funcionalidades de gerenciamento de reservas. 
+6.2 Professor Autenticado
+O Professor deve estar autenticado na aplicação e possuir permissão para consultar, solicitar, visualizar, editar ou cancelar suas reservas conforme as regras do sistema. 
+6.3 Gestor Cadastrados
+O Gestor deve estar autenticado na aplicação e possuir permissão para consultar, analisar, aprovar ou reprovar solicitações de reservas. 
+6.4 Banco de Dados Disponível
+O sistema deve possuir conexão ativa com o banco de dados PostgreSQL para armazenamento e consulta das informações das reservas.
+6.5 Aplicação Inicializada
+A aplicação deve estar em execução, com os serviços de front-end, back-end e persistência funcionando corretamente.
+6.6 Ambientes Cadastrados 
+        A aplicação deve estar com os ambientes cadastrados previamente para acontecer as reservas.
+
+
+7. CONDIÇÕES POSTERIORES
+7.1 Atualização do Banco de Dados
+Após a conclusão das operações de solicitação, edição, cancelamento, aprovação ou reprovação de uma reserva, o sistema atualiza as informações persistidas no banco de dados PostgreSQL. 
+7.2 Atualização da Interface
+Após qualquer alteração realizada:
+* O sistema atualiza a listagem de reservas;
+* Os dados atualizados ficam disponíveis para consulta;
+* A situação atual da reserva é apresentada ao usuário;
+* As ações permitidas são atualizadas conforme a nova situação.
+7.3 Persistência dos Dados
+As informações das reservas permanecem armazenadas no banco de dados mesmo após o encerramento da aplicação.
+As reservas canceladas, rejeitadas ou concluídas devem ser mantidas para fins de histórico, auditoria e emissão de relatórios.
+7.4 Disponibilidade do Ambiente Atualizada
+Após a aprovação de uma reserva, o período correspondente passa a ser considerado ocupado pelo sistema.
+Após o cancelamento ou reprovação de uma reserva, o período poderá permanecer disponível para novas solicitações.
+
+
+8. PONTOS DE EXTENSÃO
+O caso de uso pode se relacionar com os seguintes pontos de extensão:
+* Autenticação de usuários;
+* Controle de permissões e perfis de acesso;
+* Gerenciamento de usuários;
+* Gerenciamento de ambientes;
+* Definição de regras de reservas;
+* Calendário de disponibilidade dos ambientes;
+* Dashboard administrativo;
+* Histórico de alterações;
+* Relatórios de utilização dos ambientes;
+* Registro de auditoria;
+* Integração futura com calendários externos;
+* Integração futura com outros módulos do sistema.
+
+
+9. REQUISITOS ESPECIAIS
+O caso de uso deve atender aos seguintes requisitos especiais:
+* O sistema não deve permitir duas reservas conflitantes para o mesmo ambiente;
+* A verificação de disponibilidade deve ocorrer antes da criação ou alteração de uma reserva;
+* As operações devem respeitar as permissões do usuário autenticado;
+* As reservas não devem ser excluídas definitivamente, sendo utilizado o cancelamento lógico;
+* O sistema deve manter o histórico das alterações realizadas;
+* As datas e horários devem seguir um padrão único em toda a aplicação;
+* O sistema deve garantir a integridade dos dados durante operações simultâneas;
+* As operações devem ser realizadas por meio de conexão segura;
+* As mensagens de erro devem ser claras e informar ao usuário como corrigir o problema;
+* O sistema deve apresentar somente ambientes ativos e disponíveis para reserva;
+* O sistema deve registrar falhas técnicas nos logs da aplicação;
+* A interface deve ser responsiva e permitir a utilização nos navegadores compatíveis com o sistema.
+* Somente usuários com perfil Gestor podem aprovar ou reprovar solicitações de reservas;
+* As solicitações realizadas pelo Professor devem ser registradas inicialmente com situação Pendente;
+* O sistema deve registrar o Gestor responsável pela aprovação ou reprovação;
+* Em caso de reprovação, o sistema deve registrar a justificativa;
+* O sistema deve disponibilizar notificações relacionadas às alterações da reserva dentro da própria aplicação;
+* O sistema não utilizará envio de e-mail para as notificações desse fluxo.
+
+
+10. INFORMAÇÕES ADICIONAIS
+        O gerenciamento de reservas representa uma das funcionalidades centrais da plataforma UniFil – Central de Reservas, sendo responsável pela organização e pelo controle da utilização dos ambientes disponibilizados pela instituição.
+As operações contempladas neste caso de uso incluem consulta, solicitação, visualização, edição, cancelamento, aprovação e reprovação de reservas.
+O Professor é responsável pela solicitação das reservas, enquanto o Gestor é responsável pela análise das solicitações pendentes, podendo aprová-las ou reprová-las.
+Toda nova solicitação realizada pelo Professor é inicialmente registrada com a situação Pendente.
+Uma reserva não deve ser excluída definitivamente do sistema. Quando cancelada ou reprovada, sua situação é atualizada, mantendo o histórico das operações realizadas.
+O sistema deve impedir conflitos de data e horário e garantir a correta utilização dos ambientes.
+Figura 1 – Diagrama de Caso de Uso  
+Fonte: O Autor.
+
+
+
+
+Confidencial                                  ©Núcleo de Prática de Informática 
+
+
+NPI, 2026

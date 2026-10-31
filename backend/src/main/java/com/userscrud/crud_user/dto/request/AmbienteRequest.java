@@ -8,12 +8,12 @@ import java.util.Set;
 import java.util.UUID;
 
 public record AmbienteRequest(
-        @NotBlank @Size(max = 120) String nome,
-        @NotBlank @Size(max = 80) String tipo,
-        @NotNull @Min(1) Integer capacidade,
-        @Size(max = 120) String territorioCampus,
+        @NotBlank(message = "Nome é obrigatório.") @Size(max = 120, message = "Nome deve ter no máximo 120 caracteres.") String nome,
+        @NotBlank(message = "Tipo é obrigatório.") @Size(max = 80, message = "Tipo deve ter no máximo 80 caracteres.") String tipo,
+        @NotNull(message = "Capacidade é obrigatória.") @Min(value = 1, message = "Capacidade deve ser maior que zero.") Integer capacidade,
+        @Size(max = 120, message = "Território/campus deve ter no máximo 120 caracteres.") String territorioCampus,
         Set<UUID> recursoIds,
-        @Size(max = 500) String observacoes
+        @Size(max = 500, message = "Observações devem ter no máximo 500 caracteres.") String observacoes
 ) {
 }
 

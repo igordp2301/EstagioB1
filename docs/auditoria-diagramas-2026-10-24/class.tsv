@@ -1,0 +1,80 @@
+OP	Notificacao	onCreate		void	
+OP	ReservaService	listarReservas	status:ReservaStatus,ambienteId:UUID,data:LocalDate	List<Reserva>	
+OP	ReservaService	visualizarReserva	id:UUID	Reserva	
+OP	ReservaService	solicitarReserva	request:ReservaRequest	Reserva	
+OP	ReservaService	editarReserva	id:UUID,request:ReservaRequest	Reserva	
+OP	ReservaService	cancelarReserva	id:UUID,motivo:String	Reserva	
+OP	ReservaService	aprovarReserva	id:UUID	Reserva	
+OP	ReservaService	reprovarReserva	id:UUID,justificativa:String	Reserva	
+OP	RegraService	listarRegras	ativo:Boolean,ambienteId:UUID,tipo:String	List<Regra>	
+OP	RegraService	visualizarRegra	id:UUID	Regra	
+OP	RegraService	criarRegra	request:RegraRequest	Regra	
+OP	RegraService	atualizarRegra	id:UUID,request:RegraRequest	Regra	
+OP	RegraService	inativarRegra	id:UUID	Regra	
+OP	RegraService	ativarRegra	id:UUID	Regra	
+OP	RegraService	validarReservaPermitida	ambiente:Ambiente,solicitante:Usuario,inicioEm:OffsetDateTime,fimEm:OffsetDateTime	void	
+OP	RegraService	validarAcessoAoAmbiente	usuario:Usuario,ambiente:Ambiente	void	
+OP	Usuario	onCreate		void	
+OP	Usuario	onUpdate		void	
+OP	RecursoService	listarRecursos		List<Recurso>	
+OP	RecursoService	criarRecurso	request:RecursoRequest	Recurso	
+OP	RecursoService	atualizarRecurso	id:UUID,request:RecursoRequest	Recurso	
+OP	RecursoService	excluirRecurso	id:UUID	void	
+OP	RecursoService	findById	id:UUID	Recurso	
+OP	RecursoService	findAllByIds	ids:Set<UUID>	Set<Recurso>	
+OP	RegraController	listarRegras	ativo:Boolean,ambienteId:UUID,tipo:String	List<RegraResponse>	
+OP	RegraController	visualizarRegra	id:UUID	RegraResponse	
+OP	RegraController	criarRegra	request:RegraRequest	ResponseEntity<RegraResponse>	
+OP	RegraController	atualizarRegra	id:UUID,request:RegraRequest	RegraResponse	
+OP	RegraController	inativarRegra	id:UUID	RegraResponse	
+OP	RegraController	ativarRegra	id:UUID	RegraResponse	
+OP	Reserva	onCreate		void	
+OP	Reserva	onUpdate		void	
+OP	ReservaController	listarReservas	status:ReservaStatus,ambienteId:UUID,data:LocalDate	List<ReservaResponse>	
+OP	ReservaController	visualizarReserva	id:UUID	ReservaResponse	
+OP	ReservaController	solicitarReserva	request:ReservaRequest	ResponseEntity<ReservaResponse>	
+OP	ReservaController	editarReserva	id:UUID,request:ReservaRequest	ReservaResponse	
+OP	ReservaController	cancelarReserva	id:UUID,request:CancelarReservaRequest	ReservaResponse	
+OP	ReservaController	aprovarReserva	id:UUID	ReservaResponse	
+OP	ReservaController	reprovarReserva	id:UUID,request:ReprovarReservaRequest	ReservaResponse	
+OP	RecursoController	listarRecursos		List<RecursoResponse>	
+OP	RecursoController	buscarRecurso	id:UUID	RecursoResponse	
+OP	RecursoController	criarRecurso	request:RecursoRequest	ResponseEntity<RecursoResponse>	
+OP	RecursoController	atualizarRecurso	id:UUID,request:RecursoRequest	RecursoResponse	
+OP	RecursoController	excluirRecurso	id:UUID	ResponseEntity<Void>	
+OP	ReservaHistorico	onCreate		void	
+OP	Regra	onCreate		void	
+OP	AmbienteController	visualizarAmbientes	ativo:Boolean,nome:String,tipo:String,campus:String,recursoId:UUID	List<AmbienteResponse>	
+OP	AmbienteController	findAmbientes	id:UUID	AmbienteResponse	
+OP	AmbienteController	cadastrarAmbientes	request:AmbienteRequest	ResponseEntity<AmbienteResponse>	
+OP	AmbienteController	atualizarAmbientes	id:UUID,request:AmbienteRequest	AmbienteResponse	
+OP	AmbienteController	inativarAmbientes	id:UUID	AmbienteResponse	
+OP	AmbienteController	ativarAmbientes	id:UUID	AmbienteResponse	
+OP	AmbienteController	verificarDisponibilidade	id:UUID	DisponibilidadeResponse	
+OP	AmbienteController	listarReservas	id:UUID	List<ReservaResponse>	
+OP	UsuarioService	visualizarUsuarios	ativo:Boolean,nome:String,email:String,perfil:String	List<Usuario>	
+OP	UsuarioService	cadastrarUsuarios	request:UsuarioRequest	Usuario	
+OP	UsuarioService	findById	id:UUID	Usuario	
+OP	UsuarioService	atualizarUsuarios	id:UUID,request:UsuarioRequest	Usuario	
+OP	UsuarioService	inativarUsuario	id:UUID	Usuario	
+OP	UsuarioService	ativarUsuario	id:UUID	Usuario	
+OP	UsuarioService	atribuirPerfil	id:UUID,perfil:String	Usuario	
+OP	UsuarioService	removerPerfil	id:UUID	Usuario	
+OP	AmbienteService	visualizarAmbientes	ativo:Boolean,nome:String,tipo:String,campus:String,recursoId:UUID	List<Ambiente>	
+OP	AmbienteService	cadastrarAmbientes	request:AmbienteRequest	Ambiente	
+OP	AmbienteService	findById	id:UUID	Ambiente	
+OP	AmbienteService	atualizarAmbientes	id:UUID,request:AmbienteRequest	Ambiente	
+OP	AmbienteService	inativarAmbientes	id:UUID	Ambiente	
+OP	AmbienteService	ativarAmbientes	id:UUID	Ambiente	
+OP	AmbienteService	verificarDisponibilidade	id:UUID	DisponibilidadeResponse	
+OP	AmbienteService	listarReservas	id:UUID	List<Reserva>	
+OP	UsuarioController	visualizarUsuarios	ativo:Boolean,nome:String,email:String,perfil:String	List<UsuarioResponse>	
+OP	UsuarioController	findUsuarios	id:UUID	UsuarioResponse	
+OP	UsuarioController	cadastrarUsuarios	request:UsuarioRequest	ResponseEntity<UsuarioResponse>	
+OP	UsuarioController	atualizarUsuarios	id:UUID,request:UsuarioRequest	UsuarioResponse	
+OP	UsuarioController	inativarUsuario	id:UUID	UsuarioResponse	
+OP	UsuarioController	ativarUsuario	id:UUID	UsuarioResponse	
+OP	UsuarioController	atribuirPerfil	id:UUID,request:AtribuirPerfilRequest	UsuarioResponse	
+OP	UsuarioController	removerPerfil	id:UUID	UsuarioResponse	
+OP	Ambiente	onCreate		void	
+OP	Ambiente	onUpdate		void	

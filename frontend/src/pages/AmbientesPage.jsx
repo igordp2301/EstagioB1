@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { apiRequest } from "../api/client";
 import { resolveMessage } from "./UsuariosPage";
+import { formatAmbienteTipo } from "../utils/labels";
 
 const emptyAmbienteForm = {
   nome: "",
@@ -235,7 +236,7 @@ export function AmbientesPage() {
           <input value={filters.nome} onChange={(event) => updateFilter("nome", event.target.value)} placeholder="Buscar por nome" />
         </label>
         <label>Tipo
-          <input value={filters.tipo} onChange={(event) => updateFilter("tipo", event.target.value)} placeholder="Laboratorio, sala..." />
+          <input value={filters.tipo} onChange={(event) => updateFilter("tipo", event.target.value)} placeholder="Laboratório, sala..." />
         </label>
         <label>Campus
           <input value={filters.campus} onChange={(event) => updateFilter("campus", event.target.value)} placeholder="Campus" />
@@ -273,7 +274,7 @@ export function AmbientesPage() {
               <div className="ambiente-card-top">
                 <div>
                   <h2>{ambiente.nome}</h2>
-                  <span className="type-pill">{ambiente.tipo}</span>
+                  <span className="type-pill">{formatAmbienteTipo(ambiente.tipo)}</span>
                 </div>
                 <div className="card-actions">
                   <button className="ghost-icon" onClick={() => openEditModal(ambiente)} title="Editar" type="button">Editar</button>
@@ -353,8 +354,8 @@ export function AmbientesPage() {
                 </div>
               </fieldset>
 
-              <label>Observacoes
-                <textarea placeholder="Informacoes adicionais..." value={ambienteForm.observacoes} onChange={(event) => updateAmbienteField("observacoes", event.target.value)} />
+              <label>Observações
+                <textarea placeholder="Informações adicionais..." value={ambienteForm.observacoes} onChange={(event) => updateAmbienteField("observacoes", event.target.value)} />
               </label>
 
               <div className="modal-actions">
@@ -377,7 +378,7 @@ export function AmbientesPage() {
               <label><span className="label-text">Nome <span className="required">*</span></span>
                 <input required placeholder="Ex: TV" value={resourceForm.nome} onChange={(event) => setResourceForm((current) => ({ ...current, nome: event.target.value }))} />
               </label>
-              <label>Descricao
+              <label>Descrição
                 <input placeholder="Opcional" value={resourceForm.descricao} onChange={(event) => setResourceForm((current) => ({ ...current, descricao: event.target.value }))} />
               </label>
               <div className="modal-actions">
@@ -460,7 +461,7 @@ function buildTipoOptions(ambientes, customTipos) {
 }
 
 function formatTipo(tipo) {
-  return tipo
+  return formatAmbienteTipo(tipo)
     .toLowerCase()
     .split(/[\s_-]+/)
     .filter(Boolean)

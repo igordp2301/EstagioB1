@@ -1,0 +1,793 @@
+PÁGINA 1
+ 
+ Núcleo  de  Prática  de  Informática  -  NPI    UniFil  -  Central  de  Reservas   Especificação  de  Caso  de  Uso  
+Versão  2.0                                       
+ 
+
+PÁGINA 2
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Usuários.docx  
+ 
+Histórico  da  Revisão   
+Data   Versão   Descrição   Autor  
+08/05/2026   1.0   Primeira  versão  do  documento  Especificação  de  Caso  de  Uso  14/10/2026  -  Revisão  1.1:  correções  de  fluxos  e  validações  conforme  orientação;  correspondência  com  os  diagramas  de  sequência.  
+Igor  Domingues  Pereira   
+15/10/2026  2.0  Padronização  dos  fluxos,  referências  e  formatação  conforme  orientações  do  supervisor.  
+Igor  Domingues  Pereira  
+                         
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 2  
+NPI,  2026
+  
+
+PÁGINA 3
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Usuários.docx  
+ 
+Índice   
+1.  BREVE  DESCRIÇÃO................................................................................................................... 4  2.  Fluxo  Básico  de  Eventos........................................................................................................... 4  2.1.  Listagem  de  usuários............................................................................................................. 4  2.2.  Cadastro  de  usuário............................................................................................................... 4  2.3.  Visualização  de  usuário......................................................................................................... 5  2.4.  Edição  de  usuário.................................................................................................................. 5  2.5.  Inativação  de  usuário............................................................................................................. 5  2.6.  Reativação  de  usuário........................................................................................................... 5  3.  Fluxos  Alternativos..................................................................................................................... 6  3.1.  Tentativa  de  cadastro  ou  edição  com  dados  inválidos........................................................... 6  3.2.  E-mail  já  cadastrado.............................................................................................................. 6  3.3.  Usuário  não  autenticado  ou  sem  permissão.......................................................................... 6  3.4.  Usuário  não  encontrado......................................................................................................... 6  3.5.  Desistência  da  operação....................................................................................................... 7  3.6.  Nenhum  usuário  encontrado.................................................................................................. 7  3.7.  Identificador  inválido  ou  falha  no  processamento.................................................................. 7  4.  Subfluxos..................................................................................................................................... 7  4.1.  Validação  dos  dados  do  usuário............................................................................................ 7  5.  CENÁRIOS  CHAVE...................................................................................................................... 8  6.  CONDIÇÕES  PRÉVIAS............................................................................................................... 8  6.1.  Acesso  à  Plataforma.............................................................................................................. 8  6.2.  Banco  de  Dados  Disponível................................................................................................... 8  6.3.  Aplicação  Inicializada............................................................................................................. 8  7.  CONDIÇÕES  POSTERIORES..................................................................................................... 9  7.1.  Atualização  do  Banco  de  Dados............................................................................................ 9  7.2.  Atualização  da  Interface........................................................................................................ 9  7.3.  Persistência  dos  dados.......................................................................................................... 9  8.  PONTOS  DE  EXTENSÃO............................................................................................................ 9  9.  REQUISITOS  ESPECIAIS............................................................................................................ 9  10.  INFORMAÇÕES  ADICIONAIS................................................................................................. 10                                   
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 3  
+NPI,  2026
+  
+
+PÁGINA 4
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Usuários.docx  
+ 
+Especificação  de  Caso  de  Uso:  Suc_Gerenciar_Usuários  
+1.  BREVE  DESCRIÇÃO  
+Neste  caso  de  uso,  Suc_Gerenciar_Usuários,  o  Gestor  ou  o  Administrador  gerencia  os  
+usuários
+ 
+da
+ 
+plataforma
+ 
+UniFil
+ 
+–
+ 
+Central
+ 
+de
+ 
+Reservas.
+ 
+O  gerenciamento  permite  listar,  consultar,  cadastrar,  editar,  inativar  e  reativar  usuários,  
+respeitando
+ 
+as
+ 
+permissões
+ 
+do
+ 
+perfil
+ 
+autenticado.
+ 
+No  cadastro  são  informados  nome,  e-mail  institucional,  senha  e  perfil,  quando  atribuído.  
+Gestores
+ 
+exigem
+ 
+território/campus;
+ 
+professores
+ 
+exigem
+ 
+curso.
+ 
+O  objetivo  é  manter  os  dados  e  a  situação  dos  usuários  consistentes.  A  inativação  
+preserva
+ 
+o
+ 
+registro
+ 
+e
+ 
+seus
+ 
+vínculos;
+ 
+não
+ 
+ocorre
+ 
+exclusão
+ 
+física.
+ 
+2.  Fluxo  Básico  de  Eventos  2.1.  Listagem  de  usuários  2.1.1.  O  Gestor  ou  Administrador  acessa  o  gerenciamento  de  usuários.  
+2.1.2.  O  sistema  verifica  a  autenticação  e  o  perfil  do  ator.  
+2.1.3.  O  sistema  consulta  os  usuários  cadastrados.  
+2.1.4.  O  sistema  apresenta  a  listagem  e  as  ações  disponíveis.  
+2.2.  Cadastro  de  usuário  2.2.1.  O  ator  seleciona  Cadastrar  Usuário.  
+2.2.2.  O  sistema  apresenta  o  formulário  de  cadastro.  
+2.2.3.  O  ator  informa  nome,  e-mail  institucional,  senha,  perfil  quando  atribuído  e  os  dados  
+exigidos
+ 
+pelo
+ 
+perfil.
+ 
+2.2.4.  O  ator  seleciona  Salvar.  
+2.2.5.  O  sistema  valida  os  dados  conforme  o  subfluxo  4.1.  
+2.2.6.  O  sistema  registra  o  usuário.  
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 4  
+NPI,  2026
+  
+
+PÁGINA 5
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Usuários.docx  
+ 
+2.2.7.  O  sistema  informa  o  sucesso  e  atualiza  a  listagem.  
+2.3.  Visualização  de  usuário  2.3.1.  O  ator  seleciona  um  usuário  da  listagem.  
+2.3.2.  O  sistema  verifica  o  acesso  e  localiza  o  usuário  selecionado.  
+2.3.3.  O  sistema  apresenta  os  dados  cadastrados,  sem  expor  a  senha.  
+2.3.4.  O  ator  retorna  à  listagem  ou  seleciona  outra  ação  disponível.  
+2.4.  Edição  de  usuário  2.4.1.  O  ator  seleciona  Editar  para  um  usuário  da  listagem.  
+2.4.2.  O  sistema  verifica  o  acesso,  localiza  o  usuário  e  apresenta  seus  dados  no  
+formulário.
+ 
+2.4.3.  O  ator  altera  as  informações  desejadas.  
+2.4.4.  O  ator  seleciona  Salvar.  
+2.4.5.  O  sistema  valida  os  dados  conforme  o  subfluxo  4.1.  
+2.4.6.  O  sistema  atualiza  o  cadastro;  se  não  houver  nova  senha,  preserva  a  senha  
+anterior.
+ 
+2.4.7.  O  sistema  informa  o  sucesso  e  atualiza  a  listagem.  
+2.5.  Inativação  de  usuário  2.5.1.  O  ator  seleciona  Inativar  para  um  usuário  da  listagem.  
+2.5.2.  O  sistema  solicita  a  confirmação  da  operação.  
+2.5.3.  O  ator  confirma  a  inativação.  
+2.5.4.  O  sistema  verifica  o  acesso  e  a  existência  do  usuário.  
+2.5.5.  O  sistema  inativa  o  usuário,  preservando  seus  dados  e  vínculos.  
+2.5.6.  O  sistema  informa  o  sucesso  e  atualiza  a  listagem.  
+2.6.  Reativação  de  usuário  2.6.1.  O  ator  seleciona  Ativar  para  um  usuário  inativo.  
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 5  
+NPI,  2026
+  
+
+PÁGINA 6
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Usuários.docx  
+ 
+2.6.2.  O  sistema  verifica  o  acesso  e  a  existência  do  usuário.  
+2.6.3.  O  sistema  reativa  o  usuário.  
+2.6.4.  O  sistema  informa  o  sucesso  e  atualiza  a  listagem.  
+3.  Fluxos  Alternativos  3.1.  Tentativa  de  cadastro  ou  edição  com  dados  inválidos  3.1.1.  Na  validação  dos  dados  (2.2.5  ou  2.4.5),  se  faltar  um  campo  obrigatório,  houver  
+formato
+ 
+inválido,
+ 
+limite
+ 
+excedido
+ 
+ou
+ 
+dados
+ 
+incompatíveis
+ 
+com
+ 
+o
+ 
+perfil,
+ 
+o
+ 
+sistema
+ 
+impede
+ 
+a
+ 
+gravação.
+ 
+3.1.2.  O  sistema  informa  os  campos  inválidos.  O  ator  corrige  os  dados  em  2.2.3  ou  2.4.3  e  
+confirma
+ 
+novamente,
+ 
+repetindo
+ 
+a
+ 
+validação.
+ 
+3.2.  E-mail  já  cadastrado  3.2.1.  Na  verificação  de  unicidade  do  subfluxo  4.1,  chamado  em  2.2.5  ou  2.4.5,  se  o  e-mail  
+pertencer
+ 
+a
+ 
+outro
+ 
+usuário,
+ 
+o
+ 
+sistema
+ 
+impede
+ 
+a
+ 
+gravação.
+ 
+3.2.2.  O  sistema  informa  a  duplicidade.  O  ator  altera  o  e-mail  em  2.2.3  ou  2.4.3  e  confirma  
+novamente.
+ 
+3.3.  Usuário  não  autenticado  ou  sem  permissão  3.3.1.  Na  verificação  de  acesso  (2.1.2,  2.3.2,  2.4.2,  2.5.4  ou  2.6.2),  ou  ao  enviar  o  cadastro  
+em
+ 
+2.2.5,
+ 
+se
+ 
+a
+ 
+autenticação
+ 
+estiver
+ 
+inválida
+ 
+ou
+ 
+o
+ 
+perfil
+ 
+não
+ 
+for
+ 
+Gestor
+ 
+nem
+ 
+Administrador,
+ 
+o
+ 
+sistema
+ 
+impede
+ 
+a
+ 
+operação.
+ 
+3.3.2.  O  sistema  informa  o  motivo.  Após  obter  acesso  válido,  o  ator  reinicia  a  operação  
+desejada.
+ 
+3.4.  Usuário  não  encontrado  3.4.1.  Na  localização  do  usuário  (2.3.2,  2.4.2,  2.5.4  ou  2.6.2),  se  o  registro  não  existir,  o  
+sistema
+ 
+interrompe
+ 
+a
+ 
+operação
+ 
+e
+ 
+informa
+ 
+a
+ 
+ocorrência.
+ 
+3.4.2.  O  ator  retorna  à  listagem  em  2.1.3  e  seleciona  um  registro  existente.  
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 6  
+NPI,  2026
+  
+
+PÁGINA 7
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Usuários.docx  
+ 
+3.5.  Desistência  da  operação  3.5.1.  No  formulário  de  cadastro  ou  edição  (2.2.3  ou  2.4.3),  antes  do  envio,  ou  na  
+confirmação
+ 
+de
+ 
+inativação
+ 
+(2.5.2),
+ 
+se
+ 
+o
+ 
+ator
+ 
+desistir,
+ 
+o
+ 
+sistema
+ 
+encerra
+ 
+a
+ 
+ação
+ 
+sem
+ 
+gravar
+ 
+alterações.
+ 
+3.5.2.  O  ator  retorna  à  listagem  em  2.1.4.  
+3.6.  Nenhum  usuário  encontrado  3.6.1.  Na  consulta  de  usuários  (2.1.3),  se  não  houver  registros  correspondentes,  o  sistema  
+apresenta
+ 
+uma
+ 
+listagem
+ 
+vazia.
+ 
+3.6.2.  O  ator  pode  refazer  a  consulta  ou  iniciar  um  cadastro  em  2.2.1.  
+3.7.  Identificador  inválido  ou  falha  no  processamento  3.7.1.  Ao  identificar  um  usuário  (2.3.2,  2.4.2,  2.5.4  ou  2.6.2),  um  identificador  em  formato  
+inválido
+ 
+impede
+ 
+a
+ 
+operação.
+ 
+Uma
+ 
+falha
+ 
+de
+ 
+serviço
+ 
+durante
+ 
+a
+ 
+consulta
+ 
+ou
+ 
+gravação
+ 
+(2.1.3,
+ 
+2.2.6,
+ 
+2.4.6,
+ 
+2.5.5
+ 
+ou
+ 
+2.6.3)
+ 
+impede
+ 
+a
+ 
+confirmação
+ 
+de
+ 
+sucesso.
+ 
+3.7.2.  O  sistema  informa  o  erro.  Antes  de  repetir  uma  gravação  cuja  resposta  se  perdeu,  o  
+ator
+ 
+consulta
+ 
+a
+ 
+listagem
+ 
+em
+ 
+2.1.3
+ 
+para
+ 
+verificar
+ 
+o
+ 
+estado
+ 
+atual.
+ 
+4.  Subfluxos  4.1.  Validação  dos  dados  do  usuário  
+Invocado  no  cadastro  (2.2.5)  e  na  edição  (2.4.5).  
+4.1.1.  O  sistema  exige  nome  com  até  120  caracteres  e  e-mail  válido  do  domínio  @unifil.br,  
+com
+ 
+até
+ 
+160
+ 
+caracteres.
+ 
+4.1.2.  O  sistema  normaliza  o  e-mail  e  verifica  sua  unicidade  sem  diferenciar  maiúsculas  de  
+minúsculas;
+ 
+na
+ 
+edição,
+ 
+desconsidera
+ 
+o
+ 
+próprio
+ 
+usuário.
+ 
+4.1.3.  O  sistema  exige  senha  no  cadastro.  Quando  informada,  a  senha  deve  ter  de  6  a  120  
+caracteres;
+ 
+uma
+ 
+nova
+ 
+senha
+ 
+é
+ 
+armazenada
+ 
+de
+ 
+forma
+ 
+protegida.
+ 
+Na
+ 
+edição,
+ 
+sua
+ 
+omissão
+ 
+preserva
+ 
+a
+ 
+senha
+ 
+anterior.
+ 
+4.1.4.  O  sistema  aceita  os  perfis  Administrador,  Gestor  e  Professor.  Gestor  exige  
+território/campus
+ 
+e
+ 
+Professor
+ 
+exige
+ 
+curso,
+ 
+ambos
+ 
+com
+ 
+até
+ 
+120
+ 
+caracteres.
+ 
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 7  
+NPI,  2026
+  
+
+PÁGINA 8
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Usuários.docx  
+ 
+4.1.5.  Com  os  dados  válidos,  o  sistema  retorna  a  2.2.6  ou  2.4.6.  Caso  contrário,  segue  3.1  
+ou
+ 
+3.2.
+ 
+5.  CENÁRIOS  CHAVE  
+Os  cenários  chave  do  caso  de  uso  SUC_Gerenciar_Usuarios  podem  ser  definidos  por:  
+●  Cadastro  de  usuários  ●  Consulta  de  usuários  cadastrados  ●  Atualização  de  informações  de  usuários  ●  Inativação  de  usuários  ●  Persistência  das  informações  no  banco  de  dados  ●  Atualização  automática  da  listagem  de  usuários  
+Também  fazem  parte  do  cenário  principal:  
+●  Validação  de  dados  obrigatórios  ●  Controle  de  integridade  das  informações  ●  Garantia  de  persistência  dos  dados  no  PostgreSQL  6.  CONDIÇÕES  PRÉVIAS  6.1.  Acesso  à  Plataforma  
+O  usuário  deve  possuir  acesso  ao  sistema  para  utilizar  as  funcionalidades  de  
+gerenciamento
+ 
+de
+ 
+usuários.
+ 
+ 
+6.2.  Banco  de  Dados  Disponível  
+O  sistema  deve  possuir  conexão  ativa  com  o  banco  de  dados  PostgreSQL  para  
+armazenamento
+ 
+e
+ 
+consulta
+ 
+das
+ 
+informações.
+ 
+ 
+6.3.  Aplicação  Inicializada  
+A  aplicação  deve  estar  em  execução,  com  os  serviços  de  back-end  e  persistência  
+funcionando
+ 
+corretamente.
+ 
+ 
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 8  
+NPI,  2026
+  
+
+PÁGINA 9
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Usuários.docx  
+ 
+7.  CONDIÇÕES  POSTERIORES  7.1.  Atualização  do  Banco  de  Dados  
+Após  a  conclusão  das  operações  de  cadastro,  edição  ou  inativação,  o  sistema  atualiza  as  
+informações
+ 
+persistidas
+ 
+no
+ 
+banco
+ 
+de
+ 
+dados
+ 
+PostgreSQL.
+ 
+ 
+7.2.  Atualização  da  Interface  
+Após  qualquer  alteração  realizada:  
+●  o  sistema  atualiza  a  listagem  de  usuários.  ●  os  dados  passam  a  estar  disponíveis  para  consulta  imediata.  7.3.  Persistência  dos  dados  
+As  informações  permanecem  armazenadas  no  banco  de  dados  mesmo  após  
+encerramento
+ 
+da
+ 
+aplicação.
+ 
+ 
+8.  PONTOS  DE  EXTENSÃO  
+O  caso  de  uso  pode  se  relacionar  com  os  seguintes  pontos  de  extensão:  
+●  Autenticação  de  usuários  ●  Controle  de  permissões  e  perfis  de  acesso  ●  Dashboard  administrativo  ●  Relatórios  de  usuários  cadastrados  ●  Histórico  de  alterações  de  usuários  ●  Integração  futura  com  outros  módulos  do  sistema  9.  REQUISITOS  ESPECIAIS  
+O  caso  de  uso  não  possui  requisitos  especiais.  
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 9  
+NPI,  2026
+  
+
+PÁGINA 10
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Usuários.docx  
+ 
+10.  INFORMAÇÕES  ADICIONAIS  
+O  gerenciamento  de  usuários  contempla  consulta,  cadastro,  edição,  inativação  e  
+reativação.
+ 
+A
+ 
+inativação
+ 
+preserva
+ 
+os
+ 
+dados
+ 
+e
+ 
+os
+ 
+vínculos.
+ 
+As
+ 
+validações
+ 
+e
+ 
+as
+ 
+respostas
+ 
+às
+ 
+falhas
+ 
+estão
+ 
+descritas
+ 
+nas
+ 
+seções
+ 
+3
+ 
+e
+ 
+4.
+ 
+Figura  1  –  Diagrama  de  Caso  de  Uso  
+ 
+Fonte:  O  Autor.  
+ 
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 10  
+NPI,  2026
+  

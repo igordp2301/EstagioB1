@@ -1,0 +1,873 @@
+PÁGINA 1
+ 
+ Núcleo  de  Prática  de  Informática  -  NPI    UniFil  -  Central  de  Reservas   Especificação  de  Caso  de  Uso  
+Versão  2.0                                       
+ 
+
+PÁGINA 2
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Ambientes.docx  
+ 
+Histórico  da  Revisão   
+Data   Versão   Descrição   Autor  
+08/05/2026   1.0   Primeira  versão  do  documento  Especificação  de  Caso  de  Uso  14/10/2026  -  Revisão  1.1:  correções  de  fluxos  e  validações  conforme  orientação;  correspondência  com  os  diagramas  de  sequência.  
+Igor  Domingues  Pereira   
+15/10/2026  2.0  Padronização  dos  fluxos,  referências  e  formatação  conforme  orientações  do  supervisor.  
+Igor  Domingues  Pereira  
+                         
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 2  
+NPI,  2026
+  
+
+PÁGINA 3
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Ambientes.docx  
+ 
+Índice   
+1.  BREVE  DESCRIÇÃO................................................................................................................... 4  2.  Fluxo  Básico  de  Eventos........................................................................................................... 4  2.1.  Listagem  de  ambientes.......................................................................................................... 4  2.2.  Cadastro  de  ambiente............................................................................................................ 5  2.3.  Visualização  de  ambiente...................................................................................................... 5  2.4.  Edição  de  ambiente............................................................................................................... 5  2.5.  Inativação  de  ambiente.......................................................................................................... 6  2.6.  Reativação  de  ambiente........................................................................................................ 6  3.  Fluxos  Alternativos..................................................................................................................... 6  3.1.  Tentativa  de  cadastro  ou  edição  com  dados  inválidos........................................................... 6  3.2.  Nome  de  ambiente  já  cadastrado.......................................................................................... 6  3.3.  Recurso  selecionado  não  encontrado................................................................................... 7  3.4.  Usuário  não  autenticado  ou  sem  permissão.......................................................................... 7  3.5.  Ambiente  não  encontrado...................................................................................................... 7  3.6.  Desistência  da  operação....................................................................................................... 7  3.7.  Nenhum  ambiente  encontrado............................................................................................... 7  3.8.  Identificador  inválido  ou  falha  no  processamento.................................................................. 8  4.  Subfluxos..................................................................................................................................... 8  4.1.  Validação  dos  dados  do  ambiente......................................................................................... 8  5.  CENÁRIOS  CHAVE...................................................................................................................... 8  6.  CONDIÇÕES  PRÉVIAS............................................................................................................... 9  6.1.  Acesso  à  Plataforma.............................................................................................................. 9  6.2.  Banco  de  Dados  Disponível................................................................................................... 9  6.3.  Aplicação  Inicializada............................................................................................................. 9  6.4.  Permissão  de  acesso............................................................................................................. 9  7.  CONDIÇÕES  POSTERIORES..................................................................................................... 9  7.1.  Atualização  do  Banco  de  Dados............................................................................................ 9  7.2.  Atualização  da  Interface........................................................................................................ 9  7.3.  Persistência  dos  dados........................................................................................................ 10  8.  PONTOS  DE  EXTENSÃO.......................................................................................................... 10  9.  REQUISITOS  ESPECIAIS.......................................................................................................... 10  10.  INFORMAÇÕES  ADICIONAIS................................................................................................. 10                               
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 3  
+NPI,  2026
+  
+
+PÁGINA 4
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Ambientes.docx  
+ 
+Especificação  de  Caso  de  Uso:  Suc_Gerenciar_Ambientes  
+1.  BREVE  DESCRIÇÃO  
+Este  caso  de  uso  descreve  o  gerenciamento  dos  ambientes  da  plataforma  UniFil  Central  
+de
+ 
+Reservas.
+ 
+Administradores
+ 
+e
+ 
+Gestores
+ 
+podem
+ 
+cadastrar,
+ 
+editar,
+ 
+inativar
+ 
+e
+ 
+reativar
+ 
+ambientes;
+ 
+Professores
+ 
+também
+ 
+podem
+ 
+consultá-los.
+ 
+O  ambiente  representa  um  espaço  disponibilizado  para  reservas,  com  nome,  tipo,  
+capacidade
+ 
+e
+ 
+recursos
+ 
+associados.
+ 
+O
+ 
+cadastro
+ 
+mantém
+ 
+essas
+ 
+informações
+ 
+disponíveis
+ 
+para
+ 
+consulta
+ 
+e
+ 
+para
+ 
+a
+ 
+solicitação
+ 
+de
+ 
+reservas.
+ 
+As  informações  cadastradas  são  persistidas  no  banco  de  dados  PostgreSQL,  garantindo  
+integridade,
+ 
+atualização
+ 
+e
+ 
+disponibilidade
+ 
+contínua
+ 
+dos
+ 
+dados.
+ 
+2.  Fluxo  Básico  de  Eventos  2.1.  Listagem  de  ambientes  2.1.1.  O  usuário  acessa  a  consulta  de  ambientes.  
+2.1.2.  O  sistema  verifica  a  autenticação  e  o  perfil  do  usuário.  
+2.1.3.  O  sistema  consulta  os  ambientes  conforme  os  critérios  informados.  
+2.1.4.  O  sistema  apresenta  a  listagem  e  as  ações  permitidas  para  o  perfil.  
+2.2.  Cadastro  de  ambiente  2.2.1.  O  Gestor  ou  Administrador  seleciona  Cadastrar  Ambiente.  
+2.2.2.  O  sistema  apresenta  o  formulário.  
+2.2.3.  O  ator  informa  nome,  tipo  e  capacidade;  pode  informar  território/campus,  
+observações
+ 
+e
+ 
+selecionar
+ 
+recursos
+ 
+cadastrados.
+ 
+2.2.4.  O  ator  seleciona  Salvar.  
+2.2.5.  O  sistema  verifica  o  acesso  e  valida  os  dados  conforme  o  subfluxo  4.1.  
+2.2.6.  O  sistema  registra  o  ambiente  e  suas  associações  com  recursos.  
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 4  
+NPI,  2026
+  
+
+PÁGINA 5
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Ambientes.docx  
+ 
+2.2.7.  O  sistema  informa  o  sucesso  e  atualiza  a  listagem.  
+2.3.  Visualização  de  ambiente  2.3.1.  O  usuário  seleciona  um  ambiente  da  listagem.  
+2.3.2.  O  sistema  verifica  o  acesso  e  localiza  o  ambiente.  
+2.3.3.  O  sistema  apresenta  os  dados  do  ambiente  e  seus  recursos.  
+2.3.4.  O  usuário  retorna  à  listagem  ou  seleciona  uma  ação  permitida.  
+2.4.  Edição  de  ambiente  2.4.1.  O  Gestor  ou  Administrador  seleciona  Editar  para  um  ambiente.  
+2.4.2.  O  sistema  verifica  o  acesso,  localiza  o  ambiente  e  apresenta  o  formulário  
+preenchido.
+ 
+2.4.3.  O  ator  altera  os  dados  e  a  seleção  de  recursos.  
+2.4.4.  O  ator  seleciona  Salvar.  
+2.4.5.  O  sistema  valida  os  dados  conforme  o  subfluxo  4.1.  
+2.4.6.  O  sistema  atualiza  o  ambiente  e  suas  associações.  
+2.4.7.  O  sistema  informa  o  sucesso  e  atualiza  a  listagem.  
+2.5.  Inativação  de  ambiente  2.5.1.  O  Gestor  ou  Administrador  seleciona  Inativar  para  um  ambiente.  
+2.5.2.  O  sistema  solicita  confirmação.  
+2.5.3.  O  ator  confirma  a  operação.  
+2.5.4.  O  sistema  verifica  o  acesso  e  a  existência  do  ambiente.  
+2.5.5.  O  sistema  inativa  o  ambiente,  preservando  seus  dados  e  vínculos.  
+2.5.6.  O  sistema  informa  o  sucesso  e  atualiza  a  listagem.  
+2.6.  Reativação  de  ambiente  2.6.1.  O  Gestor  ou  Administrador  seleciona  Ativar  para  um  ambiente  inativo.  
+2.6.2.  O  sistema  verifica  o  acesso  e  a  existência  do  ambiente.  
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 5  
+NPI,  2026
+  
+
+PÁGINA 6
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Ambientes.docx  
+ 
+2.6.3.  O  sistema  reativa  o  ambiente.  
+2.6.4.  O  sistema  informa  o  sucesso  e  atualiza  a  listagem.  
+3.  Fluxos  Alternativos  3.1.  Tentativa  de  cadastro  ou  edição  com  dados  inválidos  3.1.1.  Na  validação  do  cadastro  (2.2.5)  ou  da  edição  (2.4.5),  se  faltar  nome,  tipo  ou  
+capacidade,
+ 
+houver
+ 
+limite
+ 
+excedido
+ 
+ou
+ 
+capacidade
+ 
+inferior
+ 
+a
+ 
+1,
+ 
+o
+ 
+sistema
+ 
+impede
+ 
+a
+ 
+gravação.
+ 
+3.1.2.  O  sistema  informa  os  campos  inválidos.  O  ator  corrige  os  dados  em  2.2.3  ou  2.4.3  e  
+confirma
+ 
+novamente.
+ 
+3.2.  Nome  de  ambiente  já  cadastrado  3.2.1.  Na  verificação  de  unicidade  do  subfluxo  4.1,  chamado  em  2.2.5  ou  2.4.5,  se  o  nome  
+pertencer
+ 
+a
+ 
+outro
+ 
+ambiente,
+ 
+o
+ 
+sistema
+ 
+impede
+ 
+a
+ 
+gravação.
+ 
+3.2.2.  O  sistema  informa  a  duplicidade.  O  ator  altera  o  nome  em  2.2.3  ou  2.4.3  e  confirma  
+novamente.
+ 
+3.3.  Recurso  selecionado  não  encontrado  3.3.1.  Na  validação  dos  recursos  em  2.2.5  ou  2.4.5,  se  um  recurso  selecionado  não  existir,  
+o
+ 
+sistema
+ 
+impede
+ 
+a
+ 
+conclusão
+ 
+do
+ 
+cadastro
+ 
+ou
+ 
+da
+ 
+edição.
+ 
+3.3.2.  O  sistema  informa  o  problema.  O  ator  atualiza  a  seleção  em  2.2.3  ou  2.4.3  e  
+confirma
+ 
+novamente.
+ 
+3.4.  Usuário  não  autenticado  ou  sem  permissão  3.4.1.  Na  verificação  de  acesso  (2.1.2,  2.2.5,  2.3.2,  2.4.2,  2.5.4  ou  2.6.2),  se  a  
+autenticação
+ 
+estiver
+ 
+inválida
+ 
+ou
+ 
+o
+ 
+perfil
+ 
+não
+ 
+permitir
+ 
+a
+ 
+ação,
+ 
+o
+ 
+sistema
+ 
+impede
+ 
+a
+ 
+operação.
+ 
+3.4.2.  A  consulta  permite  Administrador,  Gestor  e  Professor;  alterações  exigem  
+Administrador
+ 
+ou
+ 
+Gestor.
+ 
+Após
+ 
+regularizar
+ 
+o
+ 
+acesso,
+ 
+o
+ 
+usuário
+ 
+reinicia
+ 
+o
+ 
+fluxo
+ 
+desejado.
+ 
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 6  
+NPI,  2026
+  
+
+PÁGINA 7
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Ambientes.docx  
+ 
+3.5.  Ambiente  não  encontrado  3.5.1.  Na  localização  do  ambiente  (2.3.2,  2.4.2,  2.5.4  ou  2.6.2),  se  o  registro  não  existir,  o  
+sistema
+ 
+interrompe
+ 
+a
+ 
+operação
+ 
+e
+ 
+informa
+ 
+a
+ 
+ocorrência.
+ 
+3.5.2.  O  usuário  atualiza  a  listagem  em  2.1.3  e  seleciona  um  ambiente  existente.  
+3.6.  Desistência  da  operação  3.6.1.  No  formulário  de  cadastro  ou  edição  (2.2.3  ou  2.4.3),  antes  do  envio,  ou  na  
+confirmação
+ 
+de
+ 
+inativação
+ 
+(2.5.2),
+ 
+se
+ 
+o
+ 
+ator
+ 
+desistir,
+ 
+o
+ 
+sistema
+ 
+encerra
+ 
+a
+ 
+ação
+ 
+sem
+ 
+gravar
+ 
+alterações.
+ 
+3.6.2.  O  ator  retorna  à  listagem  em  2.1.4.  
+3.7.  Nenhum  ambiente  encontrado  3.7.1.  Na  consulta  de  ambientes  (2.1.3),  se  nenhum  registro  corresponder  aos  critérios,  o  
+sistema
+ 
+apresenta
+ 
+uma
+ 
+listagem
+ 
+vazia.
+ 
+3.7.2.  O  usuário  altera  os  critérios  e  retorna  a  2.1.3  ou,  quando  autorizado,  inicia  um  
+cadastro
+ 
+em
+ 
+2.2.1.
+ 
+3.8.  Identificador  inválido  ou  falha  no  processamento  3.8.1.  Na  localização  de  um  ambiente  (2.3.2,  2.4.2,  2.5.4  ou  2.6.2),  um  identificador  
+inválido
+ 
+impede
+ 
+a
+ 
+operação.
+ 
+Uma
+ 
+falha
+ 
+de
+ 
+serviço
+ 
+durante
+ 
+consulta
+ 
+ou
+ 
+gravação
+ 
+(2.1.3,
+ 
+2.2.6,
+ 
+2.4.6,
+ 
+2.5.5
+ 
+ou
+ 
+2.6.3)
+ 
+impede
+ 
+a
+ 
+confirmação
+ 
+de
+ 
+sucesso.
+ 
+3.8.2.  O  sistema  informa  o  erro.  Antes  de  repetir  uma  gravação  sem  resposta  conclusiva,  o  
+usuário
+ 
+consulta
+ 
+a
+ 
+listagem
+ 
+em
+ 
+2.1.3
+ 
+para
+ 
+verificar
+ 
+o
+ 
+estado
+ 
+atual.
+ 
+4.  Subfluxos  4.1.  Validação  dos  dados  do  ambiente  
+Invocado  no  cadastro  (2.2.5)  e  na  edição  (2.4.5).  
+4.1.1.  O  sistema  exige  nome  com  até  120  caracteres,  tipo  com  até  80  caracteres  e  
+capacidade
+ 
+maior
+ 
+ou
+ 
+igual
+ 
+a
+ 
+1.
+ 
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 7  
+NPI,  2026
+  
+
+PÁGINA 8
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Ambientes.docx  
+ 
+4.1.2.  O  sistema  aceita  território/campus  opcional  com  até  120  caracteres  e  observações  
+opcionais
+ 
+com
+ 
+até
+ 
+500
+ 
+caracteres.
+ 
+4.1.3.  O  sistema  verifica  se  o  nome  já  pertence  a  outro  ambiente,  desconsiderando  o  
+próprio
+ 
+registro
+ 
+na
+ 
+edição.
+ 
+4.1.4.  O  sistema  verifica  a  existência  de  todos  os  recursos  selecionados.  Uma  seleção  
+ausente
+ 
+ou
+ 
+vazia
+ 
+mantém
+ 
+o
+ 
+ambiente
+ 
+sem
+ 
+recursos
+ 
+associados.
+ 
+4.1.5.  Com  os  dados  válidos,  retorna  a  2.2.6  ou  2.4.6.  Em  caso  de  inconsistência,  segue  
+3.1,
+ 
+3.2
+ 
+ou
+ 
+3.3.
+ 
+5.  CENÁRIOS  CHAVE  
+Os  cenários  chave  do  caso  de  uso  SUC_Gerenciar_Ambientes  podem  ser  definidos  por:  
+●  Cadastro  de  ambientes  ●  Consulta  de  ambientes  cadastrados  ●  Atualização  de  informações  dos  ambientes  ●  Inativação  de  ambientes  ●  Persistência  das  informações  no  banco  de  dados  ●  Atualização  automática  da  listagem  de  ambientes  
+Também  fazem  parte  do  cenário  principal:  
+●  Validação  de  dados  obrigatórios  ●  Controle  de  integridade  das  informações  6.  CONDIÇÕES  PRÉVIAS  6.1.  Acesso  à  Plataforma  
+O  usuário  deve  possuir  acesso  ao  sistema  para  utilizar  as  funcionalidades  de  
+gerenciamento
+ 
+de
+ 
+ambientes.
+ 
+ 
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 8  
+NPI,  2026
+  
+
+PÁGINA 9
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Ambientes.docx  
+ 
+6.2.  Banco  de  Dados  Disponível  
+O  sistema  deve  possuir  conexão  ativa  com  o  banco  de  dados  PostgreSQL  para  
+armazenamento
+ 
+e
+ 
+consulta
+ 
+das
+ 
+informações.
+ 
+ 
+6.3.  Aplicação  Inicializada  
+A  aplicação  deve  estar  em  execução,  com  os  serviços  de  back-end  e  persistência  
+funcionando
+ 
+corretamente.
+ 
+ 
+6.4.  Permissão  de  acesso  
+O  usuário  deve  possuir  permissão  para  realizar  operações  de  gerenciamento  de  
+ambientes.
+ 
+ 
+7.  CONDIÇÕES  POSTERIORES  7.1.  Atualização  do  Banco  de  Dados  
+Após  a  conclusão  das  operações  de  cadastro,  edição  ou  inativação,  o  sistema  atualiza  as  
+informações
+ 
+persistidas
+ 
+no
+ 
+banco
+ 
+de
+ 
+dados
+ 
+PostgreSQL.
+ 
+ 
+7.2.  Atualização  da  Interface  
+Após  qualquer  alteração  realizada:  
+●  o  sistema  atualiza  a  listagem  de  ambientes.  ●  os  dados  passam  a  estar  disponíveis  para  consulta  imediata.  7.3.  Persistência  dos  dados  
+As  informações  permanecem  armazenadas  no  banco  de  dados  mesmo  após  
+encerramento
+ 
+da
+ 
+aplicação.
+ 
+ 
+8.  PONTOS  DE  EXTENSÃO  
+O  caso  de  uso  pode  se  relacionar  com  os  seguintes  pontos  de  extensão:  
+●  Gerenciamento  de  reservas  
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 9  
+NPI,  2026
+  
+
+PÁGINA 10
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Ambientes.docx  
+ 
+●  Gerenciamento  de  agendamentos  ●  Dashboard  administrativo  ●  Relatórios  gerenciais  ●  Controle  de  disponibilidade  de  ambientes  ●  Histórico  de  utilização  dos  ambientes  9.  REQUISITOS  ESPECIAIS  
+O  caso  de  uso  não  possui  requisitos  especiais.  
+10.  INFORMAÇÕES  ADICIONAIS  
+A  consulta  de  ambientes  permite  os  perfis  Administrador,  Gestor  e  Professor.  Cadastro,  
+edição,
+ 
+inativação
+ 
+e
+ 
+reativação
+ 
+exigem
+ 
+Administrador
+ 
+ou
+ 
+Gestor.
+ 
+A
+ 
+associação
+ 
+de
+ 
+recursos
+ 
+é
+ 
+definida
+ 
+no
+ 
+cadastro
+ 
+ou
+ 
+na
+ 
+edição
+ 
+do
+ 
+ambiente;
+ 
+a
+ 
+inativação
+ 
+preserva
+ 
+os
+ 
+registros
+ 
+e
+ 
+seus
+ 
+vínculos.
+ 
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 10  
+NPI,  2026
+  
+
+PÁGINA 11
+ UniFil  -  Central  de  Reservas  Versão:  2.0  
+Especificação  de  Caso  de  Uso   Data:  15/10/2026  
+Especificação  de  Caso  de  Uso  -  Gerenciar  Ambientes.docx  
+ 
+Figura  1  –  Diagrama  de  Caso  de  Uso  
+ 
+Fonte:  O  Autor.  
+ 
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 11  
+NPI,  2026
+  

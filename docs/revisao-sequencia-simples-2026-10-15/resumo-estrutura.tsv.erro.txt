@@ -1,0 +1,5 @@
+com.change_vision.jude.api.inf.exception.InvalidEditingException: Parameter should be set correctly.
+	at xh.b(X:748)
+	at xh.createMessage(X:533)
+	at AjustarValidacoesSimples.apply(AjustarValidacoesSimples.java:84)
+	at AjustarValidacoesSimples.main(AjustarValidacoesSimples.java:114)

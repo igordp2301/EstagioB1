@@ -1,0 +1,4383 @@
+{
+  "summary": {
+    "class_operations": 80,
+    "class_code_mismatches": [],
+    "messages": 220,
+    "main_calls": 26,
+    "main_call_mismatches": [],
+    "self_calls": 14
+  },
+  "class_checks": [
+    {
+      "class": "Notificacao",
+      "name": "onCreate",
+      "params": "",
+      "return": "void",
+      "match": true,
+      "code": {
+        "name": "onCreate",
+        "return": "void",
+        "visibility": "public",
+        "params": [],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\entity\\Notificacao.java",
+        "line": 58
+      }
+    },
+    {
+      "class": "ReservaService",
+      "name": "listarReservas",
+      "params": "status:ReservaStatus,ambienteId:UUID,data:LocalDate",
+      "return": "List<Reserva>",
+      "match": true,
+      "code": {
+        "name": "listarReservas",
+        "return": "List<Reserva>",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "status",
+            "type": "ReservaStatus"
+          },
+          {
+            "name": "ambienteId",
+            "type": "UUID"
+          },
+          {
+            "name": "data",
+            "type": "LocalDate"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+        "line": 46
+      }
+    },
+    {
+      "class": "ReservaService",
+      "name": "visualizarReserva",
+      "params": "id:UUID",
+      "return": "Reserva",
+      "match": true,
+      "code": {
+        "name": "visualizarReserva",
+        "return": "Reserva",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+        "line": 80
+      }
+    },
+    {
+      "class": "ReservaService",
+      "name": "solicitarReserva",
+      "params": "request:ReservaRequest",
+      "return": "Reserva",
+      "match": true,
+      "code": {
+        "name": "solicitarReserva",
+        "return": "Reserva",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "request",
+            "type": "ReservaRequest"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+        "line": 87
+      }
+    },
+    {
+      "class": "ReservaService",
+      "name": "editarReserva",
+      "params": "id:UUID,request:ReservaRequest",
+      "return": "Reserva",
+      "match": true,
+      "code": {
+        "name": "editarReserva",
+        "return": "Reserva",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          },
+          {
+            "name": "request",
+            "type": "ReservaRequest"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+        "line": 111
+      }
+    },
+    {
+      "class": "ReservaService",
+      "name": "cancelarReserva",
+      "params": "id:UUID,motivo:String",
+      "return": "Reserva",
+      "match": true,
+      "code": {
+        "name": "cancelarReserva",
+        "return": "Reserva",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          },
+          {
+            "name": "motivo",
+            "type": "String"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+        "line": 135
+      }
+    },
+    {
+      "class": "ReservaService",
+      "name": "aprovarReserva",
+      "params": "id:UUID",
+      "return": "Reserva",
+      "match": true,
+      "code": {
+        "name": "aprovarReserva",
+        "return": "Reserva",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+        "line": 150
+      }
+    },
+    {
+      "class": "ReservaService",
+      "name": "reprovarReserva",
+      "params": "id:UUID,justificativa:String",
+      "return": "Reserva",
+      "match": true,
+      "code": {
+        "name": "reprovarReserva",
+        "return": "Reserva",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          },
+          {
+            "name": "justificativa",
+            "type": "String"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+        "line": 170
+      }
+    },
+    {
+      "class": "RegraService",
+      "name": "listarRegras",
+      "params": "ativo:Boolean,ambienteId:UUID,tipo:String",
+      "return": "List<Regra>",
+      "match": true,
+      "code": {
+        "name": "listarRegras",
+        "return": "List<Regra>",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "ativo",
+            "type": "Boolean"
+          },
+          {
+            "name": "ambienteId",
+            "type": "UUID"
+          },
+          {
+            "name": "tipo",
+            "type": "String"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RegraService.java",
+        "line": 35
+      }
+    },
+    {
+      "class": "RegraService",
+      "name": "visualizarRegra",
+      "params": "id:UUID",
+      "return": "Regra",
+      "match": true,
+      "code": {
+        "name": "visualizarRegra",
+        "return": "Regra",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RegraService.java",
+        "line": 61
+      }
+    },
+    {
+      "class": "RegraService",
+      "name": "criarRegra",
+      "params": "request:RegraRequest",
+      "return": "Regra",
+      "match": true,
+      "code": {
+        "name": "criarRegra",
+        "return": "Regra",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "request",
+            "type": "RegraRequest"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RegraService.java",
+        "line": 70
+      }
+    },
+    {
+      "class": "RegraService",
+      "name": "atualizarRegra",
+      "params": "id:UUID,request:RegraRequest",
+      "return": "Regra",
+      "match": true,
+      "code": {
+        "name": "atualizarRegra",
+        "return": "Regra",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          },
+          {
+            "name": "request",
+            "type": "RegraRequest"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RegraService.java",
+        "line": 87
+      }
+    },
+    {
+      "class": "RegraService",
+      "name": "inativarRegra",
+      "params": "id:UUID",
+      "return": "Regra",
+      "match": true,
+      "code": {
+        "name": "inativarRegra",
+        "return": "Regra",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RegraService.java",
+        "line": 105
+      }
+    },
+    {
+      "class": "RegraService",
+      "name": "ativarRegra",
+      "params": "id:UUID",
+      "return": "Regra",
+      "match": true,
+      "code": {
+        "name": "ativarRegra",
+        "return": "Regra",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RegraService.java",
+        "line": 115
+      }
+    },
+    {
+      "class": "RegraService",
+      "name": "validarReservaPermitida",
+      "params": "ambiente:Ambiente,solicitante:Usuario,inicioEm:OffsetDateTime,fimEm:OffsetDateTime",
+      "return": "void",
+      "match": true,
+      "code": {
+        "name": "validarReservaPermitida",
+        "return": "void",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "ambiente",
+            "type": "Ambiente"
+          },
+          {
+            "name": "solicitante",
+            "type": "Usuario"
+          },
+          {
+            "name": "inicioEm",
+            "type": "OffsetDateTime"
+          },
+          {
+            "name": "fimEm",
+            "type": "OffsetDateTime"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RegraService.java",
+        "line": 125
+      }
+    },
+    {
+      "class": "RegraService",
+      "name": "validarAcessoAoAmbiente",
+      "params": "usuario:Usuario,ambiente:Ambiente",
+      "return": "void",
+      "match": true,
+      "code": {
+        "name": "validarAcessoAoAmbiente",
+        "return": "void",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "usuario",
+            "type": "Usuario"
+          },
+          {
+            "name": "ambiente",
+            "type": "Ambiente"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RegraService.java",
+        "line": 140
+      }
+    },
+    {
+      "class": "Usuario",
+      "name": "onCreate",
+      "params": "",
+      "return": "void",
+      "match": true,
+      "code": {
+        "name": "onCreate",
+        "return": "void",
+        "visibility": "public",
+        "params": [],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\entity\\Usuario.java",
+        "line": 64
+      }
+    },
+    {
+      "class": "Usuario",
+      "name": "onUpdate",
+      "params": "",
+      "return": "void",
+      "match": true,
+      "code": {
+        "name": "onUpdate",
+        "return": "void",
+        "visibility": "public",
+        "params": [],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\entity\\Usuario.java",
+        "line": 76
+      }
+    },
+    {
+      "class": "RecursoService",
+      "name": "listarRecursos",
+      "params": "",
+      "return": "List<Recurso>",
+      "match": true,
+      "code": {
+        "name": "listarRecursos",
+        "return": "List<Recurso>",
+        "visibility": "public",
+        "params": [],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RecursoService.java",
+        "line": 25
+      }
+    },
+    {
+      "class": "RecursoService",
+      "name": "criarRecurso",
+      "params": "request:RecursoRequest",
+      "return": "Recurso",
+      "match": true,
+      "code": {
+        "name": "criarRecurso",
+        "return": "Recurso",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "request",
+            "type": "RecursoRequest"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RecursoService.java",
+        "line": 30
+      }
+    },
+    {
+      "class": "RecursoService",
+      "name": "atualizarRecurso",
+      "params": "id:UUID,request:RecursoRequest",
+      "return": "Recurso",
+      "match": true,
+      "code": {
+        "name": "atualizarRecurso",
+        "return": "Recurso",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          },
+          {
+            "name": "request",
+            "type": "RecursoRequest"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RecursoService.java",
+        "line": 45
+      }
+    },
+    {
+      "class": "RecursoService",
+      "name": "excluirRecurso",
+      "params": "id:UUID",
+      "return": "void",
+      "match": true,
+      "code": {
+        "name": "excluirRecurso",
+        "return": "void",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RecursoService.java",
+        "line": 59
+      }
+    },
+    {
+      "class": "RecursoService",
+      "name": "findById",
+      "params": "id:UUID",
+      "return": "Recurso",
+      "match": true,
+      "code": {
+        "name": "findById",
+        "return": "Recurso",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RecursoService.java",
+        "line": 72
+      }
+    },
+    {
+      "class": "RecursoService",
+      "name": "findAllByIds",
+      "params": "ids:Set<UUID>",
+      "return": "Set<Recurso>",
+      "match": true,
+      "code": {
+        "name": "findAllByIds",
+        "return": "Set<Recurso>",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "ids",
+            "type": "Set<UUID>"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RecursoService.java",
+        "line": 78
+      }
+    },
+    {
+      "class": "RegraController",
+      "name": "listarRegras",
+      "params": "ativo:Boolean,ambienteId:UUID,tipo:String",
+      "return": "List<RegraResponse>",
+      "match": true,
+      "code": {
+        "name": "listarRegras",
+        "return": "List<RegraResponse>",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "ativo",
+            "type": "Boolean"
+          },
+          {
+            "name": "ambienteId",
+            "type": "UUID"
+          },
+          {
+            "name": "tipo",
+            "type": "String"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\RegraController.java",
+        "line": 37
+      }
+    },
+    {
+      "class": "RegraController",
+      "name": "visualizarRegra",
+      "params": "id:UUID",
+      "return": "RegraResponse",
+      "match": true,
+      "code": {
+        "name": "visualizarRegra",
+        "return": "RegraResponse",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\RegraController.java",
+        "line": 47
+      }
+    },
+    {
+      "class": "RegraController",
+      "name": "criarRegra",
+      "params": "request:RegraRequest",
+      "return": "ResponseEntity<RegraResponse>",
+      "match": true,
+      "code": {
+        "name": "criarRegra",
+        "return": "ResponseEntity<RegraResponse>",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "request",
+            "type": "RegraRequest"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\RegraController.java",
+        "line": 53
+      }
+    },
+    {
+      "class": "RegraController",
+      "name": "atualizarRegra",
+      "params": "id:UUID,request:RegraRequest",
+      "return": "RegraResponse",
+      "match": true,
+      "code": {
+        "name": "atualizarRegra",
+        "return": "RegraResponse",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          },
+          {
+            "name": "request",
+            "type": "RegraRequest"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\RegraController.java",
+        "line": 60
+      }
+    },
+    {
+      "class": "RegraController",
+      "name": "inativarRegra",
+      "params": "id:UUID",
+      "return": "RegraResponse",
+      "match": true,
+      "code": {
+        "name": "inativarRegra",
+        "return": "RegraResponse",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\RegraController.java",
+        "line": 66
+      }
+    },
+    {
+      "class": "RegraController",
+      "name": "ativarRegra",
+      "params": "id:UUID",
+      "return": "RegraResponse",
+      "match": true,
+      "code": {
+        "name": "ativarRegra",
+        "return": "RegraResponse",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\RegraController.java",
+        "line": 72
+      }
+    },
+    {
+      "class": "Reserva",
+      "name": "onCreate",
+      "params": "",
+      "return": "void",
+      "match": true,
+      "code": {
+        "name": "onCreate",
+        "return": "void",
+        "visibility": "public",
+        "params": [],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\entity\\Reserva.java",
+        "line": 72
+      }
+    },
+    {
+      "class": "Reserva",
+      "name": "onUpdate",
+      "params": "",
+      "return": "void",
+      "match": true,
+      "code": {
+        "name": "onUpdate",
+        "return": "void",
+        "visibility": "public",
+        "params": [],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\entity\\Reserva.java",
+        "line": 85
+      }
+    },
+    {
+      "class": "ReservaController",
+      "name": "listarReservas",
+      "params": "status:ReservaStatus,ambienteId:UUID,data:LocalDate",
+      "return": "List<ReservaResponse>",
+      "match": true,
+      "code": {
+        "name": "listarReservas",
+        "return": "List<ReservaResponse>",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "status",
+            "type": "ReservaStatus"
+          },
+          {
+            "name": "ambienteId",
+            "type": "UUID"
+          },
+          {
+            "name": "data",
+            "type": "LocalDate"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\ReservaController.java",
+        "line": 41
+      }
+    },
+    {
+      "class": "ReservaController",
+      "name": "visualizarReserva",
+      "params": "id:UUID",
+      "return": "ReservaResponse",
+      "match": true,
+      "code": {
+        "name": "visualizarReserva",
+        "return": "ReservaResponse",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\ReservaController.java",
+        "line": 51
+      }
+    },
+    {
+      "class": "ReservaController",
+      "name": "solicitarReserva",
+      "params": "request:ReservaRequest",
+      "return": "ResponseEntity<ReservaResponse>",
+      "match": true,
+      "code": {
+        "name": "solicitarReserva",
+        "return": "ResponseEntity<ReservaResponse>",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "request",
+            "type": "ReservaRequest"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\ReservaController.java",
+        "line": 58
+      }
+    },
+    {
+      "class": "ReservaController",
+      "name": "editarReserva",
+      "params": "id:UUID,request:ReservaRequest",
+      "return": "ReservaResponse",
+      "match": true,
+      "code": {
+        "name": "editarReserva",
+        "return": "ReservaResponse",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          },
+          {
+            "name": "request",
+            "type": "ReservaRequest"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\ReservaController.java",
+        "line": 66
+      }
+    },
+    {
+      "class": "ReservaController",
+      "name": "cancelarReserva",
+      "params": "id:UUID,request:CancelarReservaRequest",
+      "return": "ReservaResponse",
+      "match": true,
+      "code": {
+        "name": "cancelarReserva",
+        "return": "ReservaResponse",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          },
+          {
+            "name": "request",
+            "type": "CancelarReservaRequest"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\ReservaController.java",
+        "line": 73
+      }
+    },
+    {
+      "class": "ReservaController",
+      "name": "aprovarReserva",
+      "params": "id:UUID",
+      "return": "ReservaResponse",
+      "match": true,
+      "code": {
+        "name": "aprovarReserva",
+        "return": "ReservaResponse",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\ReservaController.java",
+        "line": 80
+      }
+    },
+    {
+      "class": "ReservaController",
+      "name": "reprovarReserva",
+      "params": "id:UUID,request:ReprovarReservaRequest",
+      "return": "ReservaResponse",
+      "match": true,
+      "code": {
+        "name": "reprovarReserva",
+        "return": "ReservaResponse",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          },
+          {
+            "name": "request",
+            "type": "ReprovarReservaRequest"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\ReservaController.java",
+        "line": 87
+      }
+    },
+    {
+      "class": "RecursoController",
+      "name": "listarRecursos",
+      "params": "",
+      "return": "List<RecursoResponse>",
+      "match": true,
+      "code": {
+        "name": "listarRecursos",
+        "return": "List<RecursoResponse>",
+        "visibility": "public",
+        "params": [],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\RecursoController.java",
+        "line": 37
+      }
+    },
+    {
+      "class": "RecursoController",
+      "name": "buscarRecurso",
+      "params": "id:UUID",
+      "return": "RecursoResponse",
+      "match": true,
+      "code": {
+        "name": "buscarRecurso",
+        "return": "RecursoResponse",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\RecursoController.java",
+        "line": 43
+      }
+    },
+    {
+      "class": "RecursoController",
+      "name": "criarRecurso",
+      "params": "request:RecursoRequest",
+      "return": "ResponseEntity<RecursoResponse>",
+      "match": true,
+      "code": {
+        "name": "criarRecurso",
+        "return": "ResponseEntity<RecursoResponse>",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "request",
+            "type": "RecursoRequest"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\RecursoController.java",
+        "line": 49
+      }
+    },
+    {
+      "class": "RecursoController",
+      "name": "atualizarRecurso",
+      "params": "id:UUID,request:RecursoRequest",
+      "return": "RecursoResponse",
+      "match": true,
+      "code": {
+        "name": "atualizarRecurso",
+        "return": "RecursoResponse",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          },
+          {
+            "name": "request",
+            "type": "RecursoRequest"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\RecursoController.java",
+        "line": 56
+      }
+    },
+    {
+      "class": "RecursoController",
+      "name": "excluirRecurso",
+      "params": "id:UUID",
+      "return": "ResponseEntity<Void>",
+      "match": true,
+      "code": {
+        "name": "excluirRecurso",
+        "return": "ResponseEntity<Void>",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\RecursoController.java",
+        "line": 62
+      }
+    },
+    {
+      "class": "ReservaHistorico",
+      "name": "onCreate",
+      "params": "",
+      "return": "void",
+      "match": true,
+      "code": {
+        "name": "onCreate",
+        "return": "void",
+        "visibility": "public",
+        "params": [],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\entity\\ReservaHistorico.java",
+        "line": 44
+      }
+    },
+    {
+      "class": "Regra",
+      "name": "onCreate",
+      "params": "",
+      "return": "void",
+      "match": true,
+      "code": {
+        "name": "onCreate",
+        "return": "void",
+        "visibility": "public",
+        "params": [],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\entity\\Regra.java",
+        "line": 55
+      }
+    },
+    {
+      "class": "AmbienteController",
+      "name": "visualizarAmbientes",
+      "params": "ativo:Boolean,nome:String,tipo:String,campus:String,recursoId:UUID",
+      "return": "List<AmbienteResponse>",
+      "match": true,
+      "code": {
+        "name": "visualizarAmbientes",
+        "return": "List<AmbienteResponse>",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "ativo",
+            "type": "Boolean"
+          },
+          {
+            "name": "nome",
+            "type": "String"
+          },
+          {
+            "name": "tipo",
+            "type": "String"
+          },
+          {
+            "name": "campus",
+            "type": "String"
+          },
+          {
+            "name": "recursoId",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\AmbienteController.java",
+        "line": 39
+      }
+    },
+    {
+      "class": "AmbienteController",
+      "name": "findAmbientes",
+      "params": "id:UUID",
+      "return": "AmbienteResponse",
+      "match": true,
+      "code": {
+        "name": "findAmbientes",
+        "return": "AmbienteResponse",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\AmbienteController.java",
+        "line": 51
+      }
+    },
+    {
+      "class": "AmbienteController",
+      "name": "cadastrarAmbientes",
+      "params": "request:AmbienteRequest",
+      "return": "ResponseEntity<AmbienteResponse>",
+      "match": true,
+      "code": {
+        "name": "cadastrarAmbientes",
+        "return": "ResponseEntity<AmbienteResponse>",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "request",
+            "type": "AmbienteRequest"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\AmbienteController.java",
+        "line": 58
+      }
+    },
+    {
+      "class": "AmbienteController",
+      "name": "atualizarAmbientes",
+      "params": "id:UUID,request:AmbienteRequest",
+      "return": "AmbienteResponse",
+      "match": true,
+      "code": {
+        "name": "atualizarAmbientes",
+        "return": "AmbienteResponse",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          },
+          {
+            "name": "request",
+            "type": "AmbienteRequest"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\AmbienteController.java",
+        "line": 66
+      }
+    },
+    {
+      "class": "AmbienteController",
+      "name": "inativarAmbientes",
+      "params": "id:UUID",
+      "return": "AmbienteResponse",
+      "match": true,
+      "code": {
+        "name": "inativarAmbientes",
+        "return": "AmbienteResponse",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\AmbienteController.java",
+        "line": 73
+      }
+    },
+    {
+      "class": "AmbienteController",
+      "name": "ativarAmbientes",
+      "params": "id:UUID",
+      "return": "AmbienteResponse",
+      "match": true,
+      "code": {
+        "name": "ativarAmbientes",
+        "return": "AmbienteResponse",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\AmbienteController.java",
+        "line": 80
+      }
+    },
+    {
+      "class": "AmbienteController",
+      "name": "verificarDisponibilidade",
+      "params": "id:UUID",
+      "return": "DisponibilidadeResponse",
+      "match": true,
+      "code": {
+        "name": "verificarDisponibilidade",
+        "return": "DisponibilidadeResponse",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\AmbienteController.java",
+        "line": 86
+      }
+    },
+    {
+      "class": "AmbienteController",
+      "name": "listarReservas",
+      "params": "id:UUID",
+      "return": "List<ReservaResponse>",
+      "match": true,
+      "code": {
+        "name": "listarReservas",
+        "return": "List<ReservaResponse>",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\AmbienteController.java",
+        "line": 92
+      }
+    },
+    {
+      "class": "UsuarioService",
+      "name": "visualizarUsuarios",
+      "params": "ativo:Boolean,nome:String,email:String,perfil:String",
+      "return": "List<Usuario>",
+      "match": true,
+      "code": {
+        "name": "visualizarUsuarios",
+        "return": "List<Usuario>",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "ativo",
+            "type": "Boolean"
+          },
+          {
+            "name": "nome",
+            "type": "String"
+          },
+          {
+            "name": "email",
+            "type": "String"
+          },
+          {
+            "name": "perfil",
+            "type": "String"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+        "line": 32
+      }
+    },
+    {
+      "class": "UsuarioService",
+      "name": "cadastrarUsuarios",
+      "params": "request:UsuarioRequest",
+      "return": "Usuario",
+      "match": true,
+      "code": {
+        "name": "cadastrarUsuarios",
+        "return": "Usuario",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "request",
+            "type": "UsuarioRequest"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+        "line": 37
+      }
+    },
+    {
+      "class": "UsuarioService",
+      "name": "findById",
+      "params": "id:UUID",
+      "return": "Usuario",
+      "match": true,
+      "code": {
+        "name": "findById",
+        "return": "Usuario",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+        "line": 101
+      }
+    },
+    {
+      "class": "UsuarioService",
+      "name": "atualizarUsuarios",
+      "params": "id:UUID,request:UsuarioRequest",
+      "return": "Usuario",
+      "match": true,
+      "code": {
+        "name": "atualizarUsuarios",
+        "return": "Usuario",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          },
+          {
+            "name": "request",
+            "type": "UsuarioRequest"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+        "line": 118
+      }
+    },
+    {
+      "class": "UsuarioService",
+      "name": "inativarUsuario",
+      "params": "id:UUID",
+      "return": "Usuario",
+      "match": true,
+      "code": {
+        "name": "inativarUsuario",
+        "return": "Usuario",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+        "line": 153
+      }
+    },
+    {
+      "class": "UsuarioService",
+      "name": "ativarUsuario",
+      "params": "id:UUID",
+      "return": "Usuario",
+      "match": true,
+      "code": {
+        "name": "ativarUsuario",
+        "return": "Usuario",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+        "line": 160
+      }
+    },
+    {
+      "class": "UsuarioService",
+      "name": "atribuirPerfil",
+      "params": "id:UUID,perfil:String",
+      "return": "Usuario",
+      "match": true,
+      "code": {
+        "name": "atribuirPerfil",
+        "return": "Usuario",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          },
+          {
+            "name": "perfil",
+            "type": "String"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+        "line": 172
+      }
+    },
+    {
+      "class": "UsuarioService",
+      "name": "removerPerfil",
+      "params": "id:UUID",
+      "return": "Usuario",
+      "match": true,
+      "code": {
+        "name": "removerPerfil",
+        "return": "Usuario",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+        "line": 179
+      }
+    },
+    {
+      "class": "AmbienteService",
+      "name": "visualizarAmbientes",
+      "params": "ativo:Boolean,nome:String,tipo:String,campus:String,recursoId:UUID",
+      "return": "List<Ambiente>",
+      "match": true,
+      "code": {
+        "name": "visualizarAmbientes",
+        "return": "List<Ambiente>",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "ativo",
+            "type": "Boolean"
+          },
+          {
+            "name": "nome",
+            "type": "String"
+          },
+          {
+            "name": "tipo",
+            "type": "String"
+          },
+          {
+            "name": "campus",
+            "type": "String"
+          },
+          {
+            "name": "recursoId",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\AmbienteService.java",
+        "line": 34
+      }
+    },
+    {
+      "class": "AmbienteService",
+      "name": "cadastrarAmbientes",
+      "params": "request:AmbienteRequest",
+      "return": "Ambiente",
+      "match": true,
+      "code": {
+        "name": "cadastrarAmbientes",
+        "return": "Ambiente",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "request",
+            "type": "AmbienteRequest"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\AmbienteService.java",
+        "line": 39
+      }
+    },
+    {
+      "class": "AmbienteService",
+      "name": "findById",
+      "params": "id:UUID",
+      "return": "Ambiente",
+      "match": true,
+      "code": {
+        "name": "findById",
+        "return": "Ambiente",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\AmbienteService.java",
+        "line": 101
+      }
+    },
+    {
+      "class": "AmbienteService",
+      "name": "atualizarAmbientes",
+      "params": "id:UUID,request:AmbienteRequest",
+      "return": "Ambiente",
+      "match": true,
+      "code": {
+        "name": "atualizarAmbientes",
+        "return": "Ambiente",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          },
+          {
+            "name": "request",
+            "type": "AmbienteRequest"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\AmbienteService.java",
+        "line": 112
+      }
+    },
+    {
+      "class": "AmbienteService",
+      "name": "inativarAmbientes",
+      "params": "id:UUID",
+      "return": "Ambiente",
+      "match": true,
+      "code": {
+        "name": "inativarAmbientes",
+        "return": "Ambiente",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\AmbienteService.java",
+        "line": 143
+      }
+    },
+    {
+      "class": "AmbienteService",
+      "name": "ativarAmbientes",
+      "params": "id:UUID",
+      "return": "Ambiente",
+      "match": true,
+      "code": {
+        "name": "ativarAmbientes",
+        "return": "Ambiente",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\AmbienteService.java",
+        "line": 150
+      }
+    },
+    {
+      "class": "AmbienteService",
+      "name": "verificarDisponibilidade",
+      "params": "id:UUID",
+      "return": "DisponibilidadeResponse",
+      "match": true,
+      "code": {
+        "name": "verificarDisponibilidade",
+        "return": "DisponibilidadeResponse",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\AmbienteService.java",
+        "line": 157
+      }
+    },
+    {
+      "class": "AmbienteService",
+      "name": "listarReservas",
+      "params": "id:UUID",
+      "return": "List<Reserva>",
+      "match": true,
+      "code": {
+        "name": "listarReservas",
+        "return": "List<Reserva>",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\AmbienteService.java",
+        "line": 165
+      }
+    },
+    {
+      "class": "UsuarioController",
+      "name": "visualizarUsuarios",
+      "params": "ativo:Boolean,nome:String,email:String,perfil:String",
+      "return": "List<UsuarioResponse>",
+      "match": true,
+      "code": {
+        "name": "visualizarUsuarios",
+        "return": "List<UsuarioResponse>",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "ativo",
+            "type": "Boolean"
+          },
+          {
+            "name": "nome",
+            "type": "String"
+          },
+          {
+            "name": "email",
+            "type": "String"
+          },
+          {
+            "name": "perfil",
+            "type": "String"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\UsuarioController.java",
+        "line": 38
+      }
+    },
+    {
+      "class": "UsuarioController",
+      "name": "findUsuarios",
+      "params": "id:UUID",
+      "return": "UsuarioResponse",
+      "match": true,
+      "code": {
+        "name": "findUsuarios",
+        "return": "UsuarioResponse",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\UsuarioController.java",
+        "line": 49
+      }
+    },
+    {
+      "class": "UsuarioController",
+      "name": "cadastrarUsuarios",
+      "params": "request:UsuarioRequest",
+      "return": "ResponseEntity<UsuarioResponse>",
+      "match": true,
+      "code": {
+        "name": "cadastrarUsuarios",
+        "return": "ResponseEntity<UsuarioResponse>",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "request",
+            "type": "UsuarioRequest"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\UsuarioController.java",
+        "line": 55
+      }
+    },
+    {
+      "class": "UsuarioController",
+      "name": "atualizarUsuarios",
+      "params": "id:UUID,request:UsuarioRequest",
+      "return": "UsuarioResponse",
+      "match": true,
+      "code": {
+        "name": "atualizarUsuarios",
+        "return": "UsuarioResponse",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          },
+          {
+            "name": "request",
+            "type": "UsuarioRequest"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\UsuarioController.java",
+        "line": 62
+      }
+    },
+    {
+      "class": "UsuarioController",
+      "name": "inativarUsuario",
+      "params": "id:UUID",
+      "return": "UsuarioResponse",
+      "match": true,
+      "code": {
+        "name": "inativarUsuario",
+        "return": "UsuarioResponse",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\UsuarioController.java",
+        "line": 68
+      }
+    },
+    {
+      "class": "UsuarioController",
+      "name": "ativarUsuario",
+      "params": "id:UUID",
+      "return": "UsuarioResponse",
+      "match": true,
+      "code": {
+        "name": "ativarUsuario",
+        "return": "UsuarioResponse",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\UsuarioController.java",
+        "line": 74
+      }
+    },
+    {
+      "class": "UsuarioController",
+      "name": "atribuirPerfil",
+      "params": "id:UUID,request:AtribuirPerfilRequest",
+      "return": "UsuarioResponse",
+      "match": true,
+      "code": {
+        "name": "atribuirPerfil",
+        "return": "UsuarioResponse",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          },
+          {
+            "name": "request",
+            "type": "AtribuirPerfilRequest"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\UsuarioController.java",
+        "line": 80
+      }
+    },
+    {
+      "class": "UsuarioController",
+      "name": "removerPerfil",
+      "params": "id:UUID",
+      "return": "UsuarioResponse",
+      "match": true,
+      "code": {
+        "name": "removerPerfil",
+        "return": "UsuarioResponse",
+        "visibility": "public",
+        "params": [
+          {
+            "name": "id",
+            "type": "UUID"
+          }
+        ],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\UsuarioController.java",
+        "line": 86
+      }
+    },
+    {
+      "class": "Ambiente",
+      "name": "onCreate",
+      "params": "",
+      "return": "void",
+      "match": true,
+      "code": {
+        "name": "onCreate",
+        "return": "void",
+        "visibility": "public",
+        "params": [],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\entity\\Ambiente.java",
+        "line": 68
+      }
+    },
+    {
+      "class": "Ambiente",
+      "name": "onUpdate",
+      "params": "",
+      "return": "void",
+      "match": true,
+      "code": {
+        "name": "onUpdate",
+        "return": "void",
+        "visibility": "public",
+        "params": [],
+        "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\entity\\Ambiente.java",
+        "line": 77
+      }
+    }
+  ],
+  "main_calls": [
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 126.0,
+      "source": "TelaReservas",
+      "target": "ControleReservas",
+      "name": "listarReservas",
+      "args": "status, ambienteId, data",
+      "return": false,
+      "label": "listarReservas(status, ambienteId, data)",
+      "controller": "ReservaController",
+      "class_and_code_match": true
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 304.0,
+      "source": "TelaReservas",
+      "target": "ControleReservas",
+      "name": "solicitarReserva",
+      "args": "dados",
+      "return": false,
+      "label": "solicitarReserva(dados)",
+      "controller": "ReservaController",
+      "class_and_code_match": true
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 703.0,
+      "source": "TelaReservas",
+      "target": "ControleReservas",
+      "name": "editarReserva",
+      "args": "id, dados",
+      "return": false,
+      "label": "editarReserva(id, dados)",
+      "controller": "ReservaController",
+      "class_and_code_match": true
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 987.0,
+      "source": "TelaReservas",
+      "target": "ControleReservas",
+      "name": "cancelarReserva",
+      "args": "id, motivo",
+      "return": false,
+      "label": "cancelarReserva(id, motivo)",
+      "controller": "ReservaController",
+      "class_and_code_match": true
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1271.0,
+      "source": "TelaReservas",
+      "target": "ControleReservas",
+      "name": "aprovarReserva",
+      "args": "id",
+      "return": false,
+      "label": "aprovarReserva(id)",
+      "controller": "ReservaController",
+      "class_and_code_match": true
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1555.0,
+      "source": "TelaReservas",
+      "target": "ControleReservas",
+      "name": "reprovarReserva",
+      "args": "id, justificativa",
+      "return": false,
+      "label": "reprovarReserva(id, justificativa)",
+      "controller": "ReservaController",
+      "class_and_code_match": true
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 126.0,
+      "source": "TelaRegras",
+      "target": "ControleRegras",
+      "name": "listarRegras",
+      "args": "ativo, ambienteId, tipo",
+      "return": false,
+      "label": "listarRegras(ativo, ambienteId, tipo)",
+      "controller": "RegraController",
+      "class_and_code_match": true
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 390.0,
+      "source": "TelaRegras",
+      "target": "ControleRegras",
+      "name": "criarRegra",
+      "args": "dados",
+      "return": false,
+      "label": "criarRegra(dados)",
+      "controller": "RegraController",
+      "class_and_code_match": true
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 789.0,
+      "source": "TelaRegras",
+      "target": "ControleRegras",
+      "name": "atualizarRegra",
+      "args": "id, dados",
+      "return": false,
+      "label": "atualizarRegra(id, dados)",
+      "controller": "RegraController",
+      "class_and_code_match": true
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 1073.0,
+      "source": "TelaRegras",
+      "target": "ControleRegras",
+      "name": "inativarRegra",
+      "args": "id",
+      "return": false,
+      "label": "inativarRegra(id)",
+      "controller": "RegraController",
+      "class_and_code_match": true
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 1302.0,
+      "source": "TelaRegras",
+      "target": "ControleRegras",
+      "name": "ativarRegra",
+      "args": "id",
+      "return": false,
+      "label": "ativarRegra(id)",
+      "controller": "RegraController",
+      "class_and_code_match": true
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 126.0,
+      "source": "TelaRecursos",
+      "target": "ControleRecursos",
+      "name": "listarRecursos",
+      "args": "",
+      "return": false,
+      "label": "listarRecursos()",
+      "controller": "RecursoController",
+      "class_and_code_match": true
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 304.0,
+      "source": "TelaRecursos",
+      "target": "ControleRecursos",
+      "name": "criarRecurso",
+      "args": "dados",
+      "return": false,
+      "label": "criarRecurso(dados)",
+      "controller": "RecursoController",
+      "class_and_code_match": true
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 703.0,
+      "source": "TelaRecursos",
+      "target": "ControleRecursos",
+      "name": "atualizarRecurso",
+      "args": "id, dados",
+      "return": false,
+      "label": "atualizarRecurso(id, dados)",
+      "controller": "RecursoController",
+      "class_and_code_match": true
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 987.0,
+      "source": "TelaRecursos",
+      "target": "ControleRecursos",
+      "name": "excluirRecurso",
+      "args": "id",
+      "return": false,
+      "label": "excluirRecurso(id)",
+      "controller": "RecursoController",
+      "class_and_code_match": true
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 126.0,
+      "source": "TelaAmbientes",
+      "target": "ControleAmbientes",
+      "name": "visualizarAmbientes",
+      "args": "ativo, nome, tipo, campus, recursoId",
+      "return": false,
+      "label": "visualizarAmbientes(ativo, nome, tipo, campus, recursoId)",
+      "controller": "AmbienteController",
+      "class_and_code_match": true
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 304.0,
+      "source": "TelaAmbientes",
+      "target": "ControleAmbientes",
+      "name": "cadastrarAmbientes",
+      "args": "dados",
+      "return": false,
+      "label": "cadastrarAmbientes(dados)",
+      "controller": "AmbienteController",
+      "class_and_code_match": true
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 703.0,
+      "source": "TelaAmbientes",
+      "target": "ControleAmbientes",
+      "name": "atualizarAmbientes",
+      "args": "id, dados",
+      "return": false,
+      "label": "atualizarAmbientes(id, dados)",
+      "controller": "AmbienteController",
+      "class_and_code_match": true
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 987.0,
+      "source": "TelaAmbientes",
+      "target": "ControleAmbientes",
+      "name": "inativarAmbientes",
+      "args": "id",
+      "return": false,
+      "label": "inativarAmbientes(id)",
+      "controller": "AmbienteController",
+      "class_and_code_match": true
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 1216.0,
+      "source": "TelaAmbientes",
+      "target": "ControleAmbientes",
+      "name": "ativarAmbientes",
+      "args": "id",
+      "return": false,
+      "label": "ativarAmbientes(id)",
+      "controller": "AmbienteController",
+      "class_and_code_match": true
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 126.0,
+      "source": "TelaUsuarios",
+      "target": "ControleUsuarios",
+      "name": "visualizarUsuarios",
+      "args": "ativo, nome, email, perfil",
+      "return": false,
+      "label": "visualizarUsuarios(ativo, nome, email, perfil)",
+      "controller": "UsuarioController",
+      "class_and_code_match": true
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 304.0,
+      "source": "TelaUsuarios",
+      "target": "ControleUsuarios",
+      "name": "cadastrarUsuarios",
+      "args": "dados",
+      "return": false,
+      "label": "cadastrarUsuarios(dados)",
+      "controller": "UsuarioController",
+      "class_and_code_match": true
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 652.0,
+      "source": "TelaUsuarios",
+      "target": "ControleUsuarios",
+      "name": "findUsuarios",
+      "args": "id",
+      "return": false,
+      "label": "findUsuarios(id)",
+      "controller": "UsuarioController",
+      "class_and_code_match": true
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 795.0,
+      "source": "TelaUsuarios",
+      "target": "ControleUsuarios",
+      "name": "atualizarUsuarios",
+      "args": "id, dados",
+      "return": false,
+      "label": "atualizarUsuarios(id, dados)",
+      "controller": "UsuarioController",
+      "class_and_code_match": true
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 1079.0,
+      "source": "TelaUsuarios",
+      "target": "ControleUsuarios",
+      "name": "inativarUsuario",
+      "args": "id",
+      "return": false,
+      "label": "inativarUsuario(id)",
+      "controller": "UsuarioController",
+      "class_and_code_match": true
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 1308.0,
+      "source": "TelaUsuarios",
+      "target": "ControleUsuarios",
+      "name": "ativarUsuario",
+      "args": "id",
+      "return": false,
+      "label": "ativarUsuario(id)",
+      "controller": "UsuarioController",
+      "class_and_code_match": true
+    }
+  ],
+  "self_calls": [
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 330.0,
+      "source": "ControleReservas",
+      "target": "ControleReservas",
+      "name": "validarDados",
+      "args": "dados",
+      "return": false,
+      "label": "validarDados(dados)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 729.0,
+      "source": "ControleReservas",
+      "target": "ControleReservas",
+      "name": "validarDados",
+      "args": "dados",
+      "return": false,
+      "label": "validarDados(dados)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1064.0,
+      "source": "ControleReservas",
+      "target": "ControleReservas",
+      "name": "validarSituacao",
+      "args": "reserva",
+      "return": false,
+      "label": "validarSituacao(reserva)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1348.0,
+      "source": "ControleReservas",
+      "target": "ControleReservas",
+      "name": "validarDisponibilidade",
+      "args": "reserva",
+      "return": false,
+      "label": "validarDisponibilidade(reserva)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1632.0,
+      "source": "ControleReservas",
+      "target": "ControleReservas",
+      "name": "validarSituacao",
+      "args": "reserva",
+      "return": false,
+      "label": "validarSituacao(reserva)"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 416.0,
+      "source": "ControleRegras",
+      "target": "ControleRegras",
+      "name": "validarDados",
+      "args": "dados",
+      "return": false,
+      "label": "validarDados(dados)"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 815.0,
+      "source": "ControleRegras",
+      "target": "ControleRegras",
+      "name": "validarDados",
+      "args": "dados",
+      "return": false,
+      "label": "validarDados(dados)"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 330.0,
+      "source": "ControleRecursos",
+      "target": "ControleRecursos",
+      "name": "validarDados",
+      "args": "dados",
+      "return": false,
+      "label": "validarDados(dados)"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 729.0,
+      "source": "ControleRecursos",
+      "target": "ControleRecursos",
+      "name": "validarDados",
+      "args": "dados",
+      "return": false,
+      "label": "validarDados(dados)"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 1064.0,
+      "source": "ControleRecursos",
+      "target": "ControleRecursos",
+      "name": "validarAusenciaDeVinculos",
+      "args": "id",
+      "return": false,
+      "label": "validarAusenciaDeVinculos(id)"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 330.0,
+      "source": "ControleAmbientes",
+      "target": "ControleAmbientes",
+      "name": "validarDados",
+      "args": "dados",
+      "return": false,
+      "label": "validarDados(dados)"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 729.0,
+      "source": "ControleAmbientes",
+      "target": "ControleAmbientes",
+      "name": "validarDados",
+      "args": "dados",
+      "return": false,
+      "label": "validarDados(dados)"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 330.0,
+      "source": "ControleUsuarios",
+      "target": "ControleUsuarios",
+      "name": "validarDados",
+      "args": "dados",
+      "return": false,
+      "label": "validarDados(dados)"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 821.0,
+      "source": "ControleUsuarios",
+      "target": "ControleUsuarios",
+      "name": "validarDados",
+      "args": "dados",
+      "return": false,
+      "label": "validarDados(dados)"
+    }
+  ],
+  "messages": [
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 100.0,
+      "source": "Professor ou Gestor",
+      "target": "TelaReservas",
+      "name": "listarReservas",
+      "args": "filtros",
+      "return": false,
+      "label": "listarReservas(filtros)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 126.0,
+      "source": "TelaReservas",
+      "target": "ControleReservas",
+      "name": "listarReservas",
+      "args": "status, ambienteId, data",
+      "return": false,
+      "label": "listarReservas(status, ambienteId, data)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 152.0,
+      "source": "ControleReservas",
+      "target": "Reservas",
+      "name": "findAll",
+      "args": "spec, Sort.by(DESC, \"inicioEm\")",
+      "return": false,
+      "label": "findAll(spec, Sort.by(DESC, \"inicioEm\"))"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 177.0,
+      "source": "Reservas",
+      "target": "ControleReservas",
+      "name": "itens: List<Reserva>",
+      "args": "",
+      "return": true,
+      "label": "itens: List<Reserva>()"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 197.0,
+      "source": "ControleReservas",
+      "target": "TelaReservas",
+      "name": "200 - List<ReservaResponse>",
+      "args": "",
+      "return": true,
+      "label": "200 - List<ReservaResponse>()"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 217.0,
+      "source": "TelaReservas",
+      "target": "Professor ou Gestor",
+      "name": "exibirReservas(itens)",
+      "args": "",
+      "return": true,
+      "label": "exibirReservas(itens)()"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 278.0,
+      "source": "Professor ou Gestor",
+      "target": "TelaReservas",
+      "name": "professorEnviaSolicitacao",
+      "args": "dados",
+      "return": false,
+      "label": "professorEnviaSolicitacao(dados)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 304.0,
+      "source": "TelaReservas",
+      "target": "ControleReservas",
+      "name": "solicitarReserva",
+      "args": "dados",
+      "return": false,
+      "label": "solicitarReserva(dados)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 330.0,
+      "source": "ControleReservas",
+      "target": "ControleReservas",
+      "name": "validarDados",
+      "args": "dados",
+      "return": false,
+      "label": "validarDados(dados)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 415.0,
+      "source": "ControleReservas",
+      "target": "TelaReservas",
+      "name": "informarErroValidacao",
+      "args": "mensagem",
+      "return": false,
+      "label": "informarErroValidacao(mensagem)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 445.0,
+      "source": "TelaReservas",
+      "target": "Professor ou Gestor",
+      "name": "exibirMensagemDeErro",
+      "args": "",
+      "return": false,
+      "label": "exibirMensagemDeErro()"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 500.0,
+      "source": "ControleReservas",
+      "target": "Reservas",
+      "name": "save",
+      "args": "reserva",
+      "return": false,
+      "label": "save(reserva)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 525.0,
+      "source": "Reservas",
+      "target": "ControleReservas",
+      "name": "reservaSalvo: Reserva",
+      "args": "",
+      "return": true,
+      "label": "reservaSalvo: Reserva()"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 545.0,
+      "source": "ControleReservas",
+      "target": "TelaReservas",
+      "name": "201 - ReservaResponse",
+      "args": "",
+      "return": true,
+      "label": "201 - ReservaResponse()"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 565.0,
+      "source": "TelaReservas",
+      "target": "Professor ou Gestor",
+      "name": "exibir sucesso; fechar modal; recarregar",
+      "args": "",
+      "return": true,
+      "label": "exibir sucesso; fechar modal; recarregar()"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 626.0,
+      "source": "Professor ou Gestor",
+      "target": "TelaReservas",
+      "name": "openEditModal",
+      "args": "reserva",
+      "return": false,
+      "label": "openEditModal(reserva)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 651.0,
+      "source": "TelaReservas",
+      "target": "Professor ou Gestor",
+      "name": "exibirFormulario(reserva da listagem)",
+      "args": "",
+      "return": true,
+      "label": "exibirFormulario(reserva da listagem)()"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 677.0,
+      "source": "Professor ou Gestor",
+      "target": "TelaReservas",
+      "name": "professorEnviaAlteracoes",
+      "args": "id, dados",
+      "return": false,
+      "label": "professorEnviaAlteracoes(id, dados)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 703.0,
+      "source": "TelaReservas",
+      "target": "ControleReservas",
+      "name": "editarReserva",
+      "args": "id, dados",
+      "return": false,
+      "label": "editarReserva(id, dados)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 729.0,
+      "source": "ControleReservas",
+      "target": "ControleReservas",
+      "name": "validarDados",
+      "args": "dados",
+      "return": false,
+      "label": "validarDados(dados)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 784.0,
+      "source": "ControleReservas",
+      "target": "Reservas",
+      "name": "findById",
+      "args": "id",
+      "return": false,
+      "label": "findById(id)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 809.0,
+      "source": "Reservas",
+      "target": "ControleReservas",
+      "name": "Optional<Reserva> - encontrado",
+      "args": "",
+      "return": true,
+      "label": "Optional<Reserva> - encontrado()"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 835.0,
+      "source": "ControleReservas",
+      "target": "Reservas",
+      "name": "save",
+      "args": "reserva",
+      "return": false,
+      "label": "save(reserva)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 860.0,
+      "source": "Reservas",
+      "target": "ControleReservas",
+      "name": "reservaAtualizada: Reserva",
+      "args": "",
+      "return": true,
+      "label": "reservaAtualizada: Reserva()"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 880.0,
+      "source": "ControleReservas",
+      "target": "TelaReservas",
+      "name": "200 - ReservaResponse",
+      "args": "",
+      "return": true,
+      "label": "200 - ReservaResponse()"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 900.0,
+      "source": "TelaReservas",
+      "target": "Professor ou Gestor",
+      "name": "exibir sucesso; fechar modal; recarregar",
+      "args": "",
+      "return": true,
+      "label": "exibir sucesso; fechar modal; recarregar()"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 961.0,
+      "source": "Professor ou Gestor",
+      "target": "TelaReservas",
+      "name": "professorSolicitaCancelamento",
+      "args": "id, motivo",
+      "return": false,
+      "label": "professorSolicitaCancelamento(id, motivo)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 987.0,
+      "source": "TelaReservas",
+      "target": "ControleReservas",
+      "name": "cancelarReserva",
+      "args": "id, motivo",
+      "return": false,
+      "label": "cancelarReserva(id, motivo)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1013.0,
+      "source": "ControleReservas",
+      "target": "Reservas",
+      "name": "findById",
+      "args": "id",
+      "return": false,
+      "label": "findById(id)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1038.0,
+      "source": "Reservas",
+      "target": "ControleReservas",
+      "name": "Optional<Reserva> - encontrado",
+      "args": "",
+      "return": true,
+      "label": "Optional<Reserva> - encontrado()"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1064.0,
+      "source": "ControleReservas",
+      "target": "ControleReservas",
+      "name": "validarSituacao",
+      "args": "reserva",
+      "return": false,
+      "label": "validarSituacao(reserva)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1119.0,
+      "source": "ControleReservas",
+      "target": "Reservas",
+      "name": "save",
+      "args": "reserva",
+      "return": false,
+      "label": "save(reserva)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1144.0,
+      "source": "Reservas",
+      "target": "ControleReservas",
+      "name": "reserva: Reserva",
+      "args": "",
+      "return": true,
+      "label": "reserva: Reserva()"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1164.0,
+      "source": "ControleReservas",
+      "target": "TelaReservas",
+      "name": "200 - ReservaResponse",
+      "args": "",
+      "return": true,
+      "label": "200 - ReservaResponse()"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1184.0,
+      "source": "TelaReservas",
+      "target": "Professor ou Gestor",
+      "name": "exibir \"Reserva cancelada.\"; recarregar",
+      "args": "",
+      "return": true,
+      "label": "exibir \"Reserva cancelada.\"; recarregar()"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1245.0,
+      "source": "Professor ou Gestor",
+      "target": "TelaReservas",
+      "name": "gestorConfirmaAprovacao",
+      "args": "id",
+      "return": false,
+      "label": "gestorConfirmaAprovacao(id)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1271.0,
+      "source": "TelaReservas",
+      "target": "ControleReservas",
+      "name": "aprovarReserva",
+      "args": "id",
+      "return": false,
+      "label": "aprovarReserva(id)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1297.0,
+      "source": "ControleReservas",
+      "target": "Reservas",
+      "name": "findById",
+      "args": "id",
+      "return": false,
+      "label": "findById(id)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1322.0,
+      "source": "Reservas",
+      "target": "ControleReservas",
+      "name": "Optional<Reserva> - encontrado",
+      "args": "",
+      "return": true,
+      "label": "Optional<Reserva> - encontrado()"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1348.0,
+      "source": "ControleReservas",
+      "target": "ControleReservas",
+      "name": "validarDisponibilidade",
+      "args": "reserva",
+      "return": false,
+      "label": "validarDisponibilidade(reserva)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1403.0,
+      "source": "ControleReservas",
+      "target": "Reservas",
+      "name": "save",
+      "args": "reserva",
+      "return": false,
+      "label": "save(reserva)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1428.0,
+      "source": "Reservas",
+      "target": "ControleReservas",
+      "name": "reserva: Reserva",
+      "args": "",
+      "return": true,
+      "label": "reserva: Reserva()"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1448.0,
+      "source": "ControleReservas",
+      "target": "TelaReservas",
+      "name": "200 - ReservaResponse",
+      "args": "",
+      "return": true,
+      "label": "200 - ReservaResponse()"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1468.0,
+      "source": "TelaReservas",
+      "target": "Professor ou Gestor",
+      "name": "exibir \"Reserva aprovada.\"; recarregar",
+      "args": "",
+      "return": true,
+      "label": "exibir \"Reserva aprovada.\"; recarregar()"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1529.0,
+      "source": "Professor ou Gestor",
+      "target": "TelaReservas",
+      "name": "gestorEnviaReprovacao",
+      "args": "id, justificativa",
+      "return": false,
+      "label": "gestorEnviaReprovacao(id, justificativa)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1555.0,
+      "source": "TelaReservas",
+      "target": "ControleReservas",
+      "name": "reprovarReserva",
+      "args": "id, justificativa",
+      "return": false,
+      "label": "reprovarReserva(id, justificativa)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1581.0,
+      "source": "ControleReservas",
+      "target": "Reservas",
+      "name": "findById",
+      "args": "id",
+      "return": false,
+      "label": "findById(id)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1606.0,
+      "source": "Reservas",
+      "target": "ControleReservas",
+      "name": "Optional<Reserva> - encontrado",
+      "args": "",
+      "return": true,
+      "label": "Optional<Reserva> - encontrado()"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1632.0,
+      "source": "ControleReservas",
+      "target": "ControleReservas",
+      "name": "validarSituacao",
+      "args": "reserva",
+      "return": false,
+      "label": "validarSituacao(reserva)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1687.0,
+      "source": "ControleReservas",
+      "target": "Reservas",
+      "name": "save",
+      "args": "reserva",
+      "return": false,
+      "label": "save(reserva)"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1712.0,
+      "source": "Reservas",
+      "target": "ControleReservas",
+      "name": "reserva: Reserva",
+      "args": "",
+      "return": true,
+      "label": "reserva: Reserva()"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1732.0,
+      "source": "ControleReservas",
+      "target": "TelaReservas",
+      "name": "200 - ReservaResponse",
+      "args": "",
+      "return": true,
+      "label": "200 - ReservaResponse()"
+    },
+    {
+      "diagram": "Gerenciar Reservas",
+      "y": 1752.0,
+      "source": "TelaReservas",
+      "target": "Professor ou Gestor",
+      "name": "exibir \"Reserva reprovada.\"; recarregar",
+      "args": "",
+      "return": true,
+      "label": "exibir \"Reserva reprovada.\"; recarregar()"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 100.0,
+      "source": "Gestor",
+      "target": "TelaRegras",
+      "name": "listarRegras",
+      "args": "filtros",
+      "return": false,
+      "label": "listarRegras(filtros)"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 126.0,
+      "source": "TelaRegras",
+      "target": "ControleRegras",
+      "name": "listarRegras",
+      "args": "ativo, ambienteId, tipo",
+      "return": false,
+      "label": "listarRegras(ativo, ambienteId, tipo)"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 152.0,
+      "source": "ControleRegras",
+      "target": "Regras",
+      "name": "findAll",
+      "args": "spec, Sort.by(ASC, \"inicioEm\")",
+      "return": false,
+      "label": "findAll(spec, Sort.by(ASC, \"inicioEm\"))"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 177.0,
+      "source": "Regras",
+      "target": "ControleRegras",
+      "name": "itens: List<Regra>",
+      "args": "",
+      "return": true,
+      "label": "itens: List<Regra>()"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 197.0,
+      "source": "ControleRegras",
+      "target": "TelaRegras",
+      "name": "200 - List<RegraResponse>",
+      "args": "",
+      "return": true,
+      "label": "200 - List<RegraResponse>()"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 217.0,
+      "source": "TelaRegras",
+      "target": "Gestor",
+      "name": "exibirRegras(itens)",
+      "args": "",
+      "return": true,
+      "label": "exibirRegras(itens)()"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 278.0,
+      "source": "Gestor",
+      "target": "TelaRegras",
+      "name": "selecionarDetalhes",
+      "args": "regra",
+      "return": false,
+      "label": "selecionarDetalhes(regra)"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 303.0,
+      "source": "TelaRegras",
+      "target": "Gestor",
+      "name": "exibirDetalhes(regra da listagem)",
+      "args": "",
+      "return": true,
+      "label": "exibirDetalhes(regra da listagem)()"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 364.0,
+      "source": "Gestor",
+      "target": "TelaRegras",
+      "name": "enviarCadastro",
+      "args": "dados",
+      "return": false,
+      "label": "enviarCadastro(dados)"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 390.0,
+      "source": "TelaRegras",
+      "target": "ControleRegras",
+      "name": "criarRegra",
+      "args": "dados",
+      "return": false,
+      "label": "criarRegra(dados)"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 416.0,
+      "source": "ControleRegras",
+      "target": "ControleRegras",
+      "name": "validarDados",
+      "args": "dados",
+      "return": false,
+      "label": "validarDados(dados)"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 501.0,
+      "source": "ControleRegras",
+      "target": "TelaRegras",
+      "name": "informarErroValidacao",
+      "args": "mensagem",
+      "return": false,
+      "label": "informarErroValidacao(mensagem)"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 531.0,
+      "source": "TelaRegras",
+      "target": "Gestor",
+      "name": "exibirMensagemDeErro",
+      "args": "",
+      "return": false,
+      "label": "exibirMensagemDeErro()"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 586.0,
+      "source": "ControleRegras",
+      "target": "Regras",
+      "name": "save",
+      "args": "regra",
+      "return": false,
+      "label": "save(regra)"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 611.0,
+      "source": "Regras",
+      "target": "ControleRegras",
+      "name": "regraSalvo: Regra",
+      "args": "",
+      "return": true,
+      "label": "regraSalvo: Regra()"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 631.0,
+      "source": "ControleRegras",
+      "target": "TelaRegras",
+      "name": "201 - RegraResponse",
+      "args": "",
+      "return": true,
+      "label": "201 - RegraResponse()"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 651.0,
+      "source": "TelaRegras",
+      "target": "Gestor",
+      "name": "exibir sucesso; fechar modal; recarregar",
+      "args": "",
+      "return": true,
+      "label": "exibir sucesso; fechar modal; recarregar()"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 712.0,
+      "source": "Gestor",
+      "target": "TelaRegras",
+      "name": "openEditModal",
+      "args": "regra",
+      "return": false,
+      "label": "openEditModal(regra)"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 737.0,
+      "source": "TelaRegras",
+      "target": "Gestor",
+      "name": "exibirFormulario(regra da listagem)",
+      "args": "",
+      "return": true,
+      "label": "exibirFormulario(regra da listagem)()"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 763.0,
+      "source": "Gestor",
+      "target": "TelaRegras",
+      "name": "enviarAlteracoes",
+      "args": "id, dados",
+      "return": false,
+      "label": "enviarAlteracoes(id, dados)"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 789.0,
+      "source": "TelaRegras",
+      "target": "ControleRegras",
+      "name": "atualizarRegra",
+      "args": "id, dados",
+      "return": false,
+      "label": "atualizarRegra(id, dados)"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 815.0,
+      "source": "ControleRegras",
+      "target": "ControleRegras",
+      "name": "validarDados",
+      "args": "dados",
+      "return": false,
+      "label": "validarDados(dados)"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 870.0,
+      "source": "ControleRegras",
+      "target": "Regras",
+      "name": "findById",
+      "args": "id",
+      "return": false,
+      "label": "findById(id)"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 895.0,
+      "source": "Regras",
+      "target": "ControleRegras",
+      "name": "Optional<Regra> - encontrado",
+      "args": "",
+      "return": true,
+      "label": "Optional<Regra> - encontrado()"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 921.0,
+      "source": "ControleRegras",
+      "target": "Regras",
+      "name": "save",
+      "args": "regra",
+      "return": false,
+      "label": "save(regra)"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 946.0,
+      "source": "Regras",
+      "target": "ControleRegras",
+      "name": "regraAtualizada: Regra",
+      "args": "",
+      "return": true,
+      "label": "regraAtualizada: Regra()"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 966.0,
+      "source": "ControleRegras",
+      "target": "TelaRegras",
+      "name": "200 - RegraResponse",
+      "args": "",
+      "return": true,
+      "label": "200 - RegraResponse()"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 986.0,
+      "source": "TelaRegras",
+      "target": "Gestor",
+      "name": "exibir sucesso; fechar modal; recarregar",
+      "args": "",
+      "return": true,
+      "label": "exibir sucesso; fechar modal; recarregar()"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 1047.0,
+      "source": "Gestor",
+      "target": "TelaRegras",
+      "name": "confirmarInativacao",
+      "args": "id",
+      "return": false,
+      "label": "confirmarInativacao(id)"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 1073.0,
+      "source": "TelaRegras",
+      "target": "ControleRegras",
+      "name": "inativarRegra",
+      "args": "id",
+      "return": false,
+      "label": "inativarRegra(id)"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 1099.0,
+      "source": "ControleRegras",
+      "target": "Regras",
+      "name": "findById",
+      "args": "id",
+      "return": false,
+      "label": "findById(id)"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 1124.0,
+      "source": "Regras",
+      "target": "ControleRegras",
+      "name": "Optional<Regra> - encontrado",
+      "args": "",
+      "return": true,
+      "label": "Optional<Regra> - encontrado()"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 1150.0,
+      "source": "ControleRegras",
+      "target": "Regras",
+      "name": "save",
+      "args": "regra",
+      "return": false,
+      "label": "save(regra)"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 1175.0,
+      "source": "Regras",
+      "target": "ControleRegras",
+      "name": "regra: Regra",
+      "args": "",
+      "return": true,
+      "label": "regra: Regra()"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 1195.0,
+      "source": "ControleRegras",
+      "target": "TelaRegras",
+      "name": "200 - RegraResponse",
+      "args": "",
+      "return": true,
+      "label": "200 - RegraResponse()"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 1215.0,
+      "source": "TelaRegras",
+      "target": "Gestor",
+      "name": "exibir \"Regra inativada.\"; recarregar",
+      "args": "",
+      "return": true,
+      "label": "exibir \"Regra inativada.\"; recarregar()"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 1276.0,
+      "source": "Gestor",
+      "target": "TelaRegras",
+      "name": "solicitarAtivacao",
+      "args": "id",
+      "return": false,
+      "label": "solicitarAtivacao(id)"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 1302.0,
+      "source": "TelaRegras",
+      "target": "ControleRegras",
+      "name": "ativarRegra",
+      "args": "id",
+      "return": false,
+      "label": "ativarRegra(id)"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 1328.0,
+      "source": "ControleRegras",
+      "target": "Regras",
+      "name": "findById",
+      "args": "id",
+      "return": false,
+      "label": "findById(id)"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 1353.0,
+      "source": "Regras",
+      "target": "ControleRegras",
+      "name": "Optional<Regra> - encontrado",
+      "args": "",
+      "return": true,
+      "label": "Optional<Regra> - encontrado()"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 1379.0,
+      "source": "ControleRegras",
+      "target": "Regras",
+      "name": "save",
+      "args": "regra",
+      "return": false,
+      "label": "save(regra)"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 1404.0,
+      "source": "Regras",
+      "target": "ControleRegras",
+      "name": "regra: Regra",
+      "args": "",
+      "return": true,
+      "label": "regra: Regra()"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 1424.0,
+      "source": "ControleRegras",
+      "target": "TelaRegras",
+      "name": "200 - RegraResponse",
+      "args": "",
+      "return": true,
+      "label": "200 - RegraResponse()"
+    },
+    {
+      "diagram": "Gerenciar Regras",
+      "y": 1444.0,
+      "source": "TelaRegras",
+      "target": "Gestor",
+      "name": "exibir \"Regra ativada.\"; recarregar",
+      "args": "",
+      "return": true,
+      "label": "exibir \"Regra ativada.\"; recarregar()"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 100.0,
+      "source": "Gestor",
+      "target": "TelaRecursos",
+      "name": "listarRecursos",
+      "args": "",
+      "return": false,
+      "label": "listarRecursos()"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 126.0,
+      "source": "TelaRecursos",
+      "target": "ControleRecursos",
+      "name": "listarRecursos",
+      "args": "",
+      "return": false,
+      "label": "listarRecursos()"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 152.0,
+      "source": "ControleRecursos",
+      "target": "Recursos",
+      "name": "findAllByOrderByNomeAsc",
+      "args": "",
+      "return": false,
+      "label": "findAllByOrderByNomeAsc()"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 177.0,
+      "source": "Recursos",
+      "target": "ControleRecursos",
+      "name": "itens: List<Recurso>",
+      "args": "",
+      "return": true,
+      "label": "itens: List<Recurso>()"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 197.0,
+      "source": "ControleRecursos",
+      "target": "TelaRecursos",
+      "name": "200 - List<RecursoResponse>",
+      "args": "",
+      "return": true,
+      "label": "200 - List<RecursoResponse>()"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 217.0,
+      "source": "TelaRecursos",
+      "target": "Gestor",
+      "name": "exibirRecursos(itens)",
+      "args": "",
+      "return": true,
+      "label": "exibirRecursos(itens)()"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 278.0,
+      "source": "Gestor",
+      "target": "TelaRecursos",
+      "name": "enviarCadastro",
+      "args": "dados",
+      "return": false,
+      "label": "enviarCadastro(dados)"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 304.0,
+      "source": "TelaRecursos",
+      "target": "ControleRecursos",
+      "name": "criarRecurso",
+      "args": "dados",
+      "return": false,
+      "label": "criarRecurso(dados)"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 330.0,
+      "source": "ControleRecursos",
+      "target": "ControleRecursos",
+      "name": "validarDados",
+      "args": "dados",
+      "return": false,
+      "label": "validarDados(dados)"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 415.0,
+      "source": "ControleRecursos",
+      "target": "TelaRecursos",
+      "name": "informarErroValidacao",
+      "args": "mensagem",
+      "return": false,
+      "label": "informarErroValidacao(mensagem)"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 445.0,
+      "source": "TelaRecursos",
+      "target": "Gestor",
+      "name": "exibirMensagemDeErro",
+      "args": "",
+      "return": false,
+      "label": "exibirMensagemDeErro()"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 500.0,
+      "source": "ControleRecursos",
+      "target": "Recursos",
+      "name": "save",
+      "args": "recurso",
+      "return": false,
+      "label": "save(recurso)"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 525.0,
+      "source": "Recursos",
+      "target": "ControleRecursos",
+      "name": "recursoSalvo: Recurso",
+      "args": "",
+      "return": true,
+      "label": "recursoSalvo: Recurso()"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 545.0,
+      "source": "ControleRecursos",
+      "target": "TelaRecursos",
+      "name": "201 - RecursoResponse",
+      "args": "",
+      "return": true,
+      "label": "201 - RecursoResponse()"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 565.0,
+      "source": "TelaRecursos",
+      "target": "Gestor",
+      "name": "exibir sucesso; fechar modal; recarregar",
+      "args": "",
+      "return": true,
+      "label": "exibir sucesso; fechar modal; recarregar()"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 626.0,
+      "source": "Gestor",
+      "target": "TelaRecursos",
+      "name": "openEditModal",
+      "args": "recurso",
+      "return": false,
+      "label": "openEditModal(recurso)"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 651.0,
+      "source": "TelaRecursos",
+      "target": "Gestor",
+      "name": "exibirFormulario(recurso da listagem)",
+      "args": "",
+      "return": true,
+      "label": "exibirFormulario(recurso da listagem)()"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 677.0,
+      "source": "Gestor",
+      "target": "TelaRecursos",
+      "name": "enviarAlteracoes",
+      "args": "id, dados",
+      "return": false,
+      "label": "enviarAlteracoes(id, dados)"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 703.0,
+      "source": "TelaRecursos",
+      "target": "ControleRecursos",
+      "name": "atualizarRecurso",
+      "args": "id, dados",
+      "return": false,
+      "label": "atualizarRecurso(id, dados)"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 729.0,
+      "source": "ControleRecursos",
+      "target": "ControleRecursos",
+      "name": "validarDados",
+      "args": "dados",
+      "return": false,
+      "label": "validarDados(dados)"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 784.0,
+      "source": "ControleRecursos",
+      "target": "Recursos",
+      "name": "findById",
+      "args": "id",
+      "return": false,
+      "label": "findById(id)"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 809.0,
+      "source": "Recursos",
+      "target": "ControleRecursos",
+      "name": "Optional<Recurso> - encontrado",
+      "args": "",
+      "return": true,
+      "label": "Optional<Recurso> - encontrado()"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 835.0,
+      "source": "ControleRecursos",
+      "target": "Recursos",
+      "name": "save",
+      "args": "recurso",
+      "return": false,
+      "label": "save(recurso)"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 860.0,
+      "source": "Recursos",
+      "target": "ControleRecursos",
+      "name": "recursoAtualizado: Recurso",
+      "args": "",
+      "return": true,
+      "label": "recursoAtualizado: Recurso()"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 880.0,
+      "source": "ControleRecursos",
+      "target": "TelaRecursos",
+      "name": "200 - RecursoResponse",
+      "args": "",
+      "return": true,
+      "label": "200 - RecursoResponse()"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 900.0,
+      "source": "TelaRecursos",
+      "target": "Gestor",
+      "name": "exibir sucesso; fechar modal; recarregar",
+      "args": "",
+      "return": true,
+      "label": "exibir sucesso; fechar modal; recarregar()"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 961.0,
+      "source": "Gestor",
+      "target": "TelaRecursos",
+      "name": "confirmarExclusao",
+      "args": "id",
+      "return": false,
+      "label": "confirmarExclusao(id)"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 987.0,
+      "source": "TelaRecursos",
+      "target": "ControleRecursos",
+      "name": "excluirRecurso",
+      "args": "id",
+      "return": false,
+      "label": "excluirRecurso(id)"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 1013.0,
+      "source": "ControleRecursos",
+      "target": "Recursos",
+      "name": "findById",
+      "args": "id",
+      "return": false,
+      "label": "findById(id)"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 1038.0,
+      "source": "Recursos",
+      "target": "ControleRecursos",
+      "name": "Optional<Recurso> - encontrado",
+      "args": "",
+      "return": true,
+      "label": "Optional<Recurso> - encontrado()"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 1064.0,
+      "source": "ControleRecursos",
+      "target": "ControleRecursos",
+      "name": "validarAusenciaDeVinculos",
+      "args": "id",
+      "return": false,
+      "label": "validarAusenciaDeVinculos(id)"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 1119.0,
+      "source": "ControleRecursos",
+      "target": "Recursos",
+      "name": "delete",
+      "args": "recurso",
+      "return": false,
+      "label": "delete(recurso)"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 1144.0,
+      "source": "Recursos",
+      "target": "ControleRecursos",
+      "name": "void",
+      "args": "",
+      "return": true,
+      "label": "void()"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 1164.0,
+      "source": "ControleRecursos",
+      "target": "TelaRecursos",
+      "name": "204 No Content - sem corpo",
+      "args": "",
+      "return": true,
+      "label": "204 No Content - sem corpo()"
+    },
+    {
+      "diagram": "Gerenciar Recursos",
+      "y": 1184.0,
+      "source": "TelaRecursos",
+      "target": "Gestor",
+      "name": "exibir \"Recurso excluido.\"; recarregar",
+      "args": "",
+      "return": true,
+      "label": "exibir \"Recurso excluido.\"; recarregar()"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 100.0,
+      "source": "Gestor",
+      "target": "TelaAmbientes",
+      "name": "visualizarAmbientes",
+      "args": "",
+      "return": false,
+      "label": "visualizarAmbientes()"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 126.0,
+      "source": "TelaAmbientes",
+      "target": "ControleAmbientes",
+      "name": "visualizarAmbientes",
+      "args": "ativo, nome, tipo, campus, recursoId",
+      "return": false,
+      "label": "visualizarAmbientes(ativo, nome, tipo, campus, recursoId)"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 152.0,
+      "source": "ControleAmbientes",
+      "target": "Ambientes",
+      "name": "findAll",
+      "args": "spec, Sort.by(ASC, \"nome\")",
+      "return": false,
+      "label": "findAll(spec, Sort.by(ASC, \"nome\"))"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 177.0,
+      "source": "Ambientes",
+      "target": "ControleAmbientes",
+      "name": "itens: List<Ambiente>",
+      "args": "",
+      "return": true,
+      "label": "itens: List<Ambiente>()"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 197.0,
+      "source": "ControleAmbientes",
+      "target": "TelaAmbientes",
+      "name": "200 - List<AmbienteResponse>",
+      "args": "",
+      "return": true,
+      "label": "200 - List<AmbienteResponse>()"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 217.0,
+      "source": "TelaAmbientes",
+      "target": "Gestor",
+      "name": "exibirAmbientes(itens)",
+      "args": "",
+      "return": true,
+      "label": "exibirAmbientes(itens)()"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 278.0,
+      "source": "Gestor",
+      "target": "TelaAmbientes",
+      "name": "enviarCadastro",
+      "args": "dados",
+      "return": false,
+      "label": "enviarCadastro(dados)"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 304.0,
+      "source": "TelaAmbientes",
+      "target": "ControleAmbientes",
+      "name": "cadastrarAmbientes",
+      "args": "dados",
+      "return": false,
+      "label": "cadastrarAmbientes(dados)"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 330.0,
+      "source": "ControleAmbientes",
+      "target": "ControleAmbientes",
+      "name": "validarDados",
+      "args": "dados",
+      "return": false,
+      "label": "validarDados(dados)"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 415.0,
+      "source": "ControleAmbientes",
+      "target": "TelaAmbientes",
+      "name": "informarErroValidacao",
+      "args": "mensagem",
+      "return": false,
+      "label": "informarErroValidacao(mensagem)"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 445.0,
+      "source": "TelaAmbientes",
+      "target": "Gestor",
+      "name": "exibirMensagemDeErro",
+      "args": "",
+      "return": false,
+      "label": "exibirMensagemDeErro()"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 500.0,
+      "source": "ControleAmbientes",
+      "target": "Ambientes",
+      "name": "save",
+      "args": "ambiente",
+      "return": false,
+      "label": "save(ambiente)"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 525.0,
+      "source": "Ambientes",
+      "target": "ControleAmbientes",
+      "name": "ambienteSalvo: Ambiente",
+      "args": "",
+      "return": true,
+      "label": "ambienteSalvo: Ambiente()"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 545.0,
+      "source": "ControleAmbientes",
+      "target": "TelaAmbientes",
+      "name": "201 - AmbienteResponse",
+      "args": "",
+      "return": true,
+      "label": "201 - AmbienteResponse()"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 565.0,
+      "source": "TelaAmbientes",
+      "target": "Gestor",
+      "name": "exibir sucesso; fechar modal; recarregar",
+      "args": "",
+      "return": true,
+      "label": "exibir sucesso; fechar modal; recarregar()"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 626.0,
+      "source": "Gestor",
+      "target": "TelaAmbientes",
+      "name": "openEditModal",
+      "args": "ambiente",
+      "return": false,
+      "label": "openEditModal(ambiente)"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 651.0,
+      "source": "TelaAmbientes",
+      "target": "Gestor",
+      "name": "exibirFormulario(ambiente da listagem)",
+      "args": "",
+      "return": true,
+      "label": "exibirFormulario(ambiente da listagem)()"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 677.0,
+      "source": "Gestor",
+      "target": "TelaAmbientes",
+      "name": "enviarAlteracoes",
+      "args": "id, dados",
+      "return": false,
+      "label": "enviarAlteracoes(id, dados)"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 703.0,
+      "source": "TelaAmbientes",
+      "target": "ControleAmbientes",
+      "name": "atualizarAmbientes",
+      "args": "id, dados",
+      "return": false,
+      "label": "atualizarAmbientes(id, dados)"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 729.0,
+      "source": "ControleAmbientes",
+      "target": "ControleAmbientes",
+      "name": "validarDados",
+      "args": "dados",
+      "return": false,
+      "label": "validarDados(dados)"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 784.0,
+      "source": "ControleAmbientes",
+      "target": "Ambientes",
+      "name": "findById",
+      "args": "id",
+      "return": false,
+      "label": "findById(id)"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 809.0,
+      "source": "Ambientes",
+      "target": "ControleAmbientes",
+      "name": "Optional<Ambiente> - encontrado",
+      "args": "",
+      "return": true,
+      "label": "Optional<Ambiente> - encontrado()"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 835.0,
+      "source": "ControleAmbientes",
+      "target": "Ambientes",
+      "name": "save",
+      "args": "ambiente",
+      "return": false,
+      "label": "save(ambiente)"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 860.0,
+      "source": "Ambientes",
+      "target": "ControleAmbientes",
+      "name": "ambienteAtualizado: Ambiente",
+      "args": "",
+      "return": true,
+      "label": "ambienteAtualizado: Ambiente()"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 880.0,
+      "source": "ControleAmbientes",
+      "target": "TelaAmbientes",
+      "name": "200 - AmbienteResponse",
+      "args": "",
+      "return": true,
+      "label": "200 - AmbienteResponse()"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 900.0,
+      "source": "TelaAmbientes",
+      "target": "Gestor",
+      "name": "exibir sucesso; fechar modal; recarregar",
+      "args": "",
+      "return": true,
+      "label": "exibir sucesso; fechar modal; recarregar()"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 961.0,
+      "source": "Gestor",
+      "target": "TelaAmbientes",
+      "name": "solicitarInativacao",
+      "args": "id",
+      "return": false,
+      "label": "solicitarInativacao(id)"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 987.0,
+      "source": "TelaAmbientes",
+      "target": "ControleAmbientes",
+      "name": "inativarAmbientes",
+      "args": "id",
+      "return": false,
+      "label": "inativarAmbientes(id)"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 1013.0,
+      "source": "ControleAmbientes",
+      "target": "Ambientes",
+      "name": "findById",
+      "args": "id",
+      "return": false,
+      "label": "findById(id)"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 1038.0,
+      "source": "Ambientes",
+      "target": "ControleAmbientes",
+      "name": "Optional<Ambiente> - encontrado",
+      "args": "",
+      "return": true,
+      "label": "Optional<Ambiente> - encontrado()"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 1064.0,
+      "source": "ControleAmbientes",
+      "target": "Ambientes",
+      "name": "save",
+      "args": "ambiente",
+      "return": false,
+      "label": "save(ambiente)"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 1089.0,
+      "source": "Ambientes",
+      "target": "ControleAmbientes",
+      "name": "ambiente: Ambiente",
+      "args": "",
+      "return": true,
+      "label": "ambiente: Ambiente()"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 1109.0,
+      "source": "ControleAmbientes",
+      "target": "TelaAmbientes",
+      "name": "200 - AmbienteResponse",
+      "args": "",
+      "return": true,
+      "label": "200 - AmbienteResponse()"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 1129.0,
+      "source": "TelaAmbientes",
+      "target": "Gestor",
+      "name": "exibir \"Ambiente inativado.\"; recarregar",
+      "args": "",
+      "return": true,
+      "label": "exibir \"Ambiente inativado.\"; recarregar()"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 1190.0,
+      "source": "Gestor",
+      "target": "TelaAmbientes",
+      "name": "solicitarAtivacao",
+      "args": "id",
+      "return": false,
+      "label": "solicitarAtivacao(id)"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 1216.0,
+      "source": "TelaAmbientes",
+      "target": "ControleAmbientes",
+      "name": "ativarAmbientes",
+      "args": "id",
+      "return": false,
+      "label": "ativarAmbientes(id)"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 1242.0,
+      "source": "ControleAmbientes",
+      "target": "Ambientes",
+      "name": "findById",
+      "args": "id",
+      "return": false,
+      "label": "findById(id)"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 1267.0,
+      "source": "Ambientes",
+      "target": "ControleAmbientes",
+      "name": "Optional<Ambiente> - encontrado",
+      "args": "",
+      "return": true,
+      "label": "Optional<Ambiente> - encontrado()"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 1293.0,
+      "source": "ControleAmbientes",
+      "target": "Ambientes",
+      "name": "save",
+      "args": "ambiente",
+      "return": false,
+      "label": "save(ambiente)"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 1318.0,
+      "source": "Ambientes",
+      "target": "ControleAmbientes",
+      "name": "ambiente: Ambiente",
+      "args": "",
+      "return": true,
+      "label": "ambiente: Ambiente()"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 1338.0,
+      "source": "ControleAmbientes",
+      "target": "TelaAmbientes",
+      "name": "200 - AmbienteResponse",
+      "args": "",
+      "return": true,
+      "label": "200 - AmbienteResponse()"
+    },
+    {
+      "diagram": "Gerenciar Ambientes",
+      "y": 1358.0,
+      "source": "TelaAmbientes",
+      "target": "Gestor",
+      "name": "exibir \"Ambiente ativado.\"; recarregar",
+      "args": "",
+      "return": true,
+      "label": "exibir \"Ambiente ativado.\"; recarregar()"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 100.0,
+      "source": "Gestor",
+      "target": "TelaUsuarios",
+      "name": "visualizarUsuarios",
+      "args": "",
+      "return": false,
+      "label": "visualizarUsuarios()"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 126.0,
+      "source": "TelaUsuarios",
+      "target": "ControleUsuarios",
+      "name": "visualizarUsuarios",
+      "args": "ativo, nome, email, perfil",
+      "return": false,
+      "label": "visualizarUsuarios(ativo, nome, email, perfil)"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 152.0,
+      "source": "ControleUsuarios",
+      "target": "Usuarios",
+      "name": "findAll",
+      "args": "spec, Sort.by(ASC, \"nome\")",
+      "return": false,
+      "label": "findAll(spec, Sort.by(ASC, \"nome\"))"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 177.0,
+      "source": "Usuarios",
+      "target": "ControleUsuarios",
+      "name": "itens: List<Usuario>",
+      "args": "",
+      "return": true,
+      "label": "itens: List<Usuario>()"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 197.0,
+      "source": "ControleUsuarios",
+      "target": "TelaUsuarios",
+      "name": "200 - List<UsuarioResponse>",
+      "args": "",
+      "return": true,
+      "label": "200 - List<UsuarioResponse>()"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 217.0,
+      "source": "TelaUsuarios",
+      "target": "Gestor",
+      "name": "exibirUsuarios(itens)",
+      "args": "",
+      "return": true,
+      "label": "exibirUsuarios(itens)()"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 278.0,
+      "source": "Gestor",
+      "target": "TelaUsuarios",
+      "name": "enviarCadastro",
+      "args": "dados",
+      "return": false,
+      "label": "enviarCadastro(dados)"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 304.0,
+      "source": "TelaUsuarios",
+      "target": "ControleUsuarios",
+      "name": "cadastrarUsuarios",
+      "args": "dados",
+      "return": false,
+      "label": "cadastrarUsuarios(dados)"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 330.0,
+      "source": "ControleUsuarios",
+      "target": "ControleUsuarios",
+      "name": "validarDados",
+      "args": "dados",
+      "return": false,
+      "label": "validarDados(dados)"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 415.0,
+      "source": "ControleUsuarios",
+      "target": "TelaUsuarios",
+      "name": "informarErroValidacao",
+      "args": "mensagem",
+      "return": false,
+      "label": "informarErroValidacao(mensagem)"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 445.0,
+      "source": "TelaUsuarios",
+      "target": "Gestor",
+      "name": "exibirMensagemDeErro",
+      "args": "",
+      "return": false,
+      "label": "exibirMensagemDeErro()"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 500.0,
+      "source": "ControleUsuarios",
+      "target": "Usuarios",
+      "name": "save",
+      "args": "usuario",
+      "return": false,
+      "label": "save(usuario)"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 525.0,
+      "source": "Usuarios",
+      "target": "ControleUsuarios",
+      "name": "usuarioSalvo: Usuario",
+      "args": "",
+      "return": true,
+      "label": "usuarioSalvo: Usuario()"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 545.0,
+      "source": "ControleUsuarios",
+      "target": "TelaUsuarios",
+      "name": "201 - UsuarioResponse",
+      "args": "",
+      "return": true,
+      "label": "201 - UsuarioResponse()"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 565.0,
+      "source": "TelaUsuarios",
+      "target": "Gestor",
+      "name": "redirecionar para listagem",
+      "args": "",
+      "return": true,
+      "label": "redirecionar para listagem()"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 626.0,
+      "source": "Gestor",
+      "target": "TelaUsuarios",
+      "name": "selecionarUsuario",
+      "args": "id",
+      "return": false,
+      "label": "selecionarUsuario(id)"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 652.0,
+      "source": "TelaUsuarios",
+      "target": "ControleUsuarios",
+      "name": "findUsuarios",
+      "args": "id",
+      "return": false,
+      "label": "findUsuarios(id)"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 678.0,
+      "source": "ControleUsuarios",
+      "target": "Usuarios",
+      "name": "findById",
+      "args": "id",
+      "return": false,
+      "label": "findById(id)"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 703.0,
+      "source": "Usuarios",
+      "target": "ControleUsuarios",
+      "name": "Optional<Usuario> - encontrado",
+      "args": "",
+      "return": true,
+      "label": "Optional<Usuario> - encontrado()"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 723.0,
+      "source": "ControleUsuarios",
+      "target": "TelaUsuarios",
+      "name": "200 - UsuarioResponse",
+      "args": "",
+      "return": true,
+      "label": "200 - UsuarioResponse()"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 743.0,
+      "source": "TelaUsuarios",
+      "target": "Gestor",
+      "name": "exibirFormulario(usuario)",
+      "args": "",
+      "return": true,
+      "label": "exibirFormulario(usuario)()"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 769.0,
+      "source": "Gestor",
+      "target": "TelaUsuarios",
+      "name": "enviarAlteracoes",
+      "args": "id, dados",
+      "return": false,
+      "label": "enviarAlteracoes(id, dados)"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 795.0,
+      "source": "TelaUsuarios",
+      "target": "ControleUsuarios",
+      "name": "atualizarUsuarios",
+      "args": "id, dados",
+      "return": false,
+      "label": "atualizarUsuarios(id, dados)"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 821.0,
+      "source": "ControleUsuarios",
+      "target": "ControleUsuarios",
+      "name": "validarDados",
+      "args": "dados",
+      "return": false,
+      "label": "validarDados(dados)"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 876.0,
+      "source": "ControleUsuarios",
+      "target": "Usuarios",
+      "name": "findById",
+      "args": "id",
+      "return": false,
+      "label": "findById(id)"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 901.0,
+      "source": "Usuarios",
+      "target": "ControleUsuarios",
+      "name": "Optional<Usuario> - encontrado",
+      "args": "",
+      "return": true,
+      "label": "Optional<Usuario> - encontrado()"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 927.0,
+      "source": "ControleUsuarios",
+      "target": "Usuarios",
+      "name": "save",
+      "args": "usuario",
+      "return": false,
+      "label": "save(usuario)"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 952.0,
+      "source": "Usuarios",
+      "target": "ControleUsuarios",
+      "name": "usuarioAtualizado: Usuario",
+      "args": "",
+      "return": true,
+      "label": "usuarioAtualizado: Usuario()"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 972.0,
+      "source": "ControleUsuarios",
+      "target": "TelaUsuarios",
+      "name": "200 - UsuarioResponse",
+      "args": "",
+      "return": true,
+      "label": "200 - UsuarioResponse()"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 992.0,
+      "source": "TelaUsuarios",
+      "target": "Gestor",
+      "name": "redirecionar para listagem",
+      "args": "",
+      "return": true,
+      "label": "redirecionar para listagem()"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 1053.0,
+      "source": "Gestor",
+      "target": "TelaUsuarios",
+      "name": "solicitarInativacao",
+      "args": "id",
+      "return": false,
+      "label": "solicitarInativacao(id)"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 1079.0,
+      "source": "TelaUsuarios",
+      "target": "ControleUsuarios",
+      "name": "inativarUsuario",
+      "args": "id",
+      "return": false,
+      "label": "inativarUsuario(id)"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 1105.0,
+      "source": "ControleUsuarios",
+      "target": "Usuarios",
+      "name": "findById",
+      "args": "id",
+      "return": false,
+      "label": "findById(id)"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 1130.0,
+      "source": "Usuarios",
+      "target": "ControleUsuarios",
+      "name": "Optional<Usuario> - encontrado",
+      "args": "",
+      "return": true,
+      "label": "Optional<Usuario> - encontrado()"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 1156.0,
+      "source": "ControleUsuarios",
+      "target": "Usuarios",
+      "name": "save",
+      "args": "usuario",
+      "return": false,
+      "label": "save(usuario)"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 1181.0,
+      "source": "Usuarios",
+      "target": "ControleUsuarios",
+      "name": "usuario: Usuario",
+      "args": "",
+      "return": true,
+      "label": "usuario: Usuario()"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 1201.0,
+      "source": "ControleUsuarios",
+      "target": "TelaUsuarios",
+      "name": "200 - UsuarioResponse",
+      "args": "",
+      "return": true,
+      "label": "200 - UsuarioResponse()"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 1221.0,
+      "source": "TelaUsuarios",
+      "target": "Gestor",
+      "name": "exibir \"Usuario inativado.\"; recarregar",
+      "args": "",
+      "return": true,
+      "label": "exibir \"Usuario inativado.\"; recarregar()"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 1282.0,
+      "source": "Gestor",
+      "target": "TelaUsuarios",
+      "name": "solicitarAtivacao",
+      "args": "id",
+      "return": false,
+      "label": "solicitarAtivacao(id)"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 1308.0,
+      "source": "TelaUsuarios",
+      "target": "ControleUsuarios",
+      "name": "ativarUsuario",
+      "args": "id",
+      "return": false,
+      "label": "ativarUsuario(id)"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 1334.0,
+      "source": "ControleUsuarios",
+      "target": "Usuarios",
+      "name": "findById",
+      "args": "id",
+      "return": false,
+      "label": "findById(id)"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 1359.0,
+      "source": "Usuarios",
+      "target": "ControleUsuarios",
+      "name": "Optional<Usuario> - encontrado",
+      "args": "",
+      "return": true,
+      "label": "Optional<Usuario> - encontrado()"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 1385.0,
+      "source": "ControleUsuarios",
+      "target": "Usuarios",
+      "name": "save",
+      "args": "usuario",
+      "return": false,
+      "label": "save(usuario)"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 1410.0,
+      "source": "Usuarios",
+      "target": "ControleUsuarios",
+      "name": "usuario: Usuario",
+      "args": "",
+      "return": true,
+      "label": "usuario: Usuario()"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 1430.0,
+      "source": "ControleUsuarios",
+      "target": "TelaUsuarios",
+      "name": "200 - UsuarioResponse",
+      "args": "",
+      "return": true,
+      "label": "200 - UsuarioResponse()"
+    },
+    {
+      "diagram": "Gerenciar Usuários",
+      "y": 1450.0,
+      "source": "TelaUsuarios",
+      "target": "Gestor",
+      "name": "exibir \"Usuario ativado.\"; recarregar",
+      "args": "",
+      "return": true,
+      "label": "exibir \"Usuario ativado.\"; recarregar()"
+    }
+  ]
+}

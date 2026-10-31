@@ -1,0 +1,16 @@
+{
+  "data": "2026-10-16",
+  "status": "aguardando_validacao_usuario",
+  "controllers": ["UsuarioController", "ReservaController", "AmbienteController", "RecursoController", "RegraController"],
+  "services": ["UsuarioService", "ReservaService", "AmbienteService", "RecursoService", "RegraService"],
+  "entidades": ["Usuario", "Reserva", "Ambiente", "Recurso", "Regra", "ReservaHistorico", "Notificacao"],
+  "caixas_de_enum": 0,
+  "vinculos_de_dominio": 9,
+  "dependencias_principais_visiveis": 10,
+  "dependencias_cruzadas_preservadas_no_modelo": 4,
+  "sobreposicoes_de_caixas": 0,
+  "dimensoes_png": [4336, 2622],
+  "verificado_por_reabertura_do_modelo": true,
+  "conferencia_visual": "concluida",
+  "drive_alterado": false
+}

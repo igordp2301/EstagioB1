@@ -1,14 +1,17 @@
 import { useEffect, useMemo, useState } from "react";
 import { apiRequest } from "../api/client";
 import { resolveMessage } from "./UsuariosPage";
+import { BrazilianDateTimeInput } from "../components/BrazilianDateInput";
+import { emptyDateTime, formatDateTime, toApiDateTime, toDateTimeFields } from "../utils/dateTime";
+import { formatAmbienteTipo } from "../utils/labels";
 
 const emptyForm = {
   tipo: "BLOQUEIO_INSTITUCIONAL",
   ambienteId: "",
   curso: "",
   descricao: "",
-  inicioEm: "",
-  fimEm: "",
+  inicioEm: emptyDateTime(),
+  fimEm: emptyDateTime(),
   ativo: true
 };
 
@@ -82,8 +85,8 @@ export function RegrasPage() {
       ambienteId: regra.ambienteId,
       curso: regra.curso || "",
       descricao: regra.descricao || "",
-      inicioEm: toLocalInput(regra.inicioEm),
-      fimEm: toLocalInput(regra.fimEm),
+      inicioEm: toDateTimeFields(regra.inicioEm),
+      fimEm: toDateTimeFields(regra.fimEm),
       ativo: Boolean(regra.ativo)
     });
     setModal({ open: true, mode: "edit", regra });
@@ -101,8 +104,8 @@ export function RegrasPage() {
         ambienteId: form.ambienteId,
         curso: form.tipo === "EXCLUSIVIDADE" ? form.curso : null,
         descricao: form.descricao || null,
-        inicioEm: new Date(form.inicioEm).toISOString(),
-        fimEm: new Date(form.fimEm).toISOString(),
+        inicioEm: toApiDateTime(form.inicioEm),
+        fimEm: toApiDateTime(form.fimEm),
         ativo: form.ativo
       };
 
@@ -206,9 +209,9 @@ export function RegrasPage() {
               <th>Tipo</th>
               <th>Ambiente</th>
               <th>Curso</th>
-              <th>Vigencia</th>
+              <th>Vigência</th>
               <th>Status</th>
-              <th>Acoes</th>
+              <th>Ações</th>
             </tr>
           </thead>
           <tbody>
@@ -266,7 +269,7 @@ export function RegrasPage() {
 
               {selectedAmbiente ? (
                 <div className="environment-facts">
-                  <span>{selectedAmbiente.tipo}</span>
+                  <span>{formatAmbienteTipo(selectedAmbiente.tipo)}</span>
                   <span>{selectedAmbiente.capacidade} pessoas</span>
                   <span>{selectedAmbiente.territorioCampus}</span>
                 </div>
@@ -279,15 +282,12 @@ export function RegrasPage() {
               ) : null}
 
               <div className="modal-grid">
-                <label><span className="label-text">Inicio <span className="required">*</span></span>
-                  <input required type="datetime-local" value={form.inicioEm} onChange={(event) => updateField("inicioEm", event.target.value)} />
-                </label>
-                <label><span className="label-text">Fim <span className="required">*</span></span>
-                  <input required type="datetime-local" value={form.fimEm} onChange={(event) => updateField("fimEm", event.target.value)} />
-                </label>
+                <BrazilianDateTimeInput label="Início" required value={form.inicioEm} onChange={(inicioEm) => updateField("inicioEm", inicioEm)} />
+                <BrazilianDateTimeInput label="Fim" required value={form.fimEm} onChange={(fimEm) => updateField("fimEm", fimEm)} />
               </div>
+              <p className="datetime-timezone-note">Datas em dd/mm/aaaa e horários de 00:00 a 23:59, no horário de Brasília.</p>
 
-              <label>Descricao
+              <label>Descrição
                 <textarea maxLength="500" value={form.descricao} onChange={(event) => updateField("descricao", event.target.value)} />
               </label>
 
@@ -317,10 +317,10 @@ export function RegrasPage() {
               <p><strong>Ambiente:</strong> {details.ambienteNome}</p>
               <p><strong>Campus:</strong> {details.territorioCampus || "-"}</p>
               <p><strong>Curso:</strong> {details.curso || "-"}</p>
-              <p><strong>Inicio:</strong> {formatDateTime(details.inicioEm)}</p>
+              <p><strong>Início:</strong> {formatDateTime(details.inicioEm)}</p>
               <p><strong>Fim:</strong> {formatDateTime(details.fimEm)}</p>
               <p><strong>Status:</strong> {details.ativo ? "Ativa" : "Inativa"}</p>
-              <p><strong>Descricao:</strong> {details.descricao || "-"}</p>
+              <p><strong>Descrição:</strong> {details.descricao || "-"}</p>
             </div>
           </section>
         </div>
@@ -348,20 +348,6 @@ async function fetchRegras(filters) {
     apiRequest(`/regras${buildQuery({ ...filters, ativo: "false" })}`)
   ]);
   return [...ativas, ...inativas].sort((a, b) => a.ambienteNome.localeCompare(b.ambienteNome));
-}
-
-function toLocalInput(value) {
-  if (!value) return "";
-  const date = new Date(value);
-  date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
-  return date.toISOString().slice(0, 16);
-}
-
-function formatDateTime(value) {
-  return new Intl.DateTimeFormat("pt-BR", {
-    dateStyle: "short",
-    timeStyle: "short"
-  }).format(new Date(value));
 }
 
 function formatTipo(tipo) {

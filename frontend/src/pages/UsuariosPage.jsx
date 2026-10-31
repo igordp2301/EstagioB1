@@ -50,20 +50,20 @@ export function UsuariosPage() {
   }
 
   async function inativarUsuario(id) {
-    if (!window.confirm("Deseja inativar este usuario?")) {
+    if (!window.confirm("Deseja inativar este usuário?")) {
       return;
     }
-    await runAction(() => apiRequest(`/users/${id}/inativar`, { method: "PATCH" }), "Usuario inativado.");
+    await runAction(() => apiRequest(`/users/${id}/inativar`, { method: "PATCH" }), "Usuário inativado.");
   }
 
   async function ativarUsuario(id) {
-    await runAction(() => apiRequest(`/users/${id}/ativar`, { method: "PATCH" }), "Usuario ativado.");
+    await runAction(() => apiRequest(`/users/${id}/ativar`, { method: "PATCH" }), "Usuário ativado.");
   }
 
   async function atribuirPerfil(id, perfil) {
     await runAction(
       () => apiRequest(`/users/${id}/atribuir-perfil`, { method: "PATCH", body: JSON.stringify({ perfil }) }),
-      "Perfil atribuido."
+      "Perfil atribuído."
     );
   }
 
@@ -100,8 +100,8 @@ export function UsuariosPage() {
         <label>Nome
           <input value={filters.nome} onChange={(event) => updateFilter("nome", event.target.value)} placeholder="Buscar por nome" />
         </label>
-        <label>Email
-          <input value={filters.email} onChange={(event) => updateFilter("email", event.target.value)} placeholder="Buscar por email" />
+        <label>E-mail
+          <input value={filters.email} onChange={(event) => updateFilter("email", event.target.value)} placeholder="Buscar por e-mail" />
         </label>
         <label>Perfil
           <select value={filters.perfil} onChange={(event) => updateFilter("perfil", event.target.value)}>
@@ -130,16 +130,16 @@ export function UsuariosPage() {
           <thead>
             <tr>
               <th>Nome</th>
-              <th>Email</th>
+              <th>E-mail</th>
               <th>Perfil</th>
-              <th>Territorio/Curso</th>
+              <th>Território/Curso</th>
               <th>Status</th>
-              <th>Acoes</th>
+              <th>Ações</th>
             </tr>
           </thead>
           <tbody>
             {loading ? (
-              <tr><td colSpan="6" className="empty-state">Carregando usuarios...</td></tr>
+              <tr><td colSpan="6" className="empty-state">Carregando usuários...</td></tr>
             ) : usuarios.length ? (
               usuarios.map((usuario) => (
                 <tr key={usuario.id}>
@@ -160,7 +160,7 @@ export function UsuariosPage() {
                     <button
                       className="pencil-action"
                       onClick={() => setOpenActionsId((current) => current === usuario.id ? null : usuario.id)}
-                      title="Acoes"
+                      title="Ações"
                       type="button"
                     >
                       ✎
@@ -190,7 +190,7 @@ export function UsuariosPage() {
                 </tr>
               ))
             ) : (
-              <tr><td colSpan="6" className="empty-state">Nenhum usuario cadastrado.</td></tr>
+              <tr><td colSpan="6" className="empty-state">Nenhum usuário cadastrado.</td></tr>
             )}
           </tbody>
         </table>
@@ -203,7 +203,7 @@ export function resolveMessage(error) {
   if (error?.payload?.errors?.length) {
     return error.payload.errors.map((fieldError) => fieldError.message).join(" ");
   }
-  return error?.message || "Erro na requisicao.";
+  return error?.message || "Erro na requisição.";
 }
 
 function buildQuery(filters) {

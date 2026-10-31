@@ -1,0 +1,160 @@
+{
+  "usuarios": [
+    [
+      "Neste caso de uso, Suc_Gerenciar_Solicitações_de_Reservas, o Professor pode realizar uma solicitação de reserva de um ambiente disponível no sistema.",
+      "Neste caso de uso, Suc_Gerenciar_Usuários, o Gestor ou o Administrador gerencia os usuários da plataforma UniFil – Central de Reservas."
+    ],
+    [
+      "Após o envio da solicitação, o sistema registra a reserva com o status Pendente, permitindo que o Gestor consulte a solicitação e realize sua análise.",
+      "O gerenciamento permite listar, consultar, cadastrar, editar, inativar e reativar usuários, respeitando as permissões do perfil autenticado."
+    ],
+    [
+      "O Gestor poderá aprovar ou reprovar a solicitação de reserva. Após a decisão, o sistema atualiza o status da solicitação e envia uma notificação ao Professor informando o resultado.",
+      "No cadastro são informados nome, e-mail institucional, senha e perfil, quando atribuído. Gestores exigem território/campus; professores exigem curso."
+    ],
+    [
+      "O objetivo deste caso de uso é controlar o processo de solicitação e análise de reservas, garantindo que os ambientes sejam utilizados somente após a devida autorização do Gestor.",
+      "O objetivo é manter os dados e a situação dos usuários consistentes. A inativação preserva o registro e seus vínculos; não ocorre exclusão física."
+    ],
+    [
+      "O usuário preenche as informações obrigatórias: Nome; E-mail.",
+      "O usuário preenche nome, e-mail institucional @unifil.br, senha e, quando atribuído, perfil. Informa território/campus para GESTOR e curso para PROFESSOR."
+    ],
+    [
+      "O sistema remove ou inativa o usuário no banco de dados.",
+      "O sistema define ativo=false e preserva o usuário e seus vínculos no banco de dados."
+    ],
+    [
+      "O sistema remove as informações do banco de dados.",
+      "O sistema define ativo=false, preservando as informações e os vínculos do usuário."
+    ],
+    [
+      "Campos obrigatórios",
+      "Nome obrigatório com até 120 caracteres; e-mail obrigatório, válido, do domínio @unifil.br e com até 160 caracteres"
+    ],
+    [
+      "Formato válido de e-mail",
+      "Senha obrigatória no cadastro; quando fornecida, de 6 a 120 caracteres. Na edição, senha omitida preserva o hash; a nova senha é protegida com BCrypt"
+    ],
+    [
+      "Duplicidade de e-mail",
+      "E-mail normalizado e único, desconsiderando maiúsculas/minúsculas e o próprio usuário na edição; perfil ADMIN, GESTOR ou PROFESSOR; GESTOR exige campus e PROFESSOR exige curso, ambos com até 120 caracteres"
+    ],
+    [
+      "Exclusão",
+      "Inativação"
+    ],
+    [
+      "exclusão",
+      "inativação"
+    ],
+    [
+      "excluir",
+      "inativar"
+    ],
+    [
+      "Excluindo",
+      "Inativando"
+    ],
+    [
+      "As operações implementadas contemplam o CRUD completo.",
+      "As operações contemplam cadastro, consulta, atualização e inativação lógica. A reativação usa a ação Ativar e define ativo=true. Cancelar uma confirmação ou sair do formulário sem salvar não altera os dados. Dados inválidos retornam 422; registro inexistente, 404; falta de autenticação, 401; falta de permissão, 403; parâmetros inválidos, 400; falhas inesperadas, 500. A interface apresenta o erro sem confirmar sucesso. Revisão 1.1 em 14/10/2026: descrição, dados obrigatórios e inativação alinhados aos diagramas U00 a U05."
+    ]
+  ],
+  "ambientes": [
+    [
+      "O sistema remove as informações do banco de dados.",
+      "O sistema define ativo=false e preserva o ambiente e seus vínculos no banco de dados."
+    ],
+    [
+      "Campos obrigatórios",
+      "Nome obrigatório com até 120 caracteres; tipo obrigatório com até 80 caracteres; capacidade obrigatória e maior ou igual a 1"
+    ],
+    [
+      "Integridade das informações",
+      "Território/campus opcional com até 120 caracteres; observações opcionais com até 500 caracteres; todos os recursos selecionados devem existir"
+    ],
+    [
+      "Existência de cadastro duplicado",
+      "Nome único, desconsiderando o próprio ambiente na edição; recursos não informados ou lista vazia resultam em ambiente sem recursos associados"
+    ],
+    [
+      "Exclusão",
+      "Inativação"
+    ],
+    [
+      "exclusão",
+      "inativação"
+    ],
+    [
+      "excluir",
+      "inativar"
+    ],
+    [
+      "Excluindo",
+      "Inativando"
+    ],
+    [
+      "o sistema atualiza a listagem de usuários.",
+      "o sistema atualiza a listagem de ambientes."
+    ],
+    [
+      "As operações implementadas contemplam um CRUD completo.",
+      "As operações contemplam cadastro, consulta, edição, inativação e reativação lógica. A reativação define ativo=true; a inativação preserva os dados e não executa exclusão física. Consultas permitem ADMIN, GESTOR ou PROFESSOR; alterações exigem ADMIN ou GESTOR. Cancelar a confirmação ou fechar o formulário sem salvar não altera os dados. Dados inválidos ou nome duplicado retornam 422; ambiente ou recurso inexistente, 404; falta de autenticação, 401; falta de permissão, 403; parâmetro inválido, 400; falha inesperada, 500. Revisão 1.1 em 14/10/2026: validações, associação de recursos e inativação alinhadas aos cenários A00 a A05."
+    ]
+  ],
+  "reservas": [
+    [
+      "Caso a data, o horário ou o ambiente tenham sido alterados, o sistema realiza uma nova verificação de disponibilidade.",
+      "Em toda edição, o sistema revalida os dados, a disponibilidade e as regras do ambiente, desconsiderando a própria reserva na busca de conflitos."
+    ],
+    [
+      "O sistema atualiza a situação da reserva, quando necessário, conforme as regras da aplicação.",
+      "O sistema sempre retorna a reserva editada para Pendente, limpa o aprovador e o motivo anterior e envia a solicitação para nova análise, com histórico e notificação aos gestores."
+    ],
+    [
+      "O sistema solicita a confirmação do cancelamento.",
+      "Na interface atual, o sistema solicita o motivo opcional do cancelamento em uma caixa de diálogo."
+    ],
+    [
+      "O sistema pode solicitar que o Professor informe o motivo do cancelamento.",
+      "O Professor informa o motivo ou o deixa vazio. Fechar a caixa de diálogo também envia o cancelamento com motivo vazio, conforme o comportamento atual da interface."
+    ],
+    [
+      "Este fluxo alternativo pode ocorrer durante a solicitação, edição ou cancelamento de uma reserva.",
+      "Este fluxo alternativo aplica-se ao fechamento do formulário de solicitação/edição e à desistência da aprovação ou reprovação antes do envio. No cancelamento de reserva, fechar a caixa de motivo não interrompe a operação: a interface envia motivo vazio, conforme o item 2.5."
+    ],
+    [
+      "O usuário informa uma data ou horário fora do período permitido para reservas.",
+      "O período deve ser futuro e o horário final deve ser posterior ao inicial. O código atual não define uma janela adicional de horários institucionais."
+    ],
+    [
+      "Se a reserva está dentro dos horários permitidos;",
+      "Se o período é futuro e termina após o início; não há janela institucional adicional configurada na implementação atual;"
+    ],
+    [
+      "O prazo permitido para edição foi encerrado.",
+      "O início da reserva já foi alcançado; não há antecedência mínima adicional implementada."
+    ],
+    [
+      "O prazo permitido para cancelamento foi encerrado.",
+      "O início da reserva já foi alcançado; não há antecedência mínima adicional implementada."
+    ],
+    [
+      "Após sua utilização, a reserva poderá ser alterada para Concluída, conforme as regras da aplicação.",
+      "Concluída está prevista no modelo de estados, mas ainda não possui operação manual nem rotina automática implementada; não integra os fluxos executáveis desta entrega."
+    ],
+    [
+      "Após a aprovação de uma reserva, o período correspondente passa a ser considerado ocupado pelo sistema.",
+      "Reservas Pendentes e Aprovadas ocupam o período na verificação de conflitos. Canceladas e Reprovadas são desconsideradas; a própria reserva é ignorada durante edição e aprovação."
+    ],
+    [
+      "Somente usuários com perfil Gestor podem aprovar ou reprovar solicitações de reservas;",
+      "Usuários com perfil Gestor ou Administrador podem aprovar ou reprovar solicitações; o Gestor acessa somente ambientes de seu território/campus;"
+    ],
+    [
+      "As operações contempladas neste caso de uso incluem consulta, solicitação, visualização, edição, cancelamento, aprovação e reprovação de reservas.",
+      "As operações contempladas incluem consulta, solicitação, visualização, edição, cancelamento, aprovação e reprovação. Revisão 1.1 em 14/10/2026: fluxos alinhados aos cenários R00 a R08. A solicitação, edição e cancelamento exigem PROFESSOR; edição/cancelamento exigem reserva própria, futura e PENDENTE/APROVADA. A análise exige reserva PENDENTE e perfil/campus autorizado. Reserva alheia a um Professor retorna 404; acesso negado, 403; registro inexistente, 404; dados, conflitos ou regras inválidos, 422. O campo finalidade tem até 160 caracteres; público previsto, quando informado, não pode exceder a capacidade. Reprovação exige justificativa não vazia com até 500 caracteres. O cancelamento registra histórico, sem gerar notificação no código atual. Aprovar/reprovar revalida as condições específicas e notifica o solicitante."
+    ]
+  ]
+}

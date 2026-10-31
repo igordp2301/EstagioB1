@@ -2,12 +2,15 @@ import { useEffect, useMemo, useState } from "react";
 import { apiRequest } from "../api/client";
 import { useAuth } from "../modules/auth/AuthContext";
 import { resolveMessage } from "./UsuariosPage";
+import { BrazilianDateInput, BrazilianDateTimeInput } from "../components/BrazilianDateInput";
+import { emptyDateTime, formatDate, formatTime, parseBrazilianDate, toApiDateTime, toDateTimeFields } from "../utils/dateTime";
+import { formatAmbienteTipo } from "../utils/labels";
 
 const emptyForm = {
   campus: "",
   ambienteId: "",
-  inicioEm: "",
-  fimEm: "",
+  inicioEm: emptyDateTime(),
+  fimEm: emptyDateTime(),
   publicoPrevisto: "",
   finalidade: ""
 };
@@ -75,8 +78,8 @@ export function ReservasPage() {
     setForm({
       campus: ambiente?.territorioCampus || "",
       ambienteId: reserva.ambienteId || "",
-      inicioEm: toLocalInput(reserva.inicioEm),
-      fimEm: toLocalInput(reserva.fimEm),
+      inicioEm: toDateTimeFields(reserva.inicioEm),
+      fimEm: toDateTimeFields(reserva.fimEm),
       publicoPrevisto: reserva.publicoPrevisto || "",
       finalidade: reserva.finalidade || ""
     });
@@ -88,7 +91,7 @@ export function ReservasPage() {
   async function submitReserva(event) {
     event.preventDefault();
     if (publicoExcedeCapacidade) {
-      setError("Publico previsto excede a capacidade do ambiente selecionado.");
+      setError("Público previsto excede a capacidade do ambiente selecionado.");
       return;
     }
     setBusy(true);
@@ -96,18 +99,18 @@ export function ReservasPage() {
     try {
       const payload = {
         ambienteId: form.ambienteId,
-        inicioEm: new Date(form.inicioEm).toISOString(),
-        fimEm: new Date(form.fimEm).toISOString(),
+        inicioEm: toApiDateTime(form.inicioEm),
+        fimEm: toApiDateTime(form.fimEm),
         publicoPrevisto: form.publicoPrevisto ? Number(form.publicoPrevisto) : null,
         finalidade: form.finalidade
       };
 
       if (modal.mode === "edit") {
         await apiRequest(`/reservas/${modal.reserva.id}`, { method: "PUT", body: JSON.stringify(payload) });
-        setFeedback("Reserva editada e enviada para analise.");
+        setFeedback("Reserva editada e enviada para análise.");
       } else {
         await apiRequest("/reservas", { method: "POST", body: JSON.stringify(payload) });
-        setFeedback("Solicitacao de reserva registrada.");
+        setFeedback("Solicitação de reserva registrada.");
       }
 
       setModal({ open: false, mode: "create", reserva: null });
@@ -147,7 +150,7 @@ export function ReservasPage() {
   }
 
   async function reprovarReserva(reserva) {
-    const justificativa = window.prompt("Informe a justificativa da reprovacao:");
+    const justificativa = window.prompt("Informe a justificativa da reprovação:");
     if (!justificativa?.trim()) {
       return;
     }
@@ -173,7 +176,7 @@ export function ReservasPage() {
       <div className="page-header">
         <div>
           <h1>Reservas</h1>
-          <p>{isGestor ? "Analise solicitacoes e acompanhe o uso dos ambientes" : "Solicite e acompanhe suas reservas"}</p>
+          <p>{isGestor ? "Análise de solicitações e acompanhamento do uso dos ambientes" : "Solicite e acompanhe suas reservas"}</p>
         </div>
         {isProfessor ? (
           <button className="primary-button link-button" onClick={openCreateModal} type="button">
@@ -197,7 +200,7 @@ export function ReservasPage() {
           </select>
         </label>
         <label>Data
-          <input type="date" value={filters.data} onChange={(event) => setFilters((current) => ({ ...current, data: event.target.value }))} />
+          <BrazilianDateInput label="Data da reserva" value={filters.data} onChange={(data) => setFilters((current) => ({ ...current, data }))} />
         </label>
         <div className="filters-actions">
           <button className="primary-button compact" type="submit">Filtrar</button>
@@ -215,10 +218,10 @@ export function ReservasPage() {
               <th>Ambiente</th>
               <th>Solicitante</th>
               <th>Data</th>
-              <th>Horario</th>
+              <th>Horário</th>
               <th>Finalidade</th>
               <th>Status</th>
-              <th>Acoes</th>
+              <th>Ações</th>
             </tr>
           </thead>
           <tbody>
@@ -239,7 +242,7 @@ export function ReservasPage() {
                       {isProfessor && canEdit(reserva) ? <button className="icon-button danger" onClick={() => cancelarReserva(reserva)} type="button">Cancelar</button> : null}
                       {isGestor && reserva.status === "PENDENTE" ? <button className="icon-button" onClick={() => aprovarReserva(reserva)} type="button">Aprovar</button> : null}
                       {isGestor && reserva.status === "PENDENTE" ? <button className="icon-button danger" onClick={() => reprovarReserva(reserva)} type="button">Reprovar</button> : null}
-                      {!canEdit(reserva) && !(isGestor && reserva.status === "PENDENTE") ? <span className="muted-text">Sem acoes</span> : null}
+                      {!canEdit(reserva) && !(isGestor && reserva.status === "PENDENTE") ? <span className="muted-text">Sem ações</span> : null}
                     </div>
                   </td>
                 </tr>
@@ -290,7 +293,7 @@ export function ReservasPage() {
                     <>
                       <div className="environment-details-header">
                         <div>
-                          <span className="type-pill">{selectedAmbiente.tipo}</span>
+                          <span className="type-pill">{formatAmbienteTipo(selectedAmbiente.tipo)}</span>
                           <h3>{selectedAmbiente.nome}</h3>
                         </div>
                         <span className={`status-dot ${selectedAmbiente.ativo ? "active" : "inactive"}`}>
@@ -322,17 +325,14 @@ export function ReservasPage() {
                 </div>
               </section>
               <div className="modal-grid">
-                <label><span className="label-text">Inicio <span className="required">*</span></span>
-                  <input required type="datetime-local" value={form.inicioEm} onChange={(event) => setForm((current) => ({ ...current, inicioEm: event.target.value }))} />
-                </label>
-                <label><span className="label-text">Fim <span className="required">*</span></span>
-                  <input required type="datetime-local" value={form.fimEm} onChange={(event) => setForm((current) => ({ ...current, fimEm: event.target.value }))} />
-                </label>
+                <BrazilianDateTimeInput label="Início" required value={form.inicioEm} onChange={(inicioEm) => setForm((current) => ({ ...current, inicioEm }))} />
+                <BrazilianDateTimeInput label="Fim" required value={form.fimEm} onChange={(fimEm) => setForm((current) => ({ ...current, fimEm }))} />
               </div>
-              <label>Publico previsto
+              <p className="datetime-timezone-note">Datas em dd/mm/aaaa e horários de 00:00 a 23:59, no horário de Brasília.</p>
+              <label>Público previsto
                 <input min="1" type="number" value={form.publicoPrevisto} onChange={(event) => setForm((current) => ({ ...current, publicoPrevisto: event.target.value }))} />
                 {publicoExcedeCapacidade ? (
-                  <span className="field-alert">Capacidade maxima deste ambiente: {selectedAmbiente.capacidade} pessoas.</span>
+                  <span className="field-alert">Capacidade máxima deste ambiente: {selectedAmbiente.capacidade} pessoas.</span>
                 ) : null}
               </label>
               <label><span className="label-text">Finalidade <span className="required">*</span></span>
@@ -354,7 +354,7 @@ function buildQuery(filters) {
   const params = new URLSearchParams();
   if (filters.status) params.set("status", filters.status);
   if (filters.ambienteId) params.set("ambienteId", filters.ambienteId);
-  if (filters.data) params.set("data", filters.data);
+  if (filters.data) params.set("data", parseBrazilianDate(filters.data));
   const query = params.toString();
   return query ? `?${query}` : "";
 }
@@ -371,23 +371,8 @@ function canEdit(reserva) {
   return ["PENDENTE", "APROVADA"].includes(reserva.status) && new Date(reserva.inicioEm) > new Date();
 }
 
-function toLocalInput(value) {
-  if (!value) return "";
-  const date = new Date(value);
-  date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
-  return date.toISOString().slice(0, 16);
-}
-
-function formatDate(value) {
-  return new Intl.DateTimeFormat("pt-BR").format(new Date(value));
-}
-
-function formatTime(value) {
-  return new Intl.DateTimeFormat("pt-BR", { hour: "2-digit", minute: "2-digit" }).format(new Date(value));
-}
-
 function formatStatus(status) {
-  const labels = { PENDENTE: "Pendente", APROVADA: "Aprovada", REPROVADA: "Reprovada", CANCELADA: "Cancelada", CONCLUIDA: "Concluida" };
+  const labels = { PENDENTE: "Pendente", APROVADA: "Aprovada", REPROVADA: "Reprovada", CANCELADA: "Cancelada", CONCLUIDA: "Concluída" };
   return labels[status] || status;
 }
 

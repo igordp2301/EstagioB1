@@ -1,0 +1,52 @@
+{
+  "usuarios": {
+    "paginas": 10,
+    "fluxos_basicos": 6,
+    "alternativos": 7,
+    "referencias_invalidas": [],
+    "titulos": 30,
+    "indice": 30,
+    "indice_pendente": [],
+    "numero_lista": "kix.flqiwciu89o2"
+  },
+  "ambientes": {
+    "paginas": 11,
+    "fluxos_basicos": 6,
+    "alternativos": 8,
+    "referencias_invalidas": [],
+    "titulos": 32,
+    "indice": 32,
+    "indice_pendente": [],
+    "numero_lista": "kix.x5f2w7ihpoor"
+  },
+  "recursos": {
+    "paginas": 18,
+    "fluxos_basicos": 7,
+    "alternativos": 12,
+    "referencias_invalidas": [],
+    "titulos": 38,
+    "indice": 38,
+    "indice_pendente": [],
+    "numero_lista": "kix.witap9xtnowc"
+  },
+  "reservas": {
+    "paginas": 19,
+    "fluxos_basicos": 7,
+    "alternativos": 13,
+    "referencias_invalidas": [],
+    "titulos": 43,
+    "indice": 43,
+    "indice_pendente": [],
+    "numero_lista": "kix.5oe3lyc8kc57"
+  },
+  "regras": {
+    "paginas": 11,
+    "fluxos_basicos": 7,
+    "alternativos": 10,
+    "referencias_invalidas": [],
+    "titulos": 33,
+    "indice": 0,
+    "indice_pendente": [],
+    "numero_lista": "kix.ot2rwbgs77sz"
+  }
+}

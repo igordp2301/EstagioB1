@@ -1,0 +1,36 @@
+{
+  "unchanged_parts": [
+    "word/header1.xml",
+    "word/header2.xml",
+    "word/numbering.xml",
+    "word/fontTable.xml",
+    "word/_rels/fontTable.xml.rels",
+    "word/styles.xml",
+    "customXML/itemProps1.xml",
+    "customXML/item1.xml",
+    "customXML/_rels/item1.xml.rels",
+    "docProps/core.xml",
+    "_rels/.rels",
+    "word/fonts/NotoSansSymbols-regular.ttf",
+    "word/fonts/NotoSansSymbols-bold.ttf",
+    "word/theme/theme1.xml"
+  ],
+  "changed_parts": [
+    "word/document.xml",
+    "word/footnotes.xml",
+    "word/settings.xml",
+    "word/_rels/document.xml.rels",
+    "[Content_Types].xml"
+  ],
+  "added_media": [
+    "word/media/relato-1.png",
+    "word/media/relato-2.png",
+    "word/media/relato-3.png",
+    "word/media/relato-4.png",
+    "word/media/relato-5.png",
+    "word/media/relato-6.png",
+    "word/media/relato-7.png"
+  ],
+  "template_sha256": "948d8b61e4a08e0d21ceb0f5554a2470775f1396c6b4a406af097a1e3b86a4b5",
+  "figures": 7
+}

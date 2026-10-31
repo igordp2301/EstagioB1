@@ -1,0 +1,2031 @@
+{
+  "AmbienteController": [
+    {
+      "name": "visualizarAmbientes",
+      "return": "List<AmbienteResponse>",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "ativo",
+          "type": "Boolean"
+        },
+        {
+          "name": "nome",
+          "type": "String"
+        },
+        {
+          "name": "tipo",
+          "type": "String"
+        },
+        {
+          "name": "campus",
+          "type": "String"
+        },
+        {
+          "name": "recursoId",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\AmbienteController.java",
+      "line": 39
+    },
+    {
+      "name": "findAmbientes",
+      "return": "AmbienteResponse",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\AmbienteController.java",
+      "line": 51
+    },
+    {
+      "name": "cadastrarAmbientes",
+      "return": "ResponseEntity<AmbienteResponse>",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "request",
+          "type": "AmbienteRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\AmbienteController.java",
+      "line": 58
+    },
+    {
+      "name": "atualizarAmbientes",
+      "return": "AmbienteResponse",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        },
+        {
+          "name": "request",
+          "type": "AmbienteRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\AmbienteController.java",
+      "line": 66
+    },
+    {
+      "name": "inativarAmbientes",
+      "return": "AmbienteResponse",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\AmbienteController.java",
+      "line": 73
+    },
+    {
+      "name": "ativarAmbientes",
+      "return": "AmbienteResponse",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\AmbienteController.java",
+      "line": 80
+    },
+    {
+      "name": "verificarDisponibilidade",
+      "return": "DisponibilidadeResponse",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\AmbienteController.java",
+      "line": 86
+    },
+    {
+      "name": "listarReservas",
+      "return": "List<ReservaResponse>",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\AmbienteController.java",
+      "line": 92
+    }
+  ],
+  "AuthController": [
+    {
+      "name": "login",
+      "return": "LoginResponse",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "request",
+          "type": "LoginRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\AuthController.java",
+      "line": 23
+    }
+  ],
+  "NotificacaoController": [
+    {
+      "name": "listarNaoLidas",
+      "return": "List<NotificacaoResponse>",
+      "visibility": "public",
+      "params": [],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\NotificacaoController.java",
+      "line": 26
+    },
+    {
+      "name": "marcarComoLidas",
+      "return": "void",
+      "visibility": "public",
+      "params": [],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\NotificacaoController.java",
+      "line": 32
+    }
+  ],
+  "RecursoController": [
+    {
+      "name": "listarRecursos",
+      "return": "List<RecursoResponse>",
+      "visibility": "public",
+      "params": [],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\RecursoController.java",
+      "line": 37
+    },
+    {
+      "name": "buscarRecurso",
+      "return": "RecursoResponse",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\RecursoController.java",
+      "line": 43
+    },
+    {
+      "name": "criarRecurso",
+      "return": "ResponseEntity<RecursoResponse>",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "request",
+          "type": "RecursoRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\RecursoController.java",
+      "line": 49
+    },
+    {
+      "name": "atualizarRecurso",
+      "return": "RecursoResponse",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        },
+        {
+          "name": "request",
+          "type": "RecursoRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\RecursoController.java",
+      "line": 56
+    },
+    {
+      "name": "excluirRecurso",
+      "return": "ResponseEntity<Void>",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\RecursoController.java",
+      "line": 62
+    }
+  ],
+  "RegraController": [
+    {
+      "name": "listarRegras",
+      "return": "List<RegraResponse>",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "ativo",
+          "type": "Boolean"
+        },
+        {
+          "name": "ambienteId",
+          "type": "UUID"
+        },
+        {
+          "name": "tipo",
+          "type": "String"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\RegraController.java",
+      "line": 37
+    },
+    {
+      "name": "visualizarRegra",
+      "return": "RegraResponse",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\RegraController.java",
+      "line": 47
+    },
+    {
+      "name": "criarRegra",
+      "return": "ResponseEntity<RegraResponse>",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "request",
+          "type": "RegraRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\RegraController.java",
+      "line": 53
+    },
+    {
+      "name": "atualizarRegra",
+      "return": "RegraResponse",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        },
+        {
+          "name": "request",
+          "type": "RegraRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\RegraController.java",
+      "line": 60
+    },
+    {
+      "name": "inativarRegra",
+      "return": "RegraResponse",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\RegraController.java",
+      "line": 66
+    },
+    {
+      "name": "ativarRegra",
+      "return": "RegraResponse",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\RegraController.java",
+      "line": 72
+    }
+  ],
+  "ReservaController": [
+    {
+      "name": "listarReservas",
+      "return": "List<ReservaResponse>",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "status",
+          "type": "ReservaStatus"
+        },
+        {
+          "name": "ambienteId",
+          "type": "UUID"
+        },
+        {
+          "name": "data",
+          "type": "LocalDate"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\ReservaController.java",
+      "line": 41
+    },
+    {
+      "name": "visualizarReserva",
+      "return": "ReservaResponse",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\ReservaController.java",
+      "line": 51
+    },
+    {
+      "name": "solicitarReserva",
+      "return": "ResponseEntity<ReservaResponse>",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "request",
+          "type": "ReservaRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\ReservaController.java",
+      "line": 58
+    },
+    {
+      "name": "editarReserva",
+      "return": "ReservaResponse",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        },
+        {
+          "name": "request",
+          "type": "ReservaRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\ReservaController.java",
+      "line": 66
+    },
+    {
+      "name": "cancelarReserva",
+      "return": "ReservaResponse",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        },
+        {
+          "name": "request",
+          "type": "CancelarReservaRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\ReservaController.java",
+      "line": 73
+    },
+    {
+      "name": "aprovarReserva",
+      "return": "ReservaResponse",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\ReservaController.java",
+      "line": 80
+    },
+    {
+      "name": "reprovarReserva",
+      "return": "ReservaResponse",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        },
+        {
+          "name": "request",
+          "type": "ReprovarReservaRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\ReservaController.java",
+      "line": 87
+    }
+  ],
+  "UsuarioController": [
+    {
+      "name": "visualizarUsuarios",
+      "return": "List<UsuarioResponse>",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "ativo",
+          "type": "Boolean"
+        },
+        {
+          "name": "nome",
+          "type": "String"
+        },
+        {
+          "name": "email",
+          "type": "String"
+        },
+        {
+          "name": "perfil",
+          "type": "String"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\UsuarioController.java",
+      "line": 38
+    },
+    {
+      "name": "findUsuarios",
+      "return": "UsuarioResponse",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\UsuarioController.java",
+      "line": 49
+    },
+    {
+      "name": "cadastrarUsuarios",
+      "return": "ResponseEntity<UsuarioResponse>",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "request",
+          "type": "UsuarioRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\UsuarioController.java",
+      "line": 55
+    },
+    {
+      "name": "atualizarUsuarios",
+      "return": "UsuarioResponse",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        },
+        {
+          "name": "request",
+          "type": "UsuarioRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\UsuarioController.java",
+      "line": 62
+    },
+    {
+      "name": "inativarUsuario",
+      "return": "UsuarioResponse",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\UsuarioController.java",
+      "line": 68
+    },
+    {
+      "name": "ativarUsuario",
+      "return": "UsuarioResponse",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\UsuarioController.java",
+      "line": 74
+    },
+    {
+      "name": "atribuirPerfil",
+      "return": "UsuarioResponse",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        },
+        {
+          "name": "request",
+          "type": "AtribuirPerfilRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\UsuarioController.java",
+      "line": 80
+    },
+    {
+      "name": "removerPerfil",
+      "return": "UsuarioResponse",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\controller\\UsuarioController.java",
+      "line": 86
+    }
+  ],
+  "AmbienteService": [
+    {
+      "name": "visualizarAmbientes",
+      "return": "List<Ambiente>",
+      "visibility": "public",
+      "params": [],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\AmbienteService.java",
+      "line": 29
+    },
+    {
+      "name": "visualizarAmbientes",
+      "return": "List<Ambiente>",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "ativo",
+          "type": "Boolean"
+        },
+        {
+          "name": "nome",
+          "type": "String"
+        },
+        {
+          "name": "tipo",
+          "type": "String"
+        },
+        {
+          "name": "campus",
+          "type": "String"
+        },
+        {
+          "name": "recursoId",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\AmbienteService.java",
+      "line": 34
+    },
+    {
+      "name": "cadastrarAmbientes",
+      "return": "Ambiente",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "request",
+          "type": "AmbienteRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\AmbienteService.java",
+      "line": 39
+    },
+    {
+      "name": "enviarDadosAmbientes",
+      "return": "AmbienteRequest",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "request",
+          "type": "AmbienteRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\AmbienteService.java",
+      "line": 43
+    },
+    {
+      "name": "createAmbientes",
+      "return": "Ambiente",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "request",
+          "type": "AmbienteRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\AmbienteService.java",
+      "line": 48
+    },
+    {
+      "name": "findAmbientes",
+      "return": "List<Ambiente>",
+      "visibility": "public",
+      "params": [],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\AmbienteService.java",
+      "line": 63
+    },
+    {
+      "name": "findAmbientes",
+      "return": "List<Ambiente>",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "ativo",
+          "type": "Boolean"
+        },
+        {
+          "name": "nome",
+          "type": "String"
+        },
+        {
+          "name": "tipo",
+          "type": "String"
+        },
+        {
+          "name": "campus",
+          "type": "String"
+        },
+        {
+          "name": "recursoId",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\AmbienteService.java",
+      "line": 68
+    },
+    {
+      "name": "findById",
+      "return": "Ambiente",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\AmbienteService.java",
+      "line": 101
+    },
+    {
+      "name": "updateAmbientes",
+      "return": "Ambiente",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        },
+        {
+          "name": "request",
+          "type": "AmbienteRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\AmbienteService.java",
+      "line": 107
+    },
+    {
+      "name": "atualizarAmbientes",
+      "return": "Ambiente",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        },
+        {
+          "name": "request",
+          "type": "AmbienteRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\AmbienteService.java",
+      "line": 112
+    },
+    {
+      "name": "validarAlteracoes",
+      "return": "void",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "request",
+          "type": "AmbienteRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\AmbienteService.java",
+      "line": 125
+    },
+    {
+      "name": "validarUnicidade",
+      "return": "void",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "request",
+          "type": "AmbienteRequest"
+        },
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\AmbienteService.java",
+      "line": 131
+    },
+    {
+      "name": "exibirErros",
+      "return": "void",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "message",
+          "type": "String"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\AmbienteService.java",
+      "line": 138
+    },
+    {
+      "name": "inativarAmbientes",
+      "return": "Ambiente",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\AmbienteService.java",
+      "line": 143
+    },
+    {
+      "name": "ativarAmbientes",
+      "return": "Ambiente",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\AmbienteService.java",
+      "line": 150
+    },
+    {
+      "name": "verificarDisponibilidade",
+      "return": "DisponibilidadeResponse",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\AmbienteService.java",
+      "line": 157
+    },
+    {
+      "name": "listarReservas",
+      "return": "List<Reserva>",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\AmbienteService.java",
+      "line": 165
+    },
+    {
+      "name": "trimOrNull",
+      "return": "String",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "value",
+          "type": "String"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\AmbienteService.java",
+      "line": 170
+    }
+  ],
+  "AuthService": [
+    {
+      "name": "login",
+      "return": "LoginResponse",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "request",
+          "type": "LoginRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\AuthService.java",
+      "line": 21
+    }
+  ],
+  "NotificacaoService": [
+    {
+      "name": "listarNaoLidas",
+      "return": "List<Notificacao>",
+      "visibility": "public",
+      "params": [],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\NotificacaoService.java",
+      "line": 26
+    },
+    {
+      "name": "marcarComoLidas",
+      "return": "void",
+      "visibility": "public",
+      "params": [],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\NotificacaoService.java",
+      "line": 31
+    },
+    {
+      "name": "usuarioAutenticado",
+      "return": "Usuario",
+      "visibility": "private",
+      "params": [],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\NotificacaoService.java",
+      "line": 35
+    }
+  ],
+  "RecursoService": [
+    {
+      "name": "listarRecursos",
+      "return": "List<Recurso>",
+      "visibility": "public",
+      "params": [],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RecursoService.java",
+      "line": 25
+    },
+    {
+      "name": "criarRecurso",
+      "return": "Recurso",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "request",
+          "type": "RecursoRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RecursoService.java",
+      "line": 30
+    },
+    {
+      "name": "atualizarRecurso",
+      "return": "Recurso",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        },
+        {
+          "name": "request",
+          "type": "RecursoRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RecursoService.java",
+      "line": 45
+    },
+    {
+      "name": "excluirRecurso",
+      "return": "void",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RecursoService.java",
+      "line": 59
+    },
+    {
+      "name": "findById",
+      "return": "Recurso",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RecursoService.java",
+      "line": 72
+    },
+    {
+      "name": "findAllByIds",
+      "return": "Set<Recurso>",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "ids",
+          "type": "Set<UUID>"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RecursoService.java",
+      "line": 78
+    },
+    {
+      "name": "trimOrNull",
+      "return": "String",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "value",
+          "type": "String"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RecursoService.java",
+      "line": 87
+    }
+  ],
+  "RegraService": [
+    {
+      "name": "listarRegras",
+      "return": "List<Regra>",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "ativo",
+          "type": "Boolean"
+        },
+        {
+          "name": "ambienteId",
+          "type": "UUID"
+        },
+        {
+          "name": "tipo",
+          "type": "String"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RegraService.java",
+      "line": 35
+    },
+    {
+      "name": "visualizarRegra",
+      "return": "Regra",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RegraService.java",
+      "line": 61
+    },
+    {
+      "name": "criarRegra",
+      "return": "Regra",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "request",
+          "type": "RegraRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RegraService.java",
+      "line": 70
+    },
+    {
+      "name": "atualizarRegra",
+      "return": "Regra",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        },
+        {
+          "name": "request",
+          "type": "RegraRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RegraService.java",
+      "line": 87
+    },
+    {
+      "name": "inativarRegra",
+      "return": "Regra",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RegraService.java",
+      "line": 105
+    },
+    {
+      "name": "ativarRegra",
+      "return": "Regra",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RegraService.java",
+      "line": 115
+    },
+    {
+      "name": "validarReservaPermitida",
+      "return": "void",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "ambiente",
+          "type": "Ambiente"
+        },
+        {
+          "name": "solicitante",
+          "type": "Usuario"
+        },
+        {
+          "name": "inicioEm",
+          "type": "OffsetDateTime"
+        },
+        {
+          "name": "fimEm",
+          "type": "OffsetDateTime"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RegraService.java",
+      "line": 125
+    },
+    {
+      "name": "validarAcessoAoAmbiente",
+      "return": "void",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "usuario",
+          "type": "Usuario"
+        },
+        {
+          "name": "ambiente",
+          "type": "Ambiente"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RegraService.java",
+      "line": 140
+    },
+    {
+      "name": "isAdmin",
+      "return": "boolean",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "usuario",
+          "type": "Usuario"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RegraService.java",
+      "line": 156
+    },
+    {
+      "name": "isGestor",
+      "return": "boolean",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "usuario",
+          "type": "Usuario"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RegraService.java",
+      "line": 160
+    },
+    {
+      "name": "validarDadosRegra",
+      "return": "Ambiente",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "request",
+          "type": "RegraRequest"
+        },
+        {
+          "name": "usuario",
+          "type": "Usuario"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RegraService.java",
+      "line": 164
+    },
+    {
+      "name": "validarAdministradorDeRegras",
+      "return": "void",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "usuario",
+          "type": "Usuario"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RegraService.java",
+      "line": 180
+    },
+    {
+      "name": "findById",
+      "return": "Regra",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RegraService.java",
+      "line": 189
+    },
+    {
+      "name": "usuarioAutenticado",
+      "return": "Usuario",
+      "visibility": "private",
+      "params": [],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RegraService.java",
+      "line": 194
+    },
+    {
+      "name": "parseTipo",
+      "return": "RegraTipo",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "tipo",
+          "type": "String"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RegraService.java",
+      "line": 203
+    },
+    {
+      "name": "normalizarCurso",
+      "return": "String",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "request",
+          "type": "RegraRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RegraService.java",
+      "line": 211
+    },
+    {
+      "name": "descricaoRegra",
+      "return": "String",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "regra",
+          "type": "Regra"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RegraService.java",
+      "line": 215
+    },
+    {
+      "name": "trimOrNull",
+      "return": "String",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "value",
+          "type": "String"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\RegraService.java",
+      "line": 219
+    }
+  ],
+  "ReservaService": [
+    {
+      "name": "listarReservas",
+      "return": "List<Reserva>",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "status",
+          "type": "ReservaStatus"
+        },
+        {
+          "name": "ambienteId",
+          "type": "UUID"
+        },
+        {
+          "name": "data",
+          "type": "LocalDate"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+      "line": 46
+    },
+    {
+      "name": "visualizarReserva",
+      "return": "Reserva",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+      "line": 80
+    },
+    {
+      "name": "solicitarReserva",
+      "return": "Reserva",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "request",
+          "type": "ReservaRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+      "line": 87
+    },
+    {
+      "name": "editarReserva",
+      "return": "Reserva",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        },
+        {
+          "name": "request",
+          "type": "ReservaRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+      "line": 111
+    },
+    {
+      "name": "cancelarReserva",
+      "return": "Reserva",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        },
+        {
+          "name": "motivo",
+          "type": "String"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+      "line": 135
+    },
+    {
+      "name": "aprovarReserva",
+      "return": "Reserva",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+      "line": 150
+    },
+    {
+      "name": "reprovarReserva",
+      "return": "Reserva",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        },
+        {
+          "name": "justificativa",
+          "type": "String"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+      "line": 170
+    },
+    {
+      "name": "validarDadosReserva",
+      "return": "Ambiente",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "request",
+          "type": "ReservaRequest"
+        },
+        {
+          "name": "ignoredReservaId",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+      "line": 188
+    },
+    {
+      "name": "verificarDisponibilidade",
+      "return": "void",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "ambienteId",
+          "type": "UUID"
+        },
+        {
+          "name": "inicioEm",
+          "type": "OffsetDateTime"
+        },
+        {
+          "name": "fimEm",
+          "type": "OffsetDateTime"
+        },
+        {
+          "name": "ignoredReservaId",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+      "line": 211
+    },
+    {
+      "name": "findById",
+      "return": "Reserva",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+      "line": 225
+    },
+    {
+      "name": "usuarioAutenticado",
+      "return": "Usuario",
+      "visibility": "private",
+      "params": [],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+      "line": 230
+    },
+    {
+      "name": "validarAcessoReserva",
+      "return": "void",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "reserva",
+          "type": "Reserva"
+        },
+        {
+          "name": "usuario",
+          "type": "Usuario"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+      "line": 239
+    },
+    {
+      "name": "validarReservaEditavel",
+      "return": "void",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "reserva",
+          "type": "Reserva"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+      "line": 252
+    },
+    {
+      "name": "validarReservaCancelavel",
+      "return": "void",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "reserva",
+          "type": "Reserva"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+      "line": 261
+    },
+    {
+      "name": "validarPendente",
+      "return": "void",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "reserva",
+          "type": "Reserva"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+      "line": 270
+    },
+    {
+      "name": "validarGestor",
+      "return": "void",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "usuario",
+          "type": "Usuario"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+      "line": 276
+    },
+    {
+      "name": "isProfessor",
+      "return": "boolean",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "usuario",
+          "type": "Usuario"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+      "line": 282
+    },
+    {
+      "name": "isGestor",
+      "return": "boolean",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "usuario",
+          "type": "Usuario"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+      "line": 286
+    },
+    {
+      "name": "registrarHistorico",
+      "return": "void",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "reserva",
+          "type": "Reserva"
+        },
+        {
+          "name": "statusAnterior",
+          "type": "ReservaStatus"
+        },
+        {
+          "name": "novoStatus",
+          "type": "ReservaStatus"
+        },
+        {
+          "name": "usuario",
+          "type": "Usuario"
+        },
+        {
+          "name": "descricao",
+          "type": "String"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+      "line": 290
+    },
+    {
+      "name": "notificarGestores",
+      "return": "void",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "reserva",
+          "type": "Reserva"
+        },
+        {
+          "name": "titulo",
+          "type": "String"
+        },
+        {
+          "name": "mensagem",
+          "type": "String"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+      "line": 300
+    },
+    {
+      "name": "notificarUsuario",
+      "return": "void",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "usuario",
+          "type": "Usuario"
+        },
+        {
+          "name": "titulo",
+          "type": "String"
+        },
+        {
+          "name": "mensagem",
+          "type": "String"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+      "line": 305
+    },
+    {
+      "name": "notificarUsuario",
+      "return": "void",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "usuario",
+          "type": "Usuario"
+        },
+        {
+          "name": "reserva",
+          "type": "Reserva"
+        },
+        {
+          "name": "evento",
+          "type": "String"
+        },
+        {
+          "name": "titulo",
+          "type": "String"
+        },
+        {
+          "name": "mensagem",
+          "type": "String"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+      "line": 309
+    },
+    {
+      "name": "descricaoComJustificativa",
+      "return": "String",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "prefixo",
+          "type": "String"
+        },
+        {
+          "name": "justificativa",
+          "type": "String"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+      "line": 324
+    },
+    {
+      "name": "trimOrNull",
+      "return": "String",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "value",
+          "type": "String"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\ReservaService.java",
+      "line": 329
+    }
+  ],
+  "UsuarioService": [
+    {
+      "name": "visualizarUsuarios",
+      "return": "List<Usuario>",
+      "visibility": "public",
+      "params": [],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+      "line": 27
+    },
+    {
+      "name": "visualizarUsuarios",
+      "return": "List<Usuario>",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "ativo",
+          "type": "Boolean"
+        },
+        {
+          "name": "nome",
+          "type": "String"
+        },
+        {
+          "name": "email",
+          "type": "String"
+        },
+        {
+          "name": "perfil",
+          "type": "String"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+      "line": 32
+    },
+    {
+      "name": "cadastrarUsuarios",
+      "return": "Usuario",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "request",
+          "type": "UsuarioRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+      "line": 37
+    },
+    {
+      "name": "enviarDadosUsuarios",
+      "return": "UsuarioRequest",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "request",
+          "type": "UsuarioRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+      "line": 41
+    },
+    {
+      "name": "validarCredenciais",
+      "return": "Usuario",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "email",
+          "type": "String"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+      "line": 46
+    },
+    {
+      "name": "createUsuarios",
+      "return": "Usuario",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "request",
+          "type": "UsuarioRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+      "line": 55
+    },
+    {
+      "name": "findUsuarios",
+      "return": "List<Usuario>",
+      "visibility": "public",
+      "params": [],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+      "line": 70
+    },
+    {
+      "name": "findUsuarios",
+      "return": "List<Usuario>",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "ativo",
+          "type": "Boolean"
+        },
+        {
+          "name": "nome",
+          "type": "String"
+        },
+        {
+          "name": "email",
+          "type": "String"
+        },
+        {
+          "name": "perfil",
+          "type": "String"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+      "line": 75
+    },
+    {
+      "name": "findById",
+      "return": "Usuario",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+      "line": 101
+    },
+    {
+      "name": "findByEmail",
+      "return": "Usuario",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "email",
+          "type": "String"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+      "line": 107
+    },
+    {
+      "name": "updateUsuarios",
+      "return": "Usuario",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        },
+        {
+          "name": "request",
+          "type": "UsuarioRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+      "line": 113
+    },
+    {
+      "name": "atualizarUsuarios",
+      "return": "Usuario",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        },
+        {
+          "name": "request",
+          "type": "UsuarioRequest"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+      "line": 118
+    },
+    {
+      "name": "validarAlteracoes",
+      "return": "void",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "request",
+          "type": "UsuarioRequest"
+        },
+        {
+          "name": "currentId",
+          "type": "UUID"
+        },
+        {
+          "name": "passwordRequired",
+          "type": "boolean"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+      "line": 132
+    },
+    {
+      "name": "exibirErros",
+      "return": "void",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "message",
+          "type": "String"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+      "line": 148
+    },
+    {
+      "name": "inativarUsuario",
+      "return": "Usuario",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+      "line": 153
+    },
+    {
+      "name": "ativarUsuario",
+      "return": "Usuario",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+      "line": 160
+    },
+    {
+      "name": "autenticarUsuarios",
+      "return": "Usuario",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "email",
+          "type": "String"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+      "line": 167
+    },
+    {
+      "name": "atribuirPerfil",
+      "return": "Usuario",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        },
+        {
+          "name": "perfil",
+          "type": "String"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+      "line": 172
+    },
+    {
+      "name": "removerPerfil",
+      "return": "Usuario",
+      "visibility": "public",
+      "params": [
+        {
+          "name": "id",
+          "type": "UUID"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+      "line": 179
+    },
+    {
+      "name": "normalizeEmail",
+      "return": "String",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "email",
+          "type": "String"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+      "line": 185
+    },
+    {
+      "name": "parsePerfil",
+      "return": "UsuarioPerfil",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "perfil",
+          "type": "String"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+      "line": 189
+    },
+    {
+      "name": "trimOrNull",
+      "return": "String",
+      "visibility": "private",
+      "params": [
+        {
+          "name": "value",
+          "type": "String"
+        }
+      ],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\service\\UsuarioService.java",
+      "line": 200
+    }
+  ],
+  "Ambiente": [
+    {
+      "name": "onCreate",
+      "return": "void",
+      "visibility": "public",
+      "params": [],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\entity\\Ambiente.java",
+      "line": 68
+    },
+    {
+      "name": "onUpdate",
+      "return": "void",
+      "visibility": "public",
+      "params": [],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\entity\\Ambiente.java",
+      "line": 77
+    }
+  ],
+  "Notificacao": [
+    {
+      "name": "onCreate",
+      "return": "void",
+      "visibility": "public",
+      "params": [],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\entity\\Notificacao.java",
+      "line": 58
+    }
+  ],
+  "Regra": [
+    {
+      "name": "onCreate",
+      "return": "void",
+      "visibility": "public",
+      "params": [],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\entity\\Regra.java",
+      "line": 55
+    }
+  ],
+  "Reserva": [
+    {
+      "name": "onCreate",
+      "return": "void",
+      "visibility": "public",
+      "params": [],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\entity\\Reserva.java",
+      "line": 72
+    },
+    {
+      "name": "onUpdate",
+      "return": "void",
+      "visibility": "public",
+      "params": [],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\entity\\Reserva.java",
+      "line": 85
+    }
+  ],
+  "ReservaHistorico": [
+    {
+      "name": "onCreate",
+      "return": "void",
+      "visibility": "public",
+      "params": [],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\entity\\ReservaHistorico.java",
+      "line": 44
+    }
+  ],
+  "Usuario": [
+    {
+      "name": "onCreate",
+      "return": "void",
+      "visibility": "public",
+      "params": [],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\entity\\Usuario.java",
+      "line": 64
+    },
+    {
+      "name": "onUpdate",
+      "return": "void",
+      "visibility": "public",
+      "params": [],
+      "file": "backend\\src\\main\\java\\com\\userscrud\\crud_user\\entity\\Usuario.java",
+      "line": 76
+    }
+  ]
+}

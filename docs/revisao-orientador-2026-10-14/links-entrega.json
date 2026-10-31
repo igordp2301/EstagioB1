@@ -1,0 +1,168 @@
+{
+  "date": "2026-10-14",
+  "documents": {
+    "usuarios": "https://docs.google.com/document/d/1ABf5vGK5QQv-qb-757xjDFw8e09L4SHtBmAdHiqz8-E/edit",
+    "ambientes": "https://docs.google.com/document/d/1PT9C3fHP502LjS7paOFBkXdxVL2xSeedVobfN7lm7q8/edit",
+    "recursos": "https://docs.google.com/document/d/10gwzwQMZ5P3AHIOoaFRgDhftm-oq6Z-43yX7ECkaoV4/edit",
+    "reservas": "https://docs.google.com/document/d/1JIUkIT9eClis4_ihXmLcTVcAnmiEyXOrv2VyagJJl78/edit",
+    "regras": "https://docs.google.com/document/d/1ynnVsTXi1FjDaJavdIkGuw2W8gmAdIzvNPUq6uIKpaA/edit?usp=drivesdk"
+  },
+  "images": {
+    "usuarios": {
+      "success": true,
+      "accepted_input": "file_uri",
+      "id": "1yF_P2gMvrCVRJh9w1r-tXSE3gr60Yjdo",
+      "title": "Gerenciar Usuários - Central de Reservas.png",
+      "mime_type": "image/png",
+      "url": "https://drive.google.com/file/d/1yF_P2gMvrCVRJh9w1r-tXSE3gr60Yjdo/view?usp=drivesdk",
+      "parent_ids": [
+        "17izfMgccci6FneYQ0AK64oDCeDpkwjEd"
+      ],
+      "modified_time": "2026-10-14T20:03:47.321Z",
+      "size": "811417"
+    },
+    "ambientes": {
+      "success": true,
+      "accepted_input": "file_uri",
+      "id": "136oYStyv2jAuXgbRYgA5QsWEZKCWy8lI",
+      "title": "Gerenciar Ambientes - Central de Reservas.png",
+      "mime_type": "image/png",
+      "url": "https://drive.google.com/file/d/136oYStyv2jAuXgbRYgA5QsWEZKCWy8lI/view?usp=drivesdk",
+      "parent_ids": [
+        "17izfMgccci6FneYQ0AK64oDCeDpkwjEd"
+      ],
+      "modified_time": "2026-10-14T20:02:46.588Z",
+      "size": "771953"
+    },
+    "recursos": {
+      "success": true,
+      "accepted_input": "file_uri",
+      "id": "1MTbq1diW-L00T4WvwZIJIajfkXqttQZE",
+      "title": "Gerenciar Recursos - Central de Reservas.png",
+      "mime_type": "image/png",
+      "url": "https://drive.google.com/file/d/1MTbq1diW-L00T4WvwZIJIajfkXqttQZE/view?usp=drivesdk",
+      "parent_ids": [
+        "17izfMgccci6FneYQ0AK64oDCeDpkwjEd"
+      ],
+      "modified_time": "2026-10-14T20:02:53.297Z",
+      "size": "881760"
+    },
+    "reservas": {
+      "success": true,
+      "accepted_input": "file_uri",
+      "id": "1JbhHnMkxrl3v6OVrU2TIUsaWeutmdtir",
+      "title": "Gerenciar Reservas - Central de Reservas.png",
+      "mime_type": "image/png",
+      "url": "https://drive.google.com/file/d/1JbhHnMkxrl3v6OVrU2TIUsaWeutmdtir/view?usp=drivesdk",
+      "parent_ids": [
+        "17izfMgccci6FneYQ0AK64oDCeDpkwjEd"
+      ],
+      "modified_time": "2026-10-14T20:03:37.570Z",
+      "size": "1445157"
+    },
+    "regras": {
+      "success": true,
+      "accepted_input": "file_uri",
+      "id": "1P8sC7UweKfF3pCBBYzRSnZr8VWlxdSGW",
+      "title": "Gerenciar Regras - Central de Reservas.png",
+      "mime_type": "image/png",
+      "url": "https://drive.google.com/file/d/1P8sC7UweKfF3pCBBYzRSnZr8VWlxdSGW/view?usp=drivesdk",
+      "parent_ids": [
+        "17izfMgccci6FneYQ0AK64oDCeDpkwjEd"
+      ],
+      "modified_time": "2026-10-14T20:03:29.980Z",
+      "size": "1116408"
+    }
+  },
+  "artifacts": {
+    "astah": {
+      "accepted_input": "file_uri",
+      "success": true,
+      "id": "1L-n9h1DMjOv8JrZeK-HUtaSGaPLcnHZr",
+      "title": "Sequence Diagram - validacoes completas.asta",
+      "file_name": "Sequence Diagram - validacoes completas.asta",
+      "mime_type": "application/x-zip",
+      "url": "https://drive.google.com/file/d/1L-n9h1DMjOv8JrZeK-HUtaSGaPLcnHZr/view?usp=drivesdk",
+      "parent_id": "17izfMgccci6FneYQ0AK64oDCeDpkwjEd",
+      "structuredContent": {
+        "accepted_input": "file_uri",
+        "success": true,
+        "id": "1L-n9h1DMjOv8JrZeK-HUtaSGaPLcnHZr",
+        "title": "Sequence Diagram - validacoes completas.asta",
+        "file_name": "Sequence Diagram - validacoes completas.asta",
+        "mime_type": "application/x-zip",
+        "url": "https://drive.google.com/file/d/1L-n9h1DMjOv8JrZeK-HUtaSGaPLcnHZr/view?usp=drivesdk",
+        "parent_id": "17izfMgccci6FneYQ0AK64oDCeDpkwjEd"
+      }
+    },
+    "pdf": {
+      "accepted_input": "file_uri",
+      "success": true,
+      "id": "1VD5-HUvO8Kh91UG7emE-Ve4gAc3v8-v3",
+      "title": "Diagramas de Sequencia - leitura por cenario.pdf",
+      "file_name": "Diagramas de Sequencia - leitura por cenario.pdf",
+      "mime_type": "application/pdf",
+      "url": "https://drive.google.com/file/d/1VD5-HUvO8Kh91UG7emE-Ve4gAc3v8-v3/view?usp=drivesdk",
+      "parent_id": "17izfMgccci6FneYQ0AK64oDCeDpkwjEd",
+      "structuredContent": {
+        "accepted_input": "file_uri",
+        "success": true,
+        "id": "1VD5-HUvO8Kh91UG7emE-Ve4gAc3v8-v3",
+        "title": "Diagramas de Sequencia - leitura por cenario.pdf",
+        "file_name": "Diagramas de Sequencia - leitura por cenario.pdf",
+        "mime_type": "application/pdf",
+        "url": "https://drive.google.com/file/d/1VD5-HUvO8Kh91UG7emE-Ve4gAc3v8-v3/view?usp=drivesdk",
+        "parent_id": "17izfMgccci6FneYQ0AK64oDCeDpkwjEd"
+      }
+    },
+    "matriz": {
+      "accepted_input": "file_uri",
+      "success": true,
+      "id": "1qNzL0yw7c3cVr_CmmHAtOSFlqAvGdw1I",
+      "title": "MATRIZ-DE-COBERTURA.md",
+      "file_name": "MATRIZ-DE-COBERTURA.md",
+      "mime_type": "text/markdown",
+      "url": "https://drive.google.com/file/d/1qNzL0yw7c3cVr_CmmHAtOSFlqAvGdw1I/view?usp=drivesdk",
+      "parent_id": "17izfMgccci6FneYQ0AK64oDCeDpkwjEd",
+      "structuredContent": {
+        "accepted_input": "file_uri",
+        "success": true,
+        "id": "1qNzL0yw7c3cVr_CmmHAtOSFlqAvGdw1I",
+        "title": "MATRIZ-DE-COBERTURA.md",
+        "file_name": "MATRIZ-DE-COBERTURA.md",
+        "mime_type": "text/markdown",
+        "url": "https://drive.google.com/file/d/1qNzL0yw7c3cVr_CmmHAtOSFlqAvGdw1I/view?usp=drivesdk",
+        "parent_id": "17izfMgccci6FneYQ0AK64oDCeDpkwjEd"
+      }
+    },
+    "alteracoes": {
+      "accepted_input": "file_uri",
+      "success": true,
+      "id": "1BU1GJkk7TgMu3dayY7JDq5QCeGwk_JOH",
+      "title": "LEIA-ME-ALTERACOES.md",
+      "file_name": "LEIA-ME-ALTERACOES.md",
+      "mime_type": "text/markdown",
+      "url": "https://drive.google.com/file/d/1BU1GJkk7TgMu3dayY7JDq5QCeGwk_JOH/view?usp=drivesdk",
+      "parent_id": "17izfMgccci6FneYQ0AK64oDCeDpkwjEd",
+      "structuredContent": {
+        "accepted_input": "file_uri",
+        "success": true,
+        "id": "1BU1GJkk7TgMu3dayY7JDq5QCeGwk_JOH",
+        "title": "LEIA-ME-ALTERACOES.md",
+        "file_name": "LEIA-ME-ALTERACOES.md",
+        "mime_type": "text/markdown",
+        "url": "https://drive.google.com/file/d/1BU1GJkk7TgMu3dayY7JDq5QCeGwk_JOH/view?usp=drivesdk",
+        "parent_id": "17izfMgccci6FneYQ0AK64oDCeDpkwjEd"
+      }
+    }
+  },
+  "checks": {
+    "diagrams": 5,
+    "scenarios": 35,
+    "validationBranches": 70,
+    "messages": 769,
+    "returns": 307,
+    "tableOfContentsEntries": 128,
+    "filesReadBack": true
+  }
+}

@@ -1,0 +1,2832 @@
+{
+  "rows": [
+    [
+      "D",
+      "Usuários",
+      "Gestor ou ADMIN"
+    ],
+    [
+      "S",
+      "U00",
+      "Acesso e falhas comuns",
+      "Aplicável a todas as requisições deste caso de uso\nAcesso/falhas comuns: U00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "acessar funcionalidade",
+      ""
+    ],
+    [
+      "B",
+      "requisição protegida",
+      "/api/users",
+      "validar autenticação",
+      "token ausente, inválido ou expirado",
+      "exceção; interromper",
+      "HTTP 401 | erro",
+      "informar autenticação necessária",
+      "token ausente, inválido ou expirado"
+    ],
+    [
+      "B",
+      "requisição protegida",
+      "/api/users",
+      "validar perfil",
+      "ADMIN ou GESTOR",
+      "exceção; interromper",
+      "HTTP 403 | erro",
+      "informar acesso negado",
+      "perfil não autorizado para a operação"
+    ],
+    [
+      "B",
+      "requisição com parâmetro",
+      "/api/users",
+      "converter parâmetro",
+      "UUID, Boolean ou data em formato inválido",
+      "exceção; interromper",
+      "HTTP 400 | erro",
+      "informar parâmetro inválido",
+      "UUID, Boolean ou data em formato inválido"
+    ],
+    [
+      "B",
+      "consultar ou alterar",
+      "/api/users",
+      "tratar falha inesperada",
+      "Exception não tratada especificamente",
+      "exceção; interromper",
+      "HTTP 500 | erro",
+      "informar falha; permitir nova tentativa",
+      "Exception não tratada especificamente"
+    ],
+    [
+      "N",
+      "Falha de rede: fetch rejeita sem HTTP; a tela exibe o erro.\nSe a resposta se perder, consultar novamente antes de assumir o resultado."
+    ],
+    [
+      "S",
+      "U01",
+      "Listagem consulta e filtros",
+      "ECU Usuários 2.1 e 3.1\nAcesso/falhas comuns: U00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "consultar listagem",
+      "ativo, nome, email, perfil"
+    ],
+    [
+      "H",
+      "GET /api/users",
+      "ativo, nome, email, perfil"
+    ],
+    [
+      "V",
+      "validar acesso",
+      "ADMIN/GESTOR; ativo=true por padrão no controller",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "UsuarioRepository.findAll",
+      "ativo, nome, email, perfil",
+      "itens: List<Usuario> nome ASC"
+    ],
+    [
+      "R",
+      "HTTP 200 | List<UsuarioResponse>"
+    ],
+    [
+      "U",
+      "exibir itens ou mensagem de lista vazia",
+      ""
+    ],
+    [
+      "S",
+      "U02",
+      "Cadastro de usuário",
+      "ECU Usuários 2.2 e subfluxo 4.1\nAcesso/falhas comuns: U00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "preencher cadastro",
+      "UsuarioRequest"
+    ],
+    [
+      "H",
+      "POST /api/users",
+      "dados: UsuarioRequest"
+    ],
+    [
+      "V",
+      "validar DTO",
+      "nome, email institucional e limites dos campos",
+      "válido: void"
+    ],
+    [
+      "V",
+      "validarAlteracoes",
+      "senha obrigatória; perfil; campus/curso condicionais",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "UsuarioRepository.findByEmailIgnoreCase",
+      "email normalizado",
+      "Optional.empty(): email disponível"
+    ],
+    [
+      "V",
+      "normalizar e proteger dados",
+      "trim; email minúsculo; BCrypt(senha)",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "UsuarioRepository.save",
+      "usuario: Usuario",
+      "usuarioSalvo: Usuario"
+    ],
+    [
+      "R",
+      "HTTP 201 | UsuarioResponse"
+    ],
+    [
+      "U",
+      "exibir sucesso e atualizar listagem",
+      ""
+    ],
+    [
+      "S",
+      "U03",
+      "Visualização e edição de usuário",
+      "ECU Usuários 2.3, 2.4 e 3.2\nAcesso/falhas comuns: U00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "selecionar usuário",
+      "id: UUID"
+    ],
+    [
+      "H",
+      "GET /api/users/{id}",
+      "id"
+    ],
+    [
+      "Q",
+      "UsuarioRepository.findById",
+      "id",
+      "Optional.of(usuario)"
+    ],
+    [
+      "R",
+      "HTTP 200 | UsuarioResponse"
+    ],
+    [
+      "U",
+      "exibir dados atuais no formulário",
+      ""
+    ],
+    [
+      "A",
+      "salvar alterações",
+      "id, UsuarioRequest"
+    ],
+    [
+      "H",
+      "PUT /api/users/{id}",
+      "id, dados"
+    ],
+    [
+      "Q",
+      "UsuarioRepository.findById",
+      "id",
+      "Optional.of(usuario)"
+    ],
+    [
+      "V",
+      "validarAlteracoes",
+      "DTO e campos condicionais; senha opcional na edição",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "UsuarioRepository.findByEmailIgnoreCase",
+      "email normalizado",
+      "vazio ou o próprio usuário"
+    ],
+    [
+      "V",
+      "aplicar dados",
+      "se senha informada: BCrypt; senão preservar hash",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "UsuarioRepository.save",
+      "usuario alterado",
+      "usuarioAtualizado: Usuario"
+    ],
+    [
+      "R",
+      "HTTP 200 | UsuarioResponse"
+    ],
+    [
+      "U",
+      "exibir sucesso e atualizar listagem",
+      ""
+    ],
+    [
+      "S",
+      "U04",
+      "Inativação e reativação",
+      "ECU Usuários 2.5 e 3.3 corrigidos para inativação lógica\nAcesso/falhas comuns: U00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "solicitar inativação",
+      "id"
+    ],
+    [
+      "U",
+      "pedir confirmação",
+      ""
+    ],
+    [
+      "N",
+      "Se a confirmação for cancelada: retornar sem PATCH e sem alteração.\nNa ativação não há confirmação adicional na interface."
+    ],
+    [
+      "H",
+      "PATCH /api/users/{id}/inativar",
+      "id; confirmação aceita"
+    ],
+    [
+      "Q",
+      "UsuarioRepository.findById",
+      "id",
+      "Optional.of(usuario)"
+    ],
+    [
+      "V",
+      "inativar",
+      "usuario.ativo=false",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "UsuarioRepository.save",
+      "usuario",
+      "usuario inativo"
+    ],
+    [
+      "R",
+      "HTTP 200 | UsuarioResponse"
+    ],
+    [
+      "U",
+      "exibir sucesso e atualizar listagem",
+      ""
+    ],
+    [
+      "A",
+      "reativar usuário",
+      "id"
+    ],
+    [
+      "H",
+      "PATCH /api/users/{id}/ativar",
+      "id"
+    ],
+    [
+      "Q",
+      "UsuarioRepository.findById",
+      "id",
+      "Optional.of(usuario)"
+    ],
+    [
+      "V",
+      "ativar",
+      "usuario.ativo=true",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "UsuarioRepository.save",
+      "usuario",
+      "usuario ativo"
+    ],
+    [
+      "R",
+      "HTTP 200 | UsuarioResponse"
+    ],
+    [
+      "U",
+      "exibir sucesso e atualizar listagem",
+      ""
+    ],
+    [
+      "S",
+      "U05",
+      "Validações e impedimentos",
+      "ECU Usuários subfluxo 4.1; aplica-se a cadastro e edição\nAcesso/falhas comuns: U00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "B",
+      "POST ou PUT /api/users",
+      "dados",
+      "validar DTO",
+      "nome vazio/>120; email inválido/não @unifil.br/>160",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "exibir erros dos campos e manter formulário",
+      "nome vazio/>120; email inválido/não @unifil.br/>160"
+    ],
+    [
+      "B",
+      "POST ou PUT /api/users",
+      "dados",
+      "validar limites",
+      "senha fornecida fora de 6..120; campus/curso >120",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "exibir erros dos campos e manter formulário",
+      "senha fornecida fora de 6..120; campus/curso >120"
+    ],
+    [
+      "B",
+      "POST /api/users",
+      "dados",
+      "validarAlteracoes",
+      "senha ausente ou somente espaços",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "informar senha obrigatória",
+      "senha ausente ou somente espaços"
+    ],
+    [
+      "B",
+      "POST ou PUT /api/users",
+      "dados",
+      "parsePerfil",
+      "perfil diferente de ADMIN, GESTOR ou PROFESSOR",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "informar perfil inválido",
+      "perfil diferente de ADMIN, GESTOR ou PROFESSOR"
+    ],
+    [
+      "B",
+      "POST ou PUT /api/users",
+      "dados",
+      "validarAlteracoes",
+      "GESTOR sem campus ou PROFESSOR sem curso",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "informar campo condicional obrigatório",
+      "GESTOR sem campus ou PROFESSOR sem curso"
+    ],
+    [
+      "B",
+      "POST ou PUT /api/users",
+      "dados",
+      "verificar unicidade",
+      "email normalizado pertence a outro usuário",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "informar email duplicado",
+      "email normalizado pertence a outro usuário"
+    ],
+    [
+      "B",
+      "GET, PUT ou PATCH /api/users/{id}",
+      "id",
+      "localizar registro",
+      "UsuarioRepository.findById(id) = Optional.empty()",
+      "exceção; interromper",
+      "HTTP 404 | erro",
+      "exibir registro não encontrado",
+      "UsuarioRepository.findById(id) = Optional.empty()"
+    ],
+    [
+      "B",
+      "POST ou PUT /api/users",
+      "dados",
+      "tratar integridade",
+      "DataIntegrityViolationException na persistência",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "exibir erro de integridade; não confirmar sucesso",
+      "DataIntegrityViolationException na persistência"
+    ],
+    [
+      "N",
+      "Fechar cadastro/edição sem salvar descarta os dados locais; sem HTTP.\nListagem vazia é sucesso. Inativação preserva o registro e seus vínculos."
+    ],
+    [
+      "D",
+      "Ambientes",
+      "Gestor ou ADMIN"
+    ],
+    [
+      "S",
+      "A00",
+      "Acesso e falhas comuns",
+      "Aplicável a todas as requisições deste caso de uso\nAcesso/falhas comuns: A00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "acessar funcionalidade",
+      ""
+    ],
+    [
+      "B",
+      "requisição protegida",
+      "/api/ambientes",
+      "validar autenticação",
+      "token ausente, inválido ou expirado",
+      "exceção; interromper",
+      "HTTP 401 | erro",
+      "informar autenticação necessária",
+      "token ausente, inválido ou expirado"
+    ],
+    [
+      "B",
+      "requisição protegida",
+      "/api/ambientes",
+      "validar perfil",
+      "Leitura: ADMIN/GESTOR/PROFESSOR; escrita: ADMIN/GESTOR",
+      "exceção; interromper",
+      "HTTP 403 | erro",
+      "informar acesso negado",
+      "perfil não autorizado para a operação"
+    ],
+    [
+      "B",
+      "requisição com parâmetro",
+      "/api/ambientes",
+      "converter parâmetro",
+      "UUID, Boolean ou data em formato inválido",
+      "exceção; interromper",
+      "HTTP 400 | erro",
+      "informar parâmetro inválido",
+      "UUID, Boolean ou data em formato inválido"
+    ],
+    [
+      "B",
+      "consultar ou alterar",
+      "/api/ambientes",
+      "tratar falha inesperada",
+      "Exception não tratada especificamente",
+      "exceção; interromper",
+      "HTTP 500 | erro",
+      "informar falha; permitir nova tentativa",
+      "Exception não tratada especificamente"
+    ],
+    [
+      "N",
+      "Falha de rede: fetch rejeita sem HTTP; a tela exibe o erro.\nSe a resposta se perder, consultar novamente antes de assumir o resultado."
+    ],
+    [
+      "S",
+      "A01",
+      "Listagem consulta e filtros",
+      "ECU Ambientes 3.1; ECU Recursos 2.7\nAcesso/falhas comuns: A00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "consultar listagem",
+      "ativo, nome, tipo, campus, recursoId"
+    ],
+    [
+      "H",
+      "GET /api/ambientes",
+      "ativo, nome, tipo, campus, recursoId"
+    ],
+    [
+      "V",
+      "validar acesso",
+      "leitura autorizada; filtro recursoId consulta associação",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "AmbienteRepository.findAll",
+      "ativo, nome, tipo, campus, recursoId",
+      "itens: List<Ambiente> nome ASC"
+    ],
+    [
+      "R",
+      "HTTP 200 | List<AmbienteResponse>"
+    ],
+    [
+      "U",
+      "exibir itens ou mensagem de lista vazia",
+      ""
+    ],
+    [
+      "S",
+      "A02",
+      "Cadastro e associação de recursos",
+      "ECU Ambientes 2.1 e 4.1; ECU Recursos 2.6 e 4.3\nAcesso/falhas comuns: A00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "preencher cadastro",
+      "AmbienteRequest; recursoIds"
+    ],
+    [
+      "H",
+      "POST /api/ambientes",
+      "dados"
+    ],
+    [
+      "V",
+      "validar DTO e capacidade",
+      "nome/tipo obrigatórios; capacidade >=1; limites",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "AmbienteRepository.existsDuplicate",
+      "nome.trim(), null",
+      "false"
+    ],
+    [
+      "V",
+      "validar seleção de recursos",
+      "ids nulos/vazios retornam conjunto vazio",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "RecursoRepository.findById",
+      "cada recursoId informado",
+      "Optional.of(recurso) para todos os IDs"
+    ],
+    [
+      "V",
+      "montar ambiente",
+      "normalizar campos e associar recursos resolvidos",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "AmbienteRepository.save",
+      "ambiente",
+      "ambienteSalvo: Ambiente"
+    ],
+    [
+      "R",
+      "HTTP 201 | AmbienteResponse"
+    ],
+    [
+      "U",
+      "exibir sucesso e atualizar listagem",
+      ""
+    ],
+    [
+      "S",
+      "A03",
+      "Consulta e edição de ambiente",
+      "ECU Ambientes 3.1, 3.2 e 4.1\nAcesso/falhas comuns: A00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "selecionar ambiente da listagem",
+      ""
+    ],
+    [
+      "U",
+      "exibir dados atuais sem GET adicional",
+      ""
+    ],
+    [
+      "A",
+      "salvar alterações",
+      "AmbienteRequest"
+    ],
+    [
+      "H",
+      "PUT /api/ambientes/{id}",
+      "id, dados"
+    ],
+    [
+      "V",
+      "validar DTO e capacidade",
+      "mesmas validações do cadastro",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "AmbienteRepository.existsDuplicate",
+      "nome.trim(), id atual",
+      "false"
+    ],
+    [
+      "Q",
+      "AmbienteRepository.findById",
+      "id",
+      "Optional.of(ambiente)"
+    ],
+    [
+      "V",
+      "validar seleção de recursos",
+      "conjunto vazio permitido; cada ID deve existir",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "RecursoRepository.findById",
+      "cada recursoId informado",
+      "Optional.of(recurso)"
+    ],
+    [
+      "V",
+      "aplicar alterações",
+      "substituir conjunto de recursos pelos selecionados",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "AmbienteRepository.save",
+      "ambiente",
+      "ambienteAtualizado: Ambiente"
+    ],
+    [
+      "R",
+      "HTTP 200 | AmbienteResponse"
+    ],
+    [
+      "U",
+      "exibir sucesso e atualizar listagem",
+      ""
+    ],
+    [
+      "S",
+      "A04",
+      "Inativação e reativação de ambiente",
+      "ECU Ambientes 3.3 corrigido para inativação lógica\nAcesso/falhas comuns: A00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "solicitar inativação",
+      "id"
+    ],
+    [
+      "U",
+      "pedir confirmação",
+      ""
+    ],
+    [
+      "N",
+      "Confirmação cancelada: sem PATCH. Confirmada: executar fluxo abaixo.\nO sistema atual não exige consulta a reservas para inativar o ambiente."
+    ],
+    [
+      "H",
+      "PATCH /api/ambientes/{id}/inativar",
+      "id"
+    ],
+    [
+      "Q",
+      "AmbienteRepository.findById",
+      "id",
+      "Optional.of(ambiente)"
+    ],
+    [
+      "V",
+      "inativar",
+      "ativo=false",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "AmbienteRepository.save",
+      "ambiente",
+      "ambiente inativo"
+    ],
+    [
+      "R",
+      "HTTP 200 | AmbienteResponse"
+    ],
+    [
+      "U",
+      "exibir sucesso e atualizar listagem",
+      ""
+    ],
+    [
+      "A",
+      "reativar ambiente",
+      "id"
+    ],
+    [
+      "H",
+      "PATCH /api/ambientes/{id}/ativar",
+      "id"
+    ],
+    [
+      "Q",
+      "AmbienteRepository.findById",
+      "id",
+      "Optional.of(ambiente)"
+    ],
+    [
+      "V",
+      "ativar",
+      "ativo=true",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "AmbienteRepository.save",
+      "ambiente",
+      "ambiente ativo"
+    ],
+    [
+      "R",
+      "HTTP 200 | AmbienteResponse"
+    ],
+    [
+      "U",
+      "exibir sucesso e atualizar listagem",
+      ""
+    ],
+    [
+      "S",
+      "A05",
+      "Validações e impedimentos",
+      "ECU Ambientes 4.1; ECU Recursos 3.10 e 4.3\nAcesso/falhas comuns: A00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "B",
+      "POST ou PUT /api/ambientes",
+      "dados",
+      "validar DTO",
+      "nome vazio/>120; tipo vazio/>80; capacidade nula/<1",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "exibir erros; manter dados para correção",
+      "nome vazio/>120; tipo vazio/>80; capacidade nula/<1"
+    ],
+    [
+      "B",
+      "POST ou PUT /api/ambientes",
+      "dados",
+      "validar limites",
+      "campus >120 ou observações >500",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "exibir limites dos campos",
+      "campus >120 ou observações >500"
+    ],
+    [
+      "B",
+      "POST ou PUT /api/ambientes",
+      "dados",
+      "verificar unicidade",
+      "existsDuplicate(nome, id atual ou null)=true",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "informar ambiente duplicado",
+      "existsDuplicate(nome, id atual ou null)=true"
+    ],
+    [
+      "B",
+      "POST ou PUT /api/ambientes",
+      "recursoIds",
+      "resolver recursos",
+      "algum RecursoRepository.findById retorna vazio",
+      "exceção; interromper",
+      "HTTP 404 | erro",
+      "informar recurso inexistente; não salvar ambiente",
+      "algum RecursoRepository.findById retorna vazio"
+    ],
+    [
+      "B",
+      "PUT ou PATCH /api/ambientes/{id}",
+      "id",
+      "localizar registro",
+      "AmbienteRepository.findById(id) = Optional.empty()",
+      "exceção; interromper",
+      "HTTP 404 | erro",
+      "exibir registro não encontrado",
+      "AmbienteRepository.findById(id) = Optional.empty()"
+    ],
+    [
+      "B",
+      "POST ou PUT /api/ambientes",
+      "dados",
+      "tratar integridade",
+      "DataIntegrityViolationException na persistência",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "exibir erro de integridade; não confirmar sucesso",
+      "DataIntegrityViolationException na persistência"
+    ],
+    [
+      "N",
+      "Fechar cadastro/edição descarta apenas alterações não salvas.\nConsulta por recurso sem correspondência retorna HTTP 200 com lista vazia."
+    ],
+    [
+      "D",
+      "Recursos",
+      "Gestor ou ADMIN"
+    ],
+    [
+      "S",
+      "C00",
+      "Acesso e falhas comuns",
+      "Aplicável a todas as requisições deste caso de uso\nAcesso/falhas comuns: C00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "acessar funcionalidade",
+      ""
+    ],
+    [
+      "B",
+      "requisição protegida",
+      "/api/recursos",
+      "validar autenticação",
+      "token ausente, inválido ou expirado",
+      "exceção; interromper",
+      "HTTP 401 | erro",
+      "informar autenticação necessária",
+      "token ausente, inválido ou expirado"
+    ],
+    [
+      "B",
+      "requisição protegida",
+      "/api/recursos",
+      "validar perfil",
+      "ADMIN ou GESTOR; também aceito como ator administrativo",
+      "exceção; interromper",
+      "HTTP 403 | erro",
+      "informar acesso negado",
+      "perfil não autorizado para a operação"
+    ],
+    [
+      "B",
+      "requisição com parâmetro",
+      "/api/recursos",
+      "converter parâmetro",
+      "UUID, Boolean ou data em formato inválido",
+      "exceção; interromper",
+      "HTTP 400 | erro",
+      "informar parâmetro inválido",
+      "UUID, Boolean ou data em formato inválido"
+    ],
+    [
+      "B",
+      "consultar ou alterar",
+      "/api/recursos",
+      "tratar falha inesperada",
+      "Exception não tratada especificamente",
+      "exceção; interromper",
+      "HTTP 500 | erro",
+      "informar falha; permitir nova tentativa",
+      "Exception não tratada especificamente"
+    ],
+    [
+      "N",
+      "Falha de rede: fetch rejeita sem HTTP; a tela exibe o erro.\nSe a resposta se perder, consultar novamente antes de assumir o resultado."
+    ],
+    [
+      "S",
+      "C01",
+      "Listagem consulta e filtros",
+      "ECU Recursos 2.1 e 3.11\nAcesso/falhas comuns: C00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "consultar listagem",
+      ""
+    ],
+    [
+      "H",
+      "GET /api/recursos",
+      ""
+    ],
+    [
+      "V",
+      "validar acesso",
+      "usuário autenticado e perfil autorizado",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "RecursoRepository.findAllByOrderByNomeAsc",
+      "",
+      "itens: List<Recurso> nome ASC"
+    ],
+    [
+      "R",
+      "HTTP 200 | List<RecursoResponse>"
+    ],
+    [
+      "U",
+      "exibir itens ou mensagem de lista vazia",
+      ""
+    ],
+    [
+      "A",
+      "informar termo de pesquisa",
+      "nome ou descrição"
+    ],
+    [
+      "U",
+      "filtrar dados carregados; exibir itens ou lista vazia",
+      ""
+    ],
+    [
+      "S",
+      "C02",
+      "Cadastro de recurso",
+      "ECU Recursos 2.2 e 4.1\nAcesso/falhas comuns: C00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "preencher cadastro",
+      "RecursoRequest"
+    ],
+    [
+      "H",
+      "POST /api/recursos",
+      "dados"
+    ],
+    [
+      "V",
+      "validar DTO",
+      "nome obrigatório <=80; descrição opcional <=255",
+      "válido: void"
+    ],
+    [
+      "V",
+      "normalizar campos",
+      "trim(nome); descrição vazia vira null",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "RecursoRepository.findByNomeIgnoreCase",
+      "nome normalizado",
+      "Optional.empty()"
+    ],
+    [
+      "V",
+      "criar entidade",
+      "gerar UUID",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "RecursoRepository.save",
+      "recurso",
+      "recursoSalvo: Recurso"
+    ],
+    [
+      "R",
+      "HTTP 201 | RecursoResponse"
+    ],
+    [
+      "U",
+      "exibir sucesso e atualizar listagem",
+      ""
+    ],
+    [
+      "S",
+      "C03",
+      "Consulta e edição de recurso",
+      "ECU Recursos 2.3 e 2.4\nAcesso/falhas comuns: C00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "consultar recurso",
+      "id"
+    ],
+    [
+      "H",
+      "GET /api/recursos/{id}",
+      "id"
+    ],
+    [
+      "Q",
+      "RecursoRepository.findById",
+      "id",
+      "Optional.of(recurso)"
+    ],
+    [
+      "R",
+      "HTTP 200 | RecursoResponse"
+    ],
+    [
+      "U",
+      "exibir nome e descrição",
+      ""
+    ],
+    [
+      "N",
+      "A API oferece consulta por ID. A edição na tela reutiliza a listagem,\nsem executar GET adicional para abrir o formulário."
+    ],
+    [
+      "A",
+      "editar e salvar recurso",
+      "id, RecursoRequest"
+    ],
+    [
+      "H",
+      "PUT /api/recursos/{id}",
+      "id, dados"
+    ],
+    [
+      "V",
+      "validar DTO",
+      "nome obrigatório <=80; descrição <=255",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "RecursoRepository.findById",
+      "id",
+      "Optional.of(recurso)"
+    ],
+    [
+      "Q",
+      "RecursoRepository.existsByNomeIgnoreCaseAndIdNot",
+      "nome.trim(), id",
+      "false"
+    ],
+    [
+      "V",
+      "normalizar e aplicar campos",
+      "nome.trim(); trimOrNull(descrição)",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "RecursoRepository.save",
+      "recurso",
+      "recursoAtualizado: Recurso"
+    ],
+    [
+      "R",
+      "HTTP 200 | RecursoResponse"
+    ],
+    [
+      "U",
+      "exibir sucesso e atualizar listagem",
+      ""
+    ],
+    [
+      "S",
+      "C04",
+      "Exclusão de recurso",
+      "ECU Recursos 2.5 e subfluxo 4.2\nAcesso/falhas comuns: C00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "solicitar exclusão",
+      "id"
+    ],
+    [
+      "U",
+      "pedir confirmação",
+      ""
+    ],
+    [
+      "N",
+      "Ao cancelar confirmação: não enviar DELETE e manter recurso.\nCom confirmação aceita, verificar existência e associações antes de excluir."
+    ],
+    [
+      "H",
+      "DELETE /api/recursos/{id}",
+      "id"
+    ],
+    [
+      "Q",
+      "RecursoRepository.findById",
+      "id",
+      "Optional.of(recurso)"
+    ],
+    [
+      "Q",
+      "AmbienteRepository.findAll",
+      "",
+      "ambientes: List<Ambiente>"
+    ],
+    [
+      "V",
+      "verificar vínculos",
+      "nenhum ambiente contém o recurso",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "RecursoRepository.delete",
+      "recurso",
+      "void"
+    ],
+    [
+      "R",
+      "HTTP 204 No Content | sem corpo"
+    ],
+    [
+      "U",
+      "exibir recurso excluído e atualizar listagem",
+      ""
+    ],
+    [
+      "S",
+      "C05",
+      "Validações e impedimentos",
+      "ECU Recursos 3.3 a 3.10 e 3.12; subfluxos 4.1 a 4.3\nAcesso/falhas comuns: C00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "B",
+      "POST ou PUT /api/recursos",
+      "dados",
+      "validar nome",
+      "nome ausente ou somente espaços",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "informar nome obrigatório",
+      "nome ausente ou somente espaços"
+    ],
+    [
+      "B",
+      "POST ou PUT /api/recursos",
+      "dados",
+      "validar tamanho",
+      "nome >80 caracteres",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "informar limite do nome",
+      "nome >80 caracteres"
+    ],
+    [
+      "B",
+      "POST ou PUT /api/recursos",
+      "dados",
+      "validar tamanho",
+      "descrição >255 caracteres",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "informar limite da descrição",
+      "descrição >255 caracteres"
+    ],
+    [
+      "B",
+      "POST ou PUT /api/recursos",
+      "dados",
+      "verificar unicidade",
+      "nome já utilizado por outro recurso; ignorar caixa",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "informar nome duplicado",
+      "nome já utilizado por outro recurso; ignorar caixa"
+    ],
+    [
+      "B",
+      "GET, PUT ou DELETE /api/recursos/{id}",
+      "id",
+      "localizar registro",
+      "RecursoRepository.findById(id) = Optional.empty()",
+      "exceção; interromper",
+      "HTTP 404 | erro",
+      "exibir registro não encontrado",
+      "RecursoRepository.findById(id) = Optional.empty()"
+    ],
+    [
+      "B",
+      "DELETE /api/recursos/{id}",
+      "id",
+      "verificar vínculos",
+      "AmbienteRepository.findAll contém associação ao recurso",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "impedir exclusão; preservar recurso",
+      "AmbienteRepository.findAll contém associação ao recurso"
+    ],
+    [
+      "B",
+      "POST, PUT ou DELETE /api/recursos",
+      "id, dados",
+      "tratar integridade",
+      "DataIntegrityViolationException na persistência",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "exibir erro de integridade; não confirmar sucesso",
+      "DataIntegrityViolationException na persistência"
+    ],
+    [
+      "S",
+      "C06",
+      "Associação com ambiente e consulta por recurso",
+      "ECU Recursos 2.6, 2.7, 3.10, 4.3 e 8\nAcesso/falhas comuns: C00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "selecionar recursos no ambiente",
+      "recursoIds"
+    ],
+    [
+      "H",
+      "POST ou PUT /api/ambientes",
+      "AmbienteRequest"
+    ],
+    [
+      "V",
+      "validar ambiente",
+      "executar fluxo A02 ou A03 antes da associação",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "RecursoRepository.findById",
+      "cada ID informado",
+      "todos os recursos existentes"
+    ],
+    [
+      "Q",
+      "AmbienteRepository.save",
+      "ambiente com recursos",
+      "ambienteSalvo"
+    ],
+    [
+      "R",
+      "HTTP 201 cadastro ou 200 edição | AmbienteResponse"
+    ],
+    [
+      "U",
+      "exibir ambiente e seus recursos",
+      ""
+    ],
+    [
+      "B",
+      "POST ou PUT /api/ambientes",
+      "recursoIds",
+      "resolver recursos",
+      "um ID não corresponde a recurso existente",
+      "exceção; interromper",
+      "HTTP 404 | erro",
+      "não salvar associação; corrigir seleção",
+      "um ID não corresponde a recurso existente"
+    ],
+    [
+      "A",
+      "consultar ambientes por recurso",
+      "recursoId"
+    ],
+    [
+      "H",
+      "GET /api/ambientes",
+      "recursoId"
+    ],
+    [
+      "Q",
+      "AmbienteRepository.findAll",
+      "spec com join em recursos",
+      "ambientes correspondentes ou lista vazia"
+    ],
+    [
+      "R",
+      "HTTP 200 | List<AmbienteResponse>"
+    ],
+    [
+      "U",
+      "exibir ambientes filtrados",
+      ""
+    ],
+    [
+      "N",
+      "Sem recursos selecionados: conjunto vazio; ambiente sem associações.\nValidações completas do ambiente: A00, A02, A03 e A05."
+    ],
+    [
+      "D",
+      "Regras",
+      "Gestor ou ADMIN"
+    ],
+    [
+      "S",
+      "G00",
+      "Acesso e falhas comuns",
+      "Aplicável a todas as requisições deste caso de uso\nAcesso/falhas comuns: G00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "acessar funcionalidade",
+      ""
+    ],
+    [
+      "B",
+      "requisição protegida",
+      "/api/regras",
+      "validar autenticação",
+      "token ausente, inválido ou expirado",
+      "exceção; interromper",
+      "HTTP 401 | erro",
+      "informar autenticação necessária",
+      "token ausente, inválido ou expirado"
+    ],
+    [
+      "B",
+      "requisição protegida",
+      "/api/regras",
+      "validar perfil",
+      "ADMIN ou GESTOR; GESTOR deve possuir campus",
+      "exceção; interromper",
+      "HTTP 403 | erro",
+      "informar acesso negado",
+      "perfil não autorizado para a operação"
+    ],
+    [
+      "B",
+      "requisição com parâmetro",
+      "/api/regras",
+      "converter parâmetro",
+      "UUID, Boolean ou data em formato inválido",
+      "exceção; interromper",
+      "HTTP 400 | erro",
+      "informar parâmetro inválido",
+      "UUID, Boolean ou data em formato inválido"
+    ],
+    [
+      "B",
+      "consultar ou alterar",
+      "/api/regras",
+      "tratar falha inesperada",
+      "Exception não tratada especificamente",
+      "exceção; interromper",
+      "HTTP 500 | erro",
+      "informar falha; permitir nova tentativa",
+      "Exception não tratada especificamente"
+    ],
+    [
+      "N",
+      "Falha de rede: fetch rejeita sem HTTP; a tela exibe o erro.\nSe a resposta se perder, consultar novamente antes de assumir o resultado."
+    ],
+    [
+      "S",
+      "G01",
+      "Listagem consulta e filtros",
+      "ECU Regras 2.1; alternativo 3.1\nAcesso/falhas comuns: G00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "consultar listagem",
+      "ativo, ambienteId, tipo"
+    ],
+    [
+      "H",
+      "GET /api/regras",
+      "ativo, ambienteId, tipo"
+    ],
+    [
+      "V",
+      "validar acesso",
+      "GESTOR: somente seu campus; ADMIN: todos os ambientes",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "RegraRepository.findAll",
+      "ativo, ambienteId, tipo",
+      "itens: List<Regra> inicioEm ASC"
+    ],
+    [
+      "R",
+      "HTTP 200 | List<RegraResponse>"
+    ],
+    [
+      "U",
+      "exibir itens ou mensagem de lista vazia",
+      ""
+    ],
+    [
+      "S",
+      "G02",
+      "Cadastro de regra",
+      "ECU Regras 2.2; subfluxos 4.1 e 4.2\nAcesso/falhas comuns: G00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "preencher regra",
+      "RegraRequest"
+    ],
+    [
+      "H",
+      "POST /api/regras",
+      "dados"
+    ],
+    [
+      "Q",
+      "UsuarioRepository.findByEmailIgnoreCase",
+      "email autenticado",
+      "usuário: Usuario"
+    ],
+    [
+      "V",
+      "validar administrador e DTO",
+      "tipo, ambienteId e datas obrigatórios; limites",
+      "válido: void"
+    ],
+    [
+      "V",
+      "validarDadosRegra",
+      "tipo permitido; fim>início; curso conforme tipo",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "AmbienteRepository.findById",
+      "ambienteId via AmbienteService",
+      "Optional.of(ambiente)"
+    ],
+    [
+      "V",
+      "validarAcessoAoAmbiente",
+      "ADMIN ou campus do GESTOR igual ao do ambiente",
+      "válido: void"
+    ],
+    [
+      "V",
+      "montar regra",
+      "EXCLUSIVIDADE: trim(curso); BLOQUEIO: curso=null",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "RegraRepository.save",
+      "regra; ativo nulo assume true",
+      "regraSalva: Regra"
+    ],
+    [
+      "R",
+      "HTTP 201 | RegraResponse"
+    ],
+    [
+      "U",
+      "exibir sucesso e atualizar listagem",
+      ""
+    ],
+    [
+      "S",
+      "G03",
+      "Visualização e edição de regra",
+      "ECU Regras 2.3 e 2.4\nAcesso/falhas comuns: G00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "visualizar detalhes",
+      "regra da listagem"
+    ],
+    [
+      "U",
+      "exibir dados locais sem nova requisição",
+      ""
+    ],
+    [
+      "N",
+      "A interface usa dados da listagem. Consulta direta por ID via API:"
+    ],
+    [
+      "A",
+      "consultar regra por identificador na API",
+      "id"
+    ],
+    [
+      "H",
+      "GET /api/regras/{id}",
+      "id"
+    ],
+    [
+      "Q",
+      "RegraRepository.findById",
+      "id",
+      "Optional.of(regra)"
+    ],
+    [
+      "V",
+      "validar perfil e campus",
+      "ADMIN ou GESTOR com acesso ao ambiente",
+      "válido: void"
+    ],
+    [
+      "R",
+      "HTTP 200 | RegraResponse"
+    ],
+    [
+      "U",
+      "receber detalhes da regra",
+      ""
+    ],
+    [
+      "A",
+      "editar e salvar regra",
+      "id, dados"
+    ],
+    [
+      "H",
+      "PUT /api/regras/{id}",
+      "id, RegraRequest"
+    ],
+    [
+      "Q",
+      "RegraRepository.findById",
+      "id",
+      "Optional.of(regra)"
+    ],
+    [
+      "V",
+      "validar acesso à regra atual",
+      "ADMIN ou mesmo campus do ambiente atual",
+      "válido: void"
+    ],
+    [
+      "V",
+      "validarDadosRegra",
+      "DTO, tipo, vigência e curso",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "AmbienteRepository.findById",
+      "novo ambienteId",
+      "Optional.of(ambiente)"
+    ],
+    [
+      "V",
+      "validar novo ambiente",
+      "mesmo controle de campus; ativo nulo preserva atual",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "RegraRepository.save",
+      "regra alterada",
+      "regraAtualizada: Regra"
+    ],
+    [
+      "R",
+      "HTTP 200 | RegraResponse"
+    ],
+    [
+      "U",
+      "exibir sucesso e atualizar listagem",
+      ""
+    ],
+    [
+      "S",
+      "G04",
+      "Inativação e reativação de regra",
+      "ECU Regras 2.5 e 2.6; subfluxo 4.2\nAcesso/falhas comuns: G00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "solicitar inativação",
+      "id"
+    ],
+    [
+      "U",
+      "pedir confirmação",
+      ""
+    ],
+    [
+      "N",
+      "Confirmação cancelada: sem PATCH e sem alteração.\nNa ativação a interface envia a operação sem confirmação adicional."
+    ],
+    [
+      "A",
+      "inativar regra",
+      "id"
+    ],
+    [
+      "H",
+      "PATCH /api/regras/{id}/inativar",
+      "id"
+    ],
+    [
+      "Q",
+      "RegraRepository.findById",
+      "id",
+      "Optional.of(regra)"
+    ],
+    [
+      "V",
+      "validarAcessoAoAmbiente",
+      "ADMIN ou mesmo campus do GESTOR",
+      "válido: void"
+    ],
+    [
+      "V",
+      "alterar situação",
+      "regra.ativo=false",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "RegraRepository.save",
+      "regra",
+      "regra persistida"
+    ],
+    [
+      "R",
+      "HTTP 200 | RegraResponse"
+    ],
+    [
+      "U",
+      "exibir sucesso e atualizar listagem",
+      ""
+    ],
+    [
+      "A",
+      "ativar regra",
+      "id"
+    ],
+    [
+      "H",
+      "PATCH /api/regras/{id}/ativar",
+      "id"
+    ],
+    [
+      "Q",
+      "RegraRepository.findById",
+      "id",
+      "Optional.of(regra)"
+    ],
+    [
+      "V",
+      "validarAcessoAoAmbiente",
+      "ADMIN ou mesmo campus do GESTOR",
+      "válido: void"
+    ],
+    [
+      "V",
+      "alterar situação",
+      "regra.ativo=true",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "RegraRepository.save",
+      "regra",
+      "regra persistida"
+    ],
+    [
+      "R",
+      "HTTP 200 | RegraResponse"
+    ],
+    [
+      "U",
+      "exibir sucesso e atualizar listagem",
+      ""
+    ],
+    [
+      "S",
+      "G05",
+      "Validações e impedimentos",
+      "ECU Regras alternativos 3.2 a 3.9\nAcesso/falhas comuns: G00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "B",
+      "POST ou PUT /api/regras",
+      "dados",
+      "validar DTO",
+      "tipo/ambienteId/inicioEm/fimEm ausente",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "exibir campos obrigatórios",
+      "tipo/ambienteId/inicioEm/fimEm ausente"
+    ],
+    [
+      "B",
+      "POST ou PUT /api/regras",
+      "dados",
+      "validar limites",
+      "curso >120 ou descrição >500",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "exibir limite excedido",
+      "curso >120 ou descrição >500"
+    ],
+    [
+      "B",
+      "GET, POST ou PUT /api/regras",
+      "tipo",
+      "parseTipo",
+      "tipo diferente de EXCLUSIVIDADE/BLOQUEIO_INSTITUCIONAL",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "informar tipo permitido",
+      "tipo diferente de EXCLUSIVIDADE/BLOQUEIO_INSTITUCIONAL"
+    ],
+    [
+      "B",
+      "POST ou PUT /api/regras",
+      "dados",
+      "validar vigência",
+      "fimEm <= inicioEm",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "informar fim posterior ao início",
+      "fimEm <= inicioEm"
+    ],
+    [
+      "B",
+      "POST ou PUT /api/regras",
+      "dados",
+      "validar curso",
+      "EXCLUSIVIDADE com curso vazio",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "informar curso obrigatório",
+      "EXCLUSIVIDADE com curso vazio"
+    ],
+    [
+      "B",
+      "POST ou PUT /api/regras",
+      "dados",
+      "validar curso",
+      "BLOQUEIO_INSTITUCIONAL com curso preenchido",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "informar que bloqueio não possui curso",
+      "BLOQUEIO_INSTITUCIONAL com curso preenchido"
+    ],
+    [
+      "B",
+      "qualquer operação /api/regras",
+      "id, dados",
+      "validar administrador",
+      "GESTOR sem campus ou ambiente de outro campus",
+      "exceção; interromper",
+      "HTTP 403 | erro",
+      "informar acesso negado",
+      "GESTOR sem campus ou ambiente de outro campus"
+    ],
+    [
+      "B",
+      "POST ou PUT /api/regras",
+      "ambienteId",
+      "localizar ambiente",
+      "AmbienteRepository.findById retorna vazio",
+      "exceção; interromper",
+      "HTTP 404 | erro",
+      "informar ambiente inexistente",
+      "AmbienteRepository.findById retorna vazio"
+    ],
+    [
+      "B",
+      "qualquer operação /api/regras",
+      "identidade autenticada",
+      "localizar usuário",
+      "UsuarioRepository.findByEmailIgnoreCase retorna vazio",
+      "exceção; interromper",
+      "HTTP 404 | erro",
+      "informar usuário autenticado não encontrado",
+      "UsuarioRepository.findByEmailIgnoreCase retorna vazio"
+    ],
+    [
+      "B",
+      "GET, PUT ou PATCH /api/regras/{id}",
+      "id",
+      "localizar registro",
+      "RegraRepository.findById(id) = Optional.empty()",
+      "exceção; interromper",
+      "HTTP 404 | erro",
+      "exibir registro não encontrado",
+      "RegraRepository.findById(id) = Optional.empty()"
+    ],
+    [
+      "B",
+      "POST, PUT ou PATCH /api/regras",
+      "dados",
+      "tratar integridade",
+      "DataIntegrityViolationException na persistência",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "exibir erro de integridade; não confirmar sucesso",
+      "DataIntegrityViolationException na persistência"
+    ],
+    [
+      "S",
+      "G06",
+      "Aplicação das regras na reserva",
+      "ECU Regras 2.7 e 4.3; ECU Reservas 4.1 e 4.2\nAcesso/falhas comuns: G00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "solicitar editar ou aprovar reserva",
+      "ambiente, período e solicitante"
+    ],
+    [
+      "H",
+      "fluxo de reserva",
+      "POST/PUT/PATCH conforme operação"
+    ],
+    [
+      "Q",
+      "RegraRepository.findRegrasAtivasNoPeriodo",
+      "ambienteId, inicioEm, fimEm",
+      "regras ativas com sobreposição"
+    ],
+    [
+      "V",
+      "validarReservaPermitida",
+      "sem bloqueio; curso do solicitante deve ser compatível",
+      "válido: void"
+    ],
+    [
+      "R",
+      "prosseguir no fluxo R02, R03 ou R05"
+    ],
+    [
+      "U",
+      "continuar validações da reserva",
+      ""
+    ],
+    [
+      "B",
+      "solicitar editar ou aprovar reserva",
+      "ambiente e período",
+      "validarReservaPermitida",
+      "BLOQUEIO_INSTITUCIONAL ativo no período",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "impedir reserva e informar bloqueio",
+      "BLOQUEIO_INSTITUCIONAL ativo no período"
+    ],
+    [
+      "B",
+      "solicitar editar ou aprovar reserva",
+      "ambiente, período, curso",
+      "validarReservaPermitida",
+      "EXCLUSIVIDADE e curso ausente ou diferente",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "impedir reserva e informar curso autorizado",
+      "EXCLUSIVIDADE e curso ausente ou diferente"
+    ],
+    [
+      "N",
+      "Regras inativas ou sem sobreposição são desconsideradas.\nNão há validação de ambiente ativo nem proibição de regras sobrepostas no cadastro de regras."
+    ],
+    [
+      "D",
+      "Reservas",
+      "Professor ou Gestor ou ADMIN"
+    ],
+    [
+      "S",
+      "R00",
+      "Acesso e falhas comuns",
+      "Aplicável a todas as requisições deste caso de uso\nAcesso/falhas comuns: R00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "acessar funcionalidade",
+      ""
+    ],
+    [
+      "B",
+      "requisição protegida",
+      "/api/reservas",
+      "validar autenticação",
+      "token ausente, inválido ou expirado",
+      "exceção; interromper",
+      "HTTP 401 | erro",
+      "informar autenticação necessária",
+      "token ausente, inválido ou expirado"
+    ],
+    [
+      "B",
+      "requisição protegida",
+      "/api/reservas",
+      "validar perfil",
+      "Solicitar/editar/cancelar: PROFESSOR; analisar: ADMIN/GESTOR",
+      "exceção; interromper",
+      "HTTP 403 | erro",
+      "informar acesso negado",
+      "perfil não autorizado para a operação"
+    ],
+    [
+      "B",
+      "requisição com parâmetro",
+      "/api/reservas",
+      "converter parâmetro",
+      "UUID, Boolean ou data em formato inválido",
+      "exceção; interromper",
+      "HTTP 400 | erro",
+      "informar parâmetro inválido",
+      "UUID, Boolean ou data em formato inválido"
+    ],
+    [
+      "B",
+      "consultar ou alterar",
+      "/api/reservas",
+      "tratar falha inesperada",
+      "Exception não tratada especificamente",
+      "exceção; interromper",
+      "HTTP 500 | erro",
+      "informar falha; permitir nova tentativa",
+      "Exception não tratada especificamente"
+    ],
+    [
+      "N",
+      "Falha de rede: fetch rejeita sem HTTP; a tela exibe o erro.\nSe a resposta se perder, consultar novamente antes de assumir o resultado."
+    ],
+    [
+      "S",
+      "R01",
+      "Listagem consulta e filtros",
+      "ECU Reservas 2.1 e 3.1\nAcesso/falhas comuns: R00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "consultar listagem",
+      "status, ambienteId, data"
+    ],
+    [
+      "H",
+      "GET /api/reservas",
+      "status, ambienteId, data"
+    ],
+    [
+      "V",
+      "validar acesso",
+      "PROFESSOR: próprias; GESTOR: campus; ADMIN: todas",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "ReservaRepository.findAll",
+      "status, ambienteId, data",
+      "itens: List<Reserva> inicioEm DESC"
+    ],
+    [
+      "R",
+      "HTTP 200 | List<ReservaResponse>"
+    ],
+    [
+      "U",
+      "exibir itens ou mensagem de lista vazia",
+      ""
+    ],
+    [
+      "S",
+      "R02",
+      "Solicitação de reserva",
+      "ECU Reservas 2.2; subfluxos 4.1, 4.2 e 4.3\nAcesso/falhas comuns: R00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "preencher nova reserva",
+      "ReservaRequest"
+    ],
+    [
+      "H",
+      "POST /api/reservas",
+      "dados"
+    ],
+    [
+      "V",
+      "validar professor e DTO",
+      "ambiente, datas futuras e finalidade obrigatórios",
+      "válido: void"
+    ],
+    [
+      "V",
+      "validar período",
+      "fim posterior ao início; início não passado",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "AmbienteRepository.findById",
+      "ambienteId via AmbienteService",
+      "Optional.of(ambiente)"
+    ],
+    [
+      "V",
+      "validar ambiente e capacidade",
+      "ambiente ativo; público informado <= capacidade",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "ReservaRepository.findReservasConflitantes",
+      "ambiente, período; PENDENTE/APROVADA; ignorar=null",
+      "lista vazia"
+    ],
+    [
+      "Q",
+      "RegraRepository.findRegrasAtivasNoPeriodo",
+      "ambienteId, início, fim",
+      "regras ativas aplicáveis"
+    ],
+    [
+      "V",
+      "RegraService.validarReservaPermitida",
+      "sem bloqueio; exclusividade compatível",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "ReservaRepository.save",
+      "nova reserva; status=PENDENTE",
+      "reservaSalva: Reserva"
+    ],
+    [
+      "Q",
+      "ReservaHistoricoRepository.save",
+      "criação; autor; data gerada na entidade",
+      "histórico salvo"
+    ],
+    [
+      "Q",
+      "UsuarioRepository.findByPerfilAndAtivoTrue",
+      "GESTOR",
+      "gestores ativos"
+    ],
+    [
+      "Q",
+      "NotificacaoRepository.save",
+      "notificação interna para cada gestor",
+      "notificações salvas"
+    ],
+    [
+      "R",
+      "HTTP 201 | ReservaResponse"
+    ],
+    [
+      "U",
+      "exibir sucesso e atualizar listagem",
+      ""
+    ],
+    [
+      "S",
+      "R03",
+      "Visualização e edição de reserva",
+      "ECU Reservas 2.3 e 2.4; alternativo 3.7\nAcesso/falhas comuns: R00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "selecionar reserva",
+      "reserva da listagem"
+    ],
+    [
+      "U",
+      "exibir detalhes e ações permitidas",
+      ""
+    ],
+    [
+      "N",
+      "A tela usa a listagem. Consulta direta por ID na API executa o fluxo abaixo.\nEditar/cancelar: reserva própria, futura, PENDENTE ou APROVADA."
+    ],
+    [
+      "A",
+      "consultar reserva por identificador na API",
+      "id"
+    ],
+    [
+      "H",
+      "GET /api/reservas/{id}",
+      "id"
+    ],
+    [
+      "Q",
+      "ReservaRepository.findById",
+      "id",
+      "Optional.of(reserva)"
+    ],
+    [
+      "V",
+      "validarAcessoReserva",
+      "própria do PROFESSOR; campus do GESTOR; ou ADMIN",
+      "válido: void"
+    ],
+    [
+      "R",
+      "HTTP 200 | ReservaResponse"
+    ],
+    [
+      "U",
+      "receber dados autorizados da reserva",
+      ""
+    ],
+    [
+      "A",
+      "salvar edição",
+      "id, ReservaRequest"
+    ],
+    [
+      "H",
+      "PUT /api/reservas/{id}",
+      "id, dados"
+    ],
+    [
+      "Q",
+      "ReservaRepository.findById",
+      "id",
+      "Optional.of(reserva)"
+    ],
+    [
+      "V",
+      "validar acesso e edição",
+      "própria; PENDENTE/APROVADA; início futuro",
+      "válido: void"
+    ],
+    [
+      "V",
+      "validar dados e resolver ambiente",
+      "DTO, período, ambiente ativo e capacidade",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "ReservaRepository.findReservasConflitantes",
+      "ambiente, período, statuses; ignorar=id atual",
+      "lista vazia"
+    ],
+    [
+      "Q",
+      "RegraRepository.findRegrasAtivasNoPeriodo",
+      "ambienteId, início, fim",
+      "regras ativas aplicáveis"
+    ],
+    [
+      "V",
+      "validar regras e aplicar edição",
+      "status=PENDENTE; aprovador/motivo=null",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "ReservaRepository.save",
+      "reserva alterada",
+      "reservaAtualizada"
+    ],
+    [
+      "Q",
+      "ReservaHistoricoRepository.save",
+      "situação anterior -> PENDENTE; usuário e data",
+      "histórico salvo"
+    ],
+    [
+      "Q",
+      "NotificacaoRepository.save",
+      "alertas aos gestores ativos após consulta de usuários",
+      "notificações salvas"
+    ],
+    [
+      "R",
+      "HTTP 200 | ReservaResponse"
+    ],
+    [
+      "U",
+      "exibir sucesso e atualizar listagem",
+      ""
+    ],
+    [
+      "S",
+      "R04",
+      "Cancelamento de reserva",
+      "ECU Reservas 2.5; alternativos 3.5 e 3.8\nAcesso/falhas comuns: R00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "solicitar cancelamento",
+      "id"
+    ],
+    [
+      "U",
+      "solicitar motivo opcional",
+      ""
+    ],
+    [
+      "N",
+      "Comportamento atual: fechar o prompt converte null em motivo vazio\ne ainda envia o cancelamento. Fechar cadastro/edição não envia requisição."
+    ],
+    [
+      "H",
+      "PATCH /api/reservas/{id}/cancelar",
+      "id, motivo opcional"
+    ],
+    [
+      "Q",
+      "ReservaRepository.findById",
+      "id",
+      "Optional.of(reserva)"
+    ],
+    [
+      "V",
+      "validar acesso e cancelamento",
+      "própria; PENDENTE/APROVADA; início futuro",
+      "válido: void"
+    ],
+    [
+      "V",
+      "alterar situação",
+      "status=CANCELADA; motivo trim ou null",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "ReservaRepository.save",
+      "reserva",
+      "reservaCancelada"
+    ],
+    [
+      "Q",
+      "ReservaHistoricoRepository.save",
+      "situação anterior -> CANCELADA; autor e motivo",
+      "histórico salvo"
+    ],
+    [
+      "R",
+      "HTTP 200 | ReservaResponse"
+    ],
+    [
+      "U",
+      "exibir cancelamento; atualizar listagem",
+      ""
+    ],
+    [
+      "N",
+      "Reserva é mantida. CANCELADA deixa de ocupar o período em novas consultas.\nEste fluxo registra histórico; não cria notificação interna no código atual."
+    ],
+    [
+      "S",
+      "R05",
+      "Análise e aprovação",
+      "ECU Reservas 3.10; subfluxos 4.2 e 4.3\nAcesso/falhas comuns: R00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "analisar reserva pendente e aprovar",
+      "id"
+    ],
+    [
+      "U",
+      "pedir confirmação",
+      ""
+    ],
+    [
+      "N",
+      "Confirmação recusada: sem PATCH. Aceita: executar verificações abaixo."
+    ],
+    [
+      "H",
+      "PATCH /api/reservas/{id}/aprovar",
+      "id"
+    ],
+    [
+      "Q",
+      "ReservaRepository.findById",
+      "id",
+      "Optional.of(reserva)"
+    ],
+    [
+      "V",
+      "validar gestor e campus",
+      "ADMIN ou GESTOR com acesso ao ambiente",
+      "válido: void"
+    ],
+    [
+      "V",
+      "validarPendente",
+      "status=PENDENTE",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "ReservaRepository.findReservasConflitantes",
+      "ambiente, período, statuses; ignorar própria reserva",
+      "lista vazia"
+    ],
+    [
+      "Q",
+      "RegraRepository.findRegrasAtivasNoPeriodo",
+      "ambienteId, início, fim",
+      "regras ativas"
+    ],
+    [
+      "V",
+      "validar regras e aprovar",
+      "curso do solicitante; status=APROVADA; aprovador=gestor",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "ReservaRepository.save",
+      "reserva",
+      "reservaAprovada"
+    ],
+    [
+      "Q",
+      "ReservaHistoricoRepository.save",
+      "PENDENTE -> APROVADA; autor e data",
+      "histórico salvo"
+    ],
+    [
+      "Q",
+      "NotificacaoRepository.marcarAlertaPendenteComoLido",
+      "reservaId",
+      "void"
+    ],
+    [
+      "Q",
+      "NotificacaoRepository.save",
+      "resultado interno ao solicitante",
+      "notificação salva"
+    ],
+    [
+      "R",
+      "HTTP 200 | ReservaResponse"
+    ],
+    [
+      "U",
+      "exibir sucesso e atualizar listagem",
+      ""
+    ],
+    [
+      "S",
+      "R06",
+      "Análise e reprovação",
+      "ECU Reservas 3.11; subfluxo 4.3\nAcesso/falhas comuns: R00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "A",
+      "reprovar reserva",
+      "id"
+    ],
+    [
+      "U",
+      "solicitar justificativa obrigatória",
+      ""
+    ],
+    [
+      "N",
+      "Prompt cancelado ou justificativa vazia: retornar sem HTTP.\nJustificativa preenchida: enviar o fluxo abaixo."
+    ],
+    [
+      "H",
+      "PATCH /api/reservas/{id}/reprovar",
+      "id, justificativa"
+    ],
+    [
+      "V",
+      "validar DTO",
+      "justificativa não vazia e <=500",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "ReservaRepository.findById",
+      "id",
+      "Optional.of(reserva)"
+    ],
+    [
+      "V",
+      "validar gestor campus e situação",
+      "ADMIN/GESTOR com acesso; status=PENDENTE",
+      "válido: void"
+    ],
+    [
+      "V",
+      "reprovar",
+      "status=REPROVADA; aprovador; justificativa.trim()",
+      "válido: void"
+    ],
+    [
+      "Q",
+      "ReservaRepository.save",
+      "reserva",
+      "reservaReprovada"
+    ],
+    [
+      "Q",
+      "ReservaHistoricoRepository.save",
+      "PENDENTE -> REPROVADA; autor e justificativa",
+      "histórico salvo"
+    ],
+    [
+      "Q",
+      "NotificacaoRepository.marcarAlertaPendenteComoLido",
+      "reservaId",
+      "void"
+    ],
+    [
+      "Q",
+      "NotificacaoRepository.save",
+      "resultado interno e justificativa ao solicitante",
+      "notificação salva"
+    ],
+    [
+      "R",
+      "HTTP 200 | ReservaResponse"
+    ],
+    [
+      "U",
+      "exibir sucesso e atualizar listagem",
+      ""
+    ],
+    [
+      "S",
+      "R07",
+      "Validações dos dados e disponibilidade",
+      "ECU Reservas 3.2, 3.3, 3.4, 4.1 e 4.2\nAcesso/falhas comuns: R00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "B",
+      "POST ou PUT /api/reservas",
+      "dados",
+      "validar DTO",
+      "ambiente/datas ausentes; finalidade vazia ou >160",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "exibir erros e manter formulário",
+      "ambiente/datas ausentes; finalidade vazia ou >160"
+    ],
+    [
+      "B",
+      "POST ou PUT /api/reservas",
+      "dados",
+      "validar datas",
+      "início/fim não futuros ou fim <= início",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "informar período inválido",
+      "início/fim não futuros ou fim <= início"
+    ],
+    [
+      "B",
+      "POST ou PUT /api/reservas",
+      "ambienteId",
+      "localizar ambiente",
+      "AmbienteRepository.findById retorna vazio",
+      "exceção; interromper",
+      "HTTP 404 | erro",
+      "informar ambiente inexistente",
+      "AmbienteRepository.findById retorna vazio"
+    ],
+    [
+      "B",
+      "POST ou PUT /api/reservas",
+      "ambienteId",
+      "validar ambiente",
+      "ambiente.ativo=false",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "informar ambiente inativo",
+      "ambiente.ativo=false"
+    ],
+    [
+      "B",
+      "POST ou PUT /api/reservas",
+      "publicoPrevisto",
+      "validar capacidade",
+      "público previsto informado > capacidade",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "informar capacidade excedida",
+      "público previsto informado > capacidade"
+    ],
+    [
+      "B",
+      "solicitar editar ou aprovar",
+      "ambiente, período",
+      "verificarDisponibilidade",
+      "findReservasConflitantes retorna lista não vazia",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "informar período indisponível",
+      "findReservasConflitantes retorna lista não vazia"
+    ],
+    [
+      "B",
+      "solicitar editar ou aprovar",
+      "ambiente, período, solicitante",
+      "validarReservaPermitida",
+      "bloqueio ativo ou curso incompatível com exclusividade",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "informar impedimento por regra",
+      "bloqueio ativo ou curso incompatível com exclusividade"
+    ],
+    [
+      "N",
+      "PENDENTE/APROVADA ocupam o período; CANCELADA/REPROVADA não ocupam.\nEdição e aprovação ignoram o próprio ID. Regras detalhadas no cenário G06."
+    ],
+    [
+      "S",
+      "R08",
+      "Impedimentos de acesso edição e análise",
+      "ECU Reservas 3.6, 3.7, 3.8 e 3.9\nAcesso/falhas comuns: R00; demais desvios no bloco de validações deste diagrama."
+    ],
+    [
+      "B",
+      "GET, PUT ou PATCH /api/reservas/{id}",
+      "id",
+      "localizar registro",
+      "ReservaRepository.findById(id) = Optional.empty()",
+      "exceção; interromper",
+      "HTTP 404 | erro",
+      "exibir registro não encontrado",
+      "ReservaRepository.findById(id) = Optional.empty()"
+    ],
+    [
+      "B",
+      "consultar editar ou cancelar",
+      "id",
+      "validarAcessoReserva",
+      "PROFESSOR não é o solicitante da reserva",
+      "exceção; interromper",
+      "HTTP 404 | erro",
+      "informar reserva não encontrada ou indisponível",
+      "PROFESSOR não é o solicitante da reserva"
+    ],
+    [
+      "B",
+      "analisar reserva",
+      "id",
+      "validarAcessoAoAmbiente",
+      "GESTOR sem campus ou ambiente de outro campus",
+      "exceção; interromper",
+      "HTTP 403 | erro",
+      "informar acesso negado",
+      "GESTOR sem campus ou ambiente de outro campus"
+    ],
+    [
+      "B",
+      "editar ou cancelar reserva",
+      "id",
+      "validar situação",
+      "status não é PENDENTE/APROVADA",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "informar situação incompatível",
+      "status não é PENDENTE/APROVADA"
+    ],
+    [
+      "B",
+      "editar ou cancelar reserva",
+      "id",
+      "validar início",
+      "reserva já iniciada ou passada",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "informar prazo encerrado no início da reserva",
+      "reserva já iniciada ou passada"
+    ],
+    [
+      "B",
+      "aprovar ou reprovar reserva",
+      "id",
+      "validarPendente",
+      "status diferente de PENDENTE",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "informar que somente pendentes podem ser analisadas",
+      "status diferente de PENDENTE"
+    ],
+    [
+      "B",
+      "PATCH /api/reservas/{id}/reprovar",
+      "justificativa",
+      "validar DTO",
+      "justificativa vazia ou >500; chamada direta à API",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "informar justificativa inválida",
+      "justificativa vazia ou >500; chamada direta à API"
+    ],
+    [
+      "B",
+      "solicitar editar cancelar aprovar ou reprovar",
+      "dados",
+      "tratar integridade",
+      "DataIntegrityViolationException na persistência",
+      "exceção; interromper",
+      "HTTP 422 | erro",
+      "exibir erro de integridade; não confirmar sucesso",
+      "DataIntegrityViolationException na persistência"
+    ],
+    [
+      "N",
+      "Falha antes do commit: não confirmar sucesso; rollback da transação.\nCONCLUIDA existe no enum, sem operação automática/manual implementada.\nNão há janela de horário institucional separada na implementação atual."
+    ]
+  ],
+  "cenarios": [
+    {
+      "modulo": "Usuários",
+      "id": "U00",
+      "titulo": "Acesso e falhas comuns",
+      "referencias": "Aplicável a todas as requisições deste caso de uso"
+    },
+    {
+      "modulo": "Usuários",
+      "id": "U01",
+      "titulo": "Listagem consulta e filtros",
+      "referencias": "ECU Usuários 2.1 e 3.1"
+    },
+    {
+      "modulo": "Usuários",
+      "id": "U02",
+      "titulo": "Cadastro de usuário",
+      "referencias": "ECU Usuários 2.2 e subfluxo 4.1"
+    },
+    {
+      "modulo": "Usuários",
+      "id": "U03",
+      "titulo": "Visualização e edição de usuário",
+      "referencias": "ECU Usuários 2.3, 2.4 e 3.2"
+    },
+    {
+      "modulo": "Usuários",
+      "id": "U04",
+      "titulo": "Inativação e reativação",
+      "referencias": "ECU Usuários 2.5 e 3.3 corrigidos para inativação lógica"
+    },
+    {
+      "modulo": "Usuários",
+      "id": "U05",
+      "titulo": "Validações e impedimentos",
+      "referencias": "ECU Usuários subfluxo 4.1; aplica-se a cadastro e edição"
+    },
+    {
+      "modulo": "Ambientes",
+      "id": "A00",
+      "titulo": "Acesso e falhas comuns",
+      "referencias": "Aplicável a todas as requisições deste caso de uso"
+    },
+    {
+      "modulo": "Ambientes",
+      "id": "A01",
+      "titulo": "Listagem consulta e filtros",
+      "referencias": "ECU Ambientes 3.1; ECU Recursos 2.7"
+    },
+    {
+      "modulo": "Ambientes",
+      "id": "A02",
+      "titulo": "Cadastro e associação de recursos",
+      "referencias": "ECU Ambientes 2.1 e 4.1; ECU Recursos 2.6 e 4.3"
+    },
+    {
+      "modulo": "Ambientes",
+      "id": "A03",
+      "titulo": "Consulta e edição de ambiente",
+      "referencias": "ECU Ambientes 3.1, 3.2 e 4.1"
+    },
+    {
+      "modulo": "Ambientes",
+      "id": "A04",
+      "titulo": "Inativação e reativação de ambiente",
+      "referencias": "ECU Ambientes 3.3 corrigido para inativação lógica"
+    },
+    {
+      "modulo": "Ambientes",
+      "id": "A05",
+      "titulo": "Validações e impedimentos",
+      "referencias": "ECU Ambientes 4.1; ECU Recursos 3.10 e 4.3"
+    },
+    {
+      "modulo": "Recursos",
+      "id": "C00",
+      "titulo": "Acesso e falhas comuns",
+      "referencias": "Aplicável a todas as requisições deste caso de uso"
+    },
+    {
+      "modulo": "Recursos",
+      "id": "C01",
+      "titulo": "Listagem consulta e filtros",
+      "referencias": "ECU Recursos 2.1 e 3.11"
+    },
+    {
+      "modulo": "Recursos",
+      "id": "C02",
+      "titulo": "Cadastro de recurso",
+      "referencias": "ECU Recursos 2.2 e 4.1"
+    },
+    {
+      "modulo": "Recursos",
+      "id": "C03",
+      "titulo": "Consulta e edição de recurso",
+      "referencias": "ECU Recursos 2.3 e 2.4"
+    },
+    {
+      "modulo": "Recursos",
+      "id": "C04",
+      "titulo": "Exclusão de recurso",
+      "referencias": "ECU Recursos 2.5 e subfluxo 4.2"
+    },
+    {
+      "modulo": "Recursos",
+      "id": "C05",
+      "titulo": "Validações e impedimentos",
+      "referencias": "ECU Recursos 3.3 a 3.10 e 3.12; subfluxos 4.1 a 4.3"
+    },
+    {
+      "modulo": "Recursos",
+      "id": "C06",
+      "titulo": "Associação com ambiente e consulta por recurso",
+      "referencias": "ECU Recursos 2.6, 2.7, 3.10, 4.3 e 8"
+    },
+    {
+      "modulo": "Regras",
+      "id": "G00",
+      "titulo": "Acesso e falhas comuns",
+      "referencias": "Aplicável a todas as requisições deste caso de uso"
+    },
+    {
+      "modulo": "Regras",
+      "id": "G01",
+      "titulo": "Listagem consulta e filtros",
+      "referencias": "ECU Regras 2.1; alternativo 3.1"
+    },
+    {
+      "modulo": "Regras",
+      "id": "G02",
+      "titulo": "Cadastro de regra",
+      "referencias": "ECU Regras 2.2; subfluxos 4.1 e 4.2"
+    },
+    {
+      "modulo": "Regras",
+      "id": "G03",
+      "titulo": "Visualização e edição de regra",
+      "referencias": "ECU Regras 2.3 e 2.4"
+    },
+    {
+      "modulo": "Regras",
+      "id": "G04",
+      "titulo": "Inativação e reativação de regra",
+      "referencias": "ECU Regras 2.5 e 2.6; subfluxo 4.2"
+    },
+    {
+      "modulo": "Regras",
+      "id": "G05",
+      "titulo": "Validações e impedimentos",
+      "referencias": "ECU Regras alternativos 3.2 a 3.9"
+    },
+    {
+      "modulo": "Regras",
+      "id": "G06",
+      "titulo": "Aplicação das regras na reserva",
+      "referencias": "ECU Regras 2.7 e 4.3; ECU Reservas 4.1 e 4.2"
+    },
+    {
+      "modulo": "Reservas",
+      "id": "R00",
+      "titulo": "Acesso e falhas comuns",
+      "referencias": "Aplicável a todas as requisições deste caso de uso"
+    },
+    {
+      "modulo": "Reservas",
+      "id": "R01",
+      "titulo": "Listagem consulta e filtros",
+      "referencias": "ECU Reservas 2.1 e 3.1"
+    },
+    {
+      "modulo": "Reservas",
+      "id": "R02",
+      "titulo": "Solicitação de reserva",
+      "referencias": "ECU Reservas 2.2; subfluxos 4.1, 4.2 e 4.3"
+    },
+    {
+      "modulo": "Reservas",
+      "id": "R03",
+      "titulo": "Visualização e edição de reserva",
+      "referencias": "ECU Reservas 2.3 e 2.4; alternativo 3.7"
+    },
+    {
+      "modulo": "Reservas",
+      "id": "R04",
+      "titulo": "Cancelamento de reserva",
+      "referencias": "ECU Reservas 2.5; alternativos 3.5 e 3.8"
+    },
+    {
+      "modulo": "Reservas",
+      "id": "R05",
+      "titulo": "Análise e aprovação",
+      "referencias": "ECU Reservas 3.10; subfluxos 4.2 e 4.3"
+    },
+    {
+      "modulo": "Reservas",
+      "id": "R06",
+      "titulo": "Análise e reprovação",
+      "referencias": "ECU Reservas 3.11; subfluxo 4.3"
+    },
+    {
+      "modulo": "Reservas",
+      "id": "R07",
+      "titulo": "Validações dos dados e disponibilidade",
+      "referencias": "ECU Reservas 3.2, 3.3, 3.4, 4.1 e 4.2"
+    },
+    {
+      "modulo": "Reservas",
+      "id": "R08",
+      "titulo": "Impedimentos de acesso edição e análise",
+      "referencias": "ECU Reservas 3.6, 3.7, 3.8 e 3.9"
+    }
+  ]
+}

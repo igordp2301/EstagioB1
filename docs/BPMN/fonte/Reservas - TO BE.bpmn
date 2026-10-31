@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_ReservasToBe" targetNamespace="https://unifil.br/reservas/bpmn" exporter="Codex" exporterVersion="1.0">
+  <bpmn:collaboration id="Collaboration_Reservas">
+    <bpmn:participant id="Pool_Reservas" name="Reserva de ambientes - TO BE" processRef="Process_Reservas"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_Reservas" name="Reserva de ambientes - TO BE" isExecutable="false">
+    <bpmn:documentation>Processo futuro apoiado pelo Sistema de Reservas UniFil. Mantem solicitacao e analise humana, automatizando validacoes, registro, historico e notificacoes internas. Caminho principal da solicitacao e analise; edicao e cancelamento nao sao subprocessos deste desenho.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_Reservas">
+      <bpmn:lane id="Lane_Professor" name="Professor/Coordenador">
+        <bpmn:flowNodeRef>Start_Necessidade</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Solicitar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Corrigir</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ConsultarResultado</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Resultado</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Gestor" name="Gestor">
+        <bpmn:flowNodeRef>Task_Analisar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Decisao</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Justificar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Impedimento</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Sistema" name="Sistema de Reservas">
+        <bpmn:flowNodeRef>Task_ValidarSolicitacao</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Valida</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_RegistrarPendente</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Revalidar</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Aprovavel</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_RegistrarAprovacao</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_RegistrarReprovacao</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Notificar</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_Necessidade" name="Necessidade de reservar sala"><bpmn:outgoing>F01</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:userTask id="Task_Solicitar" name="Selecionar ambiente e enviar solicitacao pelo sistema"><bpmn:incoming>F01</bpmn:incoming><bpmn:incoming>F05</bpmn:incoming><bpmn:outgoing>F02</bpmn:outgoing></bpmn:userTask>
+    <bpmn:serviceTask id="Task_ValidarSolicitacao" name="Validar dados, disponibilidade e regras"><bpmn:incoming>F02</bpmn:incoming><bpmn:outgoing>F03</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_Valida" name="Solicitacao valida?" gatewayDirection="Diverging" default="F04"><bpmn:incoming>F03</bpmn:incoming><bpmn:outgoing>F04</bpmn:outgoing><bpmn:outgoing>F06</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_Corrigir" name="Revisar dados ou escolher outro periodo"><bpmn:incoming>F04</bpmn:incoming><bpmn:outgoing>F05</bpmn:outgoing></bpmn:userTask>
+    <bpmn:serviceTask id="Task_RegistrarPendente" name="Registrar PENDENTE, historico e notificar gestores"><bpmn:incoming>F06</bpmn:incoming><bpmn:outgoing>F07</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:userTask id="Task_Analisar" name="Analisar solicitacao no sistema"><bpmn:incoming>F07</bpmn:incoming><bpmn:incoming>F16</bpmn:incoming><bpmn:outgoing>F08</bpmn:outgoing></bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_Decisao" name="Aprovar reserva?" gatewayDirection="Diverging" default="F09"><bpmn:incoming>F08</bpmn:incoming><bpmn:outgoing>F09</bpmn:outgoing><bpmn:outgoing>F12</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_Justificar" name="Informar justificativa da reprovacao"><bpmn:incoming>F09</bpmn:incoming><bpmn:outgoing>F10</bpmn:outgoing></bpmn:userTask>
+    <bpmn:serviceTask id="Task_RegistrarReprovacao" name="Registrar REPROVADA e historico"><bpmn:incoming>F10</bpmn:incoming><bpmn:outgoing>F11</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_Revalidar" name="Revalidar disponibilidade e regras"><bpmn:incoming>F12</bpmn:incoming><bpmn:outgoing>F13</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_Aprovavel" name="Pode aprovar?" gatewayDirection="Diverging" default="F14"><bpmn:incoming>F13</bpmn:incoming><bpmn:outgoing>F14</bpmn:outgoing><bpmn:outgoing>F17</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_Impedimento" name="Consultar impedimento e reavaliar"><bpmn:incoming>F14</bpmn:incoming><bpmn:outgoing>F16</bpmn:outgoing></bpmn:userTask>
+    <bpmn:serviceTask id="Task_RegistrarAprovacao" name="Registrar APROVADA e historico"><bpmn:incoming>F17</bpmn:incoming><bpmn:outgoing>F18</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_Notificar" name="Marcar alerta lido e notificar professor"><bpmn:incoming>F11</bpmn:incoming><bpmn:incoming>F18</bpmn:incoming><bpmn:outgoing>F19</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:userTask id="Task_ConsultarResultado" name="Consultar resultado no sistema"><bpmn:incoming>F19</bpmn:incoming><bpmn:outgoing>F20</bpmn:outgoing></bpmn:userTask>
+    <bpmn:endEvent id="End_Resultado" name="Resultado informado"><bpmn:incoming>F20</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="F01" sourceRef="Start_Necessidade" targetRef="Task_Solicitar"/>
+    <bpmn:sequenceFlow id="F02" sourceRef="Task_Solicitar" targetRef="Task_ValidarSolicitacao"/>
+    <bpmn:sequenceFlow id="F03" sourceRef="Task_ValidarSolicitacao" targetRef="Gateway_Valida"/>
+    <bpmn:sequenceFlow id="F04" name="Nao" sourceRef="Gateway_Valida" targetRef="Task_Corrigir"/>
+    <bpmn:sequenceFlow id="F05" sourceRef="Task_Corrigir" targetRef="Task_Solicitar"/>
+    <bpmn:sequenceFlow id="F06" name="Sim" sourceRef="Gateway_Valida" targetRef="Task_RegistrarPendente"/>
+    <bpmn:sequenceFlow id="F07" sourceRef="Task_RegistrarPendente" targetRef="Task_Analisar"/>
+    <bpmn:sequenceFlow id="F08" sourceRef="Task_Analisar" targetRef="Gateway_Decisao"/>
+    <bpmn:sequenceFlow id="F09" name="Nao" sourceRef="Gateway_Decisao" targetRef="Task_Justificar"/>
+    <bpmn:sequenceFlow id="F10" sourceRef="Task_Justificar" targetRef="Task_RegistrarReprovacao"/>
+    <bpmn:sequenceFlow id="F11" sourceRef="Task_RegistrarReprovacao" targetRef="Task_Notificar"/>
+    <bpmn:sequenceFlow id="F12" name="Sim" sourceRef="Gateway_Decisao" targetRef="Task_Revalidar"/>
+    <bpmn:sequenceFlow id="F13" sourceRef="Task_Revalidar" targetRef="Gateway_Aprovavel"/>
+    <bpmn:sequenceFlow id="F14" name="Nao" sourceRef="Gateway_Aprovavel" targetRef="Task_Impedimento"/>
+    <bpmn:sequenceFlow id="F16" sourceRef="Task_Impedimento" targetRef="Task_Analisar"/>
+    <bpmn:sequenceFlow id="F17" name="Sim" sourceRef="Gateway_Aprovavel" targetRef="Task_RegistrarAprovacao"/>
+    <bpmn:sequenceFlow id="F18" sourceRef="Task_RegistrarAprovacao" targetRef="Task_Notificar"/>
+    <bpmn:sequenceFlow id="F19" sourceRef="Task_Notificar" targetRef="Task_ConsultarResultado"/>
+    <bpmn:sequenceFlow id="F20" sourceRef="Task_ConsultarResultado" targetRef="End_Resultado"/>
+    <bpmn:textAnnotation id="Note_Validacao"><bpmn:text>Validar datas futuras, fim posterior ao inicio, ambiente ativo, capacidade, conflitos e regras de exclusividade/bloqueio. Invalida: exibir mensagem, sem registrar reserva.</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="Assoc_Validacao" sourceRef="Task_ValidarSolicitacao" targetRef="Note_Validacao" associationDirection="None"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_ReservasToBe" name="Reservas - TO BE">
+    <bpmndi:BPMNPlane id="Plane_Reservas" bpmnElement="Collaboration_Reservas">
+      <bpmndi:BPMNShape id="Shape_Pool" bpmnElement="Pool_Reservas" isHorizontal="true"><dc:Bounds x="20" y="20" width="2160" height="870"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_LaneProfessor" bpmnElement="Lane_Professor" isHorizontal="true"><dc:Bounds x="50" y="20" width="2130" height="280"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_LaneGestor" bpmnElement="Lane_Gestor" isHorizontal="true"><dc:Bounds x="50" y="300" width="2130" height="280"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_LaneSistema" bpmnElement="Lane_Sistema" isHorizontal="true"><dc:Bounds x="50" y="580" width="2130" height="310"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start" bpmnElement="Start_Necessidade"><dc:Bounds x="100" y="142" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="78" y="185" width="105" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Solicitar" bpmnElement="Task_Solicitar"><dc:Bounds x="200" y="125" width="125" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Corrigir" bpmnElement="Task_Corrigir"><dc:Bounds x="310" y="225" width="130" height="60"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Validar" bpmnElement="Task_ValidarSolicitacao"><dc:Bounds x="450" y="620" width="140" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Valida" bpmnElement="Gateway_Valida" isMarkerVisible="true"><dc:Bounds x="630" y="635" width="40" height="40"/><bpmndi:BPMNLabel><dc:Bounds x="605" y="685" width="100" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Pendente" bpmnElement="Task_RegistrarPendente"><dc:Bounds x="730" y="620" width="160" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Analisar" bpmnElement="Task_Analisar"><dc:Bounds x="960" y="350" width="130" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Decisao" bpmnElement="Gateway_Decisao" isMarkerVisible="true"><dc:Bounds x="1140" y="365" width="40" height="40"/><bpmndi:BPMNLabel><dc:Bounds x="1110" y="325" width="110" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Justificar" bpmnElement="Task_Justificar"><dc:Bounds x="1080" y="480" width="140" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Revalidar" bpmnElement="Task_Revalidar"><dc:Bounds x="1250" y="620" width="150" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Aprovavel" bpmnElement="Gateway_Aprovavel" isMarkerVisible="true"><dc:Bounds x="1450" y="635" width="40" height="40"/><bpmndi:BPMNLabel><dc:Bounds x="1420" y="685" width="110" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Impedimento" bpmnElement="Task_Impedimento"><dc:Bounds x="1250" y="450" width="150" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Aprovacao" bpmnElement="Task_RegistrarAprovacao"><dc:Bounds x="1600" y="620" width="145" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Reprovacao" bpmnElement="Task_RegistrarReprovacao"><dc:Bounds x="1460" y="760" width="145" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Notificar" bpmnElement="Task_Notificar"><dc:Bounds x="1800" y="620" width="145" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Consultar" bpmnElement="Task_ConsultarResultado"><dc:Bounds x="1800" y="125" width="145" height="70"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End" bpmnElement="End_Resultado"><dc:Bounds x="2070" y="142" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="2035" y="185" width="110" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Note" bpmnElement="Note_Validacao"><dc:Bounds x="450" y="750" width="300" height="100"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_F01" bpmnElement="F01"><di:waypoint x="136" y="160"/><di:waypoint x="200" y="160"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F02" bpmnElement="F02"><di:waypoint x="262" y="195"/><di:waypoint x="262" y="655"/><di:waypoint x="450" y="655"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F03" bpmnElement="F03"><di:waypoint x="590" y="655"/><di:waypoint x="630" y="655"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F04" bpmnElement="F04"><di:waypoint x="650" y="635"/><di:waypoint x="650" y="255"/><di:waypoint x="440" y="255"/><bpmndi:BPMNLabel><dc:Bounds x="550" y="235" width="30" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F05" bpmnElement="F05"><di:waypoint x="375" y="225"/><di:waypoint x="375" y="205"/><di:waypoint x="390" y="205"/><di:waypoint x="390" y="160"/><di:waypoint x="325" y="160"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F06" bpmnElement="F06"><di:waypoint x="670" y="655"/><di:waypoint x="730" y="655"/><bpmndi:BPMNLabel><dc:Bounds x="687" y="630" width="30" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F07" bpmnElement="F07"><di:waypoint x="890" y="655"/><di:waypoint x="925" y="655"/><di:waypoint x="925" y="385"/><di:waypoint x="960" y="385"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F08" bpmnElement="F08"><di:waypoint x="1090" y="385"/><di:waypoint x="1140" y="385"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F09" bpmnElement="F09"><di:waypoint x="1160" y="405"/><di:waypoint x="1160" y="465"/><di:waypoint x="1150" y="465"/><di:waypoint x="1150" y="480"/><bpmndi:BPMNLabel><dc:Bounds x="1165" y="440" width="30" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F10" bpmnElement="F10"><di:waypoint x="1150" y="550"/><di:waypoint x="1150" y="795"/><di:waypoint x="1460" y="795"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F11" bpmnElement="F11"><di:waypoint x="1605" y="795"/><di:waypoint x="1872" y="795"/><di:waypoint x="1872" y="690"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F12" bpmnElement="F12"><di:waypoint x="1180" y="385"/><di:waypoint x="1410" y="385"/><di:waypoint x="1410" y="560"/><di:waypoint x="1325" y="560"/><di:waypoint x="1325" y="620"/><bpmndi:BPMNLabel><dc:Bounds x="1230" y="360" width="30" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F13" bpmnElement="F13"><di:waypoint x="1400" y="655"/><di:waypoint x="1450" y="655"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F14" bpmnElement="F14"><di:waypoint x="1470" y="635"/><di:waypoint x="1470" y="485"/><di:waypoint x="1400" y="485"/><bpmndi:BPMNLabel><dc:Bounds x="1475" y="552" width="30" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F16" bpmnElement="F16"><di:waypoint x="1250" y="485"/><di:waypoint x="1230" y="485"/><di:waypoint x="1230" y="435"/><di:waypoint x="1025" y="435"/><di:waypoint x="1025" y="420"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F17" bpmnElement="F17"><di:waypoint x="1490" y="655"/><di:waypoint x="1600" y="655"/><bpmndi:BPMNLabel><dc:Bounds x="1530" y="630" width="30" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F18" bpmnElement="F18"><di:waypoint x="1745" y="655"/><di:waypoint x="1800" y="655"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F19" bpmnElement="F19"><di:waypoint x="1872" y="620"/><di:waypoint x="1872" y="195"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F20" bpmnElement="F20"><di:waypoint x="1945" y="160"/><di:waypoint x="2070" y="160"/></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Assoc" bpmnElement="Assoc_Validacao"><di:waypoint x="520" y="690"/><di:waypoint x="520" y="750"/></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

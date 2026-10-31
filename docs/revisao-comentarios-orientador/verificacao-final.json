@@ -1,0 +1,170 @@
+{
+  "documento": "10gwzwQMZ5P3AHIOoaFRgDhftm-oq6Z-43yX7ECkaoV4",
+  "versao": "1.2",
+  "fluxos_basicos": 7,
+  "passos": 73,
+  "alternativos_com_origem": 12,
+  "subfluxos_com_invocacao": 3,
+  "referencias_inexistentes": [],
+  "entradas_indice": [
+    {
+      "titulo": "Especificação de Caso de Uso: Suc_Gerenciar_Recursos",
+      "pagina": 5
+    },
+    {
+      "titulo": "1. BREVE DESCRIÇÃO",
+      "pagina": 5
+    },
+    {
+      "titulo": "2. FLUXO BÁSICO DE EVENTOS",
+      "pagina": 5
+    },
+    {
+      "titulo": "1. Listagem de Recursos",
+      "pagina": 5
+    },
+    {
+      "titulo": "2. Cadastro de Recursos",
+      "pagina": 6
+    },
+    {
+      "titulo": "3. Consulta de Recursos",
+      "pagina": 7
+    },
+    {
+      "titulo": "4. Edição de Recursos",
+      "pagina": 7
+    },
+    {
+      "titulo": "5. Exclusão de Recursos",
+      "pagina": 8
+    },
+    {
+      "titulo": "6. Associação de Recursos a Ambientes",
+      "pagina": 9
+    },
+    {
+      "titulo": "7. Consulta de Ambientes por Recurso",
+      "pagina": 10
+    },
+    {
+      "titulo": "3. FLUXOS ALTERNATIVOS",
+      "pagina": 10
+    },
+    {
+      "titulo": "3.1 Usuário Não Autenticado",
+      "pagina": 10
+    },
+    {
+      "titulo": "3.2 Usuário sem Perfil Autorizado",
+      "pagina": 11
+    },
+    {
+      "titulo": "3.3 Nome do Recurso Não Informado",
+      "pagina": 11
+    },
+    {
+      "titulo": "3.4 Nome do Recurso Acima do Limite Permitido",
+      "pagina": 11
+    },
+    {
+      "titulo": "3.5 Descrição Acima do Limite Permitido",
+      "pagina": 12
+    },
+    {
+      "titulo": "3.6 Nome de Recurso Duplicado",
+      "pagina": 12
+    },
+    {
+      "titulo": "3.7 Recurso Não Encontrado",
+      "pagina": 13
+    },
+    {
+      "titulo": "3.8 Exclusão de Recurso Associado a Ambiente",
+      "pagina": 13
+    },
+    {
+      "titulo": "3.9 Identificador de Recurso Inválido",
+      "pagina": 14
+    },
+    {
+      "titulo": "3.10 Recurso Informado na Associação com Ambiente Não Existe",
+      "pagina": 14
+    },
+    {
+      "titulo": "3.11 Nenhum Resultado Encontrado no Filtro",
+      "pagina": 14
+    },
+    {
+      "titulo": "3.12 Erro Interno do Sistema",
+      "pagina": 15
+    },
+    {
+      "titulo": "4. SUBFLUXOS",
+      "pagina": 15
+    },
+    {
+      "titulo": "4.1 Validação dos Dados do Recurso",
+      "pagina": 15
+    },
+    {
+      "titulo": "4.2 Validação para Exclusão de Recurso",
+      "pagina": 16
+    },
+    {
+      "titulo": "4.3 Validação da Associação entre Ambiente e Recursos",
+      "pagina": 16
+    },
+    {
+      "titulo": "5. REGRAS DE NEGÓCIO",
+      "pagina": 17
+    },
+    {
+      "titulo": "6. CONDIÇÕES PRÉVIAS",
+      "pagina": 17
+    },
+    {
+      "titulo": "7. CONDIÇÕES POSTERIORES",
+      "pagina": 18
+    },
+    {
+      "titulo": "7.1 Cadastro",
+      "pagina": 18
+    },
+    {
+      "titulo": "7.2 Edição",
+      "pagina": 18
+    },
+    {
+      "titulo": "7.3 Exclusão",
+      "pagina": 18
+    },
+    {
+      "titulo": "7.4 Associação com Ambiente",
+      "pagina": 19
+    },
+    {
+      "titulo": "8. PONTOS DE EXTENSÃO",
+      "pagina": 19
+    },
+    {
+      "titulo": "8.1 Gerenciar Ambientes",
+      "pagina": 19
+    },
+    {
+      "titulo": "8.2 Consultar Ambientes",
+      "pagina": 19
+    },
+    {
+      "titulo": "9. REQUISITOS ESPECIAIS",
+      "pagina": 19
+    },
+    {
+      "titulo": "10. INFORMAÇÕES ADICIONAIS",
+      "pagina": 19
+    }
+  ],
+  "paginas_pdf": 20,
+  "cabecalho_e_rodape_presentes_no_pdf": true,
+  "elementos_nativos_preservados": true
+}

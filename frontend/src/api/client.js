@@ -23,7 +23,7 @@ async function parseResponse(response) {
 
   if (!response.ok) {
     const error = new Error(
-      typeof body === "string" ? body : body.message || body.detail || "Erro na requisicao."
+      typeof body === "string" ? body : body.message || body.detail || "Erro na requisição."
     );
     error.status = response.status;
     error.payload = body;

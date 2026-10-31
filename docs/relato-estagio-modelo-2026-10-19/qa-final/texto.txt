@@ -1,0 +1,234 @@
+PÁGINA 1
+ 
+UNIFIL – CENTRAL DE RESERVAS 
+ 
+Igor Domingues Pereira 1 
+João Marcos Ventura Bortolotti 2 
+ 
+RESUMO 
+ 
+O presente relato apresentou as atividades desenvolvidas no estágio supervisionado 
+em Engenharia de Software, no contexto do Núcleo de Prática de Informática da 
+UniFil, instituição de ensino superior. O projeto teve como objetivo desenvolver uma 
+aplicação web para centralizar o gerenciamento de reservas de ambientes 
+acadêmicos, como salas, laboratórios e auditórios. Foram realizadas atividades de 
+levantamento e documentação de requisitos, modelagem UML, desenvolvimento da 
+interface, implementação das regras de negócio e integração com o banco de dados. 
+Utilizaram-se Java com Spring Boot no backend, React com Vite no frontend e 
+PostgreSQL na persistência. A solução contemplou o gerenciamento de usuários, 
+ambientes, recursos, regras e reservas, com autenticaçã o, controle de acesso por 
+perfil, verificação de disponibilidade, análise das solicitações, histórico e notificações. 
+Como resultado, foi estruturada uma aplicação que reuniu as informações do processo 
+e incorporou validações para prevenir conflitos de hor ários. A experiência permitiu 
+aplicar conhecimentos acadêmicos em um problema institucional e consolidar a 
+compreensão da relação entre requisitos, modelagem e implementação. 
+ 
+Palavras-chave: Estágio supervisionado; Sistema web; Reservas; Gestão de 
+ambientes; Engenharia de software. 
+ABSTRACT 
+ 
+This report presented the activities carried out during the supervised Software 
+Engineering internship within UniFil’s Computing Practice Center, in a higher education 
+setting. The project aimed to develop a web application to centralize the management 
+of bookings for academic spaces, including classrooms, laboratories and auditoriums. 
+The activities covered requirements gathering and documentation, UML modeling, 
+interface development, business rule implementation and database integration. Java 
+with Spring Boot was used for the backend, React with Vite for the frontend, and 
+PostgreSQL for data persistence. The application included user, space, resource, rule 
+and booking management, together with authentication, role -based access control, 
+availability checks,  request review, history records and notifications. The resulting 
+application consolidated booking information and incorporated validation to prevent 
+scheduling conflicts. The experience enabled the application of academic knowledge 
+to an institutional pro blem and strengthened the understanding of the relationship 
+between requirements, modeling and implementation. 
+ 
+Keywords: Supervised internship; Web application; Bookings; Space management; 
+Software engineering. 
+ 
+1 Aluna do Curso  do curso de Engenharia de Software do Centro Universitário de Filadélfia - UniFil. 
+enderecodeemail@edu.unifil.br 
+2 Aluno do curso de Engenharia de Software do Centro Universitário Filadélfia – UniFil. 
+
+PÁGINA 2
+ 
+1 INTRODUÇÃO 
+O estágio supervisionado foi desenvolvido no contexto do Núcleo de Prática de 
+Informática (NPI) da UniFil, em Londrina, como parte da formação em Engenharia de 
+Software. Inserido em uma instituição de ensino superior, o projeto abordou a 
+organização do uso de ambientes acadêmicos e permitiu relacionar os conhecimentos 
+do curso às etapas de construção de uma aplicação web. 
+A necessidade identificada foi centralizar as solicitações de utilização de salas, 
+laboratórios, auditórios e outros espaços institucionais. A documentação do projeto 
+descreveu um processo descentralizado, apoiado em planilhas, mensagens e 
+solicitações inf ormais, que dificultava o acompanhamento dos pedidos e a 
+identificação de conflitos de horário. 
+Nesse cenário, foi desenvolvido o sistema UniFil – Central de Reservas, destinado a 
+reunir os cadastros e o fluxo de reservas em uma única aplicação. O objetivo do 
+estágio foi aplicar práticas de levantamento de requisitos, modelagem, programação 
+e validação para construir uma solução com informações organizadas, permissões por 
+perfil e rastreabilidade das solicitações. 
+A proposta ofereceu uma base para melhorar o controle dos espaços e apoiar a 
+análise dos pedidos. Os resultados apresentados neste relato referem -se à solução 
+desenvolvida e às suas funcionalidades; não foram estabelecidas medidas de redução 
+de conflitos ou de ganho operacional após implantação institucional. 
+2 DESENVOLVIMENTO 
+O desenvolvimento compreendeu a documentação dos requisitos, a elaboração de 
+modelos UML e a implementação integrada da interface, da API e do banco de dados. 
+As subseções seguintes descrevem a solução, os atores e casos de uso e as 
+principais telas produzidas. 
+2.1.  DESCRIÇÃO DO SISTEMA 
+O UniFil – Central de Reservas é uma aplicação acessada por navegador e voltada 
+aos profissionais responsáveis pela administração dos ambientes e aos professores 
+que solicitam sua utilização. A interface organiza o acesso aos módulos conforme o 
+perfil aute nticado, enquanto a API processa as operações e verifica as regras de 
+negócio. 
+
+PÁGINA 3
+ 
+O módulo de usuários permite cadastrar, consultar, atualizar, ativar e inativar registros, 
+além de definir o perfil de acesso. O módulo de ambientes reúne nome, tipo, 
+capacidade, campus, situação e recursos associados. O gerenciamento de recursos 
+mantém as informações dos equipamentos e itens que podem ser vinculados a esses 
+espaços, preservando os relacionamentos necessários à integridade dos cadastros. 
+No gerenciamento de reservas, o Professor informa ambiente, período, público 
+previsto e finalidade da utilização. A solicitação é registrada como pendente para 
+análise. O sistema verifica a ordem dos horários, a ocorrência de datas passadas, a 
+situação do ambiente, sua capacidade e a existência de reservas conflitantes. A 
+edição permitida exige nova análise, e o cancelamento preserva o registro e seu 
+histórico. 
+O Gestor analisa as solicitações e pode aprová-las ou reprová-las, com justificativa na 
+reprovação. O processo mantém histórico e notificações associados às reservas. O 
+gerenciamento de regras permite cadastrar, consultar, editar, ativar e inativar 
+bloqueios institucionais e condições de exclusividade por curso, considerando 
+ambiente e período de vigência. Essas condições são verificadas na solicitação, na 
+edição e na aprovação da reserva. 
+Foram utilizados Java 17 e Spring Boot 3.3 no backend, com Spring Security e tokens 
+JWT para autenticação e autorização. A persistência foi organizada com JPA e 
+PostgreSQL, e as alterações do banco foram versionadas com Flyway. A interface foi 
+desenvolvida com React 18, Vite, JavaScript e CSS. A separação entre controllers, 
+services e repositories organizou o tratamento das requisições, as regras de negócio 
+e o acesso aos dados. A fundamentação dessas tecnologias foi apoiada na 
+documentação oficial do Sprin g Boot (Spring, s.d.), do React (React, s.d.) e do 
+PostgreSQL (PostgreSQL Global Development Group, s.d.). 
+Durante o estágio, foram produzidos documentos de requisitos, especificações de 
+casos de uso e modelos de caso de uso, classes, sequência, implantação e dados. A 
+revisão desses artefatos em conjunto com o código auxiliou a explicitar 
+responsabilidades, val idações e relacionamentos. As verificações do projeto 
+contemplaram cenários de negócio, incluindo as restrições de acesso e as condições 
+que impedem reservas. 
+
+PÁGINA 4
+ 
+2.2  DIAGRAMA DE CASO DE USO 
+O diagrama de caso de uso apresenta os serviços oferecidos pela aplicação e os 
+atores que interagem com eles. A representação segue os conceitos de atores, 
+associações e generalização da UML (Object Management Group, 2017). A Figura 1 
+sintetiza os cinco casos de uso do projeto: Gerenciar Usuários, Gerenciar Ambientes, 
+Gerenciar Recursos, Gerenciar Regras e Gerenciar Reservas. 
+O Gestor executa as operações administrativas e participa da análise das reservas, 
+respeitando as restrições aplicáveis ao seu campus. O Administrador possui as 
+capacidades administrativas do Gestor com alcance global; essa relação foi 
+representada por gen eralização entre os atores. O Professor interage com o 
+gerenciamento de reservas para consultar suas solicitações, solicitar a utilização de 
+um ambiente e realizar alterações ou cancelamentos permitidos. 
+A autenticação e a autorização são condições para as operações protegidas. A 
+aprovação, a reprovação, o histórico e as notificações integram o gerenciamento de 
+reservas. O diagrama resume essas interações em nível de objetivo do usuário, 
+enquanto as especificações detalham os fluxos e as validações. 
+
+PÁGINA 5
+ 
+Figura 1 – Diagrama de caso de uso da Central de Reservas 
+ 
+Fonte: O autor (2026). 
+A generalização indica que o Administrador reúne as capacidades administrativas 
+representadas para o Gestor. As diferenças de alcance por campus são aplicadas nas 
+regras de autorização, e as ações específicas do Professor pertencem ao 
+gerenciamento de reservas. 
+2.3   TELAS DO SISTEMA 
+As figuras seguintes apresentam capturas reais das interfaces produzidas no projeto 
+e registradas no relatório de desenvolvimento. As telas demonstram os cadastros e o 
+fluxo de reservas; a aplicação atual também contempla o gerenciamento de regras 
+descrito na subseção 2.1. 
+
+
+PÁGINA 6
+ 
+Figura 2 – Tela de gerenciamento de usuários 
+ 
+Fonte: O autor (2026). 
+A tela reúne os usuários cadastrados e disponibiliza filtros e ações de manutenção, 
+permitindo acompanhar a situação e o perfil de cada registro. 
+Figura 3 – Tela de gerenciamento de ambientes 
+ 
+Fonte: O autor (2026). 
+A interface apresenta os ambientes disponíveis para administração e seus principais 
+dados, como capacidade, campus e recursos associados, apoiando a consulta dos 
+espaços institucionais. 
+
+
+PÁGINA 7
+ 
+Figura 4 – Tela de gerenciamento de recursos 
+ 
+Fonte: O autor (2026). 
+A listagem permite consultar os recursos cadastrados e acessar as ações de 
+manutenção. Esses registros podem ser associados aos ambientes para caracterizar 
+os itens disponíveis em cada espaço. 
+Figura 5 – Tela de consulta de reservas 
+ 
+Fonte: O autor (2026). 
+A listagem apresenta as reservas e suas situações. Os filtros auxiliam a localizar 
+solicitações por ambiente e período e a acompanhar o andamento do processo. 
+
+
+PÁGINA 8
+ 
+Figura 6 – Tela de solicitação de reserva 
+ 
+Fonte: O autor (2026). 
+O formulário reúne os dados necessários à solicitação: ambiente, período de uso, 
+público previsto e finalidade. O envio depende das validações de disponibilidade, 
+capacidade e regras aplicáveis. 
+Figura 7 – Tela de análise das solicitações 
+ 
+Fonte: O autor (2026). 
+Na interface de análise, o responsável autorizado consulta os pedidos e executa as 
+ações de aprovação ou reprovação. O resultado é registrado no histórico e 
+comunicado ao solicitante por notificação. 
+3 CONCLUSÃO 
+O estágio resultou no desenvolvimento do UniFil – Central de Reservas, uma 
+aplicação web que reuniu o gerenciamento de usuários, ambientes, recursos, regras 
+e reservas. A solução incorporou autenticação, permissões por perfil, validação de 
+
+
+PÁGINA 9
+ 
+disponibilidade e acompanhamento das solicitações, oferecendo uma base 
+organizada para administrar o uso dos espaços acadêmicos. 
+A experiência permitiu aplicar conhecimentos de Engenharia de Software desde a 
+definição dos requisitos até a integração da interface com as regras de negócio e a 
+persistência. A manutenção da coerência entre especificações, diagramas e 
+implementação exigi u revisões, especialmente na representação dos perfis, das 
+validações e do ciclo de vida das reservas. Esse trabalho ampliou a compreensão 
+sobre a importância de documentar decisões e verificar o comportamento da 
+aplicação. 
+A integração entre as camadas e o tratamento das restrições de horário, capacidade, 
+campus e exclusividade constituíram desafios técnicos do projeto. A organização das 
+responsabilidades em serviços e a explicitação das regras contribuíram para tornar o 
+código e os modelos mais compreensíveis e facilitar sua evolução. 
+A contribuição institucional consistiu em disponibilizar uma solução capaz de 
+concentrar registros, prevenir solicitações incompatíveis com as regras e preservar o 
+histórico das decisões. Como evolução, poderão ser avaliadas a implantação 
+institucional, a realização de testes com usuários, melhorias de acessibilidade e a 
+geração de indicadores de utilização. A experiência de estágio consolidou a relação 
+entre formação acadêmica e prática de desenvolvimento de software. 
+REFERÊNCIAS 
+OBJECT MANAGEMENT GROUP. Unified Modeling Language: version 2.5.1. 2017. 
+Disponível em: https://www.omg.org/spec/UML/2.5.1. Acesso em: 19 out. 2026. 
+POSTGRESQL GLOBAL DEVELOPMENT GROUP. PostgreSQL documentation. [S. 
+l.], [s. d.]. Disponível em: https://www.postgresql.org/docs/. Acesso em: 19 out. 2026. 
+REACT. React documentation. [S. l.], [s. d.]. Disponível em: https://react.dev/. 
+Acesso em: 19 out. 2026. 
+SPRING. Spring Boot documentation. [S. l.], [s. d.]. Disponível em: 
+https://docs.spring.io/spring-boot/index.html. Acesso em: 19 out. 2026. 

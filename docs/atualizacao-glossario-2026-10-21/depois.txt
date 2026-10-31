@@ -1,0 +1,3149 @@
+ 
+ Núcleo  de  Prática  de  Informática  -  NPI    UniFil  -  Central  de  Reservas   Glossário  
+Versão  3.0                                      
+ 
+
+ 
+UniFil  -  Central  de  Reservas  Versão:  3.0  
+Glossário  Data:  21/10/2026  
+Glossário  -  Igor  Domingues  Pereira.doc  
+ 
+ 
+Histórico  da  Revisão   Data   Versão   Descrição   Autor  
+27/03/2026   1.0   Primeira  versão  do  documento  Glossário  
+Igor  Domingues  Pereira   
+01/06/2026  2.0  Inclusão  de  novos  termos  ao  Glossário  após  implementação  de  novos  diagramas/documentos.  
+Igor  Domingues  Pereira  
+21/10/2026  3.0  Atualização  dos  termos  conforme  implementação,  casos  de  uso  e  diagramas  revisados.  
+Igor  Domingues  Pereira  
+  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+   
+Confidencial       
+©Núcleo  de  Prática  de  Informática   2  NPI,  2026
+  
+
+ 
+UniFil  -  Central  de  Reservas  Versão:  3.0  
+Glossário  Data:  21/10/2026  
+Glossário  -  Igor  Domingues  Pereira.doc  
+ 
+       Índice   1.  INTRODUÇÃO .............................................................................................................................. 6 1.1  Objetivo ................................................................................................................................. 7 1.2  Escopo .................................................................................................................................. 7 1.3  Referências ........................................................................................................................... 8 1.4  Visão  Geral ........................................................................................................................... 8 2.  DEFINIÇÕES ................................................................................................................................ 9 2.1  Administrador  (ADMIN) ......................................................................................................... 9 2.2  Ambiente ............................................................................................................................... 9 2.3  Aprovação ............................................................................................................................. 9 2.4  Ator ...................................................................................................................................... 10 2.5  Auditoria .............................................................................................................................. 10 2.6  Cancelamento ..................................................................................................................... 10 2.7  Caso  de  uso ........................................................................................................................ 10 2.8  Conflito  de  reserva  (choque  de  horário) .............................................................................. 11 2.9  Coordenador ....................................................................................................................... 11 2.10  CRUD ................................................................................................................................ 11 2.11  Disponibilidade  do  ambiente ............................................................................................. 11 2.12  Escopo .............................................................................................................................. 11 2.13  Especificação  suplementar ............................................................................................... 12 2.14  Gestor ............................................................................................................................... 12 2.15  Histórico ............................................................................................................................ 12 2.16  Módulo .............................................................................................................................. 12 2.17  Notificação ........................................................................................................................ 12 2.18  Operacional ....................................................................................................................... 13 2.19  Pedido  do  investidor ......................................................................................................... 13 2.20  Perfil  de  acesso ................................................................................................................. 13 
+Confidencial       
+©Núcleo  de  Prática  de  Informática   3  NPI,  2026
+  
+
+ 
+UniFil  -  Central  de  Reservas  Versão:  3.0  
+Glossário  Data:  21/10/2026  
+Glossário  -  Igor  Domingues  Pereira.doc  
+ 
+2.21  Professor ........................................................................................................................... 13 2.22  Regra  de  negócio .............................................................................................................. 14 2.23  Reprovação  (rejeição) ....................................................................................................... 14 2.24  Reserva ............................................................................................................................. 14 2.25  Solicitação  de  reserva ....................................................................................................... 14 2.26  Status ................................................................................................................................ 14 2.27  ABNT ................................................................................................................................. 15 2.28  API .................................................................................................................................... 15 2.29  Autenticação ..................................................................................................................... 15 2.30  Autorização ....................................................................................................................... 15 2.31  Backend ............................................................................................................................ 15 2.32  Banco  de  Dados  (BD) ....................................................................................................... 16 2.33  BPMN ................................................................................................................................ 16 2.34  Recurso ............................................................................................................................. 16 2.35  Endpoint ............................................................................................................................ 16 2.36  Frontend ............................................................................................................................ 16 2.37  HTTP ................................................................................................................................. 17 2.38  Interface ............................................................................................................................ 17 2.39  Java ................................................................................................................................... 17 2.40  Log .................................................................................................................................... 17 2.41  Método  HTTP .................................................................................................................... 17 2.42  Requisito  Funcional  (RF) .................................................................................................. 18 2.43  Requisito  Não  Funcional  (RNF) ........................................................................................ 18 2.44  Spring ................................................................................................................................ 18 2.45  Stakeholder ....................................................................................................................... 18 2.46  UML ................................................................................................................................... 18 2.47  Use  Case .......................................................................................................................... 19 2.48  Padrão  MVC ...................................................................................................................... 19 2.49  Controller ........................................................................................................................... 19 2.50  DER  —  Diagrama  Entidade-Relacionamento ................................................................... 19 2.51  Diagrama  de  Classes ........................................................................................................ 20 2.52  Diagrama  de  Estado ......................................................................................................... 20 2.53  Diagrama  de  Implantação ................................................................................................. 20 2.54  DTO  —  Data  Transfer  Object ............................................................................................ 20 2.55  Entidade ............................................................................................................................ 20 2.56  Interface  de  Caso  de  Uso ................................................................................................. 21 
+Confidencial       
+©Núcleo  de  Prática  de  Informática   4  NPI,  2026
+  
+
+ 
+UniFil  -  Central  de  Reservas  Versão:  3.0  
+Glossário  Data:  21/10/2026  
+Glossário  -  Igor  Domingues  Pereira.doc  
+ 
+2.57  Mapper .............................................................................................................................. 21 2.58  Migration ........................................................................................................................... 21 2.59  Modelo  Conceitual ............................................................................................................ 21 2.60  PostgreSQL ....................................................................................................................... 21 2.61  Repository ......................................................................................................................... 21 2.62  Request ............................................................................................................................. 22 2.63  Response .......................................................................................................................... 22 2.64  Service .............................................................................................................................. 22 2.65  Swagger/OpenAPI ............................................................................................................ 22 2.66  Usuário .............................................................................................................................. 22 2.67  UUID  —  Universally  Unique  Identifier ............................................................................... 22 2.68  Regra  de  utilização ........................................................................................................... 23 2.69  Exclusividade  por  curso .................................................................................................... 23 2.70  Bloqueio  institucional ........................................................................................................ 23 2.71  Vigência ............................................................................................................................ 23 2.72  Território/campus ............................................................................................................... 23 2.73  Curso ................................................................................................................................. 24 2.74  Inativação  e  reativação ..................................................................................................... 24 2.75  Estado  persistente ............................................................................................................ 24 2.76  Estado  transitório .............................................................................................................. 24 2.77  Diagrama  de  sequência .................................................................................................... 24 2.78  ORM  e  JPA ....................................................................................................................... 25 2.79  Associação  ambiente–recurso .......................................................................................... 25 2.80  JWT ................................................................................................................................... 25 2.81  Flyway ............................................................................................................................... 25 3.  ESTEREÓTIPOS  UML ............................................................................................................... 25 3.1  «actor» ................................................................................................................................ 26 3.2  «boundary» ......................................................................................................................... 26 3.3  «control» ............................................................................................................................. 26 3.4  «entity» ................................................................................................................................ 26 REFERÊNCIAS  (ABNT  –  NBR  6023) ............................................................................................ 26        
+      
+Confidencial       
+©Núcleo  de  Prática  de  Informática   5  NPI,  2026
+  
+
+ 
+UniFil  -  Central  de  Reservas  Versão:  3.0  
+Glossário  Data:  21/10/2026  
+Glossário  -  Igor  Domingues  Pereira.doc  
+ 
+                 
+                
+   
+                
+Confidencial       
+©Núcleo  de  Prática  de  Informática   6  NPI,  2026
+  
+
+ 
+UniFil  -  Central  de  Reservas  Versão:  3.0  
+Glossário  Data:  21/10/2026  
+Glossário  -  Igor  Domingues  Pereira.doc  
+ 
+                           Glossário   
+1.  INTRODUÇÃO  
+Este  documento  define  a  terminologia  do  domínio  do  projeto  e  padroniza  o  
+significado
+ 
+de
+ 
+palavras
+ 
+e
+ 
+expressões
+ 
+usadas
+ 
+nos
+ 
+artefatos
+ 
+do
+ 
+estágio.
+ 
+O
+ 
+Glossário
+ 
+evita
+ 
+ambiguidades
+ 
+e
+ 
+garante
+ 
+consistência
+ 
+entre
+ 
+documentos
+ 
+como
+ 
+Pedido
+ 
+do
+ 
+Investidor
+ 
+Informal,
+ 
+Especificação
+ 
+Suplementar,
+ 
+descrições
+ 
+de
+ 
+casos
+ 
+de
+ 
+uso,
+ 
+modelos
+ 
+UML
+ 
+e
+ 
+documentação
+ 
+técnica.
+ 
+Além  disso,  este  glossário  pode  ser  utilizado  como  um  dicionário  de  dados  
+informal,
+ 
+registrando
+ 
+definições
+ 
+essenciais
+ 
+para
+ 
+que
+ 
+as
+ 
+descrições
+ 
+do
+ 
+sistema
+ 
+foquem
+ 
+no
+ 
+que
+ 
+o
+ 
+sistema
+ 
+deve
+ 
+fazer
+ 
+com
+ 
+as
+ 
+informações.
+ 
+.   
+1.1  Objetivo   
+  O  objetivo  deste  Glossário  é:  
+●  Definir  termos  essenciais  do  domínio  e  do  sistema  ●  Evitar  interpretações  diferentes  para  o  mesmo  conceito  ●  Ajudar  leitores  técnicos  e  não  técnicos  a  entenderem  os  documentos  do  
+projeto
+ ●  Servir  como  base  de  vocabulário  para  os  próximos  artefatos,  atualizando  ao  
+Confidencial       
+©Núcleo  de  Prática  de  Informática   7  NPI,  2026
+  
+
+ 
+UniFil  -  Central  de  Reservas  Versão:  3.0  
+Glossário  Data:  21/10/2026  
+Glossário  -  Igor  Domingues  Pereira.doc  
+ 
+longo  das  entregas  
+  
+1.2  Escopo   
+Este  Glossário  se  aplica  a  todo  o  projeto  do  estágio  e  a  todos  os  documentos  
+associados,
+ 
+incluindo
+ 
+(até
+ 
+o
+ 
+momento):
+ 
+●  Pedido  do  Investidor  Informal  ●  Especificação  Suplementar  ●  Especificações  de  Casos  de  Uso  ●  Modelo  Conceitual  ●  Diagrama  Entidade-Relacionamento  —  DER  ●  Diagrama  de  Classes  ●  Diagrama  de  Estado  ●  Diagrama  de  Implantação   
+.   
+1.3  Referências   
+Pedido  do  Investidor  Informal  —  (Projeto  do  Estágio  Curricular  Obrigatório)  —  
+Centro
+ 
+Universitário
+ 
+Filadélfia
+ 
+(UNIFIL)
+ 
+—
+ 
+Data:
+ 
+(25/02/2026)
+ 
+Especificação  Suplementar  —  (Projeto  do  Estágio  Curricular  Obrigatório)  —  
+Centro
+ 
+Universitário
+ 
+Filadélfia
+ 
+(UNIFIL)
+ 
+—
+ 
+Data:
+ 
+(26/02/2026)
+ 
+Rational  Unified  Process  (RUP)  —  Glossary/Template  de  documentação  
+Confidencial       
+©Núcleo  de  Prática  de  Informática   8  NPI,  2026
+  
+
+ 
+UniFil  -  Central  de  Reservas  Versão:  3.0  
+Glossário  Data:  21/10/2026  
+Glossário  -  Igor  Domingues  Pereira.doc  
+ 
+(referência  metodológica)  
+UNIFIL  (Londrina).  Unifil  (org.).  NPI.  2023.  Núcleo  de  Práticas  em  Informática.  
+Disponível
+ 
+em:
+ 
+https://unifil.br/servicos-a-comunidade/nucleo-de-praticas-de-informatica/.
+ 
+Acesso
+ 
+em:
+ 
+02
+ 
+abr.
+ 
+2023.
+ 
+1.4  Visão  Geral  
+O  restante  deste  Glossário  está  organizado  da  seguinte  forma:  
+Seção  2  –  Definições:  termos  do  domínio  e  da  implementação,  com  descrições  
+objetivas
+ 
+e
+ 
+padronizadas,
+ 
+incluindo
+ 
+os
+ 
+conceitos
+ 
+incorporados
+ 
+nas
+ 
+entregas
+ 
+atuais.
+ 
+Seção  3  –  Estereótipos  UML:  descreve  estereótipos  (quando  utilizados)  e  como  
+eles
+ 
+devem
+ 
+ser
+ 
+interpretados
+ 
+nos
+ 
+diagramas
+ 
+do
+ 
+projeto.
+ 
+ 
+ 
+2.  DEFINIÇÕES  
+Os  termos  do  domínio  e  da  implementação  são  apresentados  com  numeração  
+sequencial,
+ 
+mantendo
+ 
+a
+ 
+organização
+ 
+das
+ 
+versões
+ 
+anteriores
+ 
+e
+ 
+acrescentando
+ 
+as
+ 
+definições
+ 
+das
+ 
+entregas
+ 
+atuais.
+ 
+2.1  Administrador  (ADMIN)  
+Confidencial       
+©Núcleo  de  Prática  de  Informática   9  NPI,  2026
+  
+
+ 
+UniFil  -  Central  de  Reservas  Versão:  3.0  
+Glossário  Data:  21/10/2026  
+Glossário  -  Igor  Domingues  Pereira.doc  
+ 
+Perfil  ADMIN,  autorizado  a  gerenciar  usuários,  recursos,  ambientes  e  regras  e  a  
+analisar
+ 
+reservas.
+ 
+Nas
+ 
+verificações
+ 
+de
+ 
+acesso
+ 
+a
+ 
+ambientes
+ 
+e
+ 
+reservas,
+ 
+não
+ 
+fica
+ 
+restrito
+ 
+ao
+ 
+território/campus
+ 
+de
+ 
+um
+ 
+Gestor.
+ 
+2.2  Ambiente  
+Espaço  físico  que  pode  ser  reservado,  como  sala,  laboratório  ou  auditório.  Possui  
+nome,
+ 
+tipo,
+ 
+capacidade,
+ 
+território/campus,
+ 
+recursos
+ 
+associados
+ 
+e
+ 
+situação
+ 
+cadastral
+ 
+Disponível
+ 
+ou
+ 
+Inativo.
+ 
+2.3  Aprovação  
+Ação  do  Gestor  ou  Administrador  que  altera  uma  reserva  Pendente  para  
+Aprovada,
+ 
+após
+ 
+verificar
+ 
+acesso,
+ 
+disponibilidade
+ 
+e
+ 
+regras
+ 
+do
+ 
+ambiente.
+ 
+Registra
+ 
+o
+ 
+responsável
+ 
+e
+ 
+o
+ 
+histórico
+ 
+e
+ 
+gera
+ 
+notificação
+ 
+interna
+ 
+ao
+ 
+Professor.
+ 
+2.4  Ator  
+Papel  externo  que  interage  com  o  sistema  para  atingir  um  objetivo.  Os  perfis  
+implementados
+ 
+são
+ 
+Administrador
+ 
+(ADMIN),
+ 
+Gestor
+ 
+(GESTOR)
+ 
+e
+ 
+Professor
+ 
+(PROFESSOR).
+ 
+2.5  Auditoria  
+Rastreabilidade  de  operações  por  registros  persistidos.  Na  aplicação,  o  histórico  
+da
+ 
+reserva
+ 
+registra
+ 
+ações
+ 
+e
+ 
+mudanças
+ 
+de
+ 
+situação,
+ 
+com
+ 
+responsável,
+ 
+data/hora
+ 
+e
+ 
+descrição;
+ 
+não
+ 
+representa
+ 
+auditoria
+ 
+completa
+ 
+de
+ 
+todas
+ 
+as
+ 
+telas.
+ 
+Confidencial       
+©Núcleo  de  Prática  de  Informática   10  NPI,  2026
+  
+
+ 
+UniFil  -  Central  de  Reservas  Versão:  3.0  
+Glossário  Data:  21/10/2026  
+Glossário  -  Igor  Domingues  Pereira.doc  
+ 
+2.6  Cancelamento  
+Ação  do  solicitante  sobre  sua  reserva  Pendente  ou  Aprovada,  antes  do  início,  que  
+altera
+ 
+a
+ 
+situação
+ 
+para
+ 
+Cancelada
+ 
+e
+ 
+preserva
+ 
+o
+ 
+registro
+ 
+e
+ 
+o
+ 
+histórico.
+ 
+A
+ 
+justificativa
+ 
+é
+ 
+opcional;
+ 
+esse
+ 
+fluxo
+ 
+não
+ 
+gera
+ 
+notificação
+ 
+interna.
+ 
+2.7  Caso  de  uso  
+Descrição  de  uma  funcionalidade  do  sistema  sob  a  perspectiva  do  ator,  incluindo  
+fluxos
+ 
+principal
+ 
+e
+ 
+alternativos,
+ 
+pré-condições,
+ 
+pós-condições
+ 
+e
+ 
+regras
+ 
+associadas.
+ 
+2.8  Conflito  de  reserva  (choque  de  horário)  
+Sobreposição  de  períodos  de  reservas  Pendentes  ou  Aprovadas  no  mesmo  
+ambiente.
+ 
+Impede
+ 
+a
+ 
+solicitação,
+ 
+edição
+ 
+ou
+ 
+aprovação
+ 
+conflitante.
+ 
+A
+ 
+própria
+ 
+reserva
+ 
+é
+ 
+desconsiderada
+ 
+na
+ 
+edição
+ 
+e
+ 
+na
+ 
+aprovação.
+ 
+2.9  Coordenador  
+Função  organizacional  citada  nos  documentos  iniciais.  Não  constitui  perfil  de  
+acesso
+ 
+próprio
+ 
+na
+ 
+implementação
+ 
+atual;
+ 
+as
+ 
+permissões
+ 
+são
+ 
+atribuídas
+ 
+pelos
+ 
+perfis
+ 
+ADMIN,
+ 
+GESTOR
+ 
+e
+ 
+PROFESSOR.
+ 
+2.10  CRUD  
+●  Conjunto  de  operações  básicas  sobre  dados:  
+Create
+ 
+(criar);
+ 
+Confidencial       
+©Núcleo  de  Prática  de  Informática   11  NPI,  2026
+  
+
+ 
+UniFil  -  Central  de  Reservas  Versão:  3.0  
+Glossário  Data:  21/10/2026  
+Glossário  -  Igor  Domingues  Pereira.doc  
+ 
+Read  (consultar/listar);  
+Update
+ 
+(atualizar);
+ 
+Delete
+ 
+(excluir).
+ 
+2.11  Disponibilidade  do  ambiente  
+Condição  para  reservar  um  ambiente  ativo  em  determinado  período,  considerando  
+conflitos
+ 
+com
+ 
+reservas
+ 
+Pendentes
+ 
+ou
+ 
+Aprovadas,
+ 
+capacidade
+ 
+e
+ 
+regras
+ 
+aplicáveis.
+ 
+A
+ 
+situação
+ 
+cadastral
+ 
+Disponível
+ 
+não
+ 
+garante
+ 
+que
+ 
+todo
+ 
+horário
+ 
+esteja
+ 
+livre.
+ 
+2.12  Escopo  
+Delimitação  do  que  será  implementado  e  do  que  não  será  implementado  no  
+projeto,
+ 
+conforme
+ 
+documentos
+ 
+de
+ 
+visão
+ 
+e
+ 
+requisitos.
+ 
+2.13  Especificação  suplementar  
+Documento  que  detalha  requisitos  não  funcionais,  restrições,  padrões  e  regras  
+gerais
+ 
+do
+ 
+sistema,
+ 
+complementando
+ 
+os
+ 
+casos
+ 
+de
+ 
+uso.
+ 
+2.14  Gestor  
+Perfil  GESTOR  que  administra  ambientes  e  regras  de  seu  território/campus  e  
+analisa
+ 
+reservas
+ 
+sob
+ 
+sua
+ 
+responsabilidade,
+ 
+podendo
+ 
+aprovar
+ 
+ou
+ 
+reprovar
+ 
+solicitações
+ 
+Pendentes.
+ 
+O
+ 
+cancelamento
+ 
+pertence
+ 
+ao
+ 
+fluxo
+ 
+do
+ 
+solicitante.
+ 
+2.15  Histórico  
+Confidencial       
+©Núcleo  de  Prática  de  Informática   12  NPI,  2026
+  
+
+ 
+UniFil  -  Central  de  Reservas  Versão:  3.0  
+Glossário  Data:  21/10/2026  
+Glossário  -  Igor  Domingues  Pereira.doc  
+ 
+Registros  da  entidade  ReservaHistorico  que  preservam  ações  sobre  uma  reserva.  
+Cada
+ 
+registro
+ 
+identifica
+ 
+a
+ 
+reserva,
+ 
+o
+ 
+usuário
+ 
+responsável,
+ 
+a
+ 
+ação,
+ 
+a
+ 
+data/hora
+ 
+e
+ 
+a
+ 
+descrição,
+ 
+inclusive
+ 
+em
+ 
+cancelamentos
+ 
+e
+ 
+reprovações.
+ 
+2.16  Módulo  
+Conjunto  de  funcionalidades  relacionadas.  Os  cinco  casos  de  uso  principais  são  
+Gerenciar
+ 
+Usuários,
+ 
+Gerenciar
+ 
+Ambientes,
+ 
+Gerenciar
+ 
+Recursos,
+ 
+Gerenciar
+ 
+Regras
+ 
+e
+ 
+Gerenciar
+ 
+Reservas,
+ 
+com
+ 
+apoio
+ 
+de
+ 
+autenticação,
+ 
+histórico
+ 
+e
+ 
+notificações.
+ 
+2.17  Notificação  
+Aviso  interno  persistido  para  um  usuário.  Criação  e  edição  de  reserva  avisam  os  
+gestores;
+ 
+aprovação
+ 
+e
+ 
+reprovação
+ 
+avisam
+ 
+o
+ 
+solicitante.
+ 
+Usa
+ 
+situações
+ 
+NAO_LIDA
+ 
+e
+ 
+LIDA.
+ 
+Cancelamento,
+ 
+lembretes
+ 
+e
+ 
+envio
+ 
+de
+ 
+e-mail
+ 
+não
+ 
+integram
+ 
+esse
+ 
+fluxo
+ 
+atual.
+ 
+2.18  Operacional  
+Denominação  de  atividades  de  apoio  citada  no  planejamento  inicial.  Não  existe  
+perfil
+ 
+OPERACIONAL
+ 
+na
+ 
+aplicação
+ 
+atual;
+ 
+as
+ 
+ações
+ 
+disponíveis
+ 
+dependem
+ 
+dos
+ 
+perfis
+ 
+ADMIN,
+ 
+GESTOR
+ 
+e
+ 
+PROFESSOR.
+ 
+2.19  Pedido  do  investidor  
+Documento  que  apresenta  a  motivação  do  sistema,  valor  esperado,  justificativas,  
+necessidades
+ 
+e
+ 
+critérios
+ 
+de
+ 
+sucesso
+ 
+do
+ 
+projeto,
+ 
+servindo
+ 
+como
+ 
+base
+ 
+de
+ 
+alinhamento
+ 
+com
+ 
+as
+ 
+partes
+ 
+interessadas.
+ 
+Confidencial       
+©Núcleo  de  Prática  de  Informática   13  NPI,  2026
+  
+
+ 
+UniFil  -  Central  de  Reservas  Versão:  3.0  
+Glossário  Data:  21/10/2026  
+Glossário  -  Igor  Domingues  Pereira.doc  
+ 
+2.20  Perfil  de  acesso  
+Atributo  que  determina  as  permissões  do  usuário.  Os  valores  implementados  são  
+ADMIN,
+ 
+GESTOR
+ 
+e
+ 
+PROFESSOR;
+ 
+cada
+ 
+usuário
+ 
+possui
+ 
+um
+ 
+perfil
+ 
+por
+ 
+vez,
+ 
+podendo
+ 
+ficar
+ 
+sem
+ 
+perfil
+ 
+após
+ 
+sua
+ 
+remoção.
+ 
+2.21  Professor  
+Perfil  PROFESSOR,  vinculado  a  um  curso,  que  solicita  e  acompanha  suas  
+próprias
+ 
+reservas.
+ 
+Pode
+ 
+editar
+ 
+ou
+ 
+cancelar
+ 
+as
+ 
+que
+ 
+estejam
+ 
+Pendentes
+ 
+ou
+ 
+Aprovadas
+ 
+e
+ 
+ainda
+ 
+não
+ 
+tenham
+ 
+iniciado.
+ 
+2.22  Regra  de  negócio  
+Condição  que  orienta  ou  restringe  o  comportamento  do  sistema.  Exemplos  
+implementados:
+ 
+impedir
+ 
+conflitos
+ 
+de
+ 
+horário,
+ 
+respeitar
+ 
+a
+ 
+capacidade
+ 
+do
+ 
+ambiente
+ 
+e
+ 
+aplicar
+ 
+bloqueios
+ 
+institucionais
+ 
+ou
+ 
+exclusividade
+ 
+por
+ 
+curso.
+ 
+2.23  Reprovação  (rejeição)  
+Decisão  do  Gestor  ou  Administrador  que  altera  uma  reserva  Pendente  para  
+Reprovada.
+ 
+Exige
+ 
+justificativa
+ 
+e
+ 
+registra
+ 
+responsável
+ 
+e
+ 
+histórico,
+ 
+além
+ 
+de
+ 
+notificar
+ 
+internamente
+ 
+o
+ 
+solicitante.
+ 
+Reprovada
+ 
+é
+ 
+o
+ 
+nome
+ 
+do
+ 
+status
+ 
+implementado.
+ 
+2.24  Reserva  
+Confidencial       
+©Núcleo  de  Prática  de  Informática   14  NPI,  2026
+  
+
+ 
+UniFil  -  Central  de  Reservas  Versão:  3.0  
+Glossário  Data:  21/10/2026  
+Glossário  -  Igor  Domingues  Pereira.doc  
+ 
+Registro  de  uso  solicitado  de  um  ambiente,  com  solicitante,  período,  público  
+previsto,
+ 
+finalidade
+ 
+e
+ 
+situação.
+ 
+Existe
+ 
+desde
+ 
+a
+ 
+solicitação
+ 
+Pendente,
+ 
+antes
+ 
+da
+ 
+aprovação,
+ 
+e
+ 
+permanece
+ 
+armazenado
+ 
+quando
+ 
+Cancelado
+ 
+ou
+ 
+Reprovado.
+ 
+2.25  Solicitação  de  reserva  
+Pedido  registrado  por  um  Professor  para  utilizar  um  ambiente  em  um  período.  É  
+salvo
+ 
+como
+ 
+reserva
+ 
+Pendente
+ 
+e
+ 
+segue
+ 
+para
+ 
+análise
+ 
+do
+ 
+Gestor
+ 
+ou
+ 
+Administrador,
+ 
+podendo
+ 
+resultar
+ 
+em
+ 
+aprovação,
+ 
+reprovação
+ 
+ou
+ 
+cancelamento.
+ 
+2.26  Status  
+Situação  persistida  da  reserva:  Pendente,  Aprovada,  Reprovada  ou  Cancelada  
+nos
+ 
+fluxos
+ 
+atuais.
+ 
+Editar
+ 
+uma
+ 
+Aprovada
+ 
+retorna
+ 
+a
+ 
+Pendente.
+ 
+Concluída
+ 
+existe
+ 
+no
+ 
+modelo,
+ 
+mas
+ 
+não
+ 
+tem
+ 
+operação
+ 
+nem
+ 
+rotina
+ 
+automática
+ 
+implementada.
+ 
+2.27  ABNT  
+Associação  Brasileira  de  Normas  Técnicas.  Instituição  responsável  por  normas  
+usadas
+ 
+na
+ 
+padronização
+ 
+de
+ 
+trabalhos
+ 
+acadêmicos.
+ 
+2.28  API  
+Application  Programming  Interface.  Contrato  de  comunicação  entre  componentes.  
+No
+ 
+projeto,
+ 
+a
+ 
+API
+ 
+REST
+ 
+do
+ 
+backend
+ 
+recebe
+ 
+requisições
+ 
+HTTP
+ 
+do
+ 
+frontend
+ 
+e
+ 
+devolve
+ 
+respostas,
+ 
+normalmente
+ 
+em
+ 
+JSON.
+ 
+Confidencial       
+©Núcleo  de  Prática  de  Informática   15  NPI,  2026
+  
+
+ 
+UniFil  -  Central  de  Reservas  Versão:  3.0  
+Glossário  Data:  21/10/2026  
+Glossário  -  Igor  Domingues  Pereira.doc  
+ 
+2.29  Autenticação  
+Verificação  da  identidade  por  e-mail  e  senha.  O  login  válido  de  usuário  ativo  gera  
+um
+ 
+token
+ 
+JWT
+ 
+para
+ 
+acessar
+ 
+a
+ 
+API;
+ 
+usuário
+ 
+Inativo
+ 
+não
+ 
+pode
+ 
+autenticar.
+ 
+2.30  Autorização  
+Verificação  das  ações  e  dos  dados  permitidos  ao  usuário  autenticado.  Considera  
+perfil
+ 
+de
+ 
+acesso,
+ 
+território/campus
+ 
+do
+ 
+Gestor
+ 
+e
+ 
+vínculo
+ 
+do
+ 
+Professor
+ 
+com
+ 
+suas
+ 
+reservas.
+ 
+2.31  Backend  
+Parte  do  sistema  implementada  em  Java  com  Spring  Boot.  Recebe  requisições  
+nos
+ 
+controllers,
+ 
+executa
+ 
+regras
+ 
+nos
+ 
+services
+ 
+e
+ 
+utiliza
+ 
+repositories
+ 
+para
+ 
+persistir
+ 
+e
+ 
+consultar
+ 
+dados
+ 
+no
+ 
+PostgreSQL.
+ 
+2.32  Banco  de  Dados  (BD)  
+Estrutura  responsável  por  armazenar  e  organizar  dados  do  sistema,  possibilitando  
+consultas
+ 
+e
+ 
+operações
+ 
+de
+ 
+persistência.
+ 
+2.33  BPMN  
+Business  Process  Model  and  Notation.  Notação  padrão  para  modelagem  de  
+processos
+ 
+de
+ 
+negócio
+ 
+(ex.:
+ 
+diagrama
+ 
+AS-IS).
+ 
+2.34  Recurso  
+Confidencial       
+©Núcleo  de  Prática  de  Informática   16  NPI,  2026
+  
+
+ 
+UniFil  -  Central  de  Reservas  Versão:  3.0  
+Glossário  Data:  21/10/2026  
+Glossário  -  Igor  Domingues  Pereira.doc  
+ 
+Item  ou  estrutura  que  pode  ser  associado  a  um  ou  mais  ambientes,  como  projetor  
+ou
+ 
+equipamento.
+ 
+Possui
+ 
+identificador,
+ 
+nome
+ 
+único
+ 
+e
+ 
+descrição
+ 
+opcional.
+ 
+Só
+ 
+pode
+ 
+ser
+ 
+excluído
+ 
+quando
+ 
+não
+ 
+estiver
+ 
+associado
+ 
+a
+ 
+ambientes.
+ 
+2.35  Endpoint  
+Ponto  de  acesso  da  API  definido  por  rota  e  método  HTTP.  Exemplo  do  projeto:  
+POST
+ 
+/api/reservas,
+ 
+usado
+ 
+para
+ 
+solicitar
+ 
+uma
+ 
+reserva.
+ 
+2.36  Frontend  
+Parte  da  aplicação  desenvolvida  em  React  com  Vite,  executada  no  navegador.  
+Apresenta
+ 
+telas,
+ 
+formulários,
+ 
+filtros
+ 
+e
+ 
+mensagens
+ 
+e
+ 
+consome
+ 
+a
+ 
+API
+ 
+do
+ 
+backend.
+ 
+2.37  HTTP  
+Hypertext  Transfer  Protocol.  Protocolo  de  comunicação  utilizado  em  sistemas  web  
+para
+ 
+troca
+ 
+de
+ 
+mensagens
+ 
+entre
+ 
+cliente
+ 
+e
+ 
+servidor.
+ 
+2.38  Interface  
+Contrato  que  define  métodos/serviços  disponíveis  para  uso  entre  componentes,  
+sem
+ 
+expor
+ 
+a
+ 
+implementação.
+ 
+2.39  Java  
+Confidencial       
+©Núcleo  de  Prática  de  Informática   17  NPI,  2026
+  
+
+ 
+UniFil  -  Central  de  Reservas  Versão:  3.0  
+Glossário  Data:  21/10/2026  
+Glossário  -  Igor  Domingues  Pereira.doc  
+ 
+Linguagem  de  programação  utilizada  para  desenvolvimento  de  aplicações,  
+frequentemente
+ 
+associada
+ 
+ao
+ 
+ecossistema
+ 
+Spring.
+ 
+2.40  Log  
+Registro  de  eventos  do  sistema,  usado  para  auditoria,  monitoramento  e  depuração  
+de
+ 
+erros.
+ 
+2.41  Método  HTTP  
+Operação  de  uma  requisição  HTTP.  No  sistema,  GET  consulta,  POST  cria,  PUT  
+atualiza,
+ 
+PATCH
+ 
+executa
+ 
+alterações
+ 
+específicas,
+ 
+como
+ 
+ativar
+ 
+ou
+ 
+aprovar,
+ 
+e
+ 
+DELETE
+ 
+exclui
+ 
+recursos
+ 
+sem
+ 
+associação.
+ 
+2.42  Requisito  Funcional  (RF)  
+Requisito  que  descreve  uma  função  que  o  sistema  deve  oferecer  (o  que  o  sistema  
+faz).
+ 
+2.43  Requisito  Não  Funcional  (RNF)  
+Requisito  que  descreve  características  de  qualidade  e  restrições  (como  o  sistema  
+deve
+ 
+se
+ 
+comportar),
+ 
+como
+ 
+segurança,
+ 
+desempenho
+ 
+e
+ 
+usabilidade.
+ 
+2.44  Spring  
+Confidencial       
+©Núcleo  de  Prática  de  Informática   18  NPI,  2026
+  
+
+ 
+UniFil  -  Central  de  Reservas  Versão:  3.0  
+Glossário  Data:  21/10/2026  
+Glossário  -  Igor  Domingues  Pereira.doc  
+ 
+Ecossistema  Java  usado  no  backend:  Spring  Boot  configura  a  aplicação;  Spring  
+Security
+ 
+controla
+ 
+autenticação
+ 
+e
+ 
+acesso;
+ 
+Spring
+ 
+Data
+ 
+JPA
+ 
+apoia
+ 
+os
+ 
+repositórios
+ 
+de
+ 
+dados.
+ 
+2.45  Stakeholder  
+Parte  interessada.  Pessoa  ou  grupo  que  influencia,  valida  ou  é  impactado  pelo  
+sistema
+ 
+(ex.:
+ 
+usuários,
+ 
+gestores,
+ 
+administração,
+ 
+orientador).
+ 
+2.46  UML  
+Unified  Modeling  Language.  Linguagem  padrão  de  modelagem  usada  para  
+representar
+ 
+elementos
+ 
+do
+ 
+sistema
+ 
+(casos
+ 
+de
+ 
+uso,
+ 
+classes
+ 
+etc.).
+ 
+2.47  Use  Case  
+Termo  em  inglês  para  Caso  de  Uso.  Descrição  de  interação  entre  ator  e  sistema  
+para
+ 
+atingir
+ 
+um
+ 
+objetivo.
+ 
+2.48  Padrão  MVC  
+Model–View–Controller.  Separação  entre  modelo,  apresentação  e  controle.  No  
+projeto,
+ 
+React
+ 
+apresenta
+ 
+as
+ 
+telas;
+ 
+controllers
+ 
+recebem
+ 
+requisições;
+ 
+services
+ 
+executam
+ 
+regras;
+ 
+entidades
+ 
+e
+ 
+repositories
+ 
+representam
+ 
+e
+ 
+persistem
+ 
+os
+ 
+dados.
+ 
+Confidencial       
+©Núcleo  de  Prática  de  Informática   19  NPI,  2026
+  
+
+ 
+UniFil  -  Central  de  Reservas  Versão:  3.0  
+Glossário  Data:  21/10/2026  
+Glossário  -  Igor  Domingues  Pereira.doc  
+ 
+2.49  Controller  
+Componente  responsável  por  receber  as  requisições  enviadas  para  a  API  e  
+direcioná-las
+ 
+para
+ 
+a
+ 
+camada
+ 
+de
+ 
+serviço
+ 
+ou
+ 
+caso
+ 
+de
+ 
+uso
+ 
+correspondente.
+ 
+No
+ 
+projeto,
+ 
+os
+ 
+controllers
+ 
+representam
+ 
+os
+ 
+pontos
+ 
+de
+ 
+entrada
+ 
+dos
+ 
+endpoints.
+ 
+2.50  DER  —  Diagrama  Entidade-Relacionamento  
+Diagrama  da  estrutura  do  banco  PostgreSQL,  com  tabelas,  atributos,  chaves  e  
+vínculos.
+ 
+A
+ 
+versão
+ 
+atual
+ 
+inclui
+ 
+as
+ 
+tabelas
+ 
+do
+ 
+domínio,
+ 
+ambiente_recurso
+ 
+e
+ 
+o
+ 
+controle
+ 
+de
+ 
+migrations
+ 
+do
+ 
+Flyway;
+ 
+difere
+ 
+da
+ 
+visão
+ 
+de
+ 
+classes
+ 
+Java.
+ 
+2.51  Diagrama  de  Classes  
+Diagrama  UML  da  estrutura  estática.  A  versão  revisada  do  projeto  apresenta  cinco  
+controllers,
+ 
+cinco
+ 
+services
+ 
+e
+ 
+sete
+ 
+entidades.
+ 
+Os
+ 
+enums
+ 
+aparecem
+ 
+como
+ 
+tipos
+ 
+dos
+ 
+atributos;
+ 
+detalhes
+ 
+secundários
+ 
+são
+ 
+omitidos
+ 
+para
+ 
+simplificar
+ 
+a
+ 
+leitura.
+ 
+2.52  Diagrama  de  Estado  
+Diagrama  UML  dos  estados  persistentes  de  uma  entidade  e  dos  eventos  que  os  
+alteram.
+ 
+A
+ 
+revisão
+ 
+contempla
+ 
+Usuários,
+ 
+Ambientes,
+ 
+Regras
+ 
+e
+ 
+Reservas;
+ 
+validação,
+ 
+carregamento
+ 
+e
+ 
+edição
+ 
+de
+ 
+formulário
+ 
+são
+ 
+atividades
+ 
+transitórias.
+ 
+2.53  Diagrama  de  Implantação  
+Diagrama  UML  que  representa  a  organização  física  ou  lógica  do  sistema,  
+demonstrando
+ 
+onde
+ 
+os
+ 
+componentes
+ 
+são
+ 
+executados,
+ 
+como
+ 
+frontend,
+ 
+backend,
+ 
+servidor
+ 
+de
+ 
+aplicação
+ 
+e
+ 
+banco
+ 
+de
+ 
+dados.
+ 
+Confidencial       
+©Núcleo  de  Prática  de  Informática   20  NPI,  2026
+  
+
+ 
+UniFil  -  Central  de  Reservas  Versão:  3.0  
+Glossário  Data:  21/10/2026  
+Glossário  -  Igor  Domingues  Pereira.doc  
+ 
+2.54  DTO  —  Data  Transfer  Object  
+Objeto  utilizado  para  transportar  dados  entre  as  camadas  do  sistema,  
+especialmente
+ 
+nas
+ 
+requisições
+ 
+e
+ 
+respostas
+ 
+da
+ 
+API.
+ 
+O
+ 
+DTO
+ 
+evita
+ 
+a
+ 
+exposição
+ 
+direta
+ 
+das
+ 
+entidades
+ 
+internas
+ 
+do
+ 
+sistema.
+ 
+2.55  Entidade  
+Objeto  de  domínio  mapeado  para  persistência.  As  sete  entidades  JPA  do  projeto  
+são
+ 
+Usuario,
+ 
+Ambiente,
+ 
+Recurso,
+ 
+Regra,
+ 
+Reserva,
+ 
+ReservaHistorico
+ 
+e
+ 
+Notificacao.
+ 
+Uma
+ 
+solicitação
+ 
+é
+ 
+registrada
+ 
+como
+ 
+Reserva,
+ 
+sem
+ 
+entidade
+ 
+separada.
+ 
+2.56  Interface  de  Caso  de  Uso  
+Contrato  de  operações  de  uma  funcionalidade,  quando  adotado  na  modelagem.  
+Na
+ 
+implementação
+ 
+atual,
+ 
+os
+ 
+controllers
+ 
+chamam
+ 
+services
+ 
+concretos;
+ 
+não
+ 
+há
+ 
+camada
+ 
+própria
+ 
+de
+ 
+interfaces
+ 
+de
+ 
+caso
+ 
+de
+ 
+uso.
+ 
+2.57  Mapper  
+Conversão  de  dados  entre  objetos,  como  entidades  e  DTOs.  No  código  atual,  
+DTOs
+ 
+de
+ 
+resposta
+ 
+utilizam
+ 
+métodos
+ 
+from
+ 
+e
+ 
+os
+ 
+services
+ 
+montam
+ 
+entidades;
+ 
+não
+ 
+há
+ 
+uma
+ 
+camada
+ 
+separada
+ 
+de
+ 
+classes
+ 
+Mapper.
+ 
+2.58  Migration  
+Script  SQL  versionado  aplicado  pelo  Flyway  para  criar  ou  evoluir  tabelas,  colunas,  
+restrições
+ 
+e
+ 
+índices.
+ 
+Sua
+ 
+execução
+ 
+é
+ 
+registrada
+ 
+na
+ 
+tabela
+ 
+técnica
+ 
+flyway_schema_history.
+ 
+Confidencial       
+©Núcleo  de  Prática  de  Informática   21  NPI,  2026
+  
+
+ 
+UniFil  -  Central  de  Reservas  Versão:  3.0  
+Glossário  Data:  21/10/2026  
+Glossário  -  Igor  Domingues  Pereira.doc  
+ 
+2.59  Modelo  Conceitual  
+Representação  inicial  das  principais  entidades  do  sistema  e  seus  relacionamentos,  
+utilizada
+ 
+para
+ 
+compreender
+ 
+o
+ 
+domínio
+ 
+antes
+ 
+da
+ 
+construção
+ 
+do
+ 
+modelo
+ 
+lógico
+ 
+ou
+ 
+físico
+ 
+do
+ 
+banco
+ 
+de
+ 
+dados.
+ 
+2.60  PostgreSQL  
+Sistema  gerenciador  de  banco  de  dados  relacional  utilizado  para  armazenar  e  
+organizar
+ 
+os
+ 
+dados
+ 
+da
+ 
+aplicação.
+ 
+2.61  Repository  
+Componente  responsável  pela  comunicação  com  o  banco  de  dados,  realizando  
+operações
+ 
+de
+ 
+persistência,
+ 
+consulta,
+ 
+atualização
+ 
+e
+ 
+exclusão
+ 
+de
+ 
+registros.
+ 
+2.62  Request  
+Objeto  utilizado  para  representar  os  dados  recebidos  em  uma  requisição  enviada  
+para
+ 
+a
+ 
+API.
+ 
+Normalmente
+ 
+é
+ 
+usado
+ 
+em
+ 
+operações
+ 
+de
+ 
+criação
+ 
+ou
+ 
+atualização
+ 
+de
+ 
+informações.
+ 
+2.63  Response  
+Objeto  utilizado  para  representar  os  dados  devolvidos  pela  API  ao  usuário  ou  ao  
+frontend
+ 
+após
+ 
+a
+ 
+execução
+ 
+de
+ 
+uma
+ 
+operação.
+ 
+2.64  Service  
+Camada  responsável  por  concentrar  a  lógica  de  negócio  da  aplicação,  realizando  
+validações,
+ 
+regras
+ 
+e
+ 
+chamadas
+ 
+aos
+ 
+repositórios
+ 
+ou
+ 
+demais
+ 
+componentes
+ 
+necessários.
+ 
+Confidencial       
+©Núcleo  de  Prática  de  Informática   22  NPI,  2026
+  
+
+ 
+UniFil  -  Central  de  Reservas  Versão:  3.0  
+Glossário  Data:  21/10/2026  
+Glossário  -  Igor  Domingues  Pereira.doc  
+ 
+2.65  Swagger/OpenAPI  
+Ferramenta  e  especificação  utilizadas  para  documentar,  visualizar  e  testar  os  
+endpoints
+ 
+de
+ 
+uma
+ 
+API,
+ 
+facilitando
+ 
+a
+ 
+validação
+ 
+das
+ 
+funcionalidades
+ 
+implementadas.
+ 
+2.66  Usuário  
+Pessoa  cadastrada  com  nome,  e-mail,  senha  protegida,  situação  ativa/inativa,  
+perfil
+ 
+e,
+ 
+quando
+ 
+aplicável,
+ 
+campus
+ 
+ou
+ 
+curso.
+ 
+A
+ 
+inativação
+ 
+preserva
+ 
+o
+ 
+cadastro;
+ 
+a
+ 
+autenticação
+ 
+e
+ 
+as
+ 
+operações
+ 
+dependem
+ 
+de
+ 
+sua
+ 
+situação
+ 
+e
+ 
+permissões.
+ 
+2.67  UUID  —  Universally  Unique  Identifier  
+Universally  Unique  Identifier.  Identificador  de  128  bits  usado  nas  entidades  da  
+aplicação
+ 
+para
+ 
+distinguir
+ 
+registros.
+ 
+Também
+ 
+aparece
+ 
+em
+ 
+vínculos
+ 
+armazenados
+ 
+como
+ 
+identificadores,
+ 
+como
+ 
+os
+ 
+de
+ 
+histórico
+ 
+e
+ 
+notificações.
+ 
+2.68  Regra  de  utilização  
+Entidade  Regra  vinculada  a  um  ambiente,  com  tipo,  vigência  e  situação  Ativa  ou  
+Inativa.
+ 
+Os
+ 
+tipos
+ 
+implementados
+ 
+são
+ 
+EXCLUSIVIDADE
+ 
+e
+ 
+BLOQUEIO_INSTITUCIONAL;
+ 
+o
+ 
+curso
+ 
+é
+ 
+informado
+ 
+apenas
+ 
+para
+ 
+exclusividade.
+ 
+2.69  Exclusividade  por  curso  
+Regra  que  permite  reservar  um  ambiente  somente  quando  o  curso  do  solicitante  
+corresponde
+ 
+ao
+ 
+curso
+ 
+definido
+ 
+na
+ 
+regra,
+ 
+durante
+ 
+a
+ 
+vigência
+ 
+aplicável.
+ 
+A
+ 
+comparação
+ 
+desconsidera
+ 
+maiúsculas
+ 
+e
+ 
+minúsculas.
+ 
+Confidencial       
+©Núcleo  de  Prática  de  Informática   23  NPI,  2026
+  
+
+ 
+UniFil  -  Central  de  Reservas  Versão:  3.0  
+Glossário  Data:  21/10/2026  
+Glossário  -  Igor  Domingues  Pereira.doc  
+ 
+2.70  Bloqueio  institucional  
+Regra  que  impede  reservas  no  ambiente  quando  estiver  ativa  e  sua  vigência  se  
+sobrepuser
+ 
+ao
+ 
+período
+ 
+solicitado.
+ 
+Não
+ 
+possui
+ 
+curso
+ 
+associado.
+ 
+2.71  Vigência  
+Intervalo  de  início  e  fim  de  uma  regra.  A  regra  ativa  é  avaliada  quando  sua  
+vigência
+ 
+se
+ 
+sobrepõe
+ 
+ao
+ 
+período
+ 
+da
+ 
+reserva;
+ 
+o
+ 
+fim
+ 
+deve
+ 
+ser
+ 
+posterior
+ 
+ao
+ 
+início.
+ 
+2.72  Território/campus  
+Vínculo  institucional  de  ambientes  e  Gestores.  Limita  o  acesso  do  Gestor  às  
+regras
+ 
+e
+ 
+reservas
+ 
+de
+ 
+ambientes
+ 
+de
+ 
+seu
+ 
+campus;
+ 
+o
+ 
+perfil
+ 
+ADMIN
+ 
+não
+ 
+possui
+ 
+essa
+ 
+restrição.
+ 
+2.73  Curso  
+Informação  do  Professor  utilizada  na  aplicação  de  regras  de  exclusividade.  Deve  
+ser
+ 
+compatível
+ 
+com
+ 
+o
+ 
+curso
+ 
+definido
+ 
+na
+ 
+regra
+ 
+para
+ 
+permitir
+ 
+a
+ 
+reserva
+ 
+do
+ 
+ambiente
+ 
+no
+ 
+período.
+ 
+2.74  Inativação  e  reativação  
+Mudança  reversível  de  situação  que  preserva  o  registro.  Usuário  Inativo  não  
+autentica;
+ 
+ambiente
+ 
+Inativo
+ 
+impede
+ 
+novas
+ 
+solicitações;
+ 
+regra
+ 
+Inativa
+ 
+é
+ 
+ignorada
+ 
+nas
+ 
+verificações
+ 
+de
+ 
+reservas.
+ 
+Confidencial       
+©Núcleo  de  Prática  de  Informática   24  NPI,  2026
+  
+
+ 
+UniFil  -  Central  de  Reservas  Versão:  3.0  
+Glossário  Data:  21/10/2026  
+Glossário  -  Igor  Domingues  Pereira.doc  
+ 
+2.75  Estado  persistente  
+Situação  relevante  armazenada  que  altera  o  comportamento  da  entidade.  Nos  
+diagramas
+ 
+atuais:
+ 
+Ativo/Inativo
+ 
+para
+ 
+Usuário;
+ 
+Disponível/Inativo
+ 
+para
+ 
+Ambiente;
+ 
+Ativa/Inativa
+ 
+para
+ 
+Regra;
+ 
+e
+ 
+os
+ 
+status
+ 
+da
+ 
+Reserva.
+ 
+2.76  Estado  transitório  
+Etapa  passageira  de  execução,  como  validar,  processar  ou  carregar  dados.  Não  
+constitui
+ 
+situação
+ 
+persistente
+ 
+nos
+ 
+diagramas
+ 
+revisados;
+ 
+seu
+ 
+fluxo
+ 
+pode
+ 
+ser
+ 
+descrito
+ 
+em
+ 
+atividades
+ 
+ou
+ 
+sequências.
+ 
+2.77  Diagrama  de  sequência  
+Diagrama  UML  da  troca  de  mensagens  entre  participantes  ao  executar  um  
+cenário.
+ 
+No
+ 
+projeto,
+ 
+os
+ 
+diagramas
+ 
+simplificados
+ 
+representam
+ 
+operações
+ 
+dos
+ 
+cinco
+ 
+casos
+ 
+de
+ 
+uso,
+ 
+com
+ 
+validações
+ 
+e
+ 
+respostas.
+ 
+2.78  ORM  e  JPA  
+Mapeamento  entre  objetos  Java  e  tabelas  relacionais.  O  projeto  utiliza  JPA  para  
+entidades
+ 
+e
+ 
+associações;
+ 
+o
+ 
+diagrama
+ 
+de
+ 
+classes
+ 
+representa
+ 
+os
+ 
+vínculos
+ 
+mapeados,
+ 
+enquanto
+ 
+o
+ 
+DER
+ 
+mostra
+ 
+a
+ 
+estrutura
+ 
+do
+ 
+banco.
+ 
+2.79  Associação  ambiente–recurso  
+Relacionamento  muitos  para  muitos:  um  ambiente  pode  possuir  vários  recursos  e  
+um
+ 
+recurso
+ 
+pode
+ 
+pertencer
+ 
+a
+ 
+vários
+ 
+ambientes.
+ 
+No
+ 
+banco,
+ 
+a
+ 
+tabela
+ 
+ambiente_recurso
+ 
+armazena
+ 
+os
+ 
+pares
+ 
+de
+ 
+identificadores.
+ 
+Confidencial       
+©Núcleo  de  Prática  de  Informática   25  NPI,  2026
+  
+
+ 
+UniFil  -  Central  de  Reservas  Versão:  3.0  
+Glossário  Data:  21/10/2026  
+Glossário  -  Igor  Domingues  Pereira.doc  
+ 
+2.80  JWT  
+JSON  Web  Token.  Token  assinado  fornecido  após  o  login  e  enviado  no  cabeçalho  
+Authorization
+ 
+como
+ 
+Bearer
+ 
+para
+ 
+autenticar
+ 
+requisições
+ 
+à
+ 
+API.
+ 
+As
+ 
+permissões
+ 
+continuam
+ 
+sendo
+ 
+verificadas
+ 
+pelo
+ 
+sistema.
+ 
+2.81  Flyway  
+Ferramenta  de  versionamento  e  execução  das  migrations  SQL.  Mantém  o  
+histórico
+ 
+das
+ 
+alterações
+ 
+do
+ 
+banco
+ 
+na
+ 
+tabela
+ 
+flyway_schema_history,
+ 
+que
+ 
+é
+ 
+técnica
+ 
+e
+ 
+não
+ 
+uma
+ 
+entidade
+ 
+de
+ 
+negócio.
+ 
+ 
+3.  ESTEREÓTIPOS  UML  
+Esta  seção  apresenta  estereótipos  UML  que  podem  ser  adotados  nos  diagramas  
+do
+ 
+projeto,
+ 
+com
+ 
+objetivo
+ 
+de
+ 
+facilitar
+ 
+entendimento
+ 
+e
+ 
+padronizar
+ 
+modelagem.
+ 
+3.1  «actor»  
+Representa  um  papel  externo  que  interage  com  os  casos  de  uso.  No  sistema  
+atual,
+ 
+os
+ 
+atores
+ 
+correspondem
+ 
+aos
+ 
+perfis
+ 
+Administrador,
+ 
+Gestor
+ 
+e
+ 
+Professor.
+ 
+3.2  «boundary»  
+Representa  elementos  de  interface  e  pontos  de  entrada/saída  do  sistema,  como  
+telas
+ 
+e
+ 
+formulários.
+ 
+Confidencial       
+©Núcleo  de  Prática  de  Informática   26  NPI,  2026
+  
+
+ 
+UniFil  -  Central  de  Reservas  Versão:  3.0  
+Glossário  Data:  21/10/2026  
+Glossário  -  Igor  Domingues  Pereira.doc  
+ 
+3.3  «control»  
+Representa  elementos  responsáveis  por  coordenar  o  fluxo  das  operações,  
+aplicando
+ 
+regras
+ 
+e
+ 
+controlando
+ 
+a
+ 
+sequência
+ 
+de
+ 
+execução.
+ 
+3.4  «entity»  
+Representa  informação  do  domínio,  geralmente  persistida.  Exemplos  atuais:  
+Usuário,
+ 
+Ambiente,
+ 
+Recurso,
+ 
+Regra,
+ 
+Reserva,
+ 
+Histórico
+ 
+de
+ 
+Reserva
+ 
+e
+ 
+Notificação.
+ 
+ 
+REFERÊNCIAS  (ABNT  –  NBR  6023)  
+ASSOCIAÇÃO  BRASILEIRA  DE  NORMAS  TÉCNICAS.  NBR  14724:  Informação  e  
+documentação
+ 
+–
+ 
+Trabalhos
+ 
+acadêmicos
+ 
+–
+ 
+Apresentação
+.
+ 
+Rio
+ 
+de
+ 
+Janeiro:
+ 
+ABNT,
+ 
+2011.
+ 
+ASSOCIAÇÃO  BRASILEIRA  DE  NORMAS  TÉCNICAS.  NBR  6023:  Informação  e  
+documentação
+ 
+–
+ 
+Referências
+ 
+–
+ 
+Elaboração
+.
+ 
+Rio
+ 
+de
+ 
+Janeiro:
+ 
+ABNT,
+ 
+2018.
+ 
+RATIONAL  SOFTWARE.  Rational  Unified  Process  (RUP):  templates  e  diretrizes  de  
+documentação
+.
+ 
+(Referência
+ 
+metodológica
+ 
+utilizada
+ 
+como
+ 
+base
+ 
+de
+ 
+estrutura).
+ 
+ 
+ 
+ 
+Confidencial       
+©Núcleo  de  Prática  de  Informática   27  NPI,  2026
+  

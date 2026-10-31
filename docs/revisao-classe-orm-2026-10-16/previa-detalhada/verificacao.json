@@ -1,0 +1,17 @@
+{
+  "data": "2026-10-16",
+  "status": "aguardando_validacao_usuario",
+  "substitui_previa_muito_simplificada": true,
+  "entidades": 7,
+  "enums_completos": 5,
+  "atributos_de_entidades": 60,
+  "metodos_de_entidades": 9,
+  "associacoes_jpa": 5,
+  "referencias_uuid": 4,
+  "caixas": 12,
+  "sobreposicoes_de_caixas": 0,
+  "imagem_png": [2864, 1840],
+  "modelo_reaberto_e_verificado": true,
+  "verificacao_visual": "concluida",
+  "drive_alterado": false
+}

@@ -1,0 +1,2071 @@
+PÁGINA 1
+ 
+ Núcleo  de  Prática  de  Informática  -  NPI    UniFil  -  Central  de  Reservas   Especificação  de  Caso  de  Uso  
+Versão  1.2                                   
+ 
+
+PÁGINA 2
+ UniFil  -  Central  de  Reservas  Versão:  1.2  
+Especificação  de  Caso  de  Uso   Data:  14/10/2026  
+Especificação  de  Caso  de  Uso  Recursos  -  Igor  Domingues  Pereira.doc  
+ 
+    
+Histórico  da  Revisão   
+Data   Versão   Descrição   Autor  
+02/09/2026   1.0   Primeira  versão  do  documento  Especificação  de  Caso  de  Uso   
+Igor  Domingues  Pereira   
+14/10/2026  1.1  Correções  de  fluxos  e  validações  conforme  orientação;  correspondência  com  os  diagramas  de  sequência.  
+Igor  Domingues  Pereira  
+14/10/2026  1.2  Numeração  hierárquica  dos  fluxos;  origem  e  retomada  dos  12  alternativos;  ajustes  de  formatação.  
+Igor  Domingues  Pereira  
+  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+ 
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 2  
+NPI,  2026
+  
+
+PÁGINA 3
+ UniFil  -  Central  de  Reservas  Versão:  1.2  
+Especificação  de  Caso  de  Uso   Data:  14/10/2026  
+Especificação  de  Caso  de  Uso  Recursos  -  Igor  Domingues  Pereira.doc  
+ 
+  Índice   Especificação  de  Caso  de  Uso:  Suc_Gerenciar_Recursos ........................................................ 5 1.  BREVE  DESCRIÇÃO ................................................................................................................... 5 2.  FLUXO  BÁSICO  DE  EVENTOS ................................................................................................... 5 1.  Listagem  de  Recursos ............................................................................................................ 5 2.  Cadastro  de  Recursos ............................................................................................................ 6 3.  Consulta  de  Recursos ............................................................................................................. 7 4.  Edição  de  Recursos ................................................................................................................ 7 5.  Exclusão  de  Recursos ............................................................................................................ 8 6.  Associação  de  Recursos  a  Ambientes .................................................................................... 8 7.  Consulta  de  Ambientes  por  Recurso ...................................................................................... 9 3.  FLUXOS  ALTERNATIVOS ......................................................................................................... 10 3.1  Usuário  Não  Autenticado .................................................................................................... 10 3.2  Usuário  sem  Perfil  Autorizado............................................................................................. 10 3.3  Nome  do  Recurso  Não  Informado ...................................................................................... 10 3.4  Nome  do  Recurso  Acima  do  Limite  Permitido .................................................................... 10 3.5  Descrição  Acima  do  Limite  Permitido .................................................................................. 11 3.6  Nome  de  Recurso  Duplicado .............................................................................................. 11 3.7  Recurso  Não  Encontrado .................................................................................................... 11 3.8  Exclusão  de  Recurso  Associado  a  Ambiente ..................................................................... 12 3.9  Identificador  de  Recurso  Inválido ........................................................................................ 12 3.10  Recurso  Informado  na  Associação  com  Ambiente  Não  Existe ......................................... 13 3.11  Nenhum  Resultado  Encontrado  no  Filtro .......................................................................... 13 3.12  Erro  Interno  do  Sistema .................................................................................................... 13 4.  SUBFLUXOS .............................................................................................................................. 14 4.1  Validação  dos  Dados  do  Recurso ....................................................................................... 14 4.2  Validação  para  Exclusão  de  Recurso ................................................................................. 14 4.3  Validação  da  Associação  entre  Ambiente  e  Recursos ........................................................ 15 5.  REGRAS  DE  NEGÓCIO ............................................................................................................. 15 6.  CONDIÇÕES  PRÉVIAS ............................................................................................................. 16 7.  CONDIÇÕES  POSTERIORES ................................................................................................... 17 7.1  Cadastro .............................................................................................................................. 17 7.2  Edição ................................................................................................................................. 17 7.3  Exclusão .............................................................................................................................. 17 
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 3  
+NPI,  2026
+  
+
+PÁGINA 4
+ UniFil  -  Central  de  Reservas  Versão:  1.2  
+Especificação  de  Caso  de  Uso   Data:  14/10/2026  
+Especificação  de  Caso  de  Uso  Recursos  -  Igor  Domingues  Pereira.doc  
+ 
+7.4  Associação  com  Ambiente .................................................................................................. 18 8.  PONTOS  DE  EXTENSÃO .......................................................................................................... 18 8.1  Gerenciar  Ambientes .......................................................................................................... 18 8.2  Consultar  Ambientes ........................................................................................................... 18 9.  REQUISITOS  ESPECIAIS .......................................................................................................... 19 10.  INFORMAÇÕES  ADICIONAIS ................................................................................................. 19         
+       
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+     
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 4  
+NPI,  2026
+  
+
+PÁGINA 5
+ UniFil  -  Central  de  Reservas  Versão:  1.2  
+Especificação  de  Caso  de  Uso   Data:  14/10/2026  
+Especificação  de  Caso  de  Uso  Recursos  -  Igor  Domingues  Pereira.doc  
+ 
+Especificação  de  Caso  de  Uso:  Suc_Gerenciar_Recursos  
+1.  BREVE  DESCRIÇÃO  
+ Este  caso  de  uso  descreve  o  gerenciamento  dos  recursos  disponíveis  no  sistema  
+UniFil
+ 
+–
+ 
+Central
+ 
+de
+ 
+Reservas.
+ O  gerenciamento  de  recursos  é  realizado  por  usuários  com  perfil  Gestor  ou  
+Administrador,
+ 
+permitindo
+ 
+listar,
+ 
+consultar,
+ 
+cadastrar,
+ 
+editar
+ 
+e
+ 
+excluir
+ 
+recursos.
+ Os  recursos  representam  itens  que  podem  estar  disponíveis  nos  ambientes,  
+podendo
+ 
+ser
+ 
+associados
+ 
+a
+ 
+um
+ 
+ou
+ 
+mais
+ 
+ambientes
+ 
+durante
+ 
+o
+ 
+cadastro
+ 
+ou
+ 
+edição
+ 
+destes.
+ Exemplos  de  recursos  podem  incluir  equipamentos  ou  estruturas  disponíveis  em  
+determinado
+ 
+ambiente.
+ 
+O
+ 
+sistema
+ 
+também
+ 
+permite
+ 
+utilizar
+ 
+um
+ 
+recurso
+ 
+como
+ 
+critério
+ 
+para
+ 
+consulta
+ 
+de
+ 
+ambientes
+ 
+associados.
+ 
+ 
+2.  FLUXO  BÁSICO  DE  EVENTOS  
+Os  itens  1  a  7  são  os  fluxos  básicos,  com  passos  hierárquicos  (1.1,  1.2  etc.).  Nas  referências,  
+FBx.y
+ 
+identifica
+ 
+o
+ 
+passo
+ 
+y
+ 
+do
+ 
+fluxo
+ 
+básico
+ 
+x;
+ 
+os
+ 
+fluxos
+ 
+alternativos
+ 
+mantêm
+ 
+os
+ 
+identificadores
+ 
+3.1
+ 
+a
+ 
+3.12.
+ 
+A
+ 
+autenticação
+ 
+é
+ 
+verificada
+ 
+em
+ 
+todo
+ 
+acesso
+ 
+e
+ 
+a
+ 
+permissão
+ 
+de
+ 
+gerenciamento
+ 
+em
+ 
+cada
+ 
+operação
+ 
+dos
+ 
+fluxos
+ 
+1
+ 
+a
+ 
+6.
+ 
+1.  Listagem  de  Recursos  1.1.  O  Gestor  acessa  a  plataforma.  1.2.  O  Gestor  acessa  a  funcionalidade  de  gerenciamento  de  recursos.  1.3.  O  sistema  verifica  se  o  usuário  está  autenticado  e  possui  permissão  para  
+acessar
+ 
+a
+ 
+funcionalidade.
+ 
+Esta
+ 
+verificação
+ 
+é
+ 
+repetida
+ 
+em
+ 
+cada
+ 
+operação
+ 
+dos
+ 
+fluxos
+ 
+1
+ 
+a
+ 
+6
+ 
+(alternativos
+ 
+3.1
+ 
+e
+ 
+3.2).
+ 1.4.  O  sistema  consulta  os  recursos  cadastrados.  Em  caso  de  falha,  aplica-se  o  
+alternativo
+ 
+3.12.
+ 
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 5  
+NPI,  2026
+  
+
+PÁGINA 6
+ UniFil  -  Central  de  Reservas  Versão:  1.2  
+Especificação  de  Caso  de  Uso   Data:  14/10/2026  
+Especificação  de  Caso  de  Uso  Recursos  -  Igor  Domingues  Pereira.doc  
+ 
+1.5.  O  sistema  exibe  a  listagem  de  recursos  ordenada  alfabeticamente  pelo  nome.  1.6.  O  sistema  apresenta,  para  cada  recurso,  suas  informações  disponíveis.  1.7.  O  Gestor  pode  informar  um  termo  para  filtrar  os  recursos  pelo  nome  ou  
+descrição.
+ 1.8.  O  sistema  atualiza  a  listagem  de  acordo  com  o  filtro  informado.  Se  não  houver  
+correspondência,
+ 
+aplica-se
+ 
+o
+ 
+alternativo
+ 
+3.11.
+ 1.9.  O  Gestor  pode  selecionar  uma  das  operações  disponíveis  para  o  recurso.  2.  Cadastro  de  Recursos  2.1.  O  Gestor  acessa  a  funcionalidade  de  gerenciamento  de  recursos.  2.2.  O  sistema  exibe  a  listagem  de  recursos  cadastrados.  2.3.  O  Gestor  seleciona  a  opção  “Cadastrar  Recurso”.  2.4.  O  sistema  exibe  o  formulário  de  cadastro.  2.5.  O  Gestor  informa  os  dados  do  recurso:  2.5.1.  Nome;  2.5.2.  Descrição,  quando  necessária.  2.6.  O  Gestor  seleciona  a  opção  “Salvar”.  2.7.  O  sistema  valida  os  dados  informados  conforme  o  subfluxo  4.1  –  Validação  dos  
+Dados
+ 
+do
+ 
+Recurso.
+ 
+Se
+ 
+o
+ 
+nome
+ 
+estiver
+ 
+ausente
+ 
+ou
+ 
+os
+ 
+limites
+ 
+forem
+ 
+excedidos,
+ 
+aplicam-se
+ 
+os
+ 
+alternativos
+ 
+3.3,
+ 
+3.4
+ 
+e
+ 
+3.5.
+ 2.8.  O  sistema  remove  espaços  existentes  no  início  e  no  final  do  nome  informado.  2.9.  Caso  a  descrição  esteja  vazia  ou  contenha  apenas  espaços,  o  sistema  considera  
+a
+ 
+descrição
+ 
+como
+ 
+não
+ 
+informada.
+ 2.10.  O  sistema  verifica  se  já  existe  outro  recurso  cadastrado  com  o  mesmo  nome,  
+independentemente
+ 
+de
+ 
+letras
+ 
+maiúsculas
+ 
+ou
+ 
+minúsculas.
+ 
+Em
+ 
+caso
+ 
+de
+ 
+duplicidade,
+ 
+aplica-se
+ 
+o
+ 
+alternativo
+ 
+3.6.
+ 2.11.  Não  existindo  outro  recurso  com  o  mesmo  nome,  o  sistema  gera  
+automaticamente
+ 
+um
+ 
+identificador
+ 
+único
+ 
+para
+ 
+o
+ 
+recurso.
+ 
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 6  
+NPI,  2026
+  
+
+PÁGINA 7
+ UniFil  -  Central  de  Reservas  Versão:  1.2  
+Especificação  de  Caso  de  Uso   Data:  14/10/2026  
+Especificação  de  Caso  de  Uso  Recursos  -  Igor  Domingues  Pereira.doc  
+ 
+2.12.  O  sistema  armazena  as  informações  do  recurso.  Em  caso  de  falha,  aplica-se  o  
+alternativo
+ 
+3.12.
+ 2.13.  O  sistema  exibe  uma  notificação  informando  que  o  recurso  foi  cadastrado  com  
+sucesso.
+ 2.14.  O  sistema  atualiza  a  listagem  de  recursos.  2.15.  O  novo  recurso  é  apresentado  na  listagem  respeitando  a  ordenação  alfabética.  3.  Consulta  de  Recursos  3.1.  O  Gestor  acessa  a  funcionalidade  de  gerenciamento  de  recursos.  3.2.  O  sistema  exibe  a  listagem  dos  recursos  cadastrados.  3.3.  O  Gestor  seleciona  um  recurso.  3.4.  O  sistema  identifica  o  recurso  selecionado  por  meio  de  seu  identificador  único.  
+Se
+ 
+o
+ 
+formato
+ 
+for
+ 
+inválido,
+ 
+aplica-se
+ 
+o
+ 
+alternativo
+ 
+3.9.
+ 3.5.  O  sistema  consulta  as  informações  cadastradas.  Se  não  existir,  aplica-se  o  
+alternativo
+ 
+3.7;
+ 
+em
+ 
+caso
+ 
+de
+ 
+falha
+ 
+interna,
+ 
+o
+ 
+3.12.
+ 3.6.  O  sistema  apresenta  os  dados  do  recurso:  3.6.1.  Nome;  3.6.2.  Descrição,  quando  existente.  3.7.  O  Gestor  pode  retornar  à  listagem  ou  utilizar  outra  operação  disponível.  4.  Edição  de  Recursos  4.1.  O  Gestor  acessa  a  funcionalidade  de  gerenciamento  de  recursos.  4.2.  O  sistema  exibe  a  listagem  dos  recursos  cadastrados.  4.3.  O  Gestor  seleciona  o  recurso  que  deseja  alterar.  4.4.  O  Gestor  seleciona  a  opção  de  edição.  4.5.  O  sistema  recupera  os  dados  do  recurso  selecionado  na  listagem  para  preencher  
+o
+ 
+formulário.
+ 4.6.  O  sistema  apresenta  os  dados  atualmente  cadastrados.  
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 7  
+NPI,  2026
+  
+
+PÁGINA 8
+ UniFil  -  Central  de  Reservas  Versão:  1.2  
+Especificação  de  Caso  de  Uso   Data:  14/10/2026  
+Especificação  de  Caso  de  Uso  Recursos  -  Igor  Domingues  Pereira.doc  
+ 
+4.7.  O  Gestor  altera  as  informações  desejadas:  4.7.1.  Nome;  4.7.2.  Descrição.  4.8.  O  Gestor  confirma  a  alteração.  4.9.  O  sistema  verifica  a  existência  do  recurso  e  valida  os  dados  informados,  
+conforme
+ 
+o
+ 
+subfluxo
+ 
+4.1.
+ 
+Se
+ 
+o
+ 
+identificador
+ 
+for
+ 
+inválido
+ 
+ou
+ 
+o
+ 
+recurso
+ 
+não
+ 
+existir,
+ 
+aplicam-se
+ 
+os
+ 
+alternativos
+ 
+3.9
+ 
+e
+ 
+3.7;
+ 
+para
+ 
+nome
+ 
+ausente
+ 
+ou
+ 
+limites
+ 
+excedidos,
+ 
+os
+ 
+3.3,
+ 
+3.4
+ 
+e
+ 
+3.5.
+ 4.10.  O  sistema  remove  espaços  existentes  no  início  e  no  final  do  nome  informado.  4.11.  Caso  a  descrição  esteja  vazia  ou  contenha  apenas  espaços,  o  sistema  considera  
+a
+ 
+descrição
+ 
+como
+ 
+não
+ 
+informada.
+ 4.12.  O  sistema  verifica  se  o  nome  informado  já  está  sendo  utilizado  por  outro  recurso.  
+Em
+ 
+caso
+ 
+de
+ 
+duplicidade,
+ 
+aplica-se
+ 
+o
+ 
+alternativo
+ 
+3.6.
+ 4.13.  Caso  os  dados  sejam  válidos,  o  sistema  atualiza  as  informações  do  recurso.  Em  
+caso
+ 
+de
+ 
+falha,
+ 
+aplica-se
+ 
+o
+ 
+alternativo
+ 
+3.12.
+ 4.14.  O  sistema  exibe  uma  notificação  informando  que  o  recurso  foi  atualizado  com  
+sucesso.
+ 4.15.  O  sistema  atualiza  a  listagem  de  recursos.  4.16.  O  recurso  permanece  apresentado  de  acordo  com  a  ordenação  alfabética  pelo  
+nome.
+ 5.  Exclusão  de  Recursos  5.1.  O  Gestor  acessa  a  funcionalidade  de  gerenciamento  de  recursos.  5.2.  O  sistema  exibe  a  listagem  de  recursos  cadastrados.  5.3.  O  Gestor  seleciona  o  recurso  que  deseja  excluir.  5.4.  O  Gestor  solicita  a  exclusão  do  recurso.  5.5.  O  sistema  solicita  a  confirmação  da  operação.  5.6.  O  Gestor  confirma  a  exclusão.  
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 8  
+NPI,  2026
+  
+
+PÁGINA 9
+ UniFil  -  Central  de  Reservas  Versão:  1.2  
+Especificação  de  Caso  de  Uso   Data:  14/10/2026  
+Especificação  de  Caso  de  Uso  Recursos  -  Igor  Domingues  Pereira.doc  
+ 
+5.7.  O  sistema  verifica  se  o  recurso  selecionado  existe.  Executa  o  subfluxo  4.2;  
+identificador
+ 
+inválido
+ 
+ou
+ 
+recurso
+ 
+inexistente
+ 
+levam
+ 
+aos
+ 
+alternativos
+ 
+3.9
+ 
+ou
+ 
+3.7.
+ 5.8.  O  sistema  verifica  se  o  recurso  está  associado  a  algum  ambiente.  Havendo  
+associação,
+ 
+aplica-se
+ 
+o
+ 
+alternativo
+ 
+3.8.
+ 5.9.  Caso  o  recurso  não  possua  associação  com  ambientes,  o  sistema  realiza  a  
+exclusão.
+ 
+Em
+ 
+caso
+ 
+de
+ 
+falha,
+ 
+aplica-se
+ 
+o
+ 
+alternativo
+ 
+3.12.
+ 5.10.  O  sistema  exibe  uma  notificação  informando  que  o  recurso  foi  excluído  com  
+sucesso.
+ 5.11.  O  sistema  atualiza  a  listagem  de  recursos.  6.  Associação  de  Recursos  a  Ambientes  6.1.  O  Gestor  acessa  a  funcionalidade  de  cadastro  ou  edição  de  ambiente.  6.2.  O  sistema  apresenta  os  dados  do  ambiente.  6.3.  O  sistema  disponibiliza  os  recursos  cadastrados  para  associação.  6.4.  O  Gestor  seleciona  os  recursos  que  deverão  estar  disponíveis  naquele  ambiente.  6.5.  O  Gestor  confirma  o  cadastro  ou  alteração  do  ambiente.  6.6.  O  sistema  recebe  a  relação  dos  recursos  selecionados.  Identificadores  com  
+formato
+ 
+inválido
+ 
+levam
+ 
+ao
+ 
+alternativo
+ 
+3.9.
+ 6.7.  O  sistema  verifica  se  todos  os  recursos  informados  existem.  Executa  o  subfluxo  
+4.3;
+ 
+recurso
+ 
+inexistente
+ 
+leva
+ 
+ao
+ 
+alternativo
+ 
+3.10.
+ 6.8.  Caso  os  recursos  sejam  válidos,  o  sistema  registra  as  associações  entre  o  
+ambiente
+ 
+e
+ 
+os
+ 
+recursos.
+ 
+Em
+ 
+caso
+ 
+de
+ 
+falha,
+ 
+aplica-se
+ 
+o
+ 
+alternativo
+ 
+3.12.
+ 6.9.  Caso  nenhum  recurso  seja  selecionado,  o  ambiente  é  mantido  sem  recursos  
+associados.
+ 6.10.  O  sistema  conclui  o  cadastro  ou  atualização  do  ambiente.  Em  caso  de  falha,  
+aplica-se
+ 
+o
+ 
+alternativo
+ 
+3.12.
+ 
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 9  
+NPI,  2026
+  
+
+PÁGINA 10
+ UniFil  -  Central  de  Reservas  Versão:  1.2  
+Especificação  de  Caso  de  Uso   Data:  14/10/2026  
+Especificação  de  Caso  de  Uso  Recursos  -  Igor  Domingues  Pereira.doc  
+ 
+Observação:  a  associação  ocorre  durante  o  gerenciamento  de  ambientes.  Um  mesmo  
+recurso
+ 
+pode
+ 
+estar
+ 
+associado
+ 
+a
+ 
+vários
+ 
+ambientes
+ 
+e
+ 
+um
+ 
+mesmo
+ 
+ambiente
+ 
+pode
+ 
+possuir
+ 
+vários
+ 
+recursos.
+ 
+7.  Consulta  de  Ambientes  por  Recurso  7.1.  O  usuário  acessa  uma  funcionalidade  de  consulta  de  ambientes.  O  sistema  
+verifica
+ 
+a
+ 
+autenticação
+ 
+do
+ 
+usuário;
+ 
+sem
+ 
+autenticação
+ 
+válida,
+ 
+aplica-se
+ 
+o
+ 
+alternativo
+ 
+3.1.
+ 7.2.  O  usuário  informa  ou  seleciona  um  recurso  como  critério  de  consulta.  7.3.  O  sistema  identifica  o  recurso  selecionado.  Se  o  formato  for  inválido,  aplica-se  o  
+alternativo
+ 
+3.9.
+ 7.4.  O  sistema  consulta  os  ambientes  associados  ao  recurso.  Em  caso  de  falha,  
+aplica-se
+ 
+o
+ 
+alternativo
+ 
+3.12.
+ 7.5.  O  sistema  apresenta  os  ambientes  que  possuem  o  recurso  selecionado.  
+3.  FLUXOS  ALTERNATIVOS  
+3.1  Usuário  Não  Autenticado   
+Origem:  FB1.3,  em  cada  operação  dos  fluxos  1  a  6,  e  FB7.1.  Retomada:  após  autenticação  
+válida,
+ 
+o
+ 
+usuário
+ 
+reinicia
+ 
+o
+ 
+fluxo
+ 
+solicitado.
+ 
+Sem
+ 
+autenticação,
+ 
+a
+ 
+operação
+ 
+é
+ 
+encerrada
+ 
+sem
+ 
+acesso
+ 
+à
+ 
+funcionalidade.
+ 
+1.  O  usuário  tenta  acessar  a  funcionalidade  de  gerenciamento  de  recursos  sem  
+possuir
+ 
+autenticação
+ 
+válida.
+ 2.  O  sistema  identifica  que  não  existe  uma  autenticação  válida.  3.  O  sistema  impede  o  acesso  à  funcionalidade.  4.  O  sistema  retorna  a  condição  de  acesso  não  autorizado.  
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 10  
+NPI,  2026
+  
+
+PÁGINA 11
+ UniFil  -  Central  de  Reservas  Versão:  1.2  
+Especificação  de  Caso  de  Uso   Data:  14/10/2026  
+Especificação  de  Caso  de  Uso  Recursos  -  Igor  Domingues  Pereira.doc  
+ 
+3.2  Usuário  sem  Perfil  Autorizado  
+Origem:  FB1.3,  aplicado  às  operações  de  gerenciamento  dos  fluxos  1  a  6.  Encerramento:  acesso  
+negado;
+ 
+o
+ 
+usuário
+ 
+retorna
+ 
+à
+ 
+área
+ 
+permitida
+ 
+ao
+ 
+seu
+ 
+perfil,
+ 
+sem
+ 
+executar
+ 
+a
+ 
+operação.
+ 
+A
+ 
+consulta
+ 
+de
+ 
+ambientes
+ 
+do
+ 
+fluxo
+ 
+7
+ 
+segue
+ 
+as
+ 
+permissões
+ 
+da
+ 
+funcionalidade
+ 
+de
+ 
+ambientes.
+ 
+1.  O  usuário  está  autenticado,  porém  não  possui  perfil  Gestor  nem  Administrador.  2.  O  usuário  tenta  acessar  uma  operação  de  gerenciamento  de  recursos.  3.  O  sistema  verifica  as  permissões  do  usuário.  4.  O  sistema  identifica  que  o  usuário  não  possui  autorização.  5.  O  sistema  impede  a  realização  da  operação.  
+3.3  Nome  do  Recurso  Não  Informado    
+Origem:  FB2.7  ou  FB4.9,  na  validação  do  formulário.  Retomada:  FB2.5  (cadastro)  ou  FB4.7  
+(edição);
+ 
+após
+ 
+preencher
+ 
+o
+ 
+nome,
+ 
+o
+ 
+Gestor
+ 
+confirma
+ 
+novamente
+ 
+em
+ 
+FB2.6
+ 
+ou
+ 
+FB4.8.
+ 
+Este  fluxo  ocorre  durante  o  cadastro  ou  edição  de  um  recurso.  
+1.  O  Gestor  tenta  salvar  um  recurso  sem  informar  o  nome  ou  informa  somente  
+espaços.
+ 2.  O  sistema  executa  a  validação  dos  dados.  3.  O  sistema  identifica  que  o  nome  obrigatório  não  foi  informado.  4.  O  sistema  não  realiza  o  cadastro  ou  alteração.  5.  O  sistema  informa  que  o  nome  do  recurso  deve  ser  preenchido.  6.  O  Gestor  permanece  no  formulário  para  corrigir  os  dados.  
+3.4  Nome  do  Recurso  Acima  do  Limite  Permitido  
+Origem:  FB2.7  ou  FB4.9,  na  validação  do  formulário.  Retomada:  FB2.5  ou  FB4.7;  o  Gestor  reduz  
+o
+ 
+nome
+ 
+para
+ 
+até
+ 
+80
+ 
+caracteres
+ 
+e
+ 
+confirma
+ 
+novamente
+ 
+em
+ 
+FB2.6
+ 
+ou
+ 
+FB4.8.
+ 
+1.  O  Gestor  informa  um  nome  contendo  mais  de  80  caracteres.  2.  O  sistema  identifica  que  o  limite  permitido  foi  excedido.  3.  O  sistema  não  realiza  a  operação.  
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 11  
+NPI,  2026
+  
+
+PÁGINA 12
+ UniFil  -  Central  de  Reservas  Versão:  1.2  
+Especificação  de  Caso  de  Uso   Data:  14/10/2026  
+Especificação  de  Caso  de  Uso  Recursos  -  Igor  Domingues  Pereira.doc  
+ 
+4.  O  sistema  informa  que  os  dados  são  inválidos.  5.  O  Gestor  deve  corrigir  o  nome  e  realizar  novamente  a  operação.  
+3.5  Descrição  Acima  do  Limite  Permitido  
+Origem:  FB2.7  ou  FB4.9,  na  validação  do  formulário.  Retomada:  FB2.5  ou  FB4.7;  o  Gestor  reduz  
+a
+ 
+descrição
+ 
+para
+ 
+até
+ 
+255
+ 
+caracteres
+ 
+e
+ 
+confirma
+ 
+novamente
+ 
+em
+ 
+FB2.6
+ 
+ou
+ 
+FB4.8.
+ 
+1.  O  Gestor  informa  uma  descrição  contendo  mais  de  255  caracteres.  2.  O  sistema  identifica  que  o  limite  permitido  foi  excedido.  3.  O  sistema  não  realiza  o  cadastro  ou  alteração.  4.  O  sistema  informa  que  os  dados  são  inválidos.  5.  O  Gestor  deve  corrigir  a  descrição  e  realizar  novamente  a  operação.  
+3.6  Nome  de  Recurso  Duplicado  
+Origem:  FB2.10  ou  FB4.12,  na  verificação  de  unicidade.  Retomada:  FB2.5  ou  FB4.7;  o  Gestor  
+informa
+ 
+outro
+ 
+nome
+ 
+e
+ 
+confirma
+ 
+novamente
+ 
+em
+ 
+FB2.6
+ 
+ou
+ 
+FB4.8,
+ 
+repetindo
+ 
+as
+ 
+validações.
+ 
+Este  fluxo  pode  ocorrer  no  cadastro  ou  edição  de  um  recurso.  
+1.  O  Gestor  informa  um  nome  já  utilizado  por  outro  recurso.  2.  O  sistema  compara  o  nome  informado  com  os  recursos  existentes,  
+desconsiderando
+ 
+diferenças
+ 
+entre
+ 
+letras
+ 
+maiúsculas
+ 
+e
+ 
+minúsculas.
+ 3.  O  sistema  identifica  a  duplicidade.  4.  O  sistema  não  realiza  o  cadastro  ou  alteração.  5.  O  sistema  informa  que  já  existe  um  recurso  cadastrado  com  o  nome  informado.  6.  O  Gestor  deve  alterar  o  nome  antes  de  tentar  novamente.  
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 12  
+NPI,  2026
+  
+
+PÁGINA 13
+ UniFil  -  Central  de  Reservas  Versão:  1.2  
+Especificação  de  Caso  de  Uso   Data:  14/10/2026  
+Especificação  de  Caso  de  Uso  Recursos  -  Igor  Domingues  Pereira.doc  
+ 
+3.7  Recurso  Não  Encontrado  
+Origem:  FB3.5,  FB4.9  ou  FB5.7,  na  localização  do  recurso.  Retomada:  FB3.2,  FB4.2  ou  FB5.2,  
+respectivamente;
+ 
+a
+ 
+listagem
+ 
+é
+ 
+atualizada
+ 
+e
+ 
+o
+ 
+Gestor
+ 
+seleciona
+ 
+um
+ 
+recurso
+ 
+existente
+ 
+antes
+ 
+de
+ 
+repetir
+ 
+a
+ 
+ação.
+ 
+1.  O  Gestor  solicita  a  consulta,  edição  ou  exclusão  de  um  recurso.  2.  O  sistema  tenta  localizar  o  recurso  pelo  seu  identificador.  3.  O  sistema  não  encontra  o  recurso.  4.  O  sistema  não  realiza  a  operação.  5.  O  sistema  informa  que  o  recurso  não  foi  encontrado.  6.  O  sistema  mantém  ou  retorna  o  Gestor  para  a  listagem  de  recursos.  
+3.8  Exclusão  de  Recurso  Associado  a  Ambiente  
+Origem:  FB5.8,  na  verificação  de  vínculos  com  ambientes.  Retomada:  FB5.2,  com  o  recurso  
+preservado.
+ 
+Uma
+ 
+nova
+ 
+tentativa
+ 
+de
+ 
+exclusão
+ 
+repete
+ 
+a
+ 
+confirmação
+ 
+e
+ 
+todas
+ 
+as
+ 
+validações.
+ 
+1.  O  Gestor  solicita  a  exclusão  de  um  recurso.  2.  O  Gestor  confirma  a  operação.  3.  O  sistema  verifica  as  associações  existentes  entre  recursos  e  ambientes.  4.  O  sistema  identifica  que  o  recurso  está  associado  a  pelo  menos  um  ambiente.  5.  O  sistema  cancela  a  exclusão.  6.  O  sistema  informa  que  o  recurso  não  pode  ser  excluído  enquanto  possuir  
+associação
+ 
+com
+ 
+algum
+ 
+ambiente.
+ 7.  O  recurso  permanece  cadastrado  no  sistema.  
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 13  
+NPI,  2026
+  
+
+PÁGINA 14
+ UniFil  -  Central  de  Reservas  Versão:  1.2  
+Especificação  de  Caso  de  Uso   Data:  14/10/2026  
+Especificação  de  Caso  de  Uso  Recursos  -  Igor  Domingues  Pereira.doc  
+ 
+3.9  Identificador  de  Recurso  Inválido  
+Origem:  FB3.4,  FB4.9,  FB5.7,  FB6.6  ou  FB7.3,  na  identificação  ou  conversão  do  identificador.  
+Encerramento:
+ 
+a
+ 
+requisição
+ 
+inválida
+ 
+é
+ 
+rejeitada.
+ 
+Para
+ 
+tentar
+ 
+novamente,
+ 
+o
+ 
+usuário
+ 
+seleciona
+ 
+um
+ 
+recurso
+ 
+válido
+ 
+no
+ 
+fluxo
+ 
+correspondente.
+ 
+1.  Uma  operação  é  realizada  utilizando  um  identificador  de  recurso  em  formato  
+inválido.
+ 2.  O  sistema  identifica  que  o  identificador  não  corresponde  ao  formato  esperado.  3.  O  sistema  não  executa  a  operação.  4.  O  sistema  informa  que  a  requisição  é  inválida.  
+3.10  Recurso  Informado  na  Associação  com  Ambiente  Não  Existe  
+Origem:  FB6.7,  na  validação  dos  recursos  do  ambiente.  Retomada:  FB6.4;  o  Gestor  corrige  a  
+seleção
+ 
+e
+ 
+confirma
+ 
+em
+ 
+FB6.5.
+ 
+A
+ 
+associação
+ 
+não
+ 
+é
+ 
+concluída
+ 
+enquanto
+ 
+houver
+ 
+recurso
+ 
+inexistente.
+ 
+Este  fluxo  ocorre  durante  o  cadastro  ou  edição  de  um  ambiente.  
+1.  O  sistema  recebe  a  relação  de  recursos  a  serem  associados  ao  ambiente.  2.  O  sistema  verifica  os  identificadores  informados.  3.  Um  ou  mais  identificadores  não  correspondem  a  recursos  cadastrados.  4.  O  sistema  não  conclui  a  associação.  5.  O  sistema  informa  que  existem  recursos  inválidos  ou  inexistentes.  6.  O  cadastro  ou  alteração  deve  ser  corrigido  antes  de  ser  concluído.  
+3.11  Nenhum  Resultado  Encontrado  no  Filtro  
+Origem:  FB1.8,  na  aplicação  do  filtro  à  listagem.  Retomada:  FB1.7;  o  Gestor  altera  ou  remove  o  
+termo
+ 
+e
+ 
+o
+ 
+sistema
+ 
+reaplica
+ 
+o
+ 
+filtro
+ 
+em
+ 
+FB1.8.
+ 
+1.  O  Gestor  informa  um  termo  no  filtro  de  recursos.  2.  O  sistema  compara  o  termo  informado  com  os  nomes  e  descrições  apresentados.  3.  Nenhum  recurso  corresponde  ao  critério  informado.  
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 14  
+NPI,  2026
+  
+
+PÁGINA 15
+ UniFil  -  Central  de  Reservas  Versão:  1.2  
+Especificação  de  Caso  de  Uso   Data:  14/10/2026  
+Especificação  de  Caso  de  Uso  Recursos  -  Igor  Domingues  Pereira.doc  
+ 
+4.  O  sistema  apresenta  a  listagem  sem  resultados.  5.  O  Gestor  pode  alterar  ou  remover  o  filtro  para  visualizar  novamente  os  recursos.  
+3.12  Erro  Interno  do  Sistema  
+Origem:  FB1.4,  FB2.12,  FB3.5,  FB4.13,  FB5.9,  FB6.8,  FB6.10  ou  FB7.4,  durante  leitura  ou  
+gravação.
+ 
+Encerramento:
+ 
+o
+ 
+sistema
+ 
+informa
+ 
+a
+ 
+falha.
+ 
+Antes
+ 
+de
+ 
+repetir
+ 
+a
+ 
+operação,
+ 
+o
+ 
+usuário
+ 
+atualiza
+ 
+a
+ 
+consulta
+ 
+para
+ 
+conferir
+ 
+o
+ 
+estado
+ 
+atual
+ 
+dos
+ 
+dados.
+ 
+1.  O  Gestor  executa  uma  operação  relacionada  ao  gerenciamento  de  recursos.  2.  Ocorre  uma  falha  inesperada  durante  o  processamento.  3.  O  sistema  não  conclui  a  operação.  4.  O  sistema  informa  que  não  foi  possível  concluir  a  solicitação.  5.  Os  dados  não  devem  ser  considerados  alterados  enquanto  a  operação  não  for  
+concluída
+ 
+com
+ 
+sucesso.
+ 
+ 
+4.  SUBFLUXOS  
+4.1  Validação  dos  Dados  do  Recurso  
+Invocação:  FB2.7  (cadastro)  e  FB4.9  (edição).  Ao  concluir  as  validações,  retorna  ao  próximo  
+passo
+ 
+do
+ 
+fluxo
+ 
+de
+ 
+origem;
+ 
+em
+ 
+caso
+ 
+de
+ 
+inconsistência,
+ 
+aciona
+ 
+o
+ 
+alternativo
+ 
+3.3,
+ 
+3.4,
+ 
+3.5
+ 
+ou
+ 
+3.6.
+ 
+1.  O  sistema  recebe  os  dados  informados  pelo  Gestor.  2.  O  sistema  verifica  se  o  nome  foi  informado.  3.  O  sistema  remove  espaços  existentes  no  início  e  no  final  do  nome.  4.  O  sistema  verifica  se  o  nome  resultante  possui  conteúdo  válido.  5.  O  sistema  verifica  se  o  nome  possui  no  máximo  80  caracteres.  6.  O  sistema  verifica  se  a  descrição  possui  no  máximo  255  caracteres.  7.  Caso  a  descrição  esteja  vazia  ou  contenha  apenas  espaços,  o  sistema  considera  
+o
+ 
+campo
+ 
+como
+ 
+não
+ 
+informado.
+ 
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 15  
+NPI,  2026
+  
+
+PÁGINA 16
+ UniFil  -  Central  de  Reservas  Versão:  1.2  
+Especificação  de  Caso  de  Uso   Data:  14/10/2026  
+Especificação  de  Caso  de  Uso  Recursos  -  Igor  Domingues  Pereira.doc  
+ 
+8.  O  sistema  verifica  se  existe  outro  recurso  com  o  mesmo  nome,  desconsiderando  
+diferenças
+ 
+entre
+ 
+letras
+ 
+maiúsculas
+ 
+e
+ 
+minúsculas.
+ 9.  Caso  todas  as  validações  sejam  atendidas,  o  sistema  permite  a  continuidade  da  
+operação.
+ 10.  Caso  alguma  validação  não  seja  atendida,  o  sistema  interrompe  a  operação  e  
+direciona
+ 
+para
+ 
+o
+ 
+fluxo
+ 
+alternativo
+ 
+correspondente.
+ 
+4.2  Validação  para  Exclusão  de  Recurso  
+Invocação:  FB5.7  e  FB5.8.  Após  validar  existência  e  ausência  de  vínculos,  retorna  a  FB5.9;  caso  
+contrário,
+ 
+aciona
+ 
+o
+ 
+alternativo
+ 
+3.7,
+ 
+3.8
+ 
+ou
+ 
+3.9.
+ 
+1.  O  sistema  identifica  o  recurso  solicitado  para  exclusão.  2.  O  sistema  verifica  se  o  recurso  existe.  3.  O  sistema  verifica  se  existem  ambientes  associados  ao  recurso.  4.  Caso  existam  associações,  o  sistema  não  permite  a  exclusão.  5.  Caso  não  existam  associações,  o  sistema  permite  a  continuidade  da  operação  de  
+exclusão.
+ 
+4.3  Validação  da  Associação  entre  Ambiente  e  Recursos  
+Invocação:  FB6.7.  Com  os  recursos  válidos,  retorna  a  FB6.8;  identificador  inválido  ou  recurso  
+inexistente
+ 
+aciona
+ 
+o
+ 
+alternativo
+ 
+3.9
+ 
+ou
+ 
+3.10.
+ 
+1.  O  sistema  recebe  a  relação  dos  identificadores  dos  recursos  selecionados  para  o  
+ambiente.
+ 2.  Caso  nenhuma  relação  seja  informada  ou  a  relação  esteja  vazia,  o  sistema  
+considera
+ 
+que
+ 
+o
+ 
+ambiente
+ 
+não
+ 
+possuirá
+ 
+recursos
+ 
+associados.
+ 3.  Caso  existam  recursos  selecionados,  o  sistema  verifica  individualmente  se  cada  
+recurso
+ 
+existe.
+ 4.  Caso  todos  os  recursos  existam,  o  sistema  permite  o  registro  das  associações.  
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 16  
+NPI,  2026
+  
+
+PÁGINA 17
+ UniFil  -  Central  de  Reservas  Versão:  1.2  
+Especificação  de  Caso  de  Uso   Data:  14/10/2026  
+Especificação  de  Caso  de  Uso  Recursos  -  Igor  Domingues  Pereira.doc  
+ 
+5.  Caso  algum  recurso  não  exista,  o  sistema  interrompe  a  operação  e  informa  a  
+inconsistência.
+ 
+ 
+5.  REGRAS  DE  NEGÓCIO   
+●  Somente  usuários  autenticados  com  perfil  Gestor  ou  Administrador  podem  realizar  
+operações
+ 
+de
+ 
+gerenciamento
+ 
+de
+ 
+recursos.
+ ●  O  nome  do  recurso  é  obrigatório.  ●  O  nome  do  recurso  deve  possuir  no  máximo  80  caracteres.  ●  A  descrição  do  recurso  é  opcional  e  deve  possuir  no  máximo  255  caracteres.  ●  Espaços  existentes  no  início  e  no  final  do  nome  devem  ser  removidos  antes  do  
+armazenamento.
+ ●  Uma  descrição  vazia  ou  composta  somente  por  espaços  deve  ser  considerada  
+como
+ 
+não
+ 
+informada.
+ ●  Não  podem  existir  dois  recursos  com  o  mesmo  nome,  independentemente  da  
+utilização
+ 
+de
+ 
+letras
+ 
+maiúsculas
+ 
+ou
+ 
+minúsculas.
+ ●  Os  recursos  devem  ser  apresentados  em  ordem  alfabética  pelo  nome.  ●  Um  recurso  associado  a  um  ou  mais  ambientes  não  pode  ser  excluído.  ●  Um  ambiente  pode  possuir  nenhum,  um  ou  vários  recursos  associados.  ●  Um  recurso  pode  estar  associado  a  nenhum,  um  ou  vários  ambientes.  ●  Todos  os  recursos  informados  durante  o  cadastro  ou  edição  de  um  ambiente  
+devem
+ 
+existir
+ 
+no
+ 
+sistema.
+ ●  Caso  nenhum  recurso  seja  informado  durante  o  cadastro  ou  edição  de  um  
+ambiente,
+ 
+o
+ 
+ambiente
+ 
+deve
+ 
+permanecer
+ 
+sem
+ 
+recursos
+ 
+associados.
+ 
+ 
+6.  CONDIÇÕES  PRÉVIAS  
+1.  O  sistema  deve  estar  disponível.  2.  O  usuário  deve  estar  autenticado.  
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 17  
+NPI,  2026
+  
+
+PÁGINA 18
+ UniFil  -  Central  de  Reservas  Versão:  1.2  
+Especificação  de  Caso  de  Uso   Data:  14/10/2026  
+Especificação  de  Caso  de  Uso  Recursos  -  Igor  Domingues  Pereira.doc  
+ 
+3.  Para  cadastrar,  editar  ou  excluir  recursos,  o  usuário  deve  possuir  perfil  Gestor  ou  
+Administrador.
+ 4.  Para  operações  de  edição,  consulta  ou  exclusão,  o  recurso  deve  estar  
+previamente
+ 
+cadastrado.
+ 
+  
+7.  CONDIÇÕES  POSTERIORES  
+7.1  Cadastro  
+Após  a  conclusão  do  cadastro:  
+●  O  recurso  estará  armazenado  no  sistema;  ●  O  recurso  possuirá  um  identificador  único  gerado  pelo  sistema;  ●  O  recurso  estará  disponível  na  listagem;  ●  O  recurso  poderá  ser  posteriormente  associado  a  ambientes.  
+7.2  Edição  
+Após  a  conclusão  da  edição:  
+●  As  novas  informações  do  recurso  estarão  armazenadas;  ●  A  listagem  será  atualizada;  ●  As  associações  já  existentes  com  ambientes  serão  mantidas,  uma  vez  que  
+nenhuma
+ 
+regra
+ 
+da
+ 
+implementação
+ 
+apresentada
+ 
+determina
+ 
+sua
+ 
+remoção
+ 
+pela
+ 
+simples
+ 
+alteração
+ 
+do
+ 
+nome
+ 
+ou
+ 
+descrição.
+ 
+7.3  Exclusão  
+Após  uma  exclusão  concluída:  
+●  O  recurso  deixará  de  existir  no  sistema;  ●  O  recurso  deixará  de  ser  apresentado  na  listagem.  
+A  exclusão  somente  poderá  ocorrer  quando  não  existir  associação  do  recurso  com  
+ambientes.
+ 
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 18  
+NPI,  2026
+  
+
+PÁGINA 19
+ UniFil  -  Central  de  Reservas  Versão:  1.2  
+Especificação  de  Caso  de  Uso   Data:  14/10/2026  
+Especificação  de  Caso  de  Uso  Recursos  -  Igor  Domingues  Pereira.doc  
+ 
+7.4  Associação  com  Ambiente  
+Após  uma  associação  concluída:  
+●  Os  recursos  selecionados  estarão  vinculados  ao  ambiente;  ●  O  ambiente  poderá  ser  localizado  através  da  consulta  baseada  no  recurso  
+associado.
+ 
+  
+8.  PONTOS  DE  EXTENSÃO  
+8.1  Gerenciar  Ambientes  
+O  caso  de  uso  Suc_Gerenciar_Recursos  possui  relacionamento  com  o  
+gerenciamento
+ 
+de
+ 
+ambientes,
+ 
+pois
+ 
+os
+ 
+recursos
+ 
+cadastrados
+ 
+podem
+ 
+ser
+ 
+selecionados
+ 
+durante
+ 
+o
+ 
+cadastro
+ 
+ou
+ 
+edição
+ 
+de
+ 
+um
+ 
+ambiente.
+ 
+A  criação  e  manutenção  da  associação  entre  recursos  e  ambientes  deve  ser  
+tratada
+ 
+no
+ 
+caso
+ 
+de
+ 
+uso
+ 
+responsável
+ 
+pelo
+ 
+gerenciamento
+ 
+de
+ 
+ambientes.
+ 
+8.2  Consultar  Ambientes  
+Os  recursos  também  podem  ser  utilizados  como  critério  para  consulta  de  
+ambientes,
+ 
+permitindo
+ 
+obter
+ 
+ambientes
+ 
+que
+ 
+possuam
+ 
+determinado
+ 
+recurso
+ 
+associado.
+ 
+ 
+9.  REQUISITOS  ESPECIAIS  
+ O  caso  de  uso  não  possui  requisitos  especiais.  
+ 
+10.  INFORMAÇÕES  ADICIONAIS  
+ O  gerenciamento  de  recursos  é  responsável  pelo  controle  dos  recursos  
+disponíveis
+ 
+no
+ 
+sistema,
+ 
+permitindo
+ 
+o
+ 
+cadastro,
+ 
+consulta,
+ 
+edição
+ 
+e
+ 
+exclusão
+ 
+dessas
+ 
+informações.
+ 
+Os
+ 
+recursos
+ 
+cadastrados
+ 
+podem
+ 
+ser
+ 
+associados
+ 
+aos
+ 
+ambientes
+ 
+e
+ 
+utilizados
+ 
+como
+ 
+critério
+ 
+para
+ 
+consulta
+ 
+de
+ 
+ambientes
+ 
+disponíveis
+ 
+no
+ 
+sistema.
+ 
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 19  
+NPI,  2026
+  
+
+PÁGINA 20
+ UniFil  -  Central  de  Reservas  Versão:  1.2  
+Especificação  de  Caso  de  Uso   Data:  14/10/2026  
+Especificação  de  Caso  de  Uso  Recursos  -  Igor  Domingues  Pereira.doc  
+ 
+A  exclusão  de  um  recurso  somente  é  permitida  quando  ele  não  estiver  associado  
+a
+ 
+nenhum
+ 
+ambiente,
+ 
+garantindo
+ 
+a
+ 
+integridade
+ 
+das
+ 
+informações
+ 
+e
+ 
+dos
+ 
+relacionamentos
+ 
+existentes
+ 
+no
+ 
+sistema.
+ 
+ 
+Figura  1  –  Diagrama  de  Caso  de  Uso
+ 
+ 
+Fonte :  O  Autor.
+ 
+  
+Confidencial
+  
+ 
+ 
+ 
+ 
+©Núcleo
+ 
+de
+ 
+Prática
+ 
+de
+ 
+Informática
+ 
+ 20  
+NPI,  2026
+  

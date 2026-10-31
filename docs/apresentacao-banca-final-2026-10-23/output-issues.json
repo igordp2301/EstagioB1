@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "presentation": {
+    "id": "1aRccuqmzNq10WmlvZ-26PCEH6EdWONDZdIRVeEfDrpo",
+    "title": "Apresentação Banca - Central de Reservas",
+    "revisionId": "0sl4mEoVXNIUAQ",
+    "slideCount": 29
+  },
+  "snapshotSha256": "e126d5bdba39e5b2446a1e6ca4d13ed344ea94623903df5ab0874d4591fc295a",
+  "summary": {
+    "totalIssues": 0,
+    "reportedIssues": 0,
+    "truncated": false,
+    "bySeverity": {},
+    "byCode": {}
+  },
+  "issues": []
+}

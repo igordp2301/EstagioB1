@@ -1,0 +1,264 @@
+{
+  "values": {},
+  "rowHeights": {
+    "11": 50,
+    "12": 50,
+    "13": 50,
+    "14": 60,
+    "15": 50,
+    "16": 50,
+    "17": 50,
+    "18": 50,
+    "19": 50,
+    "20": 50,
+    "21": 50,
+    "22": 60,
+    "23": 50,
+    "24": 50,
+    "25": 50,
+    "26": 50,
+    "27": 50,
+    "28": 50,
+    "29": 50,
+    "30": 50
+  },
+  "bars": {
+    "11": [
+      "L"
+    ],
+    "12": [
+      "N"
+    ],
+    "13": [
+      "Q"
+    ],
+    "14": [
+      "T"
+    ],
+    "15": [
+      "T"
+    ],
+    "16": [
+      "Y"
+    ],
+    "17": [
+      "AC"
+    ],
+    "18": [
+      "AC"
+    ],
+    "19": [
+      "AC"
+    ],
+    "20": [
+      "AD"
+    ],
+    "21": [
+      "AI"
+    ],
+    "22": [
+      "AW"
+    ],
+    "23": [
+      "AW"
+    ],
+    "24": [
+      "AM"
+    ],
+    "25": [
+      "AR"
+    ],
+    "26": [
+      "AX",
+      "AY"
+    ],
+    "27": [
+      "AX",
+      "AY"
+    ],
+    "28": [
+      "AY"
+    ],
+    "29": [
+      "AY"
+    ],
+    "30": []
+  },
+  "removeMerges": [
+    "J11:L11",
+    "L12:M12",
+    "M13:N13",
+    "N14:P14",
+    "O15:Q15",
+    "Q16:R16",
+    "R17:S17",
+    "R18:S18",
+    "S19:T19",
+    "AL11:AL30"
+  ],
+  "tasks": [
+    [
+      11,
+      "- Pedidos do investidor e espec. suplementar\n25 e 26/02/2026",
+      [
+        "2026-02-25",
+        "2026-02-26"
+      ],
+      "Históricos de revisão dos dois documentos."
+    ],
+    [
+      12,
+      "- Documento de Visão\n05/03/2026",
+      [
+        "2026-03-05"
+      ],
+      "Histórico de revisão do Documento de Visão."
+    ],
+    [
+      13,
+      "- Glossário inicial\n27/03/2026",
+      [
+        "2026-03-27"
+      ],
+      "Histórico de revisão do Glossário, versão 1.0."
+    ],
+    [
+      14,
+      "- Protótipos e workflow no plano\n11/04/2026",
+      [
+        "2026-04-11"
+      ],
+      "Conteúdo do Plano de Estágio entregue em 11/04; data do registro, não da criação de cada desenho."
+    ],
+    [
+      15,
+      "- Plano de Estágio entregue\n11/04/2026",
+      [
+        "2026-04-11"
+      ],
+      "Metadados da versão DOCX do Plano de Estágio, 11/04/2026."
+    ],
+    [
+      16,
+      "- Casos de uso: usuários e ambientes\n08/05/2026",
+      [
+        "2026-05-08"
+      ],
+      "Históricos de revisão das especificações, versão 1.0."
+    ],
+    [
+      17,
+      "- Modelagem e revisão do plano/glossário\n01/06/2026",
+      [
+        "2026-06-01"
+      ],
+      "Plano versão 2.0 de 01/06 e revisão 2.0 do Glossário."
+    ],
+    [
+      18,
+      "- API, autenticação e banco de dados\n02/06/2026",
+      [
+        "2026-06-02"
+      ],
+      "Git 7725236: registro inicial das implementações."
+    ],
+    [
+      19,
+      "- CRUD de usuários e ambientes\n02/06/2026",
+      [
+        "2026-06-02"
+      ],
+      "Git 7725236."
+    ],
+    [
+      20,
+      "- Interface conforme protótipos\n08/06/2026",
+      [
+        "2026-06-08"
+      ],
+      "Git 05a22e3."
+    ],
+    [
+      21,
+      "- Dashboard e ajustes para pré-banca\n08/07/2026",
+      [
+        "2026-07-08"
+      ],
+      "Git 6277f8b; marco de ajustes, não data da apresentação."
+    ],
+    [
+      22,
+      "- Reservas, notificações e tela de recursos\n05/10/2026",
+      [
+        "2026-10-05"
+      ],
+      "Git 1865a5a."
+    ],
+    [
+      23,
+      "- Gerenciamento de regras\n07/10/2026",
+      [
+        "2026-10-07"
+      ],
+      "Git 8f43af3."
+    ],
+    [
+      24,
+      "- Especificação de reservas\n06/08/2026",
+      [
+        "2026-08-06"
+      ],
+      "Histórico da especificação de reservas, versão 1.0."
+    ],
+    [
+      25,
+      "- Especificação de recursos\n02/09/2026",
+      [
+        "2026-09-02"
+      ],
+      "Histórico da especificação de recursos, versão 1.0."
+    ],
+    [
+      26,
+      "- Revisão dos cinco casos de uso\n14 a 15/10/2026",
+      [
+        "2026-10-14",
+        "2026-10-15"
+      ],
+      "Históricos de revisão e registros de correções dos documentos."
+    ],
+    [
+      27,
+      "- Revisão dos diagramas e validações\n14 a 16/10/2026",
+      [
+        "2026-10-14",
+        "2026-10-16"
+      ],
+      "Registros locais das revisões de sequência e classe/ORM."
+    ],
+    [
+      28,
+      "- Relatório de estágio revisado\n15 a 16/10/2026",
+      [
+        "2026-10-15",
+        "2026-10-16"
+      ],
+      "Criação e atualização da versão revisada no Drive."
+    ],
+    [
+      29,
+      "- Relato de estágio\n19 a 20/10/2026",
+      [
+        "2026-10-19",
+        "2026-10-20"
+      ],
+      "Geração local em 19/10 e atualização do relato no Drive em 20/10."
+    ],
+    [
+      30,
+      "- Entrega e apresentação final\nData a confirmar",
+      [],
+      "Nenhuma data confirmada nas fontes consultadas."
+    ]
+  ]
+}

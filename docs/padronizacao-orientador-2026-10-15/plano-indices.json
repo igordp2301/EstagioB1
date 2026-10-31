@@ -1,0 +1,1466 @@
+{
+  "usuarios": {
+    "documentId": "1ABf5vGK5QQv-qb-757xjDFw8e09L4SHtBmAdHiqz8-E",
+    "revisionId": "AHj4eMRys7Rh8QKlwy6pwlfmpy3bc6hsRoJ_1OzMb60wun4cybdN_WEUm4OqUqicyMXnpfpYS5kVxjOAH1kpN0W6bRdIr8A5jIk_BF1boS0",
+    "tabId": "t.0",
+    "entries": [
+      {
+        "label": "1. BREVE DESCRIÇÃO",
+        "old": "4",
+        "start": 625,
+        "end": 626,
+        "matches": [
+          4
+        ],
+        "new": "4"
+      },
+      {
+        "label": "2. Fluxo Básico de Eventos",
+        "old": "4",
+        "start": 654,
+        "end": 655,
+        "matches": [
+          4
+        ],
+        "new": "4"
+      },
+      {
+        "label": "2.1. Listagem de usuários",
+        "old": "4",
+        "start": 682,
+        "end": 683,
+        "matches": [
+          4
+        ],
+        "new": "4"
+      },
+      {
+        "label": "2.2. Cadastro de usuário",
+        "old": "4",
+        "start": 709,
+        "end": 710,
+        "matches": [
+          4
+        ],
+        "new": "4"
+      },
+      {
+        "label": "2.3. Visualização de usuário",
+        "old": "5",
+        "start": 740,
+        "end": 741,
+        "matches": [
+          5
+        ],
+        "new": "5"
+      },
+      {
+        "label": "2.4. Edição de usuário",
+        "old": "5",
+        "start": 765,
+        "end": 766,
+        "matches": [
+          5
+        ],
+        "new": "5"
+      },
+      {
+        "label": "2.5. Inativação de usuário",
+        "old": "5",
+        "start": 794,
+        "end": 795,
+        "matches": [
+          5
+        ],
+        "new": "5"
+      },
+      {
+        "label": "2.6. Reativação de usuário",
+        "old": "5",
+        "start": 823,
+        "end": 824,
+        "matches": [
+          5
+        ],
+        "new": "5"
+      },
+      {
+        "label": "3. Fluxos Alternativos",
+        "old": "6",
+        "start": 848,
+        "end": 849,
+        "matches": [
+          6
+        ],
+        "new": "6"
+      },
+      {
+        "label": "3.1. Tentativa de cadastro ou edição com dados inválidos",
+        "old": "6",
+        "start": 907,
+        "end": 908,
+        "matches": [
+          6
+        ],
+        "new": "6"
+      },
+      {
+        "label": "3.2. E-mail já cadastrado",
+        "old": "6",
+        "start": 935,
+        "end": 936,
+        "matches": [
+          6
+        ],
+        "new": "6"
+      },
+      {
+        "label": "3.3. Usuário não autenticado ou sem permissão",
+        "old": "6",
+        "start": 983,
+        "end": 984,
+        "matches": [
+          6
+        ],
+        "new": "6"
+      },
+      {
+        "label": "3.4. Usuário não encontrado",
+        "old": "6",
+        "start": 1013,
+        "end": 1014,
+        "matches": [
+          6
+        ],
+        "new": "6"
+      },
+      {
+        "label": "3.5. Desistência da operação",
+        "old": "7",
+        "start": 1044,
+        "end": 1045,
+        "matches": [
+          7
+        ],
+        "new": "7"
+      },
+      {
+        "label": "3.6. Nenhum usuário encontrado",
+        "old": "7",
+        "start": 1077,
+        "end": 1078,
+        "matches": [
+          7
+        ],
+        "new": "7"
+      },
+      {
+        "label": "3.7. Identificador inválido ou falha no processamento",
+        "old": "7",
+        "start": 1133,
+        "end": 1134,
+        "matches": [
+          7
+        ],
+        "new": "7"
+      },
+      {
+        "label": "4. Subfluxos",
+        "old": "7",
+        "start": 1148,
+        "end": 1149,
+        "matches": [
+          7
+        ],
+        "new": "7"
+      },
+      {
+        "label": "4.1. Validação dos dados do usuário",
+        "old": "7",
+        "start": 1186,
+        "end": 1187,
+        "matches": [
+          7
+        ],
+        "new": "7"
+      },
+      {
+        "label": "5. CENÁRIOS CHAVE",
+        "old": "8",
+        "start": 1206,
+        "end": 1207,
+        "matches": [
+          8
+        ],
+        "new": "8"
+      },
+      {
+        "label": "6. CONDIÇÕES PRÉVIAS",
+        "old": "8",
+        "start": 1229,
+        "end": 1230,
+        "matches": [
+          8
+        ],
+        "new": "8"
+      },
+      {
+        "label": "6.1. Acesso à Plataforma",
+        "old": "8",
+        "start": 1256,
+        "end": 1257,
+        "matches": [
+          8
+        ],
+        "new": "8"
+      },
+      {
+        "label": "6.2. Banco de Dados Disponível",
+        "old": "8",
+        "start": 1289,
+        "end": 1290,
+        "matches": [
+          8
+        ],
+        "new": "8"
+      },
+      {
+        "label": "6.3. Aplicação Inicializada",
+        "old": "8",
+        "start": 1319,
+        "end": 1320,
+        "matches": [
+          8
+        ],
+        "new": "8"
+      },
+      {
+        "label": "7. CONDIÇÕES POSTERIORES",
+        "old": "9",
+        "start": 1346,
+        "end": 1347,
+        "matches": [
+          9
+        ],
+        "new": "9"
+      },
+      {
+        "label": "7.1. Atualização do Banco de Dados",
+        "old": "9",
+        "start": 1383,
+        "end": 1384,
+        "matches": [
+          9
+        ],
+        "new": "9"
+      },
+      {
+        "label": "7.2. Atualização da Interface",
+        "old": "9",
+        "start": 1415,
+        "end": 1416,
+        "matches": [
+          9
+        ],
+        "new": "9"
+      },
+      {
+        "label": "7.3. Persistência dos dados",
+        "old": "9",
+        "start": 1445,
+        "end": 1446,
+        "matches": [
+          9
+        ],
+        "new": "9"
+      },
+      {
+        "label": "8. PONTOS DE EXTENSÃO",
+        "old": "9",
+        "start": 1469,
+        "end": 1470,
+        "matches": [
+          9
+        ],
+        "new": "9"
+      },
+      {
+        "label": "9. REQUISITOS ESPECIAIS",
+        "old": "9",
+        "start": 1495,
+        "end": 1496,
+        "matches": [
+          9
+        ],
+        "new": "9"
+      },
+      {
+        "label": "10. INFORMAÇÕES ADICIONAIS",
+        "old": "10",
+        "start": 1524,
+        "end": 1526,
+        "matches": [
+          10
+        ],
+        "new": "10"
+      }
+    ]
+  },
+  "ambientes": {
+    "documentId": "1PT9C3fHP502LjS7paOFBkXdxVL2xSeedVobfN7lm7q8",
+    "revisionId": "AHj4eMRZFwVBvE1oJFaMUKX-QbcMt0Z_GutydSo4H1PWgQxBPPBnnIgQ7vuPIqx0byNlPOB6pQdCWmUrfAPA5nYbAekTLOA05gKC-46Tn4g",
+    "tabId": "t.0",
+    "entries": [
+      {
+        "label": "1. BREVE DESCRIÇÃO",
+        "old": "4",
+        "start": 625,
+        "end": 626,
+        "matches": [
+          4
+        ],
+        "new": "4"
+      },
+      {
+        "label": "2. Fluxo Básico de Eventos",
+        "old": "4",
+        "start": 654,
+        "end": 655,
+        "matches": [
+          4
+        ],
+        "new": "4"
+      },
+      {
+        "label": "2.1. Listagem de ambientes",
+        "old": "4",
+        "start": 683,
+        "end": 684,
+        "matches": [
+          4
+        ],
+        "new": "4"
+      },
+      {
+        "label": "2.2. Cadastro de ambiente",
+        "old": "4",
+        "start": 711,
+        "end": 712,
+        "matches": [
+          4
+        ],
+        "new": "4"
+      },
+      {
+        "label": "2.3. Visualização de ambiente",
+        "old": "5",
+        "start": 743,
+        "end": 744,
+        "matches": [
+          5
+        ],
+        "new": "5"
+      },
+      {
+        "label": "2.4. Edição de ambiente",
+        "old": "5",
+        "start": 769,
+        "end": 770,
+        "matches": [
+          5
+        ],
+        "new": "5"
+      },
+      {
+        "label": "2.5. Inativação de ambiente",
+        "old": "5",
+        "start": 799,
+        "end": 800,
+        "matches": [
+          5
+        ],
+        "new": "5"
+      },
+      {
+        "label": "2.6. Reativação de ambiente",
+        "old": "5",
+        "start": 829,
+        "end": 830,
+        "matches": [
+          5
+        ],
+        "new": "5"
+      },
+      {
+        "label": "3. Fluxos Alternativos",
+        "old": "6",
+        "start": 854,
+        "end": 855,
+        "matches": [
+          6
+        ],
+        "new": "6"
+      },
+      {
+        "label": "3.1. Tentativa de cadastro ou edição com dados inválidos",
+        "old": "6",
+        "start": 913,
+        "end": 914,
+        "matches": [
+          6
+        ],
+        "new": "6"
+      },
+      {
+        "label": "3.2. Nome de ambiente já cadastrado",
+        "old": "6",
+        "start": 951,
+        "end": 952,
+        "matches": [
+          6
+        ],
+        "new": "6"
+      },
+      {
+        "label": "3.3. Recurso selecionado não encontrado",
+        "old": "6",
+        "start": 993,
+        "end": 994,
+        "matches": [
+          6
+        ],
+        "new": "6"
+      },
+      {
+        "label": "3.4. Usuário não autenticado ou sem permissão",
+        "old": "6",
+        "start": 1041,
+        "end": 1042,
+        "matches": [
+          6
+        ],
+        "new": "6"
+      },
+      {
+        "label": "3.5. Ambiente não encontrado",
+        "old": "7",
+        "start": 1072,
+        "end": 1073,
+        "matches": [
+          7
+        ],
+        "new": "7"
+      },
+      {
+        "label": "3.6. Desistência da operação",
+        "old": "7",
+        "start": 1103,
+        "end": 1104,
+        "matches": [
+          7
+        ],
+        "new": "7"
+      },
+      {
+        "label": "3.7. Nenhum ambiente encontrado",
+        "old": "7",
+        "start": 1137,
+        "end": 1138,
+        "matches": [
+          7
+        ],
+        "new": "7"
+      },
+      {
+        "label": "3.8. Identificador inválido ou falha no processamento",
+        "old": "7",
+        "start": 1193,
+        "end": 1194,
+        "matches": [
+          7
+        ],
+        "new": "7"
+      },
+      {
+        "label": "4. Subfluxos",
+        "old": "7",
+        "start": 1208,
+        "end": 1209,
+        "matches": [
+          7
+        ],
+        "new": "7"
+      },
+      {
+        "label": "4.1. Validação dos dados do ambiente",
+        "old": "7",
+        "start": 1247,
+        "end": 1248,
+        "matches": [
+          7
+        ],
+        "new": "7"
+      },
+      {
+        "label": "5. CENÁRIOS CHAVE",
+        "old": "8",
+        "start": 1267,
+        "end": 1268,
+        "matches": [
+          8
+        ],
+        "new": "8"
+      },
+      {
+        "label": "6. CONDIÇÕES PRÉVIAS",
+        "old": "8",
+        "start": 1290,
+        "end": 1291,
+        "matches": [
+          8
+        ],
+        "new": "8"
+      },
+      {
+        "label": "6.1. Acesso à Plataforma",
+        "old": "8",
+        "start": 1317,
+        "end": 1318,
+        "matches": [
+          8
+        ],
+        "new": "8"
+      },
+      {
+        "label": "6.2. Banco de Dados Disponível",
+        "old": "9",
+        "start": 1350,
+        "end": 1351,
+        "matches": [
+          9
+        ],
+        "new": "9"
+      },
+      {
+        "label": "6.3. Aplicação Inicializada",
+        "old": "9",
+        "start": 1380,
+        "end": 1381,
+        "matches": [
+          9
+        ],
+        "new": "9"
+      },
+      {
+        "label": "6.4. Permissão de acesso",
+        "old": "9",
+        "start": 1407,
+        "end": 1408,
+        "matches": [
+          9
+        ],
+        "new": "9"
+      },
+      {
+        "label": "7. CONDIÇÕES POSTERIORES",
+        "old": "9",
+        "start": 1434,
+        "end": 1435,
+        "matches": [
+          9
+        ],
+        "new": "9"
+      },
+      {
+        "label": "7.1. Atualização do Banco de Dados",
+        "old": "9",
+        "start": 1471,
+        "end": 1472,
+        "matches": [
+          9
+        ],
+        "new": "9"
+      },
+      {
+        "label": "7.2. Atualização da Interface",
+        "old": "9",
+        "start": 1503,
+        "end": 1504,
+        "matches": [
+          9
+        ],
+        "new": "9"
+      },
+      {
+        "label": "7.3. Persistência dos dados",
+        "old": "9",
+        "start": 1533,
+        "end": 1534,
+        "matches": [
+          9
+        ],
+        "new": "9"
+      },
+      {
+        "label": "8. PONTOS DE EXTENSÃO",
+        "old": "9",
+        "start": 1557,
+        "end": 1558,
+        "matches": [
+          9
+        ],
+        "new": "9"
+      },
+      {
+        "label": "9. REQUISITOS ESPECIAIS",
+        "old": "10",
+        "start": 1583,
+        "end": 1585,
+        "matches": [
+          10
+        ],
+        "new": "10"
+      },
+      {
+        "label": "10. INFORMAÇÕES ADICIONAIS",
+        "old": "10",
+        "start": 1613,
+        "end": 1615,
+        "matches": [
+          10
+        ],
+        "new": "10"
+      }
+    ]
+  },
+  "recursos": {
+    "documentId": "10gwzwQMZ5P3AHIOoaFRgDhftm-oq6Z-43yX7ECkaoV4",
+    "revisionId": "AHj4eMRYHTFoQ-5AqSISXrYmkAhor_nvlq8zJmAdfOwreu4ZkE3VN1tnNwdWjDAlzA3ZqpG40VRhMd0uN8AT1EsIRgLvHEJJQ80HpvtBHb0",
+    "tabId": "t.0",
+    "entries": [
+      {
+        "label": "1. BREVE DESCRIÇÃO",
+        "old": "5",
+        "start": 775,
+        "end": 776,
+        "matches": [
+          5
+        ],
+        "new": "5"
+      },
+      {
+        "label": "2. Fluxo Básico de Eventos",
+        "old": "5",
+        "start": 804,
+        "end": 805,
+        "matches": [
+          5
+        ],
+        "new": "5"
+      },
+      {
+        "label": "2.1. Listagem de Recursos",
+        "old": "5",
+        "start": 832,
+        "end": 833,
+        "matches": [
+          5
+        ],
+        "new": "5"
+      },
+      {
+        "label": "2.2. Cadastro de Recursos",
+        "old": "6",
+        "start": 860,
+        "end": 861,
+        "matches": [
+          6
+        ],
+        "new": "6"
+      },
+      {
+        "label": "2.3. Consulta de Recursos",
+        "old": "7",
+        "start": 888,
+        "end": 889,
+        "matches": [
+          7
+        ],
+        "new": "7"
+      },
+      {
+        "label": "2.4. Edição de Recursos",
+        "old": "7",
+        "start": 914,
+        "end": 915,
+        "matches": [
+          7
+        ],
+        "new": "7"
+      },
+      {
+        "label": "2.5. Exclusão de Recursos",
+        "old": "8",
+        "start": 942,
+        "end": 943,
+        "matches": [
+          8
+        ],
+        "new": "8"
+      },
+      {
+        "label": "2.6. Associação de Recursos a Ambientes",
+        "old": "9",
+        "start": 984,
+        "end": 985,
+        "matches": [
+          9
+        ],
+        "new": "9"
+      },
+      {
+        "label": "2.7. Consulta de Ambientes por Recurso",
+        "old": "10",
+        "start": 1025,
+        "end": 1027,
+        "matches": [
+          10
+        ],
+        "new": "10"
+      },
+      {
+        "label": "3. Fluxos Alternativos",
+        "old": "11",
+        "start": 1051,
+        "end": 1053,
+        "matches": [
+          11
+        ],
+        "new": "11"
+      },
+      {
+        "label": "3.1. Usuário não autenticado",
+        "old": "11",
+        "start": 1083,
+        "end": 1085,
+        "matches": [
+          11
+        ],
+        "new": "11"
+      },
+      {
+        "label": "3.2. Usuário sem perfil autorizado",
+        "old": "11",
+        "start": 1121,
+        "end": 1123,
+        "matches": [
+          11
+        ],
+        "new": "11"
+      },
+      {
+        "label": "3.3. Nome do recurso não informado",
+        "old": "11",
+        "start": 1159,
+        "end": 1161,
+        "matches": [
+          11
+        ],
+        "new": "11"
+      },
+      {
+        "label": "3.4. Nome do recurso acima do limite",
+        "old": "11",
+        "start": 1199,
+        "end": 1201,
+        "matches": [
+          11
+        ],
+        "new": "11"
+      },
+      {
+        "label": "3.5. Descrição acima do limite",
+        "old": "12",
+        "start": 1233,
+        "end": 1235,
+        "matches": [
+          12
+        ],
+        "new": "12"
+      },
+      {
+        "label": "3.6. Nome de recurso duplicado",
+        "old": "12",
+        "start": 1267,
+        "end": 1269,
+        "matches": [
+          12
+        ],
+        "new": "12"
+      },
+      {
+        "label": "3.7. Recurso não encontrado",
+        "old": "12",
+        "start": 1298,
+        "end": 1300,
+        "matches": [
+          12
+        ],
+        "new": "12"
+      },
+      {
+        "label": "3.8. Exclusão de recurso associado a ambiente",
+        "old": "12",
+        "start": 1347,
+        "end": 1349,
+        "matches": [
+          12
+        ],
+        "new": "12"
+      },
+      {
+        "label": "3.9. Identificador de recurso inválido",
+        "old": "12",
+        "start": 1389,
+        "end": 1391,
+        "matches": [
+          12
+        ],
+        "new": "12"
+      },
+      {
+        "label": "3.10. Recurso da associação não existe",
+        "old": "13",
+        "start": 1431,
+        "end": 1433,
+        "matches": [
+          13
+        ],
+        "new": "13"
+      },
+      {
+        "label": "3.11. Nenhum resultado encontrado no filtro",
+        "old": "13",
+        "start": 1478,
+        "end": 1480,
+        "matches": [
+          13
+        ],
+        "new": "13"
+      },
+      {
+        "label": "3.12. Falha no processamento",
+        "old": "13",
+        "start": 1510,
+        "end": 1512,
+        "matches": [
+          13
+        ],
+        "new": "13"
+      },
+      {
+        "label": "4. Subfluxos",
+        "old": "13",
+        "start": 1526,
+        "end": 1528,
+        "matches": [
+          13
+        ],
+        "new": "13"
+      },
+      {
+        "label": "4.1. Validação dos Dados do Recurso",
+        "old": "13",
+        "start": 1565,
+        "end": 1567,
+        "matches": [
+          13
+        ],
+        "new": "13"
+      },
+      {
+        "label": "4.2. Validação para Exclusão de Recurso",
+        "old": "14",
+        "start": 1608,
+        "end": 1610,
+        "matches": [
+          14
+        ],
+        "new": "14"
+      },
+      {
+        "label": "4.3. Validação da Associação entre Ambiente e Recursos",
+        "old": "15",
+        "start": 1666,
+        "end": 1668,
+        "matches": [
+          15
+        ],
+        "new": "15"
+      },
+      {
+        "label": "5. REGRAS DE NEGÓCIO",
+        "old": "15",
+        "start": 1690,
+        "end": 1692,
+        "matches": [
+          15
+        ],
+        "new": "15"
+      },
+      {
+        "label": "6. CONDIÇÕES PRÉVIAS",
+        "old": "16",
+        "start": 1714,
+        "end": 1716,
+        "matches": [
+          16
+        ],
+        "new": "16"
+      },
+      {
+        "label": "7. CONDIÇÕES POSTERIORES",
+        "old": "16",
+        "start": 1742,
+        "end": 1744,
+        "matches": [
+          16
+        ],
+        "new": "16"
+      },
+      {
+        "label": "7.1. Cadastro",
+        "old": "16",
+        "start": 1759,
+        "end": 1761,
+        "matches": [
+          16
+        ],
+        "new": "16"
+      },
+      {
+        "label": "7.2. Edição",
+        "old": "16",
+        "start": 1774,
+        "end": 1776,
+        "matches": [
+          16
+        ],
+        "new": "16"
+      },
+      {
+        "label": "7.3. Exclusão",
+        "old": "17",
+        "start": 1791,
+        "end": 1793,
+        "matches": [
+          17
+        ],
+        "new": "17"
+      },
+      {
+        "label": "7.4. Associação com Ambiente",
+        "old": "17",
+        "start": 1823,
+        "end": 1825,
+        "matches": [
+          17
+        ],
+        "new": "17"
+      },
+      {
+        "label": "8. PONTOS DE EXTENSÃO",
+        "old": "17",
+        "start": 1848,
+        "end": 1850,
+        "matches": [
+          17
+        ],
+        "new": "17"
+      },
+      {
+        "label": "8.1. Gerenciar Ambientes",
+        "old": "17",
+        "start": 1876,
+        "end": 1878,
+        "matches": [
+          17
+        ],
+        "new": "17"
+      },
+      {
+        "label": "8.2. Consultar Ambientes",
+        "old": "17",
+        "start": 1904,
+        "end": 1906,
+        "matches": [
+          17
+        ],
+        "new": "17"
+      },
+      {
+        "label": "9. REQUISITOS ESPECIAIS",
+        "old": "18",
+        "start": 1931,
+        "end": 1933,
+        "matches": [
+          18
+        ],
+        "new": "18"
+      },
+      {
+        "label": "10. INFORMAÇÕES ADICIONAIS",
+        "old": "18",
+        "start": 1961,
+        "end": 1963,
+        "matches": [
+          18
+        ],
+        "new": "18"
+      }
+    ]
+  },
+  "reservas": {
+    "documentId": "1JIUkIT9eClis4_ihXmLcTVcAnmiEyXOrv2VyagJJl78",
+    "revisionId": "AHj4eMQ9QpJ82Vt4wdzuOCcQN5eKvbNA-7mV2bY3sh2QRG0v4Y5GbwOScI55vEOQugtY80GpX_HSRtrLtFmtDgJ4JegE0DkU5nwTZkcOVvk",
+    "tabId": "t.0",
+    "entries": [
+      {
+        "label": "1. BREVE DESCRIÇÃO",
+        "old": "5",
+        "start": 622,
+        "end": 623,
+        "matches": [
+          5
+        ],
+        "new": "5"
+      },
+      {
+        "label": "2. Fluxo Básico de Eventos",
+        "old": "5",
+        "start": 651,
+        "end": 652,
+        "matches": [
+          5
+        ],
+        "new": "5"
+      },
+      {
+        "label": "2.1. Listagem de reservas",
+        "old": "5",
+        "start": 679,
+        "end": 680,
+        "matches": [
+          5
+        ],
+        "new": "5"
+      },
+      {
+        "label": "2.2. Solicitação de reserva",
+        "old": "6",
+        "start": 709,
+        "end": 710,
+        "matches": [
+          6
+        ],
+        "new": "6"
+      },
+      {
+        "label": "2.3. Visualização de reserva",
+        "old": "6",
+        "start": 740,
+        "end": 741,
+        "matches": [
+          6
+        ],
+        "new": "6"
+      },
+      {
+        "label": "2.4. Edição de reserva",
+        "old": "7",
+        "start": 765,
+        "end": 766,
+        "matches": [
+          7
+        ],
+        "new": "7"
+      },
+      {
+        "label": "2.5. Cancelamento de reserva",
+        "old": "7",
+        "start": 796,
+        "end": 797,
+        "matches": [
+          7
+        ],
+        "new": "7"
+      },
+      {
+        "label": "2.6. Aprovação de solicitação",
+        "old": "8",
+        "start": 828,
+        "end": 829,
+        "matches": [
+          8
+        ],
+        "new": "8"
+      },
+      {
+        "label": "2.7. Reprovação de solicitação",
+        "old": "8",
+        "start": 861,
+        "end": 862,
+        "matches": [
+          8
+        ],
+        "new": "8"
+      },
+      {
+        "label": "3. Fluxos Alternativos",
+        "old": "9",
+        "start": 886,
+        "end": 887,
+        "matches": [
+          9
+        ],
+        "new": "9"
+      },
+      {
+        "label": "3.1. Nenhuma reserva encontrada",
+        "old": "9",
+        "start": 920,
+        "end": 921,
+        "matches": [
+          9
+        ],
+        "new": "9"
+      },
+      {
+        "label": "3.2. Dados obrigatórios ausentes ou inválidos",
+        "old": "9",
+        "start": 968,
+        "end": 969,
+        "matches": [
+          9
+        ],
+        "new": "9"
+      },
+      {
+        "label": "3.3. Ambiente indisponível",
+        "old": "9",
+        "start": 997,
+        "end": 998,
+        "matches": [
+          9
+        ],
+        "new": "9"
+      },
+      {
+        "label": "3.4. Data ou horário inválido",
+        "old": "10",
+        "start": 1029,
+        "end": 1031,
+        "matches": [
+          10
+        ],
+        "new": "10"
+      },
+      {
+        "label": "3.5. Desistência antes do envio",
+        "old": "10",
+        "start": 1064,
+        "end": 1066,
+        "matches": [
+          10
+        ],
+        "new": "10"
+      },
+      {
+        "label": "3.6. Reserva não encontrada",
+        "old": "10",
+        "start": 1095,
+        "end": 1097,
+        "matches": [
+          10
+        ],
+        "new": "10"
+      },
+      {
+        "label": "3.7. Edição não permitida",
+        "old": "10",
+        "start": 1124,
+        "end": 1126,
+        "matches": [
+          10
+        ],
+        "new": "10"
+      },
+      {
+        "label": "3.8. Cancelamento não permitido",
+        "old": "11",
+        "start": 1159,
+        "end": 1161,
+        "matches": [
+          11
+        ],
+        "new": "11"
+      },
+      {
+        "label": "3.9. Parâmetro inválido ou falha no processamento",
+        "old": "11",
+        "start": 1212,
+        "end": 1214,
+        "matches": [
+          11
+        ],
+        "new": "11"
+      },
+      {
+        "label": "3.10. Usuário não autenticado ou sem permissão",
+        "old": "11",
+        "start": 1262,
+        "end": 1264,
+        "matches": [
+          11
+        ],
+        "new": "11"
+      },
+      {
+        "label": "3.11. Reserva impedida por regra do ambiente",
+        "old": "11",
+        "start": 1310,
+        "end": 1312,
+        "matches": [
+          11
+        ],
+        "new": "11"
+      },
+      {
+        "label": "3.12. Justificativa de reprovação inválida",
+        "old": "12",
+        "start": 1356,
+        "end": 1358,
+        "matches": [
+          12
+        ],
+        "new": "12"
+      },
+      {
+        "label": "3.13. Solicitação não está mais Pendente",
+        "old": "12",
+        "start": 1400,
+        "end": 1402,
+        "matches": [
+          12
+        ],
+        "new": "12"
+      },
+      {
+        "label": "4. Subfluxos",
+        "old": "12",
+        "start": 1416,
+        "end": 1418,
+        "matches": [
+          12
+        ],
+        "new": "12"
+      },
+      {
+        "label": "4.1. Validação dos dados e das regras da reserva",
+        "old": "12",
+        "start": 1468,
+        "end": 1470,
+        "matches": [
+          12
+        ],
+        "new": "12"
+      },
+      {
+        "label": "4.2. Verificação de disponibilidade do ambiente",
+        "old": "13",
+        "start": 1519,
+        "end": 1521,
+        "matches": [
+          13
+        ],
+        "new": "13"
+      },
+      {
+        "label": "4.3. Registro da mudança de situação",
+        "old": "13",
+        "start": 1559,
+        "end": 1561,
+        "matches": [
+          13
+        ],
+        "new": "13"
+      },
+      {
+        "label": "5. CENÁRIOS CHAVE",
+        "old": "14",
+        "start": 1580,
+        "end": 1582,
+        "matches": [
+          14
+        ],
+        "new": "14"
+      },
+      {
+        "label": "6. CONDIÇÕES PRÉVIAS",
+        "old": "14",
+        "start": 1604,
+        "end": 1606,
+        "matches": [
+          14
+        ],
+        "new": "14"
+      },
+      {
+        "label": "6.1. Acesso à Plataforma",
+        "old": "14",
+        "start": 1632,
+        "end": 1634,
+        "matches": [
+          14
+        ],
+        "new": "14"
+      },
+      {
+        "label": "6.2. Professor Autenticado",
+        "old": "14",
+        "start": 1662,
+        "end": 1664,
+        "matches": [
+          14
+        ],
+        "new": "14"
+      },
+      {
+        "label": "6.3. Gestor Cadastrado",
+        "old": "15",
+        "start": 1688,
+        "end": 1690,
+        "matches": [
+          15
+        ],
+        "new": "15"
+      },
+      {
+        "label": "6.4. Banco de Dados Disponível",
+        "old": "15",
+        "start": 1722,
+        "end": 1724,
+        "matches": [
+          15
+        ],
+        "new": "15"
+      },
+      {
+        "label": "6.5. Aplicação Inicializada",
+        "old": "15",
+        "start": 1753,
+        "end": 1755,
+        "matches": [
+          15
+        ],
+        "new": "15"
+      },
+      {
+        "label": "6.6. Ambientes Cadastrados",
+        "old": "15",
+        "start": 1783,
+        "end": 1785,
+        "matches": [
+          15
+        ],
+        "new": "15"
+      },
+      {
+        "label": "7. CONDIÇÕES POSTERIORES",
+        "old": "15",
+        "start": 1811,
+        "end": 1813,
+        "matches": [
+          15
+        ],
+        "new": "15"
+      },
+      {
+        "label": "7.1. Atualização do Banco de Dados",
+        "old": "15",
+        "start": 1849,
+        "end": 1851,
+        "matches": [
+          15
+        ],
+        "new": "15"
+      },
+      {
+        "label": "7.2. Atualização da Interface",
+        "old": "15",
+        "start": 1882,
+        "end": 1884,
+        "matches": [
+          15
+        ],
+        "new": "15"
+      },
+      {
+        "label": "7.3. Persistência dos Dados",
+        "old": "16",
+        "start": 1913,
+        "end": 1915,
+        "matches": [
+          16
+        ],
+        "new": "16"
+      },
+      {
+        "label": "7.4. Disponibilidade do Ambiente Atualizada",
+        "old": "16",
+        "start": 1960,
+        "end": 1962,
+        "matches": [
+          16
+        ],
+        "new": "16"
+      },
+      {
+        "label": "8. PONTOS DE EXTENSÃO",
+        "old": "16",
+        "start": 1985,
+        "end": 1987,
+        "matches": [
+          16
+        ],
+        "new": "16"
+      },
+      {
+        "label": "9. REQUISITOS ESPECIAIS",
+        "old": "17",
+        "start": 2012,
+        "end": 2014,
+        "matches": [
+          17
+        ],
+        "new": "17"
+      },
+      {
+        "label": "10. INFORMAÇÕES ADICIONAIS",
+        "old": "18",
+        "start": 2042,
+        "end": 2044,
+        "matches": [
+          18
+        ],
+        "new": "18"
+      }
+    ]
+  },
+  "regras": {
+    "documentId": "1ynnVsTXi1FjDaJavdIkGuw2W8gmAdIzvNPUq6uIKpaA",
+    "revisionId": "AHj4eMTDKf_mXekUIERhq7VqCi6KxSn1NXWltcljjRks2WrD-g4jUsMSNYr0LtJYqIwCmq0iJLCuledpebdqdLw9xajAClP3t7NLJIGhatE",
+    "tabId": "t.0",
+    "entries": []
+  }
+}

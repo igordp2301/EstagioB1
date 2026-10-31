@@ -18,10 +18,10 @@ public class CustomUserDetailsService implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         Usuario usuario = usuarioRepository.findByEmailIgnoreCase(username)
-                .orElseThrow(() -> new UsernameNotFoundException("Usuario nao encontrado."));
+                .orElseThrow(() -> new UsernameNotFoundException("Usuário não encontrado."));
 
         if (!usuario.isAtivo()) {
-            throw new UsernameNotFoundException("Usuario inativo.");
+            throw new UsernameNotFoundException("Usuário inativo.");
         }
 
         String perfil = usuario.getPerfil() == null ? "SEM_PERFIL" : usuario.getPerfil().name();

@@ -62,7 +62,7 @@ public class RecursoService {
                 .anyMatch(ambiente -> ambiente.getRecursos().stream().anyMatch(item -> item.getId().equals(id)));
 
         if (recursoEmUso) {
-            throw new BusinessException("Recurso vinculado a ambiente nao pode ser excluido.");
+            throw new BusinessException("Recurso vinculado a ambiente não pode ser excluído.");
         }
 
         recursoRepository.delete(recurso);
@@ -71,7 +71,7 @@ public class RecursoService {
     @Transactional(readOnly = true)
     public Recurso findById(UUID id) {
         return recursoRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Recurso com id " + id + " nao encontrado."));
+                .orElseThrow(() -> new ResourceNotFoundException("Recurso com id " + id + " não encontrado."));
     }
 
     @Transactional(readOnly = true)

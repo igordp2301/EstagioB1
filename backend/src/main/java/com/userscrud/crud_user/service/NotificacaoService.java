@@ -35,9 +35,9 @@ public class NotificacaoService {
     private Usuario usuarioAutenticado() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication == null || !StringUtils.hasText(authentication.getName())) {
-            throw new AccessDeniedException("Usuario autenticado nao identificado.");
+            throw new AccessDeniedException("Usuário autenticado não identificado.");
         }
         return usuarioRepository.findByEmailIgnoreCase(authentication.getName())
-                .orElseThrow(() -> new ResourceNotFoundException("Usuario autenticado nao encontrado."));
+                .orElseThrow(() -> new ResourceNotFoundException("Usuário autenticado não encontrado."));
     }
 }

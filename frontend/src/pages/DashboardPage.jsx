@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { apiRequest } from "../api/client";
 import { resolveMessage } from "./UsuariosPage";
+import { formatAmbienteTipo } from "../utils/labels";
 
 export function DashboardPage() {
   const [usuarios, setUsuarios] = useState([]);
@@ -41,7 +42,7 @@ export function DashboardPage() {
       <div className="page-header dashboard-header">
         <div>
           <h1>Dashboard</h1>
-          <p>Visao geral da Central de Reservas</p>
+          <p>Visão geral da Central de Reservas</p>
         </div>
       </div>
 
@@ -53,7 +54,7 @@ export function DashboardPage() {
         <>
           <div className="overview-grid">
             <OverviewCard
-              title="Usuarios"
+              title="Usuários"
               total={resumoUsuarios.total}
               active={resumoUsuarios.ativos}
               inactive={resumoUsuarios.inativos}
@@ -65,14 +66,14 @@ export function DashboardPage() {
               total={resumoAmbientes.total}
               active={resumoAmbientes.ativos}
               inactive={resumoAmbientes.inativos}
-              activeLabel="Disponiveis"
+              activeLabel="Disponíveis"
               inactiveLabel="Inativos"
             />
           </div>
 
           <div className="visual-grid">
             <DistributionCard
-              title="Perfis de usuarios"
+              title="Perfis de usuários"
               items={[
                 { label: "Gestores", value: resumoUsuarios.gestores, tone: "danger" },
                 { label: "Professores", value: resumoUsuarios.professores, tone: "warning" },
@@ -84,7 +85,7 @@ export function DashboardPage() {
             <DistributionCard
               title="Tipos de ambientes"
               items={resumoAmbientes.tipos.slice(0, 5).map((tipo) => ({
-                label: tipo.nome,
+                label: formatAmbienteTipo(tipo.nome),
                 value: tipo.quantidade,
                 tone: "accent"
               }))}

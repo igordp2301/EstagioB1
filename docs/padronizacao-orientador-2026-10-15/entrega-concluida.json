@@ -1,0 +1,71 @@
+{
+  "folder": {
+    "success": true,
+    "id": "1Q9pi81_M7vSvmEZaroy50WISITnZFlN9",
+    "url": "https://drive.google.com/drive/folders/1Q9pi81_M7vSvmEZaroy50WISITnZFlN9",
+    "title": "Igor Domingues Pereira - Estágio Supervisionado",
+    "parent_id": "1DgzQ0WrN_RTVj_ORUp5PAJWSzspjjK98"
+  },
+  "zip": {
+    "accepted_input": "file_uri",
+    "success": true,
+    "id": "1yOGE4279roOc-Cw3plO-8qmWO7LwpiUB",
+    "title": "Igor Domingues Pereira - Estágio Supervisionado.zip",
+    "file_name": "Igor Domingues Pereira - Estágio Supervisionado.zip",
+    "mime_type": "application/zip",
+    "url": "https://drive.google.com/file/d/1yOGE4279roOc-Cw3plO-8qmWO7LwpiUB/view?usp=drivesdk",
+    "parent_id": "1DgzQ0WrN_RTVj_ORUp5PAJWSzspjjK98",
+    "structuredContent": {
+      "accepted_input": "file_uri",
+      "success": true,
+      "id": "1yOGE4279roOc-Cw3plO-8qmWO7LwpiUB",
+      "title": "Igor Domingues Pereira - Estágio Supervisionado.zip",
+      "file_name": "Igor Domingues Pereira - Estágio Supervisionado.zip",
+      "mime_type": "application/zip",
+      "url": "https://drive.google.com/file/d/1yOGE4279roOc-Cw3plO-8qmWO7LwpiUB/view?usp=drivesdk",
+      "parent_id": "1DgzQ0WrN_RTVj_ORUp5PAJWSzspjjK98"
+    }
+  },
+  "registro": {
+    "accepted_input": "file_uri",
+    "success": true,
+    "id": "1UmYMRs_15KqA9BtjDGVSFUCxtn9QKapJ",
+    "title": "Registro de Padronização - Central de Reservas.md",
+    "file_name": "Registro de Padronização - Central de Reservas.md",
+    "mime_type": "text/markdown",
+    "url": "https://drive.google.com/file/d/1UmYMRs_15KqA9BtjDGVSFUCxtn9QKapJ/view?usp=drivesdk",
+    "parent_id": "1DgzQ0WrN_RTVj_ORUp5PAJWSzspjjK98",
+    "structuredContent": {
+      "accepted_input": "file_uri",
+      "success": true,
+      "id": "1UmYMRs_15KqA9BtjDGVSFUCxtn9QKapJ",
+      "title": "Registro de Padronização - Central de Reservas.md",
+      "file_name": "Registro de Padronização - Central de Reservas.md",
+      "mime_type": "text/markdown",
+      "url": "https://drive.google.com/file/d/1UmYMRs_15KqA9BtjDGVSFUCxtn9QKapJ/view?usp=drivesdk",
+      "parent_id": "1DgzQ0WrN_RTVj_ORUp5PAJWSzspjjK98"
+    }
+  },
+  "nativeSpecifications": {
+    "usuarios": {
+      "id": "1ABf5vGK5QQv-qb-757xjDFw8e09L4SHtBmAdHiqz8-E",
+      "url": "https://docs.google.com/document/d/1ABf5vGK5QQv-qb-757xjDFw8e09L4SHtBmAdHiqz8-E"
+    },
+    "ambientes": {
+      "id": "1PT9C3fHP502LjS7paOFBkXdxVL2xSeedVobfN7lm7q8",
+      "url": "https://docs.google.com/document/d/1PT9C3fHP502LjS7paOFBkXdxVL2xSeedVobfN7lm7q8"
+    },
+    "recursos": {
+      "id": "10gwzwQMZ5P3AHIOoaFRgDhftm-oq6Z-43yX7ECkaoV4",
+      "url": "https://docs.google.com/document/d/10gwzwQMZ5P3AHIOoaFRgDhftm-oq6Z-43yX7ECkaoV4"
+    },
+    "reservas": {
+      "id": "1JIUkIT9eClis4_ihXmLcTVcAnmiEyXOrv2VyagJJl78",
+      "url": "https://docs.google.com/document/d/1JIUkIT9eClis4_ihXmLcTVcAnmiEyXOrv2VyagJJl78"
+    },
+    "regras": {
+      "id": "1ynnVsTXi1FjDaJavdIkGuw2W8gmAdIzvNPUq6uIKpaA",
+      "url": "https://docs.google.com/document/d/1ynnVsTXi1FjDaJavdIkGuw2W8gmAdIzvNPUq6uIKpaA"
+    }
+  }
+}

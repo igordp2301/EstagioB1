@@ -1,0 +1,770 @@
+[1:2 | body | NORMAL_TEXT] 
+
+[2:4 | body | NORMAL_TEXT] [IMAGEM]
+
+[4:6 | body | NORMAL_TEXT] 
+
+[6:53 | body | NORMAL_TEXT] CURSO DE BACHARELADO EM ENGENHARIA DE SOFTWARE
+
+[53:54 | body | NORMAL_TEXT] 
+
+[54:55 | body | NORMAL_TEXT] 
+
+[55:56 | body | NORMAL_TEXT] 
+
+[56:57 | body | NORMAL_TEXT] 
+
+[57:58 | body | NORMAL_TEXT] 
+
+[58:59 | body | NORMAL_TEXT] 
+
+[59:60 | body | NORMAL_TEXT] 
+
+[60:61 | body | NORMAL_TEXT] 
+
+[61:62 | body | NORMAL_TEXT] 
+
+[62:63 | body | NORMAL_TEXT] 
+
+[63:86 | body | NORMAL_TEXT] IGOR DOMINGUES PEREIRA
+
+[86:87 | body | NORMAL_TEXT] 
+
+[87:88 | body | NORMAL_TEXT] 
+
+[88:89 | body | NORMAL_TEXT] 
+
+[89:90 | body | NORMAL_TEXT] 
+
+[90:91 | body | NORMAL_TEXT] 
+
+[91:122 | body | NORMAL_TEXT] JOÃO MARCOS VENTURA BORTOLOTTI
+
+[122:123 | body | NORMAL_TEXT] 
+
+[123:124 | body | NORMAL_TEXT] 
+
+[124:125 | body | NORMAL_TEXT] 
+
+[125:126 | body | NORMAL_TEXT] 
+
+[126:127 | body | NORMAL_TEXT] 
+
+[127:128 | body | NORMAL_TEXT] 
+
+[128:129 | body | NORMAL_TEXT] 
+
+[129:158 | body | NORMAL_TEXT] UNIFIL - CENTRAL DE RESERVAS
+
+[158:159 | body | NORMAL_TEXT] 
+
+[159:160 | body | NORMAL_TEXT] 
+
+[160:161 | body | NORMAL_TEXT] 
+
+[161:162 | body | NORMAL_TEXT] 
+
+[162:163 | body | NORMAL_TEXT] 
+
+[163:164 | body | NORMAL_TEXT] 
+
+[164:165 | body | NORMAL_TEXT] 
+
+[165:166 | body | NORMAL_TEXT] 
+
+[166:168 | body | NORMAL_TEXT] 
+
+[168:182 | body | NORMAL_TEXT] Londrina 2026
+
+[182:199 | body | NORMAL_TEXT] AVALIAÇÃO FINAL 
+
+[199:238 | body | NORMAL_TEXT] Nome do Aluno: Igor Domingues Pereira 
+
+[238:292 | body | NORMAL_TEXT] Professor Orientador: João Marcos Ventura Bortolotti 
+
+[292:323 | body | NORMAL_TEXT] Avaliador do Relatório Final: 
+
+[323:346 | body | NORMAL_TEXT] Professor Examinador: 
+
+[346:361 | body | NORMAL_TEXT] Data: Definir 
+
+[364:375 | body/r0c0 | NORMAL_TEXT] Descrição 
+
+[376:382 | body/r0c1 | NORMAL_TEXT] Nota 
+
+[383:389 | body/r0c2 | NORMAL_TEXT] Peso 
+
+[390:401 | body/r0c3 | NORMAL_TEXT] Nota Final
+
+[403:425 | body/r1c0 | NORMAL_TEXT] Orientador Acadêmico 
+
+[426:427 | body/r1c1 | NORMAL_TEXT] 
+
+[428:429 | body/r1c2 | NORMAL_TEXT] 
+
+[430:431 | body/r1c3 | NORMAL_TEXT] 
+
+[433:463 | body/r2c0 | NORMAL_TEXT] Avaliador do Relatório Final 
+
+[464:465 | body/r2c1 | NORMAL_TEXT] 
+
+[466:467 | body/r2c2 | NORMAL_TEXT] 
+
+[468:469 | body/r2c3 | NORMAL_TEXT] 
+
+[471:478 | body/r3c0 | NORMAL_TEXT] Banca 
+
+[479:480 | body/r3c1 | NORMAL_TEXT] 
+
+[481:482 | body/r3c2 | NORMAL_TEXT] 
+
+[483:484 | body/r3c3 | NORMAL_TEXT] 
+
+[485:486 | body | NORMAL_TEXT] 
+
+[486:487 | body | NORMAL_TEXT] 
+
+[490:502 | body/r0c0 | NORMAL_TEXT] Média Final
+
+[503:504 | body/r0c1 | NORMAL_TEXT] 
+
+[505:506 | body | NORMAL_TEXT] 
+
+[506:507 | body | NORMAL_TEXT] 
+
+[507:523 | body | NORMAL_TEXT] AGRADECIMENTOS 
+
+[523:888 | body | NORMAL_TEXT] Agradeço primeiramente a Deus pela sabedoria e saúde para continuar diariamente, sem ele nada disso seria possível. Agradeço aos meus avós, meus pais e meus amigos nesse momento tão importante em minha vida. Agradeço o professor João Bortolotti pela paciência e parceria, sem ele nada aconteceria. Agradeço também ao corpo docente, cada ensinamento foi essencial. 
+
+[888:889 | body | NORMAL_TEXT] 
+
+[889:890 | body | NORMAL_TEXT] 
+
+[890:891 | body | NORMAL_TEXT] 
+
+[891:892 | body | NORMAL_TEXT] 
+
+[892:893 | body | NORMAL_TEXT] 
+
+[893:894 | body | NORMAL_TEXT] 
+
+[894:895 | body | NORMAL_TEXT] 
+
+[895:896 | body | NORMAL_TEXT] 
+
+[896:897 | body | NORMAL_TEXT] 
+
+[897:898 | body | NORMAL_TEXT] 
+
+[898:899 | body | NORMAL_TEXT] 
+
+[899:917 | body | NORMAL_TEXT] LISTA DE FIGURAS 
+
+[917:953 | body | NORMAL_TEXT] Figura 1 – Diagrama de Implantação 
+
+[953:1005 | body | NORMAL_TEXT] Figura 2 – Diagrama de Caso de Uso de Visão Global 
+
+[1005:1037 | body | NORMAL_TEXT] Figura 3 – Diagrama de Classes 
+
+[1037:1097 | body | NORMAL_TEXT] Figura 4 – Diagrama Entidade-Relacionamento – Nível Lógico 
+
+[1097:1176 | body | NORMAL_TEXT] Figura 5 – Interface do Caso de Uso Gerenciar Usuários – Listagem de Usuários 
+
+[1176:1328 | body | NORMAL_TEXT] Figura 6 – Interface do Caso de Uso Gerenciar Usuários – Cadastro/Edição de Usuário Figura 7 – Diagrama de Sequência do Caso de Uso Gerenciar Usuários 
+
+[1328:1495 | body | NORMAL_TEXT] Figura 8 – Interface do Caso de Uso Gerenciar Ambientes – Listagem de Ambientes Figura 9 – Interface do Caso de Uso Gerenciar Ambientes – Cadastro/Edição de Ambiente 
+
+[1495:1565 | body | NORMAL_TEXT] Figura 10 – Diagrama de Sequência do Caso de Uso Gerenciar Ambientes 
+
+[1565:1798 | body | NORMAL_TEXT] Figura 11 – Interface do Caso de Uso Gerenciar Recursos – Listagem de Recursos Figura 12 – Interface do Caso de Uso Gerenciar Recursos – Cadastro/Edição de Recurso Figura 13 – Diagrama de Sequência do Caso de Uso Gerenciar Recursos 
+
+[1798:2052 | body | NORMAL_TEXT] Figura 14 – Interface do Caso de Uso Gerenciar Reservas – Listagem de Reservas Figura 15 – Interface do Caso de Uso Gerenciar Reservas – Solicitação de Reserva Figura 16 – Interface do Caso de Uso Gerenciar Reservas – Análise de Solicitação pelo Gestor 
+
+[2052:2121 | body | NORMAL_TEXT] Figura 17 – Diagrama de Sequência do Caso de Uso Gerenciar Reservas 
+
+[2121:2122 | body | NORMAL_TEXT] 
+
+[2122:2123 | body | NORMAL_TEXT] 
+
+[2123:2124 | body | NORMAL_TEXT] 
+
+[2124:2125 | body | NORMAL_TEXT] 
+
+[2125:2126 | body | NORMAL_TEXT] 
+
+[2126:2127 | body | NORMAL_TEXT] 
+
+[2127:2128 | body | NORMAL_TEXT] 
+
+[2128:2136 | body | NORMAL_TEXT] Índice 
+
+[2137:2153 | toc | NORMAL_TEXT] 1. INTRODUÇÃO	5
+
+[2153:2179 | toc | NORMAL_TEXT] 2. DESCRIÇÃO DO SISTEMA	7
+
+[2179:2205 | toc | NORMAL_TEXT] 3 MODELAGEM DO SISTEMA	12
+
+[2205:2236 | toc | NORMAL_TEXT] 3.1 Diagrama de Caso de Uso	12
+
+[2236:2289 | toc | NORMAL_TEXT] 3.2 Diagramas de classe e Entidade-Relacionamento	15
+
+[2289:2310 | toc | NORMAL_TEXT] 3.3 DOCUMENTAÇÕES	19
+
+[2310:2350 | toc | NORMAL_TEXT] 3.3.1 CASO DE USO GERENCIAR USUÁRIOS	19
+
+[2350:2391 | toc | NORMAL_TEXT] 3.3.2 CASO DE USO GERENCIAR AMBIENTES	22
+
+[2391:2431 | toc | NORMAL_TEXT] 3.3.3 CASO DE USO GERENCIAR RECURSOS	27
+
+[2431:2471 | toc | NORMAL_TEXT] 3.3.4 CASO DE USO GERENCIAR RESERVAS	30
+
+[2471:2507 | toc | NORMAL_TEXT] 4. CONCLUSÃO E TRABALHOS FUTUROS	35
+
+[2507:2526 | toc | NORMAL_TEXT] 5. BIBLIOGRAFIA	36
+
+[2526:2540 | toc | NORMAL_TEXT] 6 APÊNDICE	37
+
+[2540:2571 | toc | NORMAL_TEXT] 6.1 Artefatos de Requisitos	37
+
+[2571:2599 | toc | NORMAL_TEXT] 6.1.1 Documento de Visão	37
+
+[2599:2635 | toc | NORMAL_TEXT] 6.1.2 Especificação Complementar	37
+
+[2635:2654 | toc | NORMAL_TEXT] 6.1.3 Glossário	38
+
+[2654:2693 | toc | NORMAL_TEXT] 6.1.4 Especificações de Caso de Uso	38
+
+[2693:2723 | toc | NORMAL_TEXT] 6.1.4.1 Gerenciar usuários	38
+
+[2723:2754 | toc | NORMAL_TEXT] 6.1.4.2 Gerenciar Ambientes	38
+
+[2754:2784 | toc | NORMAL_TEXT] 6.1.4.3 Gerenciar Recursos	38
+
+[2784:2814 | toc | NORMAL_TEXT] 6.1.4.4 Gerenciar Reservas	38
+
+[2814:2863 | toc | NORMAL_TEXT] 6.2 DIAGRAMAS UNIFIED MODELING LANGUAGE (UML)	38
+
+[2863:2912 | toc | NORMAL_TEXT] 6.2.1 Diagrama de Caso de Uso de Visão Global	38
+
+[2912:2941 | toc | NORMAL_TEXT] 6.2.2 Diagrama de Classes	39
+
+[2941:2973 | toc | NORMAL_TEXT] 6.2.3 Diagramas de Sequência	39
+
+[2973:3003 | toc | NORMAL_TEXT] 6.2.3.1 Gerenciar Usuários	39
+
+[3003:3034 | toc | NORMAL_TEXT] 6.2.3.2 Gerenciar Ambientes	39
+
+[3034:3064 | toc | NORMAL_TEXT] 6.2.3.3 Gerenciar Recursos	39
+
+[3064:3094 | toc | NORMAL_TEXT] 6.2.3.4 Gerenciar Reservas	39
+
+[3094:3122 | toc | NORMAL_TEXT] 6.2.3.5 Gerenciar Regras	39
+
+[3122:3155 | toc | NORMAL_TEXT] 6.2.4 Diagrama de Implantação	39
+
+[3155:3202 | toc | NORMAL_TEXT] 6.3 DIAGRAMAS ENTIDADE-RELACIONAMENTO (DER)	39
+
+[3202:3235 | toc | NORMAL_TEXT] REFERÊNCIAS (ABNT – NBR 6023)	40
+
+[3236:3237 | body | NORMAL_TEXT] 
+
+[3238:3239 | body | NORMAL_TEXT] 
+
+[3240:3241 | body | NORMAL_TEXT] 
+
+[3241:3285 | body | NORMAL_TEXT]                        Relatório de Estágio
+
+[3285:3286 | body | NORMAL_TEXT] 
+
+[3286:3300 | body | HEADING_1] 1. INTRODUÇÃO
+
+[3300:3833 | body | NORMAL_TEXT] A utilização de ambientes acadêmicos, como salas de aula, laboratórios, auditórios e demais espaços institucionais, exige organização e controle para garantir que diferentes atividades possam ser realizadas sem conflitos de horários ou indisponibilidade dos recursos necessários. Em instituições de ensino, a ausência de um processo centralizado para gerenciamento dessas reservas pode ocasionar problemas relacionados à duplicidade de agendamentos, falhas de comunicação e dificuldade de acompanhamento da utilização dos ambientes.
+
+[3833:4210 | body | NORMAL_TEXT] O processo de reserva de ambientes da instituição apresentava características descentralizadas, podendo ocorrer por meio de planilhas, mensagens ou solicitações informais. Essa forma de gerenciamento dificulta a padronização do processo, reduz a rastreabilidade das solicitações e aumenta a possibilidade de conflitos entre reservas realizadas para o mesmo ambiente e período.
+
+[4210:4482 | body | NORMAL_TEXT] Diante dessa necessidade, foi proposta, no contexto do Núcleo de Prática de Informática – NPI da UniFil, a criação do sistema UniFil – Central de Reservas, uma aplicação web destinada à centralização e ao gerenciamento das reservas de ambientes acadêmicos da instituição.
+
+[4482:4858 | body | NORMAL_TEXT] O sistema tem como objetivo permitir que professores e coordenadores consultem a disponibilidade dos ambientes e realizem solicitações de reserva por meio de uma plataforma única. Os gestores, por sua vez, podem acompanhar as solicitações realizadas e, quando necessário, aprová-las ou rejeitá-las de acordo com as regras institucionais e com a disponibilidade dos ambientes.
+
+[4858:5193 | body | NORMAL_TEXT] Além do gerenciamento das reservas, a aplicação possui funcionalidades responsáveis pelo controle dos usuários, ambientes e recursos disponíveis. Os recursos representam equipamentos ou estruturas existentes nos ambientes e podem ser utilizados como critérios durante a consulta e seleção do local adequado para determinada atividade.
+
+[5193:5515 | body | NORMAL_TEXT] Um dos principais objetivos do sistema é impedir que um mesmo ambiente seja reservado simultaneamente por usuários diferentes em períodos conflitantes. Dessa forma, durante a criação ou alteração de uma reserva, a aplicação realiza a validação da disponibilidade do ambiente, considerando a data e os horários informados.
+
+[5515:5816 | body | NORMAL_TEXT] Outro aspecto importante da solução é o controle de acesso por perfil. A aplicação diferencia as operações que podem ser realizadas por professores/coordenadores, gestores e administradores, permitindo que cada usuário tenha acesso apenas às funcionalidades correspondentes às suas responsabilidades.
+
+[5816:6126 | body | NORMAL_TEXT] O desenvolvimento do sistema também busca preservar a rastreabilidade das operações realizadas. Reservas canceladas ou rejeitadas permanecem armazenadas para fins de histórico, evitando a exclusão definitiva de informações relevantes e permitindo o acompanhamento das alterações realizadas durante o processo.
+
+[6126:6437 | body | NORMAL_TEXT] Para a organização e documentação do projeto foram utilizados artefatos baseados no Rational Unified Process (RUP) e modelagens utilizando a Unified Modeling Language (UML). Entre os documentos elaborados estão o Documento de Visão, a Especificação Complementar, o Glossário e as Especificações de Caso de Uso.
+
+[6437:6739 | body | NORMAL_TEXT] Dessa forma, o desenvolvimento da Central de Reservas busca substituir processos descentralizados por uma solução única e estruturada, aumentando a confiabilidade das informações, reduzindo conflitos de agenda e proporcionando maior controle sobre a utilização dos ambientes e recursos da instituição.
+
+[6739:6740 | body | NORMAL_TEXT] 
+
+[6740:6764 | body | HEADING_1] 2. DESCRIÇÃO DO SISTEMA
+
+[6764:6981 | body | NORMAL_TEXT] O UniFil – Central de Reservas é um sistema desenvolvido durante a disciplina de estágio supervisionado com o objetivo de centralizar e automatizar o gerenciamento das reservas de ambientes acadêmicos da instituição.
+
+[6981:7131 | body | NORMAL_TEXT] A aplicação foi idealizada a partir da identificação de dificuldades existentes no processo de organização e utilização dos ambientes institucionais.
+
+[7131:7189 | body | NORMAL_TEXT] Entre os principais problemas identificados encontram-se:
+
+[7189:7240 | body | NORMAL_TEXT] realização de reservas por meios descentralizados;
+
+[7240:7301 | body | NORMAL_TEXT] utilização de planilhas, mensagens e solicitações informais;
+
+[7301:7361 | body | NORMAL_TEXT] possibilidade de reservas duplicadas para o mesmo ambiente;
+
+[7361:7384 | body | NORMAL_TEXT] conflitos de horários;
+
+[7384:7444 | body | NORMAL_TEXT] dificuldade para consultar a disponibilidade dos ambientes;
+
+[7444:7508 | body | NORMAL_TEXT] ausência de um processo padronizado de solicitação e aprovação;
+
+[7508:7563 | body | NORMAL_TEXT] dificuldade de rastreamento das alterações realizadas;
+
+[7563:7635 | body | NORMAL_TEXT] falta de centralização das informações sobre ambientes e seus recursos.
+
+[7635:7701 | body | NORMAL_TEXT] A partir desses problemas, foram definidas as seguintes soluções:
+
+[7701:7749 | body | NORMAL_TEXT] centralizar as reservas em uma única aplicação;
+
+[7749:7803 | body | NORMAL_TEXT] permitir a consulta de disponibilidade dos ambientes;
+
+[7803:7856 | body | NORMAL_TEXT] impedir reservas conflitantes para um mesmo período;
+
+[7856:7931 | body | NORMAL_TEXT] permitir que professores e coordenadores realizem solicitações de reserva;
+
+[7931:8005 | body | NORMAL_TEXT] permitir que gestores aprovem ou rejeitem solicitações quando necessário;
+
+[8005:8078 | body | NORMAL_TEXT] controlar o acesso às funcionalidades de acordo com o perfil do usuário;
+
+[8078:8126 | body | NORMAL_TEXT] cadastrar e gerenciar os ambientes disponíveis;
+
+[8126:8171 | body | NORMAL_TEXT] cadastrar e associar recursos aos ambientes;
+
+[8171:8228 | body | NORMAL_TEXT] manter histórico das alterações realizadas nas reservas;
+
+[8228:8296 | body | NORMAL_TEXT] disponibilizar informações claras sobre a situação de cada reserva;
+
+[8296:8400 | body | NORMAL_TEXT] apresentar notificações dentro da própria aplicação quando ocorrerem alterações relevantes no processo.
+
+[8400:8873 | body | NORMAL_TEXT] O sistema possui dois principais perfis de acesso. Os usuários com perfil PROFESSOR podem consultar ambientes e realizar e acompanhar suas solicitações de reserva. O perfil GESTOR possui responsabilidades administrativas relacionadas ao gerenciamento de usuários, ambientes e recursos, além da análise das solicitações, podendo aprovar ou reprovar reservas conforme as permissões definidas. O gerenciamento de regras encontra-se previsto para uma etapa futura do projeto. 
+
+[8873:9235 | body | NORMAL_TEXT] No gerenciamento de reservas, o sistema realiza a validação dos dados informados e verifica a disponibilidade do ambiente antes da criação ou alteração da reserva. Para essa verificação são considerados o ambiente selecionado, a data, o horário inicial e o horário final. Reservas canceladas ou rejeitadas não são consideradas como bloqueios de disponibilidade.
+
+[9235:9504 | body | NORMAL_TEXT] As reservas podem apresentar diferentes situações durante seu ciclo de vida, como Pendente, Aprovada, Rejeitada, Cancelada e Concluída. Quando ocorre alteração da situação, as informações correspondentes podem ser registradas para manter a rastreabilidade da operação.
+
+[9504:9770 | body | NORMAL_TEXT] O cancelamento de uma reserva não provoca sua exclusão definitiva do banco de dados. A situação da reserva é modificada para cancelada, permitindo que as informações permaneçam disponíveis para consultas, histórico, auditoria e futuras funcionalidades de relatório.
+
+[9770:10135 | body | NORMAL_TEXT] O gerenciamento de recursos permite cadastrar itens que podem estar disponíveis nos ambientes institucionais. Cada recurso possui informações próprias e pode ser associado a um ou mais ambientes. Dessa forma, um usuário pode consultar ambientes considerando, além da disponibilidade e capacidade, os recursos necessários para a realização de determinada atividade.
+
+[10135:10403 | body | NORMAL_TEXT] Para o desenvolvimento técnico da solução foi adotada uma arquitetura web cliente-servidor. O frontend da aplicação é desenvolvido utilizando React 18.3.1, enquanto o backend utiliza Java 17 e Spring Boot 3.3.10, disponibilizando os serviços por meio de uma API REST.
+
+[10403:10700 | body | NORMAL_TEXT] A comunicação entre frontend e backend utiliza requisições HTTP/HTTPS e dados estruturados em JSON. No backend é utilizada uma organização em camadas seguindo o padrão Controller, Service e Repository, além da utilização de DTOs e mapeadores para transferência e conversão dos dados da aplicação.
+
+[10700:10969 | body | NORMAL_TEXT] A persistência das informações é realizada em banco de dados PostgreSQL 17.5, utilizando Spring Data JPA/Hibernate 6.5.3 para comunicação entre a aplicação e o banco de dados. As alterações estruturais do banco são controladas por migrations utilizando Flyway 10.10.0.
+
+[10969:11180 | body | NORMAL_TEXT] A autenticação e o controle de acesso utilizam Spring Security 6.3.8 e JWT, permitindo que a aplicação mantenha autenticação stateless e controle as funcionalidades disponibilizadas para cada perfil de usuário.
+
+[11180:11402 | body | NORMAL_TEXT] Para documentação e consulta dos endpoints disponibilizados pelo backend é utilizado Swagger UI 5.17.14. O código-fonte e o versionamento do projeto são mantidos utilizando Git 2.45.1, com repositório hospedado no GitHub.
+
+[11402:11608 | body | NORMAL_TEXT] A aplicação foi estruturada para ser utilizada por meio de navegador web, permitindo que os usuários acessem suas funcionalidades sem a necessidade de instalação específica nos computadores da instituição.
+
+[11608:11802 | body | NORMAL_TEXT] A arquitetura adotada separa a interface apresentada ao usuário, as regras de negócio e a persistência das informações, contribuindo para a organização, manutenção e evolução futura do sistema.
+
+[11802:11839 | body | NORMAL_TEXT] Figura 1 – Diagrama de Implantação [IMAGEM]
+
+[11839:11855 | body | NORMAL_TEXT] Fonte: O Autor.
+
+[11855:11856 | body | NORMAL_TEXT] 
+
+[11856:11879 | body | HEADING_1] 3 MODELAGEM DO SISTEMA
+
+[11879:12294 | body | NORMAL_TEXT] Neste capítulo serão apresentadas as principais modelagens utilizadas no desenvolvimento do sistema UniFil – Central de Reservas, contemplando o diagrama de caso de uso de visão global, o diagrama de classes e o Diagrama Entidade-Relacionamento. Também serão apresentados os principais casos de uso do sistema, relacionando suas funcionalidades às interfaces desenvolvidas e aos respectivos diagramas de sequência.
+
+[12294:12571 | body | NORMAL_TEXT] As modelagens têm como objetivo representar tanto a estrutura do sistema quanto as interações realizadas entre os usuários e a aplicação, permitindo uma compreensão mais ampla das funcionalidades implementadas e dos relacionamentos existentes entre os componentes do software.
+
+[12571:12599 | body | HEADING_2] 3.1 Diagrama de Caso de Uso
+
+[12599:12773 | body | NORMAL_TEXT] O diagrama de caso de uso de visão global apresenta as principais funcionalidades do sistema UniFil – Central de Reservas e a interação dos atores com essas funcionalidades.
+
+[12773:13123 | body | NORMAL_TEXT] O sistema possui dois atores principais: Professor e Gestor, que possuem diferentes responsabilidades de acordo com suas permissões de acesso. O Professor interage principalmente com o gerenciamento das reservas, enquanto o Gestor é responsável pelas funcionalidades administrativas do sistema e também participa do processo de análise das reservas.
+
+[13123:13191 | body | NORMAL_TEXT] O diagrama de visão global é composto pelos seguintes casos de uso:
+
+[13191:13211 | body | NORMAL_TEXT] Gerenciar Usuários;
+
+[13211:13232 | body | NORMAL_TEXT] Gerenciar Ambientes;
+
+[13232:13252 | body | NORMAL_TEXT] Gerenciar Recursos;
+
+[13252:13270 | body | NORMAL_TEXT] Gerenciar Regras;
+
+[13270:13290 | body | NORMAL_TEXT] Gerenciar Reservas.
+
+[13290:13500 | body | NORMAL_TEXT] O caso de uso Gerenciar Reservas contempla as operações relacionadas à solicitação, consulta, edição e cancelamento de reservas pelo Professor, além dos fluxos de aprovação e reprovação realizados pelo Gestor.
+
+[13500:13644 | body | NORMAL_TEXT] O caso de uso Gerenciar Regras encontra-se previsto na modelagem do sistema, porém sua implementação permanece como trabalho futuro do projeto.
+
+[13644:13696 | body | NORMAL_TEXT] Figura 2 – Diagrama de Caso de Uso de Visão Global[IMAGEM]
+
+[13696:13712 | body | NORMAL_TEXT] Fonte: O Autor.
+
+[13712:13713 | body | NORMAL_TEXT] 
+
+[13713:13763 | body | HEADING_2] 3.2 Diagramas de classe e Entidade-Relacionamento
+
+[13763:14069 | body | NORMAL_TEXT] O diagrama de classes apresentado na Figura 3 fornece uma visão lógica da estrutura utilizada na implementação do sistema. As principais classes de domínio representam usuários, ambientes, recursos e reservas, além das estruturas utilizadas para armazenamento do histórico das reservas e das notificações.
+
+[14069:14381 | body | NORMAL_TEXT] A classe responsável pelos usuários concentra as informações utilizadas tanto para autenticação quanto para identificação dos perfis PROFESSOR e GESTOR. Os ambientes representam os espaços institucionais que podem ser reservados e possuem informações como nome, tipo, capacidade, campus, situação e observações.
+
+[14381:14660 | body | NORMAL_TEXT] Os recursos representam equipamentos ou estruturas que podem estar disponíveis nos ambientes. A relação entre ambientes e recursos é do tipo muitos-para-muitos, permitindo que um ambiente possua diversos recursos e que um mesmo recurso esteja disponível em diferentes ambientes.
+
+[14660:15027 | body | NORMAL_TEXT] As reservas possuem relacionamento com o usuário solicitante, o ambiente selecionado e, quando ocorre a análise da solicitação, com o gestor responsável pela aprovação ou reprovação. O histórico da reserva mantém o registro das ações realizadas durante o seu ciclo de vida, enquanto as notificações armazenam os avisos destinados aos usuários envolvidos no processo.
+
+[15027:15059 | body | NORMAL_TEXT] Figura 3 – Diagrama de Classes[IMAGEM]
+
+[15059:15075 | body | NORMAL_TEXT] Fonte: O Autor.
+
+[15075:15231 | body | NORMAL_TEXT] O Diagrama Entidade-Relacionamento apresentado na Figura 4 representa a estrutura utilizada para persistência das informações no banco de dados PostgreSQL.
+
+[15231:15460 | body | NORMAL_TEXT] Entre as principais entidades encontram-se usuário, ambiente, recurso, ambiente_recurso, reserva, reserva_historico e notificacao. A tabela ambiente_recurso realiza o relacionamento muitos-para-muitos entre ambientes e recursos.
+
+[15460:15802 | body | NORMAL_TEXT] A entidade reserva mantém relacionamentos com o usuário responsável pela solicitação, com o ambiente reservado e, quando aplicável, com o gestor responsável pela análise. A entidade reserva_historico registra operações como criação, edição, aprovação, reprovação e cancelamento, permitindo manter a rastreabilidade das alterações realizadas.
+
+[15802:15939 | body | NORMAL_TEXT] A entidade notificacao, por sua vez, mantém relacionamento com o usuário destinatário e com a reserva responsável pela geração do aviso.
+
+[15939:16305 | body | NORMAL_TEXT] Durante a evolução do projeto, estruturas legadas do banco de dados foram removidas. A antiga tabela users deixou de ser utilizada, permanecendo a tabela usuario como estrutura oficial para armazenamento dos usuários da aplicação. Da mesma forma, a antiga estrutura separada de perfil foi substituída pelo armazenamento do perfil diretamente na entidade de usuário.
+
+[16305:16599 | body | NORMAL_TEXT] Existe ainda a estrutura regra no banco de dados para representar regras relacionadas aos ambientes. Entretanto, esta estrutura não é apresentada neste relatório como um módulo completo da aplicação enquanto não houver uma funcionalidade de interface correspondente completamente implementada.
+
+[16599:16600 | body | NORMAL_TEXT] 
+
+[16600:16660 | body | NORMAL_TEXT] Figura 4 – Diagrama Entidade-Relacionamento – Nível Lógico[IMAGEM]
+
+[16660:16676 | body | NORMAL_TEXT] Fonte: O Autor.
+
+[16676:16923 | body | NORMAL_TEXT] O sistema possui uma arquitetura Web dividida entre frontend e backend. O frontend foi desenvolvido utilizando React e Vite e é responsável pelas interfaces apresentadas ao usuário e pela comunicação com os serviços disponibilizados pelo backend.
+
+[16923:17167 | body | NORMAL_TEXT] O backend foi desenvolvido utilizando Java e Spring Boot e disponibiliza uma API REST para realização das operações do sistema. Internamente, a aplicação utiliza uma organização baseada em controllers, services, repositories, entidades e DTOs.
+
+[17167:17382 | body | NORMAL_TEXT] A segurança da aplicação utiliza Spring Security e autenticação stateless baseada em JWT. Após a autenticação, o token é utilizado nas requisições realizadas pelo frontend para acesso às funcionalidades protegidas.
+
+[17382:17665 | body | NORMAL_TEXT] A persistência das informações é realizada no banco de dados PostgreSQL através do Spring Data JPA e Hibernate. As alterações da estrutura do banco são controladas através de migrações utilizando Flyway. A API também possui documentação de seus endpoints utilizando Swagger/OpenAPI.
+
+[17665:17683 | body | HEADING_2] 3.3 DOCUMENTAÇÕES
+
+[17683:17720 | body | HEADING_3] 3.3.1 CASO DE USO GERENCIAR USUÁRIOS
+
+[17720:18088 | body | NORMAL_TEXT] O caso de uso Gerenciar Usuários tem como objetivo permitir ao Gestor realizar o gerenciamento dos usuários cadastrados no sistema UniFil – Central de Reservas. O gerenciamento contempla as operações de listagem, cadastro, visualização, edição e controle da situação dos usuários, permitindo manter atualizadas as informações necessárias para utilização da aplicação.
+
+[18088:18331 | body | NORMAL_TEXT] Durante o cadastro e a edição, o sistema realiza as validações definidas para os dados informados, garantindo a consistência das informações armazenadas. Entre as informações mantidas encontram-se o nome, e-mail, perfil e situação do usuário.
+
+[18331:18593 | body | NORMAL_TEXT] Os perfis cadastrados determinam as funcionalidades que podem ser acessadas no sistema. Dessa forma, o gerenciamento de usuários possui relação direta com o controle de acesso da aplicação, diferenciando as operações disponibilizadas aos professores e gestores.
+
+[18593:18797 | body | NORMAL_TEXT] As Figuras 5 e 6 apresentam as interfaces relacionadas ao caso de uso Gerenciar Usuários, demonstrando a listagem dos usuários cadastrados e o formulário utilizado para cadastro e edição das informações.
+
+[18797:18875 | body | NORMAL_TEXT] Figura 5 – Interface do Caso de Uso Gerenciar Usuários – Listagem de Usuários
+
+[18875:18877 | body | NORMAL_TEXT] [IMAGEM]
+
+[18877:18893 | body | NORMAL_TEXT] Fonte: O Autor.
+
+[18893:18977 | body | NORMAL_TEXT] Figura 6 – Interface do Caso de Uso Gerenciar Usuários – Cadastro/Edição de Usuário
+
+[18977:18979 | body | NORMAL_TEXT] [IMAGEM]
+
+[18979:18995 | body | NORMAL_TEXT] Fonte: O Autor.
+
+[18995:19279 | body | NORMAL_TEXT] Foi modelado o diagrama de sequência para este caso de uso, apresentado na Figura 7. O diagrama demonstra as principais interações realizadas pelo Gestor durante o gerenciamento dos usuários, envolvendo a interface da aplicação, as regras de negócio e a persistência das informações.
+
+[19279:19346 | body | NORMAL_TEXT] Figura 7 – Diagrama de Sequência do Caso de Uso Gerenciar Usuários
+
+[19346:19348 | body | NORMAL_TEXT] [IMAGEM]
+
+[19348:19364 | body | NORMAL_TEXT] Fonte: O Autor.
+
+[19364:19592 | body | NORMAL_TEXT] De acordo com os procedimentos do RUP e práticas UML, foram produzidas documentações referentes ao caso de uso Gerenciar Usuários. A documentação correspondente encontra-se disponível juntamente aos demais artefatos do projeto.
+
+[19592:19642 | body | NORMAL_TEXT] Especificação de Caso de Uso – Gerenciar Usuários
+
+[19642:19680 | body | HEADING_2] 3.3.2 CASO DE USO GERENCIAR AMBIENTES
+
+[19680:19842 | body | NORMAL_TEXT] O caso de uso Gerenciar Ambientes tem como objetivo permitir ao Gestor controlar os espaços institucionais que podem ser utilizados para realização das reservas.
+
+[19842:19997 | body | NORMAL_TEXT] As funcionalidades implementadas permitem listar, filtrar, cadastrar, consultar e atualizar ambientes, além de ativar ou inativar os registros existentes.
+
+[19997:20144 | body | NORMAL_TEXT] Durante o cadastro ou edição são mantidas informações referentes ao nome do ambiente, campus, tipo, capacidade, observações e recursos associados.
+
+[20144:20304 | body | NORMAL_TEXT] A capacidade informada para o ambiente deve ser superior a zero e o nome do ambiente deve respeitar a regra de unicidade definida para o campus correspondente.
+
+[20304:20472 | body | NORMAL_TEXT] Os recursos cadastrados no sistema podem ser associados aos ambientes, permitindo identificar quais equipamentos ou estruturas encontram-se disponíveis em cada espaço.
+
+[20472:20806 | body | NORMAL_TEXT] O gerenciamento de ambientes também possui relação direta com o processo de reservas. Apenas ambientes ativos podem receber novas reservas e o sistema verifica a existência de conflitos de data e horário antes da utilização do ambiente em uma solicitação. O Gestor também pode consultar as reservas vinculadas a determinado ambiente.
+
+[20806:20906 | body | NORMAL_TEXT] A Figura 8 apresenta a interface utilizada para consulta e gerenciamento dos ambientes cadastrados.
+
+[20906:20986 | body | NORMAL_TEXT] Figura 8 – Interface do Caso de Uso Gerenciar Ambientes – Listagem de Ambientes
+
+[20986:20988 | body | NORMAL_TEXT] [IMAGEM]
+
+[20988:21004 | body | NORMAL_TEXT] Fonte: O Autor.
+
+[21004:21179 | body | NORMAL_TEXT] A Figura 9 apresenta o formulário utilizado para cadastro ou edição dos ambientes, incluindo as informações de capacidade, campus, tipo, observações e associação de recursos.
+
+[21179:21265 | body | NORMAL_TEXT] Figura 9 – Interface do Caso de Uso Gerenciar Ambientes – Cadastro/Edição de Ambiente
+
+[21265:21267 | body | NORMAL_TEXT] [IMAGEM]
+
+[21267:21283 | body | NORMAL_TEXT] Fonte: O Autor.
+
+[21283:21512 | body | NORMAL_TEXT] O diagrama de sequência apresentado na Figura 10 representa as interações realizadas durante as operações de gerenciamento de ambientes, incluindo a comunicação entre a interface, as regras de negócio e a camada de persistência.
+
+[21512:21582 | body | NORMAL_TEXT] Figura 10 – Diagrama de Sequência do Caso de Uso Gerenciar Ambientes[IMAGEM]
+
+[21582:21598 | body | NORMAL_TEXT] Fonte: O Autor.
+
+[21598:21724 | body | NORMAL_TEXT] De acordo com os procedimentos do RUP e práticas UML foram produzidas documentações referentes ao gerenciamento de ambientes.
+
+[21724:21775 | body | NORMAL_TEXT] Especificação de Caso de Uso – Gerenciar Ambientes
+
+[21775:21812 | body | HEADING_2] 3.3.3 CASO DE USO GERENCIAR RECURSOS
+
+[21812:21954 | body | NORMAL_TEXT] O caso de uso Gerenciar Recursos tem como objetivo controlar os recursos que podem estar disponíveis nos diferentes ambientes da instituição.
+
+[21954:22170 | body | NORMAL_TEXT] O gerenciamento é realizado pelo usuário com perfil Gestor. Na implementação atual estão contempladas operações de listagem, cadastro, consulta e atualização dos recursos, utilizando informações de nome e descrição.
+
+[22170:22490 | body | NORMAL_TEXT] Os recursos podem ser associados aos ambientes durante o gerenciamento destes. Essa associação é representada no banco de dados pela tabela ambiente_recurso, estabelecendo uma relação muitos-para-muitos. Dessa forma, um ambiente pode possuir diversos recursos e um mesmo recurso pode estar associado a vários ambientes.
+
+[22490:22679 | body | NORMAL_TEXT] A especificação do caso de uso também estabelece regras de integridade relacionadas aos recursos, como impedir duplicidade de nomes e preservar os relacionamentos existentes com ambientes.
+
+[22679:22767 | body | NORMAL_TEXT] A Figura 11 apresenta a interface utilizada para visualização dos recursos cadastrados.
+
+[22767:22846 | body | NORMAL_TEXT] Figura 11 – Interface do Caso de Uso Gerenciar Recursos – Listagem de Recursos
+
+[22846:22848 | body | NORMAL_TEXT] [IMAGEM]
+
+[22848:22864 | body | NORMAL_TEXT] Fonte: O Autor.
+
+[22864:22963 | body | NORMAL_TEXT] A Figura 12 apresenta a interface utilizada para cadastro ou edição das informações de um recurso.
+
+[22963:23048 | body | NORMAL_TEXT] Figura 12 – Interface do Caso de Uso Gerenciar Recursos – Cadastro/Edição de Recurso
+
+[23048:23050 | body | NORMAL_TEXT] [IMAGEM]
+
+[23050:23066 | body | NORMAL_TEXT] Fonte: O Autor.
+
+[23066:23240 | body | NORMAL_TEXT] O diagrama de sequência apresentado na Figura 13 demonstra as interações realizadas entre o Gestor e as diferentes camadas da aplicação durante o gerenciamento dos recursos.
+
+[23240:23308 | body | NORMAL_TEXT] Figura 13 – Diagrama de Sequência do Caso de Uso Gerenciar Recursos
+
+[23308:23346 | body | NORMAL_TEXT] [AINDA NÃO IMPLEMENTADO POR COMPLETO]
+
+[23346:23362 | body | NORMAL_TEXT] Fonte: O Autor.
+
+[23362:23488 | body | NORMAL_TEXT] De acordo com os procedimentos do RUP e práticas UML foram produzidas documentações referentes ao gerenciamento dos recursos.
+
+[23488:23538 | body | NORMAL_TEXT] Especificação de Caso de Uso – Gerenciar Recursos
+
+[23538:23575 | body | HEADING_2] 3.3.4 CASO DE USO GERENCIAR RESERVAS
+
+[23575:23765 | body | NORMAL_TEXT] O caso de uso Gerenciar Reservas representa uma das funcionalidades centrais do sistema UniFil – Central de Reservas e tem como objetivo organizar a utilização dos ambientes institucionais.
+
+[23765:23880 | body | NORMAL_TEXT] Diferentemente dos demais casos de gerenciamento, este caso de uso envolve os dois principais perfis da aplicação.
+
+[23880:24156 | body | NORMAL_TEXT] O Professor pode consultar suas reservas, solicitar uma nova reserva, editar uma reserva quando permitido e realizar seu cancelamento. O Gestor, por sua vez, pode consultar as reservas existentes e realizar a análise das solicitações pendentes, aprovando-as ou reprovando-as.
+
+[24156:24336 | body | NORMAL_TEXT] Para realizar uma solicitação, o Professor seleciona o campus e o ambiente desejado e informa a data, os horários inicial e final, o público previsto e a finalidade da utilização.
+
+[24336:24649 | body | NORMAL_TEXT] Antes de registrar a solicitação, o sistema realiza as validações necessárias. O horário final deve ser posterior ao horário inicial, a solicitação não pode possuir data ou horário inválido no passado, o ambiente deve estar ativo e o público previsto não pode ultrapassar a capacidade cadastrada para o ambiente.
+
+[24649:24869 | body | NORMAL_TEXT] O sistema também realiza a verificação de disponibilidade, impedindo que sejam cadastradas reservas conflitantes para o mesmo ambiente. Reservas pendentes ou aprovadas são consideradas durante a verificação de conflito.
+
+[24869:25122 | body | NORMAL_TEXT] Quando todas as validações são atendidas, uma nova solicitação é registrada com situação PENDENTE. A criação é registrada no histórico da reserva e os gestores ativos recebem uma notificação informando a existência de uma nova solicitação para análise.
+
+[25122:25392 | body | NORMAL_TEXT] Quando uma reserva é editada pelo Professor, os dados são novamente validados. Após uma alteração permitida, a reserva retorna à situação PENDENTE, permitindo que seja novamente analisada pelo Gestor. O histórico é atualizado e os gestores recebem uma nova notificação.
+
+[25392:25679 | body | NORMAL_TEXT] O cancelamento não provoca a exclusão definitiva da reserva. O sistema altera sua situação para CANCELADA e registra a operação no histórico, preservando as informações para consulta e rastreabilidade. Após o cancelamento, o período deixa de ocupar o ambiente para futuras solicitações.
+
+[25679:25918 | body | NORMAL_TEXT] Na análise realizada pelo Gestor, uma reserva pendente pode ser aprovada ou reprovada. Antes da aprovação, a disponibilidade do ambiente é verificada novamente para evitar conflitos decorrentes de alterações realizadas após a solicitação.
+
+[25918:26161 | body | NORMAL_TEXT] Em caso de aprovação, o sistema registra o Gestor responsável pela análise, altera a situação da reserva para APROVADA e registra a operação no histórico. O Professor responsável pela solicitação recebe uma notificação informando a aprovação.
+
+[26161:26394 | body | NORMAL_TEXT] Em caso de reprovação, o Gestor deve informar uma justificativa. O sistema registra o responsável pela análise e o motivo da reprovação, altera a situação para REPROVADA, atualiza o histórico e gera uma notificação para o Professor.
+
+[26394:26516 | body | NORMAL_TEXT] As reservas podem apresentar as situações PENDENTE, APROVADA, REPROVADA, CANCELADA e CONCLUÍDA durante seu ciclo de vida.
+
+[26516:26917 | body | NORMAL_TEXT] O mecanismo de notificações é utilizado como apoio a esse caso de uso. O sino de notificações encontra-se disponível no layout principal da aplicação. Quando uma nova reserva pendente é criada, os gestores são alertados. Após a aprovação ou reprovação, o Professor recebe o resultado da análise. As notificações permanecem armazenadas para consulta, mesmo após deixarem de ser consideradas não lidas.
+
+[26917:27069 | body | NORMAL_TEXT] Dessa forma, as notificações não são tratadas como um caso de uso separado, pois fazem parte das ações realizadas durante o gerenciamento das reservas.
+
+[27069:27192 | body | NORMAL_TEXT] A Figura 14 apresenta a interface de reservas utilizada para consulta das solicitações e acompanhamento de suas situações.
+
+[27192:27271 | body | NORMAL_TEXT] Figura 14 – Interface do Caso de Uso Gerenciar Reservas – Listagem de Reservas
+
+[27271:27273 | body | NORMAL_TEXT] [IMAGEM]
+
+[27273:27289 | body | NORMAL_TEXT] Fonte: O Autor.
+
+[27289:27395 | body | NORMAL_TEXT] A Figura 15 apresenta a interface utilizada pelo Professor para realizar uma nova solicitação de reserva.
+
+[27395:27476 | body | NORMAL_TEXT] Figura 15 – Interface do Caso de Uso Gerenciar Reservas – Solicitação de Reserva
+
+[27476:27478 | body | NORMAL_TEXT] [IMAGEM]
+
+[27478:27494 | body | NORMAL_TEXT] Fonte: O Autor.
+
+[27494:27630 | body | NORMAL_TEXT] A Figura 16 apresenta a interface utilizada pelo Gestor para visualizar as solicitações e realizar as ações de aprovação ou reprovação.
+
+[27630:27723 | body | NORMAL_TEXT] Figura 16 – Interface do Caso de Uso Gerenciar Reservas – Análise de Solicitação pelo Gestor
+
+[27723:27725 | body | NORMAL_TEXT] [IMAGEM]
+
+[27725:27741 | body | NORMAL_TEXT] Fonte: O Autor.
+
+[27741:28125 | body | NORMAL_TEXT] Foi modelado um diagrama de sequência para o caso de uso Gerenciar Reservas, apresentado na Figura 17. O diagrama representa as principais interações realizadas pelos atores durante o ciclo de vida de uma reserva, contemplando as operações de consulta, solicitação, edição e cancelamento realizadas pelo Professor, bem como os fluxos de aprovação e reprovação executados pelo Gestor.
+
+[28125:28360 | body | NORMAL_TEXT] O diagrama também apresenta as principais interações do sistema relacionadas às validações da reserva, à verificação da disponibilidade do ambiente, ao registro das alterações no histórico e à geração das notificações correspondentes.
+
+[28360:28428 | body | NORMAL_TEXT] Figura 17 – Diagrama de Sequência do Caso de Uso Gerenciar Reservas
+
+[28428:28466 | body | NORMAL_TEXT] [AINDA NÃO IMPLEMENTADO POR COMPLETO]
+
+[28466:28482 | body | NORMAL_TEXT] Fonte: O Autor.
+
+[28482:28609 | body | NORMAL_TEXT] De acordo com os procedimentos do RUP e práticas UML, foram produzidas documentações referentes ao gerenciamento das reservas.
+
+[28609:28735 | body | NORMAL_TEXT] De acordo com os procedimentos do RUP e práticas UML foram produzidas documentações referentes ao gerenciamento das reservas.
+
+[28735:28785 | body | NORMAL_TEXT] Especificação de Caso de Uso – Gerenciar Reservas
+
+[28785:29206 | body | NORMAL_TEXT] A aprovação e a reprovação das solicitações são tratadas como fluxos pertencentes ao gerenciamento das reservas e não como um caso de uso documental separado de solicitações. Essa organização permite representar em uma única especificação o ciclo de vida da reserva, desde sua criação pelo Professor até sua análise pelo Gestor, incluindo edição, cancelamento, aprovação, reprovação, histórico e notificações associadas.
+
+[29206:29207 | body | NORMAL_TEXT] 
+
+[29207:29240 | body | HEADING_1] 4. CONCLUSÃO E TRABALHOS FUTUROS
+
+[29240:29677 | body | NORMAL_TEXT] O projeto UniFil – Central de Reservas, desenvolvido ao longo da disciplina de estágio supervisionado, teve como objetivo centralizar e organizar o processo de reservas de ambientes acadêmicos da instituição. A solução permite reunir em uma única aplicação o gerenciamento de usuários, ambientes, recursos e reservas, além de aplicar regras de disponibilidade, controle de acesso por perfil e acompanhamento das solicitações realizadas.
+
+[29677:30044 | body | NORMAL_TEXT] Entre as funcionalidades implementadas, destaca-se o gerenciamento de reservas, que permite a realização de solicitações, edição, cancelamento e análise pelo Gestor, incluindo aprovação ou reprovação. O sistema também realiza validações para evitar conflitos de horário e mantém o histórico das alterações realizadas, contribuindo para a rastreabilidade do processo.
+
+[30044:30539 | body | NORMAL_TEXT] Como trabalhos futuros, está prevista a implementação do caso de uso Gerenciar Regras, que ainda não foi concluído e deverá permitir a configuração e manutenção das regras aplicadas aos ambientes e ao processo de reservas. Também poderão ser realizados ajustes e melhorias nos casos de uso já implementados, principalmente a partir dos testes realizados na aplicação, buscando corrigir possíveis inconsistências, aprimorar as regras de negócio e melhorar a experiência de utilização do sistema.
+
+[30539:30776 | body | NORMAL_TEXT] Além disso, o projeto poderá evoluir com novas funcionalidades, como melhorias na visualização da agenda, geração de relatórios e indicadores de utilização dos ambientes, além de possíveis integrações com outros sistemas institucionais.
+
+[30776:30940 | body | NORMAL_TEXT] Todos os documentos e modelagens produzidos durante o desenvolvimento do projeto e citados ao longo deste relatório encontram-se relacionados na seção de Apêndice.
+
+[30940:30941 | body | NORMAL_TEXT] 
+
+[30941:30957 | body | HEADING_1] 5. BIBLIOGRAFIA
+
+[30957:31091 | body | NORMAL_TEXT] REACT. React Documentation. Documentação oficial da biblioteca React para desenvolvimento de interfaces de usuário. em:  5 set. 2026.
+
+[31091:31207 | body | NORMAL_TEXT] SPRING. Spring Boot Reference Documentation. Documentação oficial do framework Spring Boot. Acesso em: 5 set. 2026.
+
+[31207:31364 | body | NORMAL_TEXT] SPRING. Spring Security Reference. Documentação oficial do Spring Security para autenticação, autorização e segurança de aplicações. Acesso em: 5 set. 2026.
+
+[31364:31525 | body | NORMAL_TEXT] POSTGRESQL GLOBAL DEVELOPMENT GROUP. PostgreSQL Documentation. Documentação oficial do Sistema Gerenciador de Banco de Dados PostgreSQL. Acesso em: 5 set. 2026.
+
+[31525:31663 | body | NORMAL_TEXT] REDGATE. Flyway Documentation. Documentação da ferramenta Flyway para versionamento e migração de banco de dados. Acesso em: 5 set. 2026.
+
+[31663:31793 | body | NORMAL_TEXT] OPENAPI INITIATIVE. OpenAPI Specification. Especificação utilizada para descrição e documentação de APIs. Acesso em: 5 set. 2026.
+
+[31793:31954 | body | NORMAL_TEXT] OBJECT MANAGEMENT GROUP – OMG. Unified Modeling Language – UML, Version 2.5.1. Especificação oficial da Unified Modeling Language. 2017. Acesso em: 5 set. 2026.
+
+[31954:32061 | body | NORMAL_TEXT] GIT. Git Documentation. Documentação oficial do sistema de controle de versão Git. Acesso em: 5 set. 2026.
+
+[32061:32062 | body | NORMAL_TEXT] 
+
+[32062:32073 | body | HEADING_1] 6 APÊNDICE
+
+[32073:32101 | body | HEADING_2] 6.1 Artefatos de Requisitos
+
+[32101:32126 | body | HEADING_3] 6.1.1 Documento de Visão
+
+[32126:32176 | body | NORMAL_TEXT] UniFil – Central de Reservas – Documento de Visão
+
+[32176:32368 | body | NORMAL_TEXT] O Documento de Visão apresenta o problema, os envolvidos, o posicionamento do produto, as necessidades da instituição, as funcionalidades esperadas e as possibilidades de evolução do sistema.
+
+[32368:32401 | body | HEADING_3] 6.1.2 Especificação Complementar
+
+[32401:32458 | body | NORMAL_TEXT] UniFil – Central de Reservas – Especificação Suplementar
+
+[32458:32673 | body | NORMAL_TEXT] Apresenta os requisitos que não são completamente representados pelos casos de uso, contemplando aspectos como usabilidade, confiabilidade, desempenho, suportabilidade, segurança, interfaces e restrições de design.
+
+[32673:32689 | body | HEADING_3] 6.1.3 Glossário
+
+[32689:32730 | body | NORMAL_TEXT] UniFil – Central de Reservas – Glossário
+
+[32730:32954 | body | NORMAL_TEXT] Documento que reúne os principais termos, definições, siglas e conceitos utilizados no projeto. A própria Especificação Suplementar já referencia seu Glossário para conceitos como ambiente, intervalo, conflito e território.
+
+[32954:32990 | body | HEADING_3] 6.1.4 Especificações de Caso de Uso
+
+[32990:33017 | body | HEADING_4] 6.1.4.1 Gerenciar usuários
+
+[33017:33071 | body | NORMAL_TEXT] Especificação de Caso de Uso – Suc_Gerenciar_Usuários
+
+[33071:33099 | body | HEADING_4] 6.1.4.2 Gerenciar Ambientes
+
+[33099:33154 | body | NORMAL_TEXT] Especificação de Caso de Uso – Suc_Gerenciar_Ambientes
+
+[33154:33181 | body | HEADING_4] 6.1.4.3 Gerenciar Recursos
+
+[33181:33235 | body | NORMAL_TEXT] Especificação de Caso de Uso – Suc_Gerenciar_Recursos
+
+[33235:33262 | body | HEADING_4] 6.1.4.4 Gerenciar Reservas
+
+[33262:33316 | body | NORMAL_TEXT] Especificação de Caso de Uso – Suc_Gerenciar_Reservas
+
+[33316:33362 | body | HEADING_2] 6.2 DIAGRAMAS UNIFIED MODELING LANGUAGE (UML)
+
+[33362:33408 | body | HEADING_3] 6.2.1 Diagrama de Caso de Uso de Visão Global
+
+[33408:33487 | body | NORMAL_TEXT] Esse é o mesmo diagrama apresentado anteriormente como Figura 2 no Capítulo 3.
+
+[33487:33513 | body | HEADING_3] 6.2.2 Diagrama de Classes
+
+[33513:33562 | body | NORMAL_TEXT] Diagrama de Classes – UniFil Central de Reservas
+
+[33562:33591 | body | HEADING_3] 6.2.3 Diagramas de Sequência
+
+[33591:33618 | body | HEADING_4] 6.2.3.1 Gerenciar Usuários
+
+[33618:33679 | body | NORMAL_TEXT] Diagrama de Sequência do Caso de Uso Suc_Gerenciar_Usuários.
+
+[33679:33707 | body | HEADING_3] 6.2.3.2 Gerenciar Ambientes
+
+[33707:33769 | body | NORMAL_TEXT] Diagrama de Sequência do Caso de Uso Suc_Gerenciar_Ambientes.
+
+[33769:33799 | body | HEADING_3] 6.2.4 Diagrama de Implantação
+
+[33799:33852 | body | NORMAL_TEXT] Diagrama de Implantação – UniFil Central de Reservas
+
+[33852:33896 | body | HEADING_2] 6.3 DIAGRAMAS ENTIDADE-RELACIONAMENTO (DER)
+
+[33896:33917 | body | NORMAL_TEXT] DER - Modelo Lógico.
+
+[33917:33918 | body | NORMAL_TEXT] 
+
+[33918:33948 | body | HEADING_1] REFERÊNCIAS (ABNT – NBR 6023)
+
+[33948:34094 | body | NORMAL_TEXT] ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR 14724: Informação e documentação – Trabalhos acadêmicos – Apresentação. Rio de Janeiro: ABNT, 2011.
+
+[34094:34228 | body | NORMAL_TEXT] ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR 6023: Informação e documentação – Referências – Elaboração. Rio de Janeiro: ABNT, 2018.
+
+[34228:34379 | body | NORMAL_TEXT] RATIONAL SOFTWARE. Rational Unified Process (RUP): templates e diretrizes de documentação. (Referência metodológica utilizada como base de estrutura).
+
+[34379:34561 | body | NORMAL_TEXT] BRASIL; BRASIL. Resolução n. 1 de 17 de junho de 2010. normatiza o núcleo docente estruturante e dá outras providências. Comissão Nacional de Avaliação da Educação Superior, 2010. 2
+
+[34561:34700 | body | NORMAL_TEXT] POSTGRESQL GLOBAL DEVELOPMENT GROUP. PostgreSQL Documentation. Disponível em: documentação oficial do PostgreSQL. Acesso em: 01 jun. 2026.
+
+[34700:34827 | body | NORMAL_TEXT] OPENAPI INITIATIVE. OpenAPI Specification. Disponível em: documentação oficial da OpenAPI Initiative. Acesso em: 01 jun. 2026.
+
+[34827:34943 | body | NORMAL_TEXT] SMARTBEAR SOFTWARE. Swagger Documentation. Disponível em: documentação oficial do Swagger. Acesso em: 01 jun. 2026.
+
+[34943:34944 | body | NORMAL_TEXT] 
+
+[34944:34945 | body | NORMAL_TEXT] 
+
+[34945:34946 | body | NORMAL_TEXT] 
+

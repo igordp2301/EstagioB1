@@ -1,0 +1,357 @@
+﻿UniFil - Central de Reservas
+	Versão: 1.0
+	Especificação de Caso de Uso 
+	Data: 08/05/2026
+	Especificação de Caso de Uso Ambientes - Igor Domingues Pereira.doc
+	
+
+________________
+
+
+Núcleo de Prática de Informática - NPI 
+________________
+
+
+UniFil - Central de Reservas 
+Especificação de Caso de Uso
+Versão 1.0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Histórico da Revisão 
+Data 
+	Versão 
+	Descrição 
+	Autor
+	08/05/2026 
+	1.0 
+	Primeira versão do documento Especificação de Caso de Uso
+	Igor Domingues Pereira 
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Índice 
+Especificação de Caso de Uso: Suc_Gerenciar_Ambientes        4
+1. BREVE DESCRIÇÃO        4
+2. FLUXO BÁSICO DE EVENTOS        4
+2.1 Cadastro de Ambiente        4
+3. FLUXOS ALTERNATIVOS        5
+3.1 Usuário Consultando Ambientes        5
+3.2 Usuário Editando Ambiente        5
+3.3 Usuário Excluindo Ambiente        5
+4. SUBFLUXOS        6
+4.1 Validação de Dados do Ambiente        6
+5. CENÁRIOS CHAVE        6
+6. CONDIÇÕES PRÉVIAS        7
+6.1 Acesso à Plataforma        7
+6.2 Banco de Dados Disponível        7
+6.3 Aplicação Inicializada        7
+6.4 Permissão de acesso        7
+7. CONDIÇÕES POSTERIORES        7
+7.1 Atualização do Banco de Dados        7
+7.2 Atualização da Interface        7
+7.3 Persistência dos dados        8
+8. PONTOS DE EXTENSÃO        8
+9. REQUISITOS ESPECIAIS        8
+10. INFORMAÇÕES ADICIONAIS        8
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Especificação de Caso de Uso: Suc_Gerenciar_Ambientes
+1. BREVE DESCRIÇÃO
+        Neste caso de uso, SUC_GerenciarAmbientes, o usuário autorizado pode realizar o gerenciamento de ambientes cadastrados no sistema, permitindo registrar, consultar, editar e excluir informações relacionadas aos ambientes disponíveis na plataforma.
+O gerenciamento de ambientes tem como objetivo manter o controle organizado dos espaços cadastrados no sistema, possibilitando a utilização dessas informações em funcionalidades futuras, como agendamentos, reservas, organização estrutural e gerenciamento administrativo.
+As informações cadastradas são persistidas no banco de dados PostgreSQL, garantindo integridade, atualização e disponibilidade contínua dos dados.
+
+
+2. FLUXO BÁSICO DE EVENTOS
+   1. Cadastro de Ambiente 
+1. O usuário acessa a plataforma.
+2. O usuário acessa a funcionalidade de gerenciamento de ambientes.
+3. O sistema exibe a listagem de ambientes cadastrados.
+4. O usuário seleciona a opção “Cadastrar Ambiente”.
+5. O sistema exibe o formulário de cadastro de ambiente.
+6. O usuário preenche as informações obrigatórias do ambiente.
+7. O usuário seleciona a opção “Salvar”.
+8. O sistema valida os dados informados.
+9. O sistema armazena as informações no banco de dados.
+10. O sistema exibe uma notificação de sucesso.
+11. O sistema atualiza a listagem de ambientes cadastrados.
+
+
+3. FLUXOS ALTERNATIVOS
+   1. Usuário Consultando Ambientes 
+1. O usuário acessa a plataforma.
+2. O usuário acessa a funcionalidade de gerenciamento de ambientes.
+3. O sistema exibe os ambientes cadastrados.
+4. O usuário visualiza as informações disponíveis dos ambientes.
+   1. Usuário Editando Ambiente 
+1. O usuário acessa a plataforma.
+2. O usuário acessa a funcionalidade de gerenciamento de ambientes.
+3. O sistema exibe a listagem de ambientes cadastrados.
+4. O usuário seleciona a opção de editar ambiente.
+5. O sistema exibe o formulário preenchido com os dados atuais.
+6. O usuário altera as informações desejadas.
+7. O usuário seleciona a opção “Salvar”.
+8. O sistema valida os dados informados.
+9. O sistema atualiza as informações no banco de dados.
+10. O sistema exibe uma notificação de sucesso na edição.
+11. O sistema atualiza a listagem de ambientes.
+   1. Usuário Excluindo Ambiente 
+1. O usuário acessa a plataforma.
+2. O usuário acessa a funcionalidade de gerenciamento de ambientes.
+3. O sistema exibe a listagem de ambientes cadastrados.
+4. O usuário seleciona a opção de excluir ambiente.
+5. O sistema solicita confirmação da exclusão.
+6. O usuário confirma a exclusão.
+7. O sistema remove as informações do banco de dados.
+8. O sistema exibe uma notificação de sucesso na exclusão.
+9. O sistema atualiza a listagem de ambientes.
+
+
+4. SUBFLUXOS
+4.1 Validação de Dados do Ambiente 
+1. O sistema verifica:
+* Campos obrigatórios
+* Integridade das informações
+* Existência de cadastro duplicado
+2. Caso os dados estejam válidos, o sistema prossegue com a operação.
+3. Caso contrário, o sistema exibe mensagens de erro.
+
+
+5. CENÁRIOS CHAVE
+        Os cenários chave do caso de uso SUC_Gerenciar_Ambientes podem ser definidos por:
+* Cadastro de ambientes
+* Consulta de ambientes cadastrados
+* Atualização de informações dos ambientes
+* Exclusão de ambientes
+* Persistência das informações no banco de dados
+* Atualização automática da listagem de ambientes
+Também fazem parte do cenário principal:
+* Validação de dados obrigatórios
+* Controle de integridade das informações
+
+
+6. CONDIÇÕES PRÉVIAS
+6.1 Acesso à Plataforma 
+O usuário deve possuir acesso ao sistema para utilizar as funcionalidades de gerenciamento de ambientes. 
+6.2 Banco de Dados Disponível 
+O sistema deve possuir conexão ativa com o banco de dados PostgreSQL para armazenamento e consulta das informações. 
+6.3 Aplicação Inicializada 
+A aplicação deve estar em execução, com os serviços de back-end e persistência funcionando corretamente. 
+6.4 Permissão de acesso
+O usuário deve possuir permissão para realizar operações de gerenciamento de ambientes. 
+
+
+7. CONDIÇÕES POSTERIORES
+7.1 Atualização do Banco de Dados
+Após a conclusão das operações de cadastro, edição ou exclusão, o sistema atualiza as informações persistidas no banco de dados PostgreSQL. 
+7.2 Atualização da Interface 
+Após qualquer alteração realizada:
+* o sistema atualiza a listagem de usuários.
+* os dados passam a estar disponíveis para consulta imediata.
+7.3 Persistência dos dados
+As informações permanecem armazenadas no banco de dados mesmo após encerramento da aplicação. 
+
+
+8. PONTOS DE EXTENSÃO
+O caso de uso pode se relacionar com os seguintes pontos de extensão:
+* Gerenciamento de reservas
+* Gerenciamento de agendamentos
+* Dashboard administrativo
+* Relatórios gerenciais
+* Controle de disponibilidade de ambientes
+* Histórico de utilização dos ambientes
+
+
+9. REQUISITOS ESPECIAIS
+        O caso de uso não possui requisitos especiais.
+
+
+10. INFORMAÇÕES ADICIONAIS
+        O gerenciamento de ambientes faz parte das funcionalidades administrativas principais do sistema, permitindo controle e organização dos ambientes cadastrados na plataforma. As operações implementadas contemplam um CRUD completo.
+Figura 1 – Diagrama de Caso de Uso
+  
+
+Fonte: O Autor.
+
+
+
+
+Confidencial                                  ©Núcleo de Prática de Informática 
+
+
+NPI, 2026

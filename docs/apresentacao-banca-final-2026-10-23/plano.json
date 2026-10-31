@@ -1,0 +1,211 @@
+{
+  "editInPlace": true,
+  "pageSize": "720x540pt",
+  "template": "Clarity, Arimo, barra superior verde e títulos coral",
+  "preserve": "Mestre, layouts, fontes, geometria e elementos nativos",
+  "slides": [
+    {
+      "order": 1,
+      "id": "p1",
+      "exemplar": "p1",
+      "method": "edit",
+      "media": "none"
+    },
+    {
+      "order": 2,
+      "id": "p2",
+      "exemplar": "p2",
+      "method": "edit",
+      "media": "none"
+    },
+    {
+      "order": 3,
+      "id": "final_perfis",
+      "exemplar": "p2",
+      "method": "duplicate",
+      "media": "none"
+    },
+    {
+      "order": 4,
+      "id": "p3",
+      "exemplar": "p3",
+      "method": "edit",
+      "media": "none"
+    },
+    {
+      "order": 5,
+      "id": "p7",
+      "exemplar": "p7",
+      "method": "edit",
+      "media": "none"
+    },
+    {
+      "order": 6,
+      "id": "final_especificacoes",
+      "exemplar": "p7",
+      "method": "duplicate",
+      "media": "none"
+    },
+    {
+      "order": 7,
+      "id": "final_academicas",
+      "exemplar": "p7",
+      "method": "duplicate",
+      "media": "none"
+    },
+    {
+      "order": 8,
+      "id": "final_bpmn_asis",
+      "exemplar": "g3e75660eca4_0_49",
+      "method": "duplicate",
+      "media": "replace with As-Is"
+    },
+    {
+      "order": 9,
+      "id": "g3e75660eca4_0_49",
+      "exemplar": "g3e75660eca4_0_49",
+      "method": "edit",
+      "media": "keep original verified media, update links and labels"
+    },
+    {
+      "order": 10,
+      "id": "g3e75660eca4_0_56",
+      "exemplar": "g3e75660eca4_0_56",
+      "method": "edit",
+      "media": "replace with current source; preserve image objects and fit intrinsic aspect"
+    },
+    {
+      "order": 11,
+      "id": "p4",
+      "exemplar": "p4",
+      "method": "edit",
+      "media": "replace with current source; preserve image objects and fit intrinsic aspect"
+    },
+    {
+      "order": 12,
+      "id": "p5",
+      "exemplar": "p5",
+      "method": "edit",
+      "media": "replace with current source; preserve image objects and fit intrinsic aspect"
+    },
+    {
+      "order": 13,
+      "id": "g3e75660eca4_0_36",
+      "exemplar": "g3e75660eca4_0_36",
+      "method": "edit",
+      "media": "keep original verified media, update links and labels"
+    },
+    {
+      "order": 14,
+      "id": "g3e75660eca4_0_22",
+      "exemplar": "g3e75660eca4_0_22",
+      "method": "edit",
+      "media": "none"
+    },
+    {
+      "order": 15,
+      "id": "final_estados_regras",
+      "exemplar": "g3e75660eca4_0_22",
+      "method": "duplicate",
+      "media": "replace with current source; preserve image objects and fit intrinsic aspect"
+    },
+    {
+      "order": 16,
+      "id": "g3e75660eca4_0_11",
+      "exemplar": "g3e75660eca4_0_11",
+      "method": "edit",
+      "media": "none"
+    },
+    {
+      "order": 17,
+      "id": "final_seq_recursos",
+      "exemplar": "g3e75660eca4_0_11",
+      "method": "duplicate",
+      "media": "replace with current source; preserve image objects and fit intrinsic aspect"
+    },
+    {
+      "order": 18,
+      "id": "final_seq_reservas",
+      "exemplar": "p4",
+      "method": "duplicate",
+      "media": "replace with current source; preserve image objects and fit intrinsic aspect"
+    },
+    {
+      "order": 19,
+      "id": "g862c83e047_3_10",
+      "exemplar": "g862c83e047_3_10",
+      "method": "edit",
+      "media": "replace with current source; preserve image objects and fit intrinsic aspect"
+    },
+    {
+      "order": 20,
+      "id": "g3e75660eca4_0_71",
+      "exemplar": "g3e75660eca4_0_71",
+      "method": "edit",
+      "media": "replace with current source; preserve image objects and fit intrinsic aspect"
+    },
+    {
+      "order": 21,
+      "id": "final_tela_recursos",
+      "exemplar": "g3e75660eca4_0_71",
+      "method": "duplicate",
+      "media": "replace with current source; preserve image objects and fit intrinsic aspect"
+    },
+    {
+      "order": 22,
+      "id": "final_regras",
+      "exemplar": "p2",
+      "method": "duplicate",
+      "media": "none"
+    },
+    {
+      "order": 23,
+      "id": "final_tela_reservas",
+      "exemplar": "g3e75660eca4_0_71",
+      "method": "duplicate",
+      "media": "replace with current source; preserve image objects and fit intrinsic aspect"
+    },
+    {
+      "order": 24,
+      "id": "final_tela_solicitar",
+      "exemplar": "g3e75660eca4_0_71",
+      "method": "duplicate",
+      "media": "replace with current source; preserve image objects and fit intrinsic aspect"
+    },
+    {
+      "order": 25,
+      "id": "final_tela_analisar",
+      "exemplar": "g3e75660eca4_0_71",
+      "method": "duplicate",
+      "media": "replace with current source; preserve image objects and fit intrinsic aspect"
+    },
+    {
+      "order": 26,
+      "id": "g3e75660eca4_0_78",
+      "exemplar": "g3e75660eca4_0_78",
+      "method": "edit",
+      "media": "keep original verified media, update links and labels"
+    },
+    {
+      "order": 27,
+      "id": "final_resultados",
+      "exemplar": "p2",
+      "method": "duplicate",
+      "media": "none"
+    },
+    {
+      "order": 28,
+      "id": "final_limites",
+      "exemplar": "p2",
+      "method": "duplicate",
+      "media": "none"
+    },
+    {
+      "order": 29,
+      "id": "g862f240269_2_0",
+      "exemplar": "g862f240269_2_0",
+      "method": "edit",
+      "media": "none"
+    }
+  ]
+}

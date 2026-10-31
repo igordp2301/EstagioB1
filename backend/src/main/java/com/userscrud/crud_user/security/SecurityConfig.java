@@ -45,9 +45,10 @@ public class SecurityConfig {
                         .anyRequest().authenticated())
                 .exceptionHandling(exception -> exception.authenticationEntryPoint((request, response, authException) -> {
                     response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                    response.setCharacterEncoding("UTF-8");
                     response.setContentType(MediaType.APPLICATION_JSON_VALUE);
                     response.getWriter().write(new ObjectMapper().writeValueAsString(
-                            java.util.Map.of("status", 401, "title", "Nao autenticado", "message", "Token ausente ou invalido.")
+                            java.util.Map.of("status", 401, "title", "Não autenticado", "message", "Token ausente ou inválido.")
                     ));
                 }))
                 .authenticationProvider(authenticationProvider)

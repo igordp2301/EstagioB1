@@ -1,0 +1,12 @@
+{
+  "data": "2026-10-15",
+  "origem": "PDFs exportados das versões finais do Google Docs",
+  "paginas_renderizadas_e_inspecionadas": 69,
+  "paginas_por_documento": {"usuarios": 10, "ambientes": 11, "recursos": 18, "reservas": 19, "regras": 11},
+  "folhas_de_contato_inspecionadas": 13,
+  "indice_entradas_conferidas": 143,
+  "referencias_a_passos_inexistentes": 0,
+  "arquivos_entrega_local_e_drive_conferidos": 23,
+  "sequencias_aprovadas_preservadas": 5,
+  "renderizacao_docx_local": "Indisponível por ausência de LibreOffice; conferência visual realizada com exportação PDF do Google Docs"
+}

@@ -1,0 +1,413 @@
+{
+  "root": {
+    "success": true,
+    "id": "1Q9pi81_M7vSvmEZaroy50WISITnZFlN9",
+    "url": "https://drive.google.com/drive/folders/1Q9pi81_M7vSvmEZaroy50WISITnZFlN9",
+    "title": "Igor Domingues Pereira - Estágio Supervisionado",
+    "parent_id": "1DgzQ0WrN_RTVj_ORUp5PAJWSzspjjK98"
+  },
+  "folders": {
+    "docs": {
+      "success": true,
+      "id": "1gP5uPPkNcWAsdL-Z9tNRkTQnFDyyuCOp",
+      "url": "https://drive.google.com/drive/folders/1gP5uPPkNcWAsdL-Z9tNRkTQnFDyyuCOp",
+      "title": "1_Documentação",
+      "parent_id": "1Q9pi81_M7vSvmEZaroy50WISITnZFlN9"
+    },
+    "diagrams": {
+      "success": true,
+      "id": "1sgQOlG0pxsKlMafOMTrAc1AfQw2Vi4XX",
+      "url": "https://drive.google.com/drive/folders/1sgQOlG0pxsKlMafOMTrAc1AfQw2Vi4XX",
+      "title": "2_Diagramação",
+      "parent_id": "1Q9pi81_M7vSvmEZaroy50WISITnZFlN9"
+    },
+    "rpods": {
+      "success": true,
+      "id": "1o6msO3Xv12dBKWZpOlGtQ5kx4hwAV4-0",
+      "url": "https://drive.google.com/drive/folders/1o6msO3Xv12dBKWZpOlGtQ5kx4hwAV4-0",
+      "title": "3_RPODs",
+      "parent_id": "1Q9pi81_M7vSvmEZaroy50WISITnZFlN9"
+    },
+    "specs": {
+      "success": true,
+      "id": "14-OxJZYIjET4cOySfhE0NfnirRaMyN-S",
+      "url": "https://drive.google.com/drive/folders/14-OxJZYIjET4cOySfhE0NfnirRaMyN-S",
+      "title": "Especificações de Caso de Uso",
+      "parent_id": "1gP5uPPkNcWAsdL-Z9tNRkTQnFDyyuCOp"
+    },
+    "state": {
+      "success": true,
+      "id": "1H2Wg2S8fMwI4X6r5R3Y76MQULNhxuV8O",
+      "url": "https://drive.google.com/drive/folders/1H2Wg2S8fMwI4X6r5R3Y76MQULNhxuV8O",
+      "title": "Diagramas de Estado",
+      "parent_id": "1sgQOlG0pxsKlMafOMTrAc1AfQw2Vi4XX"
+    },
+    "sequence": {
+      "success": true,
+      "id": "12RKGCIHCYpqerslZ38Bt3IjxLTcYTtET",
+      "url": "https://drive.google.com/drive/folders/12RKGCIHCYpqerslZ38Bt3IjxLTcYTtET",
+      "title": "Diagramas de Sequência",
+      "parent_id": "1sgQOlG0pxsKlMafOMTrAc1AfQw2Vi4XX"
+    },
+    "workflow": {
+      "success": true,
+      "id": "19H60LsKBS1qeAmOBT5cJ2F5bliwls4bu",
+      "url": "https://drive.google.com/drive/folders/19H60LsKBS1qeAmOBT5cJ2F5bliwls4bu",
+      "title": "Diagramas WorkFlow",
+      "parent_id": "1sgQOlG0pxsKlMafOMTrAc1AfQw2Vi4XX"
+    }
+  },
+  "copiedImages": [
+    {
+      "sourceId": "1P7DXy_T2DRY53TorcnebodJOf7IUP2PS",
+      "folder": "diagrams",
+      "success": true,
+      "id": "1LjYTaszlgN5EY3hX3o6CQfCeYurs9Zl_",
+      "title": "1_Caso de Uso - Central de Reservas.png",
+      "mimeType": "image/png",
+      "url": "https://drive.google.com/file/d/1LjYTaszlgN5EY3hX3o6CQfCeYurs9Zl_/view?usp=drivesdk",
+      "made_private": false
+    },
+    {
+      "sourceId": "1YYYsBwLmhqR-qTFOTwQr2m17km_UJppY",
+      "folder": "diagrams",
+      "success": true,
+      "id": "18qBl53WXQxfdcwNl-wGjqN5yYQk4ZbCE",
+      "title": "2_Classe - Central de Reservas.png",
+      "mimeType": "image/png",
+      "url": "https://drive.google.com/file/d/18qBl53WXQxfdcwNl-wGjqN5yYQk4ZbCE/view?usp=drivesdk",
+      "made_private": false
+    },
+    {
+      "sourceId": "1twfiJ0gHATDfQgPa7Xq8jfICJ0JcMUWm",
+      "folder": "diagrams",
+      "success": true,
+      "id": "1OcDdwjGSkKuoe1USnB08CSgOaNzXg0dX",
+      "title": "3_Entidade Relacionamento - Central de Reservas.png",
+      "mimeType": "image/png",
+      "url": "https://drive.google.com/file/d/1OcDdwjGSkKuoe1USnB08CSgOaNzXg0dX/view?usp=drivesdk",
+      "made_private": false
+    },
+    {
+      "sourceId": "1YjxsOmKkGQZwvrhwIpl82BK8gCxzaC_-",
+      "folder": "diagrams",
+      "success": true,
+      "id": "1EmW_XSOx6JLYAmHYy_NgH9s_LrDB9gUU",
+      "title": "4_Implantação - Central de Reservas.png",
+      "mimeType": "image/png",
+      "url": "https://drive.google.com/file/d/1EmW_XSOx6JLYAmHYy_NgH9s_LrDB9gUU/view?usp=drivesdk",
+      "made_private": false
+    },
+    {
+      "sourceId": "1Y42-qTlReGcdWzyOeGwjcWjPqG8DDzQ9",
+      "folder": "state",
+      "success": true,
+      "id": "1VDsE2MkHc5Kufyhh5xU73X_RmrOTLD7n",
+      "title": "Estado - Gerenciar Ambientes.png",
+      "mimeType": "image/png",
+      "url": "https://drive.google.com/file/d/1VDsE2MkHc5Kufyhh5xU73X_RmrOTLD7n/view?usp=drivesdk",
+      "made_private": false
+    },
+    {
+      "sourceId": "15K0gMQM9ZPbQ3Jww0uOmmDDZW0sdbFVZ",
+      "folder": "state",
+      "success": true,
+      "id": "18CRq1XTv0DsPn7au9H8xNNymEV9WpQQW",
+      "title": "Estado - Gerenciar Usuários.png",
+      "mimeType": "image/png",
+      "url": "https://drive.google.com/file/d/18CRq1XTv0DsPn7au9H8xNNymEV9WpQQW/view?usp=drivesdk",
+      "made_private": false
+    },
+    {
+      "sourceId": "1a_wkdpKxkYSNlMpKjRs0FmGph15iS_Au",
+      "folder": "workflow",
+      "success": true,
+      "id": "1M3OfI9pbNlWcBe5eemnclC2MePctuMNZ",
+      "title": "To-Be - Central de Reservas.png",
+      "mimeType": "image/png",
+      "url": "https://drive.google.com/file/d/1M3OfI9pbNlWcBe5eemnclC2MePctuMNZ/view?usp=drivesdk",
+      "made_private": false
+    },
+    {
+      "sourceId": "1lUgEuV2Vh3kEQ_eFlOwxOL9yZV-V8840",
+      "folder": "workflow",
+      "success": true,
+      "id": "1pB2XLNug14fX2cl_Ifv2iPp-AgkLQfcQ",
+      "title": "As-Is - Central de Reservas.png",
+      "mimeType": "image/png",
+      "url": "https://drive.google.com/file/d/1pB2XLNug14fX2cl_Ifv2iPp-AgkLQfcQ/view?usp=drivesdk",
+      "made_private": false
+    },
+    {
+      "sourceId": "1yF_P2gMvrCVRJh9w1r-tXSE3gr60Yjdo",
+      "folder": "sequence",
+      "success": true,
+      "id": "1QGLMU6lqYd4b12-JJTSQa-1lxZTtw5Q8",
+      "title": "Sequência - Gerenciar Usuários.png",
+      "mimeType": "image/png",
+      "url": "https://drive.google.com/file/d/1QGLMU6lqYd4b12-JJTSQa-1lxZTtw5Q8/view?usp=drivesdk",
+      "made_private": false
+    },
+    {
+      "sourceId": "136oYStyv2jAuXgbRYgA5QsWEZKCWy8lI",
+      "folder": "sequence",
+      "success": true,
+      "id": "1gCL_cpYeUfip7lmz2LNoreNNO9fLxQaH",
+      "title": "Sequência - Gerenciar Ambientes.png",
+      "mimeType": "image/png",
+      "url": "https://drive.google.com/file/d/1gCL_cpYeUfip7lmz2LNoreNNO9fLxQaH/view?usp=drivesdk",
+      "made_private": false
+    },
+    {
+      "sourceId": "1MTbq1diW-L00T4WvwZIJIajfkXqttQZE",
+      "folder": "sequence",
+      "success": true,
+      "id": "1u50KyGs6jm9MBhTN0cSGaunXM1qexByT",
+      "title": "Sequência - Gerenciar Recursos.png",
+      "mimeType": "image/png",
+      "url": "https://drive.google.com/file/d/1u50KyGs6jm9MBhTN0cSGaunXM1qexByT/view?usp=drivesdk",
+      "made_private": false
+    },
+    {
+      "sourceId": "1P8sC7UweKfF3pCBBYzRSnZr8VWlxdSGW",
+      "folder": "sequence",
+      "success": true,
+      "id": "1MyXXctEbIJ6V9DVOyk44CYUn6gNpHuqz",
+      "title": "Sequência - Gerenciar Regras.png",
+      "mimeType": "image/png",
+      "url": "https://drive.google.com/file/d/1MyXXctEbIJ6V9DVOyk44CYUn6gNpHuqz/view?usp=drivesdk",
+      "made_private": false
+    },
+    {
+      "sourceId": "1JbhHnMkxrl3v6OVrU2TIUsaWeutmdtir",
+      "folder": "sequence",
+      "success": true,
+      "id": "14Jji7KNUWkoiLPAUhjrJyhTtgQRuZLhw",
+      "title": "Sequência - Gerenciar Reservas.png",
+      "mimeType": "image/png",
+      "url": "https://drive.google.com/file/d/14Jji7KNUWkoiLPAUhjrJyhTtgQRuZLhw/view?usp=drivesdk",
+      "made_private": false
+    }
+  ],
+  "otherDocuments": [
+    {
+      "key": "pedido",
+      "accepted_input": "file_uri",
+      "success": true,
+      "id": "1pVrcHmg1nXUb-tYrKOnlgouMq6C1tlht",
+      "title": "1_Pedido do Investidor - Central de Reservas.docx",
+      "file_name": "1_Pedido do Investidor - Central de Reservas.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "url": "https://docs.google.com/document/d/1pVrcHmg1nXUb-tYrKOnlgouMq6C1tlht/edit?usp=drivesdk&ouid=102525183761897606686&rtpof=true&sd=true",
+      "parent_id": "1gP5uPPkNcWAsdL-Z9tNRkTQnFDyyuCOp",
+      "structuredContent": {
+        "accepted_input": "file_uri",
+        "success": true,
+        "id": "1pVrcHmg1nXUb-tYrKOnlgouMq6C1tlht",
+        "title": "1_Pedido do Investidor - Central de Reservas.docx",
+        "file_name": "1_Pedido do Investidor - Central de Reservas.docx",
+        "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "url": "https://docs.google.com/document/d/1pVrcHmg1nXUb-tYrKOnlgouMq6C1tlht/edit?usp=drivesdk&ouid=102525183761897606686&rtpof=true&sd=true",
+        "parent_id": "1gP5uPPkNcWAsdL-Z9tNRkTQnFDyyuCOp"
+      }
+    },
+    {
+      "key": "visao",
+      "accepted_input": "file_uri",
+      "success": true,
+      "id": "1Ox4m6dbhG2Xtyd6X5AcPil0c5wGlOqRr",
+      "title": "2_Visão Informal - Central de Reservas.docx",
+      "file_name": "2_Visão Informal - Central de Reservas.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "url": "https://docs.google.com/document/d/1Ox4m6dbhG2Xtyd6X5AcPil0c5wGlOqRr/edit?usp=drivesdk&ouid=102525183761897606686&rtpof=true&sd=true",
+      "parent_id": "1gP5uPPkNcWAsdL-Z9tNRkTQnFDyyuCOp",
+      "structuredContent": {
+        "accepted_input": "file_uri",
+        "success": true,
+        "id": "1Ox4m6dbhG2Xtyd6X5AcPil0c5wGlOqRr",
+        "title": "2_Visão Informal - Central de Reservas.docx",
+        "file_name": "2_Visão Informal - Central de Reservas.docx",
+        "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "url": "https://docs.google.com/document/d/1Ox4m6dbhG2Xtyd6X5AcPil0c5wGlOqRr/edit?usp=drivesdk&ouid=102525183761897606686&rtpof=true&sd=true",
+        "parent_id": "1gP5uPPkNcWAsdL-Z9tNRkTQnFDyyuCOp"
+      }
+    },
+    {
+      "key": "suplementar",
+      "accepted_input": "file_uri",
+      "success": true,
+      "id": "1HczwMCNTgaOrnLf_L4zTICzRKerJtPTu",
+      "title": "3_Especificação Complementar - Central de Reservas.docx",
+      "file_name": "3_Especificação Complementar - Central de Reservas.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "url": "https://docs.google.com/document/d/1HczwMCNTgaOrnLf_L4zTICzRKerJtPTu/edit?usp=drivesdk&ouid=102525183761897606686&rtpof=true&sd=true",
+      "parent_id": "1gP5uPPkNcWAsdL-Z9tNRkTQnFDyyuCOp",
+      "structuredContent": {
+        "accepted_input": "file_uri",
+        "success": true,
+        "id": "1HczwMCNTgaOrnLf_L4zTICzRKerJtPTu",
+        "title": "3_Especificação Complementar - Central de Reservas.docx",
+        "file_name": "3_Especificação Complementar - Central de Reservas.docx",
+        "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "url": "https://docs.google.com/document/d/1HczwMCNTgaOrnLf_L4zTICzRKerJtPTu/edit?usp=drivesdk&ouid=102525183761897606686&rtpof=true&sd=true",
+        "parent_id": "1gP5uPPkNcWAsdL-Z9tNRkTQnFDyyuCOp"
+      }
+    },
+    {
+      "key": "glossario",
+      "accepted_input": "file_uri",
+      "success": true,
+      "id": "1nVLptbgrcJQEyG-Kkez_HBek1V4H0oM7",
+      "title": "4_Glossário - Central de Reservas.docx",
+      "file_name": "4_Glossário - Central de Reservas.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "url": "https://docs.google.com/document/d/1nVLptbgrcJQEyG-Kkez_HBek1V4H0oM7/edit?usp=drivesdk&ouid=102525183761897606686&rtpof=true&sd=true",
+      "parent_id": "1gP5uPPkNcWAsdL-Z9tNRkTQnFDyyuCOp",
+      "structuredContent": {
+        "accepted_input": "file_uri",
+        "success": true,
+        "id": "1nVLptbgrcJQEyG-Kkez_HBek1V4H0oM7",
+        "title": "4_Glossário - Central de Reservas.docx",
+        "file_name": "4_Glossário - Central de Reservas.docx",
+        "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "url": "https://docs.google.com/document/d/1nVLptbgrcJQEyG-Kkez_HBek1V4H0oM7/edit?usp=drivesdk&ouid=102525183761897606686&rtpof=true&sd=true",
+        "parent_id": "1gP5uPPkNcWAsdL-Z9tNRkTQnFDyyuCOp"
+      }
+    },
+    {
+      "key": "relatorio",
+      "accepted_input": "file_uri",
+      "success": true,
+      "id": "1lKkrvrohZSI21HibruGJIdoRLSmpSDeP",
+      "title": "Relatório Final - Central de Reservas.docx",
+      "file_name": "Relatório Final - Central de Reservas.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "url": "https://docs.google.com/document/d/1lKkrvrohZSI21HibruGJIdoRLSmpSDeP/edit?usp=drivesdk&ouid=102525183761897606686&rtpof=true&sd=true",
+      "parent_id": "1Q9pi81_M7vSvmEZaroy50WISITnZFlN9",
+      "structuredContent": {
+        "accepted_input": "file_uri",
+        "success": true,
+        "id": "1lKkrvrohZSI21HibruGJIdoRLSmpSDeP",
+        "title": "Relatório Final - Central de Reservas.docx",
+        "file_name": "Relatório Final - Central de Reservas.docx",
+        "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "url": "https://docs.google.com/document/d/1lKkrvrohZSI21HibruGJIdoRLSmpSDeP/edit?usp=drivesdk&ouid=102525183761897606686&rtpof=true&sd=true",
+        "parent_id": "1Q9pi81_M7vSvmEZaroy50WISITnZFlN9"
+      }
+    }
+  ],
+  "nativeSpecifications": {
+    "usuarios": "1ABf5vGK5QQv-qb-757xjDFw8e09L4SHtBmAdHiqz8-E",
+    "ambientes": "1PT9C3fHP502LjS7paOFBkXdxVL2xSeedVobfN7lm7q8",
+    "recursos": "10gwzwQMZ5P3AHIOoaFRgDhftm-oq6Z-43yX7ECkaoV4",
+    "reservas": "1JIUkIT9eClis4_ihXmLcTVcAnmiEyXOrv2VyagJJl78",
+    "regras": "1ynnVsTXi1FjDaJavdIkGuw2W8gmAdIzvNPUq6uIKpaA"
+  },
+  "specifications": [
+    {
+      "key": "usuarios",
+      "accepted_input": "file_uri",
+      "success": true,
+      "id": "1ViwZrMW506SQ39nVDVcJgv608pBC7COe",
+      "title": "Especificação de Caso de Uso - Gerenciar Usuários.docx",
+      "file_name": "Especificação de Caso de Uso - Gerenciar Usuários.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "url": "https://docs.google.com/document/d/1ViwZrMW506SQ39nVDVcJgv608pBC7COe/edit?usp=drivesdk&ouid=102525183761897606686&rtpof=true&sd=true",
+      "parent_id": "14-OxJZYIjET4cOySfhE0NfnirRaMyN-S",
+      "structuredContent": {
+        "accepted_input": "file_uri",
+        "success": true,
+        "id": "1ViwZrMW506SQ39nVDVcJgv608pBC7COe",
+        "title": "Especificação de Caso de Uso - Gerenciar Usuários.docx",
+        "file_name": "Especificação de Caso de Uso - Gerenciar Usuários.docx",
+        "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "url": "https://docs.google.com/document/d/1ViwZrMW506SQ39nVDVcJgv608pBC7COe/edit?usp=drivesdk&ouid=102525183761897606686&rtpof=true&sd=true",
+        "parent_id": "14-OxJZYIjET4cOySfhE0NfnirRaMyN-S"
+      }
+    },
+    {
+      "key": "ambientes",
+      "accepted_input": "file_uri",
+      "success": true,
+      "id": "1whtOdvDF7HcCAkZMCKc4xWlGT_shR4-n",
+      "title": "Especificação de Caso de Uso - Gerenciar Ambientes.docx",
+      "file_name": "Especificação de Caso de Uso - Gerenciar Ambientes.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "url": "https://docs.google.com/document/d/1whtOdvDF7HcCAkZMCKc4xWlGT_shR4-n/edit?usp=drivesdk&ouid=102525183761897606686&rtpof=true&sd=true",
+      "parent_id": "14-OxJZYIjET4cOySfhE0NfnirRaMyN-S",
+      "structuredContent": {
+        "accepted_input": "file_uri",
+        "success": true,
+        "id": "1whtOdvDF7HcCAkZMCKc4xWlGT_shR4-n",
+        "title": "Especificação de Caso de Uso - Gerenciar Ambientes.docx",
+        "file_name": "Especificação de Caso de Uso - Gerenciar Ambientes.docx",
+        "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "url": "https://docs.google.com/document/d/1whtOdvDF7HcCAkZMCKc4xWlGT_shR4-n/edit?usp=drivesdk&ouid=102525183761897606686&rtpof=true&sd=true",
+        "parent_id": "14-OxJZYIjET4cOySfhE0NfnirRaMyN-S"
+      }
+    },
+    {
+      "key": "recursos",
+      "accepted_input": "file_uri",
+      "success": true,
+      "id": "1QJdiIRjUHEJO_DDBtNAsI8vMRP-7dIQw",
+      "title": "Especificação de Caso de Uso - Gerenciar Recursos.docx",
+      "file_name": "Especificação de Caso de Uso - Gerenciar Recursos.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "url": "https://docs.google.com/document/d/1QJdiIRjUHEJO_DDBtNAsI8vMRP-7dIQw/edit?usp=drivesdk&ouid=102525183761897606686&rtpof=true&sd=true",
+      "parent_id": "14-OxJZYIjET4cOySfhE0NfnirRaMyN-S",
+      "structuredContent": {
+        "accepted_input": "file_uri",
+        "success": true,
+        "id": "1QJdiIRjUHEJO_DDBtNAsI8vMRP-7dIQw",
+        "title": "Especificação de Caso de Uso - Gerenciar Recursos.docx",
+        "file_name": "Especificação de Caso de Uso - Gerenciar Recursos.docx",
+        "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "url": "https://docs.google.com/document/d/1QJdiIRjUHEJO_DDBtNAsI8vMRP-7dIQw/edit?usp=drivesdk&ouid=102525183761897606686&rtpof=true&sd=true",
+        "parent_id": "14-OxJZYIjET4cOySfhE0NfnirRaMyN-S"
+      }
+    },
+    {
+      "key": "reservas",
+      "accepted_input": "file_uri",
+      "success": true,
+      "id": "1m2KbUQvTtdSWVrMGLPOUi8iIOIVjI_Zp",
+      "title": "Especificação de Caso de Uso - Gerenciar Reservas.docx",
+      "file_name": "Especificação de Caso de Uso - Gerenciar Reservas.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "url": "https://docs.google.com/document/d/1m2KbUQvTtdSWVrMGLPOUi8iIOIVjI_Zp/edit?usp=drivesdk&ouid=102525183761897606686&rtpof=true&sd=true",
+      "parent_id": "14-OxJZYIjET4cOySfhE0NfnirRaMyN-S",
+      "structuredContent": {
+        "accepted_input": "file_uri",
+        "success": true,
+        "id": "1m2KbUQvTtdSWVrMGLPOUi8iIOIVjI_Zp",
+        "title": "Especificação de Caso de Uso - Gerenciar Reservas.docx",
+        "file_name": "Especificação de Caso de Uso - Gerenciar Reservas.docx",
+        "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "url": "https://docs.google.com/document/d/1m2KbUQvTtdSWVrMGLPOUi8iIOIVjI_Zp/edit?usp=drivesdk&ouid=102525183761897606686&rtpof=true&sd=true",
+        "parent_id": "14-OxJZYIjET4cOySfhE0NfnirRaMyN-S"
+      }
+    },
+    {
+      "key": "regras",
+      "accepted_input": "file_uri",
+      "success": true,
+      "id": "1Qro2HmBmmIKlPZWTh3sslppPLM5w8JlY",
+      "title": "Especificação de Caso de Uso - Gerenciar Regras.docx",
+      "file_name": "Especificação de Caso de Uso - Gerenciar Regras.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "url": "https://docs.google.com/document/d/1Qro2HmBmmIKlPZWTh3sslppPLM5w8JlY/edit?usp=drivesdk&ouid=102525183761897606686&rtpof=true&sd=true",
+      "parent_id": "14-OxJZYIjET4cOySfhE0NfnirRaMyN-S",
+      "structuredContent": {
+        "accepted_input": "file_uri",
+        "success": true,
+        "id": "1Qro2HmBmmIKlPZWTh3sslppPLM5w8JlY",
+        "title": "Especificação de Caso de Uso - Gerenciar Regras.docx",
+        "file_name": "Especificação de Caso de Uso - Gerenciar Regras.docx",
+        "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "url": "https://docs.google.com/document/d/1Qro2HmBmmIKlPZWTh3sslppPLM5w8JlY/edit?usp=drivesdk&ouid=102525183761897606686&rtpof=true&sd=true",
+        "parent_id": "14-OxJZYIjET4cOySfhE0NfnirRaMyN-S"
+      }
+    }
+  ]
+}

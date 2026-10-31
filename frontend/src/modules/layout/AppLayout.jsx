@@ -5,7 +5,7 @@ import { useAuth } from "../auth/AuthContext";
 
 const NAV_ITEMS = [
   { to: "/dashboard", label: "Dashboard", icon: DashboardIcon, roles: ["ADMIN", "GESTOR"] },
-  { to: "/usuarios", label: "Usuarios", icon: UsersIcon, roles: ["ADMIN", "GESTOR"] },
+  { to: "/usuarios", label: "Usuários", icon: UsersIcon, roles: ["ADMIN", "GESTOR"] },
   { to: "/ambientes", label: "Ambientes", icon: BuildingIcon, roles: ["ADMIN", "GESTOR"] },
   { to: "/recursos", label: "Recursos", icon: ToolIcon, roles: ["ADMIN", "GESTOR"] },
   { to: "/regras", label: "Regras", icon: RuleIcon, roles: ["ADMIN", "GESTOR"] },
@@ -94,7 +94,7 @@ export function AppLayout() {
             className={`notification-button ${unreadNotifications.length ? "has-unread" : ""}`}
             onClick={toggleNotifications}
             type="button"
-            aria-label={unreadNotifications.length ? `${unreadNotifications.length} notificacoes nao lidas` : "Notificacoes"}
+            aria-label={unreadNotifications.length ? `${unreadNotifications.length} notificações não lidas` : "Notificações"}
             aria-expanded={notificationsOpen}
           >
             <BellIcon />
@@ -103,15 +103,15 @@ export function AppLayout() {
           {notificationsOpen ? (
             <div className="notification-popover">
               <div className="notification-popover-header">
-                <strong>Notificacoes</strong>
-                {unreadNotifications.length ? <span>{unreadNotifications.length} nao lida(s)</span> : null}
+                <strong>Notificações</strong>
+                {unreadNotifications.length ? <span>{unreadNotifications.length} não lida(s)</span> : null}
               </div>
               {notifications.length ? notifications.map((notification) => (
                 <article className="notification-item" key={notification.id}>
                   <strong>{notification.titulo}</strong>
-                  <p>{notification.mensagem}</p>
+                  <p>{notification.mensagem?.replace(/^Sua solicitacao de reserva foi /, "Sua solicitação de reserva foi ")}</p>
                 </article>
-              )) : <p className="notification-empty">Nenhuma notificacao nova.</p>}
+              )) : <p className="notification-empty">Nenhuma notificação nova.</p>}
             </div>
           ) : null}
         </div>

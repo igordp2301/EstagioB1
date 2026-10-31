@@ -46,7 +46,7 @@ public class UsuarioService {
     public Usuario validarCredenciais(String email) {
         Usuario usuario = findByEmail(email);
         if (!usuario.isAtivo()) {
-            throw new BusinessException("Usuario inativo nao pode autenticar.");
+            throw new BusinessException("Usuário inativo não pode autenticar.");
         }
         return usuario;
     }
@@ -100,13 +100,13 @@ public class UsuarioService {
     @Transactional(readOnly = true)
     public Usuario findById(UUID id) {
         return usuarioRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Usuario com id " + id + " nao encontrado."));
+                .orElseThrow(() -> new ResourceNotFoundException("Usuário com id " + id + " não encontrado."));
     }
 
     @Transactional(readOnly = true)
     public Usuario findByEmail(String email) {
         return usuarioRepository.findByEmailIgnoreCase(normalizeEmail(email))
-                .orElseThrow(() -> new ResourceNotFoundException("Usuario com e-mail " + email + " nao encontrado."));
+                .orElseThrow(() -> new ResourceNotFoundException("Usuário com e-mail " + email + " não encontrado."));
     }
 
     @Transactional
@@ -131,18 +131,18 @@ public class UsuarioService {
 
     public void validarAlteracoes(UsuarioRequest request, UUID currentId, boolean passwordRequired) {
         if (passwordRequired && !StringUtils.hasText(request.senha())) {
-            throw new BusinessException("Senha e obrigatoria para cadastrar usuario.");
+            throw new BusinessException("Senha é obrigatória para cadastrar usuário.");
         }
         UsuarioPerfil perfil = parsePerfil(request.perfil());
         if (perfil == UsuarioPerfil.GESTOR && !StringUtils.hasText(request.territorioCampus())) {
-            throw new BusinessException("Territorio/campus e obrigatorio para gestores.");
+            throw new BusinessException("Território/campus é obrigatório para gestores.");
         }
         if (perfil == UsuarioPerfil.PROFESSOR && !StringUtils.hasText(request.curso())) {
-            throw new BusinessException("Curso e obrigatorio para professores.");
+            throw new BusinessException("Curso é obrigatório para professores.");
         }
         usuarioRepository.findByEmailIgnoreCase(normalizeEmail(request.email()))
                 .filter(usuario -> !usuario.getId().equals(currentId))
-                .ifPresent(usuario -> exibirErros("Já existe um usuario cadastrado com este e-mail."));
+                .ifPresent(usuario -> exibirErros("Já existe um usuário cadastrado com este e-mail."));
     }
 
     public void exibirErros(String message) {

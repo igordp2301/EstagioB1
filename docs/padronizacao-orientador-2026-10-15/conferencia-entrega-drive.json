@@ -1,0 +1,143 @@
+{
+  "pasta": "https://drive.google.com/drive/folders/1Q9pi81_M7vSvmEZaroy50WISITnZFlN9",
+  "arquivos": [
+    {
+      "arquivo": "Relatório Final - Central de Reservas.docx",
+      "id": "1lKkrvrohZSI21HibruGJIdoRLSmpSDeP",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "bytes": 1248026
+    },
+    {
+      "arquivo": "1_Documentação/4_Glossário - Central de Reservas.docx",
+      "id": "1nVLptbgrcJQEyG-Kkez_HBek1V4H0oM7",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "bytes": 29564
+    },
+    {
+      "arquivo": "1_Documentação/3_Especificação Complementar - Central de Reservas.docx",
+      "id": "1HczwMCNTgaOrnLf_L4zTICzRKerJtPTu",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "bytes": 24484
+    },
+    {
+      "arquivo": "1_Documentação/2_Visão Informal - Central de Reservas.docx",
+      "id": "1Ox4m6dbhG2Xtyd6X5AcPil0c5wGlOqRr",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "bytes": 20298
+    },
+    {
+      "arquivo": "1_Documentação/1_Pedido do Investidor - Central de Reservas.docx",
+      "id": "1pVrcHmg1nXUb-tYrKOnlgouMq6C1tlht",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "bytes": 24386
+    },
+    {
+      "arquivo": "1_Documentação/Especificações de Caso de Uso/Especificação de Caso de Uso - Gerenciar Reservas.docx",
+      "id": "1m2KbUQvTtdSWVrMGLPOUi8iIOIVjI_Zp",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "bytes": 51345
+    },
+    {
+      "arquivo": "1_Documentação/Especificações de Caso de Uso/Especificação de Caso de Uso - Gerenciar Regras.docx",
+      "id": "1Qro2HmBmmIKlPZWTh3sslppPLM5w8JlY",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "bytes": 15827
+    },
+    {
+      "arquivo": "1_Documentação/Especificações de Caso de Uso/Especificação de Caso de Uso - Gerenciar Recursos.docx",
+      "id": "1QJdiIRjUHEJO_DDBtNAsI8vMRP-7dIQw",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "bytes": 50248
+    },
+    {
+      "arquivo": "1_Documentação/Especificações de Caso de Uso/Especificação de Caso de Uso - Gerenciar Ambientes.docx",
+      "id": "1whtOdvDF7HcCAkZMCKc4xWlGT_shR4-n",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "bytes": 46698
+    },
+    {
+      "arquivo": "1_Documentação/Especificações de Caso de Uso/Especificação de Caso de Uso - Gerenciar Usuários.docx",
+      "id": "1ViwZrMW506SQ39nVDVcJgv608pBC7COe",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "bytes": 46559
+    },
+    {
+      "arquivo": "2_Diagramação/4_Implantação - Central de Reservas.png",
+      "id": "1EmW_XSOx6JLYAmHYy_NgH9s_LrDB9gUU",
+      "mime_type": "image/png",
+      "bytes": 73024
+    },
+    {
+      "arquivo": "2_Diagramação/3_Entidade Relacionamento - Central de Reservas.png",
+      "id": "1OcDdwjGSkKuoe1USnB08CSgOaNzXg0dX",
+      "mime_type": "image/png",
+      "bytes": 60643
+    },
+    {
+      "arquivo": "2_Diagramação/2_Classe - Central de Reservas.png",
+      "id": "18qBl53WXQxfdcwNl-wGjqN5yYQk4ZbCE",
+      "mime_type": "image/png",
+      "bytes": 297827
+    },
+    {
+      "arquivo": "2_Diagramação/1_Caso de Uso - Central de Reservas.png",
+      "id": "1LjYTaszlgN5EY3hX3o6CQfCeYurs9Zl_",
+      "mime_type": "image/png",
+      "bytes": 58726
+    },
+    {
+      "arquivo": "2_Diagramação/Diagramas de Estado/Estado - Gerenciar Usuários.png",
+      "id": "18CRq1XTv0DsPn7au9H8xNNymEV9WpQQW",
+      "mime_type": "image/png",
+      "bytes": 102406
+    },
+    {
+      "arquivo": "2_Diagramação/Diagramas de Estado/Estado - Gerenciar Ambientes.png",
+      "id": "1VDsE2MkHc5Kufyhh5xU73X_RmrOTLD7n",
+      "mime_type": "image/png",
+      "bytes": 74715
+    },
+    {
+      "arquivo": "2_Diagramação/Diagramas de Sequência/Sequência - Gerenciar Reservas.png",
+      "id": "14Jji7KNUWkoiLPAUhjrJyhTtgQRuZLhw",
+      "mime_type": "image/png",
+      "bytes": 371050
+    },
+    {
+      "arquivo": "2_Diagramação/Diagramas de Sequência/Sequência - Gerenciar Regras.png",
+      "id": "1MyXXctEbIJ6V9DVOyk44CYUn6gNpHuqz",
+      "mime_type": "image/png",
+      "bytes": 264315
+    },
+    {
+      "arquivo": "2_Diagramação/Diagramas de Sequência/Sequência - Gerenciar Recursos.png",
+      "id": "1u50KyGs6jm9MBhTN0cSGaunXM1qexByT",
+      "mime_type": "image/png",
+      "bytes": 224242
+    },
+    {
+      "arquivo": "2_Diagramação/Diagramas de Sequência/Sequência - Gerenciar Ambientes.png",
+      "id": "1gCL_cpYeUfip7lmz2LNoreNNO9fLxQaH",
+      "mime_type": "image/png",
+      "bytes": 238746
+    },
+    {
+      "arquivo": "2_Diagramação/Diagramas de Sequência/Sequência - Gerenciar Usuários.png",
+      "id": "1QGLMU6lqYd4b12-JJTSQa-1lxZTtw5Q8",
+      "mime_type": "image/png",
+      "bytes": 232385
+    },
+    {
+      "arquivo": "2_Diagramação/Diagramas WorkFlow/As-Is - Central de Reservas.png",
+      "id": "1pB2XLNug14fX2cl_Ifv2iPp-AgkLQfcQ",
+      "mime_type": "image/png",
+      "bytes": 110973
+    },
+    {
+      "arquivo": "2_Diagramação/Diagramas WorkFlow/To-Be - Central de Reservas.png",
+      "id": "1M3OfI9pbNlWcBe5eemnclC2MePctuMNZ",
+      "mime_type": "image/png",
+      "bytes": 224126
+    }
+  ]
+}

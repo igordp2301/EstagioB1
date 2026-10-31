@@ -103,7 +103,7 @@ export function AmbienteFormPage() {
       <div className="page-header">
         <div>
           <h1>{isEdit ? "Editar ambiente" : "Novo ambiente"}</h1>
-          <p>{isEdit ? "Fluxo atualizarAmbientes e validarAlteracoes." : "Fluxo cadastrarAmbientes e enviarDadosAmbientes."}</p>
+          <p>{isEdit ? "Atualize os dados do ambiente." : "Cadastre um novo ambiente."}</p>
         </div>
         <Link className="secondary-button link-button" to="/ambientes">Voltar</Link>
       </div>
@@ -121,7 +121,7 @@ export function AmbienteFormPage() {
         <label>Capacidade
           <input required min="1" type="number" value={form.capacidade} onChange={(event) => updateField("capacidade", event.target.value)} />
         </label>
-        <label>Territorio campus
+        <label>Território/Campus
           <input value={form.territorioCampus} onChange={(event) => updateField("territorioCampus", event.target.value)} />
         </label>
         <fieldset className="resource-fieldset">
@@ -139,7 +139,7 @@ export function AmbienteFormPage() {
             )) : <span className="empty-state">Nenhum recurso cadastrado.</span>}
           </div>
         </fieldset>
-        <label>Observacoes
+        <label>Observações
           <textarea value={form.observacoes} onChange={(event) => updateField("observacoes", event.target.value)} />
         </label>
         <div className="form-actions">
@@ -152,7 +152,7 @@ export function AmbienteFormPage() {
         <label>Nome
           <input required value={novoRecurso.nome} onChange={(event) => setNovoRecurso((current) => ({ ...current, nome: event.target.value }))} />
         </label>
-        <label>Descricao
+        <label>Descrição
           <input value={novoRecurso.descricao} onChange={(event) => setNovoRecurso((current) => ({ ...current, descricao: event.target.value }))} />
         </label>
         <div className="form-actions">
