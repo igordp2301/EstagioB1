@@ -30,6 +30,7 @@ public class RegraService {
     private final RegraRepository regraRepository;
     private final UsuarioRepository usuarioRepository;
     private final AmbienteService ambienteService;
+    private final CursoService cursoService;
 
     @Transactional(readOnly = true)
     public List<Regra> listarRegras(Boolean ativo, UUID ambienteId, String tipo) {
@@ -130,7 +131,7 @@ public class RegraService {
             }
             if (regra.getTipo() == RegraTipo.EXCLUSIVIDADE) {
                 String cursoSolicitante = solicitante == null ? null : solicitante.getCurso();
-                if (!StringUtils.hasText(cursoSolicitante) || !cursoSolicitante.trim().equalsIgnoreCase(regra.getCurso())) {
+                if (!StringUtils.hasText(cursoSolicitante) || !cursoSolicitante.trim().equalsIgnoreCase(regra.getCurso().trim())) {
                     throw new BusinessException("Reserva impedida por regra de exclusividade para o curso " + regra.getCurso() + ".");
                 }
             }
@@ -209,7 +210,7 @@ public class RegraService {
     }
 
     private String normalizarCurso(RegraRequest request) {
-        return parseTipo(request.tipo()) == RegraTipo.EXCLUSIVIDADE ? request.curso().trim() : null;
+        return parseTipo(request.tipo()) == RegraTipo.EXCLUSIVIDADE ? cursoService.vincularPorNome(request.curso()) : null;
     }
 
     private String descricaoRegra(Regra regra) {

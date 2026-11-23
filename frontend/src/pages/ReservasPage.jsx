@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { apiRequest } from "../api/client";
+import { useFeedback } from "../components/FeedbackProvider";
+import { Pagination, usePagination } from "../components/Pagination";
 import { useAuth } from "../modules/auth/AuthContext";
 import { resolveMessage } from "./UsuariosPage";
 import { BrazilianDateInput, BrazilianDateTimeInput } from "../components/BrazilianDateInput";
@@ -18,16 +20,17 @@ const emptyForm = {
 const statusOptions = ["PENDENTE", "APROVADA", "REPROVADA", "CANCELADA", "CONCLUIDA"];
 
 export function ReservasPage() {
+  const { ask, showToast } = useFeedback();
   const { user } = useAuth();
   const isGestor = ["ADMIN", "GESTOR"].includes(user?.perfil);
   const isProfessor = user?.perfil === "PROFESSOR";
   const [reservas, setReservas] = useState([]);
+  const { pageItems, controls } = usePagination(reservas);
   const [ambientes, setAmbientes] = useState([]);
   const [filters, setFilters] = useState({ status: "", ambienteId: "", data: "" });
   const [modal, setModal] = useState({ open: false, mode: "create", reserva: null });
   const [form, setForm] = useState(emptyForm);
   const [error, setError] = useState("");
-  const [feedback, setFeedback] = useState("");
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const campusOptions = useMemo(() => buildCampusOptions(ambientes), [ambientes]);
@@ -70,7 +73,6 @@ export function ReservasPage() {
     setForm(emptyForm);
     setModal({ open: true, mode: "create", reserva: null });
     setError("");
-    setFeedback("");
   }
 
   function openEditModal(reserva) {
@@ -85,13 +87,12 @@ export function ReservasPage() {
     });
     setModal({ open: true, mode: "edit", reserva });
     setError("");
-    setFeedback("");
   }
 
   async function submitReserva(event) {
     event.preventDefault();
     if (publicoExcedeCapacidade) {
-      setError("Público previsto excede a capacidade do ambiente selecionado.");
+      showToast("Público previsto excede a capacidade do ambiente selecionado.", "error");
       return;
     }
     setBusy(true);
@@ -105,18 +106,23 @@ export function ReservasPage() {
         finalidade: form.finalidade
       };
 
+      if (Date.parse(payload.inicioEm) < Date.now()) {
+        showToast("Data e horário da reserva não podem estar no passado.", "error");
+        return;
+      }
+
       if (modal.mode === "edit") {
         await apiRequest(`/reservas/${modal.reserva.id}`, { method: "PUT", body: JSON.stringify(payload) });
-        setFeedback("Reserva editada e enviada para análise.");
+        showToast("Reserva editada e enviada para análise.");
       } else {
         await apiRequest("/reservas", { method: "POST", body: JSON.stringify(payload) });
-        setFeedback("Solicitação de reserva registrada.");
+        showToast("Solicitação de reserva registrada.");
       }
 
       setModal({ open: false, mode: "create", reserva: null });
       await loadData();
     } catch (requestError) {
-      setError(resolveMessage(requestError));
+      showToast(resolveMessage(requestError), "error");
     } finally {
       setBusy(false);
     }
@@ -124,18 +130,23 @@ export function ReservasPage() {
 
   async function runReservaAction(action, message) {
     setError("");
-    setFeedback("");
     try {
       await action();
-      setFeedback(message);
+      showToast(message);
       await loadData();
     } catch (requestError) {
-      setError(resolveMessage(requestError));
+      showToast(resolveMessage(requestError), "error");
     }
   }
 
   async function cancelarReserva(reserva) {
-    const motivo = window.prompt("Motivo do cancelamento (opcional):") || "";
+    const motivo = await ask({
+      title: "Cancelar reserva",
+      fieldLabel: "Motivo do cancelamento (opcional)",
+      confirmLabel: "Cancelar reserva"
+    });
+    if (motivo === null) return;
+
     await runReservaAction(
       () => apiRequest(`/reservas/${reserva.id}/cancelar`, { method: "PATCH", body: JSON.stringify({ motivo }) }),
       "Reserva cancelada."
@@ -143,17 +154,26 @@ export function ReservasPage() {
   }
 
   async function aprovarReserva(reserva) {
-    if (!window.confirm("Deseja aprovar esta reserva?")) {
+    const confirmed = await ask({
+      title: "Aprovar reserva",
+      message: "Deseja aprovar esta reserva?",
+      confirmLabel: "Aprovar"
+    });
+    if (!confirmed) {
       return;
     }
     await runReservaAction(() => apiRequest(`/reservas/${reserva.id}/aprovar`, { method: "PATCH" }), "Reserva aprovada.");
   }
 
   async function reprovarReserva(reserva) {
-    const justificativa = window.prompt("Informe a justificativa da reprovação:");
-    if (!justificativa?.trim()) {
-      return;
-    }
+    const justificativa = await ask({
+      title: "Reprovar reserva",
+      fieldLabel: "Justificativa da reprovação",
+      fieldRequired: true,
+      confirmLabel: "Reprovar"
+    });
+    if (justificativa === null) return;
+
     await runReservaAction(
       () => apiRequest(`/reservas/${reserva.id}/reprovar`, { method: "PATCH", body: JSON.stringify({ justificativa }) }),
       "Reserva reprovada."
@@ -162,10 +182,12 @@ export function ReservasPage() {
 
   function submitFilters(event) {
     event.preventDefault();
+    controls.setPage(1);
     loadData();
   }
 
   function clearFilters() {
+    controls.setPage(1);
     const nextFilters = { status: "", ambienteId: "", data: "" };
     setFilters(nextFilters);
     loadData(nextFilters);
@@ -208,7 +230,6 @@ export function ReservasPage() {
         </div>
       </form>
 
-      {feedback ? <div className="success-banner">{feedback}</div> : null}
       {error ? <div className="error-banner">{error}</div> : null}
 
       <div className="table-card">
@@ -228,7 +249,7 @@ export function ReservasPage() {
             {loading ? (
               <tr><td colSpan="7" className="empty-state">Carregando reservas...</td></tr>
             ) : reservas.length ? (
-              reservas.map((reserva) => (
+              pageItems.map((reserva) => (
                 <tr key={reserva.id}>
                   <td>{reserva.ambienteNome}</td>
                   <td>{reserva.solicitanteNome}</td>
@@ -253,6 +274,7 @@ export function ReservasPage() {
           </tbody>
         </table>
       </div>
+      {!loading && <Pagination {...controls} />}
 
       {modal.open ? (
         <div className="modal-backdrop">

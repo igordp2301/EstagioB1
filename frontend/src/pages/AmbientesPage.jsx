@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { apiRequest } from "../api/client";
+import { useFeedback } from "../components/FeedbackProvider";
+import { Pagination, usePagination } from "../components/Pagination";
 import { resolveMessage } from "./UsuariosPage";
 import { formatAmbienteTipo } from "../utils/labels";
 
@@ -20,10 +22,11 @@ const emptyResourceForm = {
 const defaultTipos = ["SALA", "LAB", "AUDITORIO", "MULTIMIDIA"];
 
 export function AmbientesPage() {
+  const { ask, showToast } = useFeedback();
   const [ambientes, setAmbientes] = useState([]);
+  const { pageItems, controls } = usePagination(ambientes);
   const [recursos, setRecursos] = useState([]);
   const [error, setError] = useState("");
-  const [feedback, setFeedback] = useState("");
   const [loading, setLoading] = useState(true);
   const [filters, setFilters] = useState({
     ativo: "true",
@@ -71,10 +74,12 @@ export function AmbientesPage() {
 
   function submitFilters(event) {
     event.preventDefault();
+    controls.setPage(1);
     loadAmbientes();
   }
 
   function clearFilters() {
+    controls.setPage(1);
     const nextFilters = { ativo: "true", nome: "", tipo: "", campus: "", recursoId: "" };
     setFilters(nextFilters);
     loadAmbientes(nextFilters);
@@ -84,7 +89,6 @@ export function AmbientesPage() {
     setAmbienteForm(emptyAmbienteForm);
     setAmbienteModal({ open: true, mode: "create", id: null });
     setError("");
-    setFeedback("");
   }
 
   function openEditModal(ambiente) {
@@ -98,7 +102,6 @@ export function AmbientesPage() {
     });
     setAmbienteModal({ open: true, mode: "edit", id: ambiente.id });
     setError("");
-    setFeedback("");
   }
 
   function updateAmbienteField(field, value) {
@@ -125,7 +128,7 @@ export function AmbientesPage() {
       && ambiente.nome.trim().toLowerCase() === nome
     );
     if (duplicado) {
-      setError("Já existe um ambiente cadastrado com este nome.");
+      showToast("Já existe um ambiente cadastrado com este nome.", "error");
       return;
     }
     setBusy(true);
@@ -138,16 +141,16 @@ export function AmbientesPage() {
 
       if (ambienteModal.mode === "edit") {
         await apiRequest(`/ambientes/${ambienteModal.id}`, { method: "PUT", body: JSON.stringify(payload) });
-        setFeedback("Ambiente atualizado.");
+        showToast("Ambiente atualizado.");
       } else {
         await apiRequest("/ambientes", { method: "POST", body: JSON.stringify(payload) });
-        setFeedback("Ambiente criado.");
+        showToast("Ambiente criado.");
       }
 
       setAmbienteModal({ open: false, mode: "create", id: null });
       await loadAmbientes();
     } catch (requestError) {
-      setError(resolveMessage(requestError));
+      showToast(resolveMessage(requestError), "error");
     } finally {
       setBusy(false);
     }
@@ -157,7 +160,7 @@ export function AmbientesPage() {
     event.preventDefault();
     const nome = resourceForm.nome.trim().toLowerCase();
     if (recursos.some((recurso) => recurso.nome.trim().toLowerCase() === nome)) {
-      setError("Já existe um recurso cadastrado com este nome.");
+      showToast("Já existe um recurso cadastrado com este nome.", "error");
       return;
     }
     setBusy(true);
@@ -171,9 +174,9 @@ export function AmbientesPage() {
       setAmbienteForm((current) => ({ ...current, recursoIds: [...current.recursoIds, created.id] }));
       setResourceForm(emptyResourceForm);
       setResourceModalOpen(false);
-      setFeedback("Recurso criado e selecionado.");
+      showToast("Recurso criado e selecionado.");
     } catch (requestError) {
-      setError(resolveMessage(requestError));
+      showToast(resolveMessage(requestError), "error");
     } finally {
       setBusy(false);
     }
@@ -190,11 +193,16 @@ export function AmbientesPage() {
     setAmbienteForm((current) => ({ ...current, tipo: normalizedTipo }));
     setNovoTipo("");
     setTipoModalOpen(false);
-    setFeedback("Tipo criado e selecionado.");
+    showToast("Tipo criado e selecionado.");
   }
 
   async function inativarAmbiente(id) {
-    if (!window.confirm("Deseja inativar este ambiente?")) {
+    const confirmed = await ask({
+      title: "Inativar ambiente",
+      message: "Deseja inativar este ambiente?",
+      confirmLabel: "Inativar"
+    });
+    if (!confirmed) {
       return;
     }
     await runAction(() => apiRequest(`/ambientes/${id}/inativar`, { method: "PATCH" }), "Ambiente inativado.");
@@ -206,15 +214,14 @@ export function AmbientesPage() {
 
   async function runAction(action, message) {
     setError("");
-    setFeedback("");
     try {
       await action();
       if (message) {
-        setFeedback(message);
+        showToast(message);
       }
       await loadAmbientes();
     } catch (requestError) {
-      setError(resolveMessage(requestError));
+      showToast(resolveMessage(requestError), "error");
     }
   }
 
@@ -262,14 +269,13 @@ export function AmbientesPage() {
         </div>
       </form>
 
-      {feedback ? <div className="success-banner">{feedback}</div> : null}
       {error ? <div className="error-banner">{error}</div> : null}
 
       {loading ? (
         <div className="empty-state spacious">Carregando ambientes...</div>
       ) : ambientes.length ? (
         <div className="ambiente-grid">
-          {ambientes.map((ambiente) => (
+          {pageItems.map((ambiente) => (
             <article className={`ambiente-card ${ambiente.ativo ? "" : "inactive"}`} key={ambiente.id}>
               <div className="ambiente-card-top">
                 <div>
@@ -306,6 +312,7 @@ export function AmbientesPage() {
       ) : (
         <div className="empty-state spacious">Nenhum ambiente cadastrado.</div>
       )}
+      {!loading && <Pagination {...controls} />}
 
       {ambienteModal.open ? (
         <div className="modal-backdrop">

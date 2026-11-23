@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { apiRequest } from "../api/client";
+import { useFeedback } from "../components/FeedbackProvider";
+import { Pagination, usePagination } from "../components/Pagination";
 import { resolveMessage } from "./UsuariosPage";
 
 const emptyForm = {
@@ -8,12 +10,12 @@ const emptyForm = {
 };
 
 export function RecursosPage() {
+  const { ask, showToast } = useFeedback();
   const [recursos, setRecursos] = useState([]);
   const [search, setSearch] = useState("");
   const [modal, setModal] = useState({ open: false, mode: "create", recurso: null });
   const [form, setForm] = useState(emptyForm);
   const [error, setError] = useState("");
-  const [feedback, setFeedback] = useState("");
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
 
@@ -27,6 +29,7 @@ export function RecursosPage() {
       || (recurso.descricao || "").toLowerCase().includes(term)
     );
   }, [recursos, search]);
+  const { pageItems, controls } = usePagination(filteredRecursos);
 
   async function loadRecursos() {
     setLoading(true);
@@ -48,7 +51,6 @@ export function RecursosPage() {
     setForm(emptyForm);
     setModal({ open: true, mode: "create", recurso: null });
     setError("");
-    setFeedback("");
   }
 
   function openEditModal(recurso) {
@@ -58,51 +60,53 @@ export function RecursosPage() {
     });
     setModal({ open: true, mode: "edit", recurso });
     setError("");
-    setFeedback("");
   }
 
   async function submitRecurso(event) {
     event.preventDefault();
     const nome = form.nome.trim().toLowerCase();
     if (recursos.some((recurso) => recurso.id !== modal.recurso?.id && recurso.nome.trim().toLowerCase() === nome)) {
-      setError("Já existe um recurso cadastrado com este nome.");
+      showToast("Já existe um recurso cadastrado com este nome.", "error");
       return;
     }
     setBusy(true);
     setError("");
-    setFeedback("");
 
     try {
       if (modal.mode === "edit") {
         await apiRequest(`/recursos/${modal.recurso.id}`, { method: "PUT", body: JSON.stringify(form) });
-        setFeedback("Recurso atualizado.");
+        showToast("Recurso atualizado.");
       } else {
         await apiRequest("/recursos", { method: "POST", body: JSON.stringify(form) });
-        setFeedback("Recurso criado.");
+        showToast("Recurso criado.");
       }
 
       setModal({ open: false, mode: "create", recurso: null });
       await loadRecursos();
     } catch (requestError) {
-      setError(resolveMessage(requestError));
+      showToast(resolveMessage(requestError), "error");
     } finally {
       setBusy(false);
     }
   }
 
   async function excluirRecurso(recurso) {
-    if (!window.confirm(`Deseja excluir o recurso "${recurso.nome}"?`)) {
+    const confirmed = await ask({
+      title: "Excluir recurso",
+      message: `Deseja excluir o recurso “${recurso.nome}”?`,
+      confirmLabel: "Excluir"
+    });
+    if (!confirmed) {
       return;
     }
 
     setError("");
-    setFeedback("");
     try {
       await apiRequest(`/recursos/${recurso.id}`, { method: "DELETE" });
-      setFeedback("Recurso excluído.");
+      showToast("Recurso excluído.");
       await loadRecursos();
     } catch (requestError) {
-      setError(resolveMessage(requestError));
+      showToast(resolveMessage(requestError), "error");
     }
   }
 
@@ -121,11 +125,10 @@ export function RecursosPage() {
 
       <form className="filters-bar recursos-filter" onSubmit={(event) => event.preventDefault()}>
         <label>Buscar
-          <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Nome ou descrição" />
+          <input value={search} onChange={(event) => { setSearch(event.target.value); controls.setPage(1); }} placeholder="Nome ou descrição" />
         </label>
       </form>
 
-      {feedback ? <div className="success-banner">{feedback}</div> : null}
       {error ? <div className="error-banner">{error}</div> : null}
 
       <div className="table-card">
@@ -141,7 +144,7 @@ export function RecursosPage() {
             {loading ? (
               <tr><td colSpan="3" className="empty-state">Carregando recursos...</td></tr>
             ) : filteredRecursos.length ? (
-              filteredRecursos.map((recurso) => (
+              pageItems.map((recurso) => (
                 <tr key={recurso.id}>
                   <td><strong>{recurso.nome}</strong></td>
                   <td>{recurso.descricao || <span className="muted-text">Sem descrição</span>}</td>
@@ -159,6 +162,7 @@ export function RecursosPage() {
           </tbody>
         </table>
       </div>
+      {!loading && <Pagination {...controls} />}
 
       {modal.open ? (
         <div className="modal-backdrop">

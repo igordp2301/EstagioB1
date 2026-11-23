@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { apiRequest } from "../api/client";
+import { CursoField } from "../components/CursoField";
+import { useFeedback } from "../components/FeedbackProvider";
 import { resolveMessage } from "./UsuariosPage";
 
 const initialForm = {
@@ -13,6 +15,7 @@ const initialForm = {
 };
 
 export function UsuarioFormPage() {
+  const { showToast } = useFeedback();
   const { id } = useParams();
   const navigate = useNavigate();
   const isEdit = Boolean(id);
@@ -63,9 +66,10 @@ export function UsuarioFormPage() {
       } else {
         await apiRequest("/users", { method: "POST", body: JSON.stringify(payload) });
       }
+      showToast(isEdit ? "Usuário atualizado." : "Usuário cadastrado.");
       navigate("/usuarios");
     } catch (requestError) {
-      setError(resolveMessage(requestError));
+      showToast(resolveMessage(requestError), "error");
     } finally {
       setBusy(false);
     }
@@ -83,14 +87,15 @@ export function UsuarioFormPage() {
 
       {error ? <div className="error-banner">{error}</div> : null}
 
+      <p className="required-note"><span className="required" aria-hidden="true">*</span> Campos obrigatórios</p>
       <form className="entity-form" onSubmit={handleSubmit}>
-        <label>Nome
+        <label><span>Nome <span className="required" aria-hidden="true">*</span></span>
           <input required value={form.nome} onChange={(event) => updateField("nome", event.target.value)} />
         </label>
-        <label>E-mail
+        <label><span>E-mail <span className="required" aria-hidden="true">*</span></span>
           <input required type="email" pattern="^[^@\s]+@unifil\.br$" title="Use um e-mail institucional @unifil.br" value={form.email} onChange={(event) => updateField("email", event.target.value)} />
         </label>
-        <label>Senha
+        <label><span>Senha{isEdit ? null : <span className="required" aria-hidden="true"> *</span>}</span>
           <input
             required={!isEdit}
             type="password"
@@ -108,14 +113,12 @@ export function UsuarioFormPage() {
           </select>
         </label>
         {form.perfil === "GESTOR" ? (
-          <label>Território/Campus
+          <label><span>Território/Campus <span className="required" aria-hidden="true">*</span></span>
             <input required value={form.territorioCampus} onChange={(event) => updateField("territorioCampus", event.target.value)} />
           </label>
         ) : null}
         {form.perfil === "PROFESSOR" ? (
-          <label>Curso
-            <input required value={form.curso} onChange={(event) => updateField("curso", event.target.value)} />
-          </label>
+          <CursoField value={form.curso} onChange={(curso) => updateField("curso", curso)} />
         ) : null}
         <div className="form-actions">
           <button className="primary-button" disabled={busy} type="submit">{busy ? "Salvando..." : "Salvar"}</button>

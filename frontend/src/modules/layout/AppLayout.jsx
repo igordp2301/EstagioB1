@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { apiRequest } from "../../api/client";
+import { Pagination, usePagination } from "../../components/Pagination";
 import { useAuth } from "../auth/AuthContext";
 
 const NAV_ITEMS = [
@@ -17,6 +18,7 @@ export function AppLayout() {
   const location = useLocation();
   const [notifications, setNotifications] = useState([]);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const { pageItems, controls } = usePagination(notifications, 5);
   const unreadNotifications = notifications.filter((notification) => notification.status === "NAO_LIDA");
 
   useEffect(() => {
@@ -44,6 +46,7 @@ export function AppLayout() {
   async function toggleNotifications() {
     const willOpen = !notificationsOpen;
     setNotificationsOpen(willOpen);
+    if (willOpen) controls.setPage(1);
     if (willOpen && user?.perfil === "PROFESSOR" && unreadNotifications.length) {
       try {
         await apiRequest("/notificacoes/marcar-como-lidas", { method: "PATCH" });
@@ -106,12 +109,13 @@ export function AppLayout() {
                 <strong>Notificações</strong>
                 {unreadNotifications.length ? <span>{unreadNotifications.length} não lida(s)</span> : null}
               </div>
-              {notifications.length ? notifications.map((notification) => (
+              {notifications.length ? pageItems.map((notification) => (
                 <article className="notification-item" key={notification.id}>
                   <strong>{notification.titulo}</strong>
                   <p>{notification.mensagem?.replace(/^Sua solicitacao de reserva foi /, "Sua solicitação de reserva foi ")}</p>
                 </article>
               )) : <p className="notification-empty">Nenhuma notificação nova.</p>}
+              <Pagination {...controls} />
             </div>
           ) : null}
         </div>

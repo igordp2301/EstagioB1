@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { apiRequest } from "../api/client";
+import { CursoField } from "../components/CursoField";
+import { useFeedback } from "../components/FeedbackProvider";
+import { Pagination, usePagination } from "../components/Pagination";
 import { resolveMessage } from "./UsuariosPage";
 import { BrazilianDateTimeInput } from "../components/BrazilianDateInput";
 import { emptyDateTime, formatDateTime, toApiDateTime, toDateTimeFields } from "../utils/dateTime";
@@ -21,14 +24,15 @@ const tipoOptions = [
 ];
 
 export function RegrasPage() {
+  const { ask, showToast } = useFeedback();
   const [regras, setRegras] = useState([]);
+  const { pageItems, controls } = usePagination(regras);
   const [ambientes, setAmbientes] = useState([]);
   const [filters, setFilters] = useState({ ativo: "true", ambienteId: "", tipo: "" });
   const [modal, setModal] = useState({ open: false, mode: "create", regra: null });
   const [details, setDetails] = useState(null);
   const [form, setForm] = useState(emptyForm);
   const [error, setError] = useState("");
-  const [feedback, setFeedback] = useState("");
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
 
@@ -76,7 +80,6 @@ export function RegrasPage() {
     setForm(emptyForm);
     setModal({ open: true, mode: "create", regra: null });
     setError("");
-    setFeedback("");
   }
 
   function openEditModal(regra) {
@@ -91,7 +94,6 @@ export function RegrasPage() {
     });
     setModal({ open: true, mode: "edit", regra });
     setError("");
-    setFeedback("");
   }
 
   async function submitRegra(event) {
@@ -111,16 +113,16 @@ export function RegrasPage() {
 
       if (modal.mode === "edit") {
         await apiRequest(`/regras/${modal.regra.id}`, { method: "PUT", body: JSON.stringify(payload) });
-        setFeedback("Regra atualizada.");
+        showToast("Regra atualizada.");
       } else {
         await apiRequest("/regras", { method: "POST", body: JSON.stringify(payload) });
-        setFeedback("Regra cadastrada.");
+        showToast("Regra cadastrada.");
       }
 
       setModal({ open: false, mode: "create", regra: null });
       await loadData();
     } catch (requestError) {
-      setError(resolveMessage(requestError));
+      showToast(resolveMessage(requestError), "error");
     } finally {
       setBusy(false);
     }
@@ -128,18 +130,22 @@ export function RegrasPage() {
 
   async function runAction(action, message) {
     setError("");
-    setFeedback("");
     try {
       await action();
-      setFeedback(message);
+      showToast(message);
       await loadData();
     } catch (requestError) {
-      setError(resolveMessage(requestError));
+      showToast(resolveMessage(requestError), "error");
     }
   }
 
   async function inativarRegra(regra) {
-    if (!window.confirm("Deseja inativar esta regra?")) {
+    const confirmed = await ask({
+      title: "Inativar regra",
+      message: "Deseja inativar esta regra?",
+      confirmLabel: "Inativar"
+    });
+    if (!confirmed) {
       return;
     }
     await runAction(() => apiRequest(`/regras/${regra.id}/inativar`, { method: "PATCH" }), "Regra inativada.");
@@ -151,10 +157,12 @@ export function RegrasPage() {
 
   function submitFilters(event) {
     event.preventDefault();
+    controls.setPage(1);
     loadData();
   }
 
   function clearFilters() {
+    controls.setPage(1);
     const nextFilters = { ativo: "true", ambienteId: "", tipo: "" };
     setFilters(nextFilters);
     loadData(nextFilters);
@@ -199,7 +207,6 @@ export function RegrasPage() {
         </div>
       </form>
 
-      {feedback ? <div className="success-banner">{feedback}</div> : null}
       {error ? <div className="error-banner">{error}</div> : null}
 
       <div className="table-card">
@@ -218,7 +225,7 @@ export function RegrasPage() {
             {loading ? (
               <tr><td colSpan="6" className="empty-state">Carregando regras...</td></tr>
             ) : regras.length ? (
-              regras.map((regra) => (
+              pageItems.map((regra) => (
                 <tr key={regra.id}>
                   <td>{formatTipo(regra.tipo)}</td>
                   <td>{regra.ambienteNome}<br /><span className="muted-text">{regra.territorioCampus || "-"}</span></td>
@@ -244,6 +251,7 @@ export function RegrasPage() {
           </tbody>
         </table>
       </div>
+      {!loading && <Pagination {...controls} />}
 
       {modal.open ? (
         <div className="modal-backdrop">
@@ -276,9 +284,7 @@ export function RegrasPage() {
               ) : null}
 
               {form.tipo === "EXCLUSIVIDADE" ? (
-                <label><span className="label-text">Curso <span className="required">*</span></span>
-                  <input required maxLength="120" value={form.curso} onChange={(event) => updateField("curso", event.target.value)} />
-                </label>
+                <CursoField value={form.curso} onChange={(curso) => updateField("curso", curso)} />
               ) : null}
 
               <div className="modal-grid">

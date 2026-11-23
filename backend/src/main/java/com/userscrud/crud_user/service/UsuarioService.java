@@ -22,6 +22,7 @@ public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
+    private final CursoService cursoService;
 
     @Transactional(readOnly = true)
     public List<Usuario> visualizarUsuarios() {
@@ -61,7 +62,7 @@ public class UsuarioService {
                 .senhaHash(passwordEncoder.encode(request.senha().trim()))
                 .perfil(perfil)
                 .territorioCampus(trimOrNull(request.territorioCampus()))
-                .curso(trimOrNull(request.curso()))
+                .curso(cursoService.vincularPorNome(request.curso()))
                 .build();
         return usuarioRepository.save(usuario);
     }
@@ -122,7 +123,7 @@ public class UsuarioService {
         usuario.setEmail(normalizeEmail(request.email()));
         usuario.setPerfil(parsePerfil(request.perfil()));
         usuario.setTerritorioCampus(trimOrNull(request.territorioCampus()));
-        usuario.setCurso(trimOrNull(request.curso()));
+        usuario.setCurso(cursoService.vincularPorNome(request.curso()));
         if (StringUtils.hasText(request.senha())) {
             usuario.setSenhaHash(passwordEncoder.encode(request.senha().trim()));
         }

@@ -1,12 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../api/client";
+import { useFeedback } from "../components/FeedbackProvider";
+import { Pagination, usePagination } from "../components/Pagination";
 
 export function UsuariosPage() {
+  const { ask, showToast } = useFeedback();
   const [usuarios, setUsuarios] = useState([]);
+  const { pageItems, controls } = usePagination(usuarios);
   const perfis = ["ADMIN", "GESTOR", "PROFESSOR"];
   const [error, setError] = useState("");
-  const [feedback, setFeedback] = useState("");
   const [loading, setLoading] = useState(true);
   const [openActionsId, setOpenActionsId] = useState(null);
   const [filters, setFilters] = useState({
@@ -40,17 +43,24 @@ export function UsuariosPage() {
 
   function submitFilters(event) {
     event.preventDefault();
+    controls.setPage(1);
     loadData();
   }
 
   function clearFilters() {
+    controls.setPage(1);
     const nextFilters = { ativo: "true", nome: "", email: "", perfil: "" };
     setFilters(nextFilters);
     loadData(nextFilters);
   }
 
   async function inativarUsuario(id) {
-    if (!window.confirm("Deseja inativar este usuário?")) {
+    const confirmed = await ask({
+      title: "Inativar usuário",
+      message: "Deseja inativar este usuário?",
+      confirmLabel: "Inativar"
+    });
+    if (!confirmed) {
       return;
     }
     await runAction(() => apiRequest(`/users/${id}/inativar`, { method: "PATCH" }), "Usuário inativado.");
@@ -73,13 +83,12 @@ export function UsuariosPage() {
 
   async function runAction(action, message) {
     setError("");
-    setFeedback("");
     try {
       await action();
-      setFeedback(message);
+      showToast(message);
       await loadData();
     } catch (requestError) {
-      setError(resolveMessage(requestError));
+      showToast(resolveMessage(requestError), "error");
     }
   }
 
@@ -122,7 +131,6 @@ export function UsuariosPage() {
         </div>
       </form>
 
-      {feedback ? <div className="success-banner">{feedback}</div> : null}
       {error ? <div className="error-banner">{error}</div> : null}
 
       <div className="table-card">
@@ -141,7 +149,7 @@ export function UsuariosPage() {
             {loading ? (
               <tr><td colSpan="6" className="empty-state">Carregando usuários...</td></tr>
             ) : usuarios.length ? (
-              usuarios.map((usuario) => (
+              pageItems.map((usuario) => (
                 <tr key={usuario.id}>
                   <td>{usuario.nome}</td>
                   <td>{usuario.email}</td>
@@ -195,6 +203,7 @@ export function UsuariosPage() {
           </tbody>
         </table>
       </div>
+      {!loading && <Pagination {...controls} />}
     </section>
   );
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { apiRequest } from "../api/client";
+import { useFeedback } from "../components/FeedbackProvider";
 import { resolveMessage } from "./UsuariosPage";
 
 const initialForm = {
@@ -13,6 +14,7 @@ const initialForm = {
 };
 
 export function AmbienteFormPage() {
+  const { showToast } = useFeedback();
   const { id } = useParams();
   const navigate = useNavigate();
   const isEdit = Boolean(id);
@@ -20,7 +22,6 @@ export function AmbienteFormPage() {
   const [recursos, setRecursos] = useState([]);
   const [novoRecurso, setNovoRecurso] = useState({ nome: "", descricao: "" });
   const [error, setError] = useState("");
-  const [feedback, setFeedback] = useState("");
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -64,7 +65,6 @@ export function AmbienteFormPage() {
   async function criarRecurso(event) {
     event.preventDefault();
     setError("");
-    setFeedback("");
     try {
       const created = await apiRequest("/recursos", {
         method: "POST",
@@ -73,9 +73,9 @@ export function AmbienteFormPage() {
       setRecursos((current) => [...current, created].sort((a, b) => a.nome.localeCompare(b.nome)));
       setForm((current) => ({ ...current, recursoIds: [...current.recursoIds, created.id] }));
       setNovoRecurso({ nome: "", descricao: "" });
-      setFeedback("Recurso criado e selecionado.");
+      showToast("Recurso criado e selecionado.");
     } catch (requestError) {
-      setError(resolveMessage(requestError));
+      showToast(resolveMessage(requestError), "error");
     }
   }
 
@@ -90,9 +90,10 @@ export function AmbienteFormPage() {
       } else {
         await apiRequest("/ambientes", { method: "POST", body: JSON.stringify(payload) });
       }
+      showToast(isEdit ? "Ambiente atualizado." : "Ambiente criado.");
       navigate("/ambientes");
     } catch (requestError) {
-      setError(resolveMessage(requestError));
+      showToast(resolveMessage(requestError), "error");
     } finally {
       setBusy(false);
     }
@@ -109,7 +110,6 @@ export function AmbienteFormPage() {
       </div>
 
       {error ? <div className="error-banner">{error}</div> : null}
-      {feedback ? <div className="success-banner">{feedback}</div> : null}
 
       <form className="entity-form" onSubmit={handleSubmit}>
         <label>Nome
